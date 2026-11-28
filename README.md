@@ -20,7 +20,7 @@ Address once Pages is live: `https://avi33tbtt.github.io/Vibe-Rounds---Marketpla
 ## Rules
 - A released file never changes. A change is a new version.
 - Content is synthetic demo content until a named clinician owner reviews it.
-- See `CONTRIBUTING.md`.
+- See `CONTRIBUTING.md` and `docs/PUBLISHING.md`.
 
 ## Status
-The files now are the synthetic snake demo copied byte for byte from CCIS `market/`. CI comes in row C2, the publishing guide in C3, and the built ecosystem content in C16.
+The files now are the synthetic snake demo copied byte for byte from CCIS `market/`. CI runs on every push and pull request (`.github/workflows/ci.yml`). How to publish is in `docs/PUBLISHING.md`. The built ecosystem content arrives in row C16.
