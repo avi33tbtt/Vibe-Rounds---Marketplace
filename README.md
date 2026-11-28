@@ -23,4 +23,4 @@ Address once Pages is live: `https://avi33tbtt.github.io/Vibe-Rounds---Marketpla
 - See `CONTRIBUTING.md` and `docs/PUBLISHING.md`.
 
 ## Status
-The files now are the synthetic snake demo copied byte for byte from CCIS `market/`. CI runs on every push and pull request (`.github/workflows/ci.yml`). How to publish is in `docs/PUBLISHING.md`. The built ecosystem content arrives in row C16.
+The files are the synthetic snake demo (copied byte for byte from CCIS `market/`) and the synthetic ecosystem content from CCIS `market-ecosystem/`: 11 elements, 3 pathways (`basic-emr`, `dm`, `ckd`), the `dm-ckd` element group and the composed `dm-ckd` pathway, 22 entries in all. The terminology package is not here: CCIS cannot publish that type yet (M-002). All of it is draft demo content. CI runs on every push and pull request (`.github/workflows/ci.yml`). How to publish is in `docs/PUBLISHING.md`.
