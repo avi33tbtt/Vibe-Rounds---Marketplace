@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The one pin. Move it only by a deliberate edit (ED-65).
+  CCIS_SHA: 4644d17d0d03ffb6a2f4de8b676f6ef62692c452
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---CCIS
+          ref: ${{ env.CCIS_SHA }}
+          path: _ccis
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node --test test/*.test.js
+        env:
+          CCIS_DIR: _ccis
+      - name: Check the market (push)
+        if: github.event_name != 'pull_request'
+        run: node scripts/check-market.js --ccis _ccis
+      - name: Check the market and released files (pull request)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-market.js --ccis _ccis --base origin/${{ github.base_ref }}
