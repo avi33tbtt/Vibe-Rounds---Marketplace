@@ -4,6 +4,7 @@
 // refuses any change to a released file. No network. Never prints artefact text: only a rule id and a path.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
@@ -23,19 +24,36 @@ export function readFiles(root) {
   return out;
 }
 
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+// Members of an index entry a refresh may change (G0a, ED-192). Everything else, including status, must stay equal.
+const REFRESHABLE = ['checksum', 'references', 'provides', 'requires', 'validation', 'warnings'];
+const strip = (e) => JSON.stringify(Object.fromEntries(Object.entries(e ?? {}).filter(([k]) => !REFRESHABLE.includes(k)).sort(([a], [b]) => (a < b ? -1 : 1))));
+
 // Pure. base and head are { indexText, files }. Adds are allowed; a released file never changes, goes or moves.
-export function checkImmutable(base, head) {
+// allow is the refresh.json list [{ path, from, to, reason }]: an exact-checksum exception for draft files only (ED-192).
+export function checkImmutable(base, head, allow = []) {
   const findings = [];
-  for (const [path, text] of Object.entries(base.files ?? {})) {
-    if (!(path in head.files)) findings.push({ id: 'C2-IMM-DELETED', path });
-    else if (head.files[path] !== text) findings.push({ id: 'C2-IMM-CHANGED', path });
-  }
   const entries = (t) => { try { return JSON.parse(t).entries ?? []; } catch { return null; } };
   const b = base.indexText ? entries(base.indexText) : [];
   const h = entries(head.indexText);
+  const listed = new Map((allow ?? []).map((a) => [a.path, a]));
+  const refreshed = new Set();
+  for (const [path, text] of Object.entries(base.files ?? {})) {
+    if (!(path in head.files)) { findings.push({ id: 'C2-IMM-DELETED', path }); continue; }
+    if (head.files[path] === text) continue;
+    const a = listed.get(path);
+    const draft = (b ?? []).find((e) => e.path === path)?.status === 'draft';
+    if (!a || !draft) findings.push({ id: 'C2-IMM-CHANGED', path });
+    else if (sha(text) !== a.from || sha(head.files[path]) !== a.to) findings.push({ id: 'C2-IMM-REFRESH', path });
+    else refreshed.add(path);
+  }
   if (b === null || h === null) return [...findings, { id: 'C2-IMM-INDEX', path: 'index.json' }];
-  const now = new Map(h.map((e) => [e.path, JSON.stringify(e)]));
-  for (const e of b) if (now.get(e.path) !== JSON.stringify(e)) findings.push({ id: 'C2-IMM-ENTRY', path: e.path });
+  const now = new Map(h.map((e) => [e.path, e]));
+  for (const e of b) {
+    const n = now.get(e.path);
+    const same = refreshed.has(e.path) ? n && strip(n) === strip(e) : n && JSON.stringify(n) === JSON.stringify(e);
+    if (!same) findings.push({ id: 'C2-IMM-ENTRY', path: e.path });
+  }
   return findings;
 }
 
@@ -73,7 +91,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   if (!ccis) { console.error('usage: check-market.js --ccis <dir> [--base <ref>]'); process.exit(2); }
   const findings = await checkMarket({ ccis });
   const ref = arg('--base');
-  if (ref) findings.push(...checkImmutable(baseOf(ref), { indexText: readFileSync(join(ROOT, 'index.json'), 'utf8'), files: readFiles(ROOT) }));
+  if (ref) {
+    const rp = join(ROOT, 'refresh.json');
+    const allow = existsSync(rp) ? (JSON.parse(readFileSync(rp, 'utf8')).refresh ?? []) : [];
+    findings.push(...checkImmutable(baseOf(ref), { indexText: readFileSync(join(ROOT, 'index.json'), 'utf8'), files: readFiles(ROOT) }, allow));
+  }
   for (const f of findings) console.error(`${f.id} ${f.path}`);
   console.log(findings.length === 0 ? 'market check passed' : `market check failed: ${findings.length} finding(s)`);
   process.exit(findings.length === 0 ? 0 : 1);

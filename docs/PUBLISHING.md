@@ -24,6 +24,7 @@ Elements (`contextual-element`), element groups, analytics packages, pathways an
 ## Immutability rules
 - A released file never changes, moves or goes. CI compares the pull request with the base branch and refuses any change or deletion (`C2-IMM-CHANGED`, `C2-IMM-DELETED`), and any change to an existing index entry (`C2-IMM-ENTRY`).
 - Same id and version with different bytes is refused (M-006). A fix is a new version.
+- One narrow exception (ED-192): a root file `refresh.json` lists exact refreshes of **draft** files, each `{ path, from, to, reason }` with the SHA-256 of the file text before and after. CI lets a listed draft file change only when both checksums match; the index entry may then change only its checksum, references, provides, requires, validation and warnings (`C2-IMM-REFRESH` otherwise). A published (non-draft) file is never refreshed, and nothing else is relaxed.
 - There is no unpublish. A mistaken release is replaced by a newer version. How a release is marked withdrawn is not decided yet (open, see G5 and G6); do not edit an existing entry to do it.
 - A concept already owned by an element in the market cannot be owned again (M-014). Reference the owner instead (ED-12).
 

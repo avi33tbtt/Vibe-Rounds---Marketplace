@@ -20,6 +20,7 @@ Address once Pages is live: `https://avi33tbtt.github.io/Vibe-Rounds---Marketpla
 ## Rules
 - A released file never changes. A change is a new version.
 - Content is synthetic demo content until a named clinician owner reviews it.
+- Draft files may be refreshed only through the reviewed checksum list `refresh.json` (ED-192); see `docs/PUBLISHING.md`.
 - See `CONTRIBUTING.md` and `docs/PUBLISHING.md`.
 
 ## Status
