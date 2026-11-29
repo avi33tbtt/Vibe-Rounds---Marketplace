@@ -1,0 +1,28 @@
+{
+  "refresh": [
+    {
+      "path": "artefacts/basic-emr/0.1.0.json",
+      "from": "f3ca90433696d8139e0716299c1280c7a9817ea82e5357c45907d0a2b81a35b9",
+      "to": "ad4ef0a584450c35d878485540b51b5b09e394ae9b8de97e77dc7dcd8f053909",
+      "reason": "G0b: rebuilt after phase E (ED-192)"
+    },
+    {
+      "path": "artefacts/ckd/0.1.0.json",
+      "from": "0033e4593984ea6f18ef697b16d1fbab5d4b2b83bd3e81dbc659d526269cfba7",
+      "to": "a1446e8eb0223d8514772c9c8d8f05844c0ebf851fbc30a14c745e8d2d0569f5",
+      "reason": "G0b: rebuilt after phase E (ED-192)"
+    },
+    {
+      "path": "artefacts/dm-ckd/0.1.0.json",
+      "from": "304b8e24c94ca96fac7ed606da6e53fc503d897a5d5d5d0578a3d29f3a5a7394",
+      "to": "14d25f6773552bc1282e045796a1ee680e1aadeab8f36b1bfba86b7a37ba0791",
+      "reason": "G0b: rebuilt after phase E (ED-192)"
+    },
+    {
+      "path": "artefacts/dm/0.1.0.json",
+      "from": "9aab422aa0d542156a67936a2ec827fe6fe1beeb3d0a371c0a5b27f9cd2f587c",
+      "to": "441a8d8772c2a8955fd6de3b43b6356f2ef6767b0d8b034331157d1c7016ba3b",
+      "reason": "G0b: rebuilt after phase E (ED-192)"
+    }
+  ]
+}

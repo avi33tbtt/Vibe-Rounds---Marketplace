@@ -23,11 +23,11 @@ const base = () => {
 };
 const run = (b = base(), a = add()) => mergeMarkets(b, a, lib);
 
-test('1 the market before the import and the ecosystem folder merge into 22 sorted entries', { skip }, () => {
+test('1 the market before the import and the ecosystem folder merge into 28 sorted entries', { skip }, () => {
   const r = run();
   assert.equal(r.ok, true);
   const e = JSON.parse(r.indexText).entries;
-  assert.equal(e.length, 22);
+  assert.equal(e.length, 28);
   const key = (x) => `${x.id}\u0000${x.version}`;
   assert.deepEqual(e.map(key), e.map(key).sort());
 });
@@ -38,14 +38,14 @@ test('2 the committed index.json equals the merged index byte for byte', { skip 
 
 test('3 every imported artefact equals its source file byte for byte, and only .json, LF-only files were added', { skip }, () => {
   const a = add(), h = head();
-  assert.equal(Object.keys(a.files).length, 16);
+  assert.equal(Object.keys(a.files).length, 22);
   for (const [p, t] of Object.entries(a.files)) { assert.equal(h.files[p], t, p); assert.ok(p.endsWith('.json') && !t.includes('\r'), p); }
 });
 
 test('4 merging a folder that is already merged is refused, not repeated', { skip }, () => {
   const r = mergeMarkets(head(), add(), lib);
   assert.equal(r.ok, false);
-  assert.ok(r.findings.length === 16 && r.findings.every((f) => f.id === 'MERGE-DUP'));
+  assert.ok(r.findings.length === 22 && r.findings.every((f) => f.id === 'MERGE-DUP'));
   assert.equal('added' in r, false);
 });
 
