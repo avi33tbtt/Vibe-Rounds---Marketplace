@@ -9,7 +9,7 @@ permissions:
 
 env:
   # The one pin. Move it only by a deliberate edit (ED-65).
-  CCIS_SHA: 4644d17d0d03ffb6a2f4de8b676f6ef62692c452
+  CCIS_SHA: 590dd54e807e4eb8c79cafe189306ffc07bdb6da
 
 jobs:
   check:
@@ -36,3 +36,6 @@ jobs:
       - name: Check the market and released files (pull request)
         if: github.event_name == 'pull_request'
         run: node scripts/check-market.js --ccis _ccis --base origin/${{ github.base_ref }}
+      - name: Check the market is signed (release tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node scripts/check-market.js --ccis _ccis --signature require

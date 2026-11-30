@@ -1,0 +1,9 @@
+{
+  "keys": [
+    {
+      "keyId": "ed25519:6d025bfb5b258b17",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAdzfXuJdJfa2STewvU7ulsV5bM2S5/PQQpWADGbme7nQ=\n-----END PUBLIC KEY-----\n",
+      "status": "active"
+    }
+  ]
+}

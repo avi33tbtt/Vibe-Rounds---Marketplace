@@ -29,4 +29,10 @@ Elements (`contextual-element`), element groups, analytics packages, pathways an
 - A concept already owned by an element in the market cannot be owned again (M-014). Reference the owner instead (ED-12).
 
 ## What CI does not do
-It does not sign anything (CCIS row 6.2, later). It does not judge clinical content. It does not check who the author is.
+It does not judge clinical content. It does not check who the author is.
+
+## Signing a release (G4c, ED-205 to ED-207)
+- A signature (`index.sig.json`, detached Ed25519, CCIS `ccis-sign.js`) proves that the holder of a key listed in `trusted-keys.json` approved exactly these index bytes, and so every file checksum the index lists. It does not prove the content is clinically correct or safe, and it says nothing about who the key holder is beyond the trusted list.
+- `check-market.js --signature off|check|require`: `off` (default) ignores the file; `check` verifies it when present (a stale signature is `C2-SIG-INVALID` with `CCIS-S-007`); `require` also refuses a missing file (`C2-SIG-MISSING`). CI runs `require` on a tag `v*` only. Ordinary pull requests are not signed, because contributors have no key and any index change makes an old signature stale.
+- Release steps, on your own machine and offline: pull, run `node ccis-sign-cli.js sign --market <this repo> --key <private.pem> --at <UTC time>` from a CCIS checkout, commit `index.sig.json`, tag `v...`, push. The private key never goes into this repo, a zip, CI or a chat.
+- `trusted-keys.json` lists key ids, public keys and a status (`active` or `revoked`). A change to it is its own pull request that only the owner merges. To retire a key, set its status to `revoked`; do not delete it.

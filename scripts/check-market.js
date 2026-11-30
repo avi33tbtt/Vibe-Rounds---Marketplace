@@ -1,7 +1,8 @@
 // Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
-//   node scripts/check-market.js --ccis <ccis-checkout> [--base <git-ref>]
+//   node scripts/check-market.js --ccis <ccis-checkout> [--base <git-ref>] [--signature off|check|require]
 // Reads this repo's index.json and artefacts/, runs the CCIS loader and the eight-layer validator, and with --base
 // refuses any change to a released file. No network. Never prints artefact text: only a rule id and a path.
+// --signature (G4c, ED-207): off ignores index.sig.json (default); check verifies it when present; require demands it (release tags).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -76,6 +77,26 @@ export async function checkMarket({ root = ROOT, ccis, files, indexText }) {
   return findings;
 }
 
+// Pure over the files it reads. mode is off | check | require. Findings carry a rule id and a path that names the CCIS-S code only:
+// no key text and no signature text is ever put in a finding (G4c).
+export async function checkSignature({ ccis, root = ROOT, mode = 'off' }) {
+  if (mode === 'off') return [];
+  const sigPath = join(root, 'index.sig.json');
+  if (!existsSync(sigPath)) return mode === 'require' ? [{ id: 'C2-SIG-MISSING', path: 'index.sig.json' }] : [];
+  const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return undefined; } };
+  const signature = readJson(sigPath);
+  const trusted = existsSync(join(root, 'trusted-keys.json')) ? readJson(join(root, 'trusted-keys.json')) : undefined;
+  if (trusted === undefined) return [{ id: 'C2-SIG-TRUSTED-LIST', path: 'trusted-keys.json' }];
+  if (signature === undefined) return [{ id: 'C2-SIG-INVALID', path: 'index.sig.json CCIS-S-004' }];
+  const { loadMarket } = await import(pathToFileURL(join(ccis, 'ccis-market.js')).href);
+  const { verifySignature } = await import(pathToFileURL(join(ccis, 'ccis-sign.js')).href);
+  const loaded = loadMarket({ indexText: readFileSync(join(root, 'index.json'), 'utf8'), files: readFiles(root) });
+  if (!loaded.ok) return [{ id: 'C2-SIG-INVALID', path: 'index.sig.json CCIS-S-003' }];
+  const r = verifySignature({ market: loaded.market, signature, trusted });
+  if (r.ok) return [];
+  return r.refusal.code === 'CCIS-S-009' ? [{ id: 'C2-SIG-TRUSTED-LIST', path: 'trusted-keys.json' }] : [{ id: 'C2-SIG-INVALID', path: `index.sig.json ${r.refusal.code}` }];
+}
+
 function baseOf(ref, root = ROOT) {
   const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 });
   let indexText = '';
@@ -88,8 +109,10 @@ function baseOf(ref, root = ROOT) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
   const ccis = arg('--ccis');
-  if (!ccis) { console.error('usage: check-market.js --ccis <dir> [--base <ref>]'); process.exit(2); }
+  const mode = arg('--signature') ?? 'off';
+  if (!ccis || !['off', 'check', 'require'].includes(mode)) { console.error('usage: check-market.js --ccis <dir> [--base <ref>] [--signature off|check|require]'); process.exit(2); }
   const findings = await checkMarket({ ccis });
+  findings.push(...await checkSignature({ ccis, mode }));
   const ref = arg('--base');
   if (ref) {
     const rp = join(ROOT, 'refresh.json');
