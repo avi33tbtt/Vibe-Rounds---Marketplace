@@ -1,0 +1,7 @@
+Marketplace changes for task U0.5 (part), 2026-12-01
+Paths are relative to the Marketplace repo root.
+
+changed  docs/PUBLISHING.md   (step 1 and step 5 only)
+
+deleted  (none)
+Released artefact files and index.json are not touched.

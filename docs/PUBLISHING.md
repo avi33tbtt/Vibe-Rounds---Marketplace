@@ -7,12 +7,12 @@ A passing check proves bytes, checksums and validation only. It does not prove w
 Elements (`contextual-element`), element groups, analytics packages, pathways and rule packs. A terminology package, a decision node and a terminology binding cannot be published yet (CCIS refusal M-002). An artefact with status `rejected` or `withdrawn` is refused (M-003). Never put patient data in an artefact: CCIS runs a screen on every string (M-004), and the screen is not a proof.
 
 ## How a bundle becomes a pull request
-1. **Make the bundle.** The Studio will write a bundle (artefacts, an index fragment and a checksum manifest; Studio row F27). Until then, the CCIS `market-build` script and the CCIS code SDK produce the same files. Do not write artefact files or index entries by hand: bytes are canonical, and the index is generated.
+1. **Make the bundle in the Studio.** Save your artefacts to the workspace, press **Build publish bundle** in the Publish section, then **Download all**. The Studio writes `index.json` and one file per artefact. A browser cannot download a folder, so each name holds its path with `/` written as `__`: put `index.json` at the top of an empty folder and `artefacts__<id>__<version>.json` at `artefacts/<id>/<version>.json`. Do not put `ccis-package-bundle.json` in the folder; it is for the EMR import only. Step-by-step with screens: Studio `docs/PUBLISH-TO-MARKETPLACE.md`. (The CCIS `market-build` script and code SDK produce the same files if you work without the Studio.) Do not write artefact files or index entries by hand: bytes are canonical, and the index is generated.
 2. **Branch and merge.** Fork or branch this repo. Add the bundle's market folder with `node scripts/merge-market.js --ccis <ccis-dir> --from <market-folder>`. It adds only new files under `artefacts/<id>/<version>.json`, rewrites `index.json` sorted with the CCIS code, and refuses a folder that does not load or that repeats an id and version already here. Do not merge by hand.
 3. **Check locally** (needs a CCIS checkout at the commit pinned in `.github/workflows/ci.yml`):
    `node scripts/check-market.js --ccis <ccis-dir> --base origin/main`
 4. **Open a pull request.** CI runs the same check. It must be green.
-5. **Review.** A reviewer who is not the author reads the change (the full independence rule is row G5). Clinical wording needs a named clinician owner (ED-2); until one is named, everything here is demo content.
+5. **Review.** A reviewer who is not the author reads the change (the independence rule is in `CONTRIBUTING.md`). Clinical wording needs a named clinician owner (ED-2); until one is named, everything here is demo content.
 6. **Merge.** The repo owner merges (ED-3). Pages then serves the new files at the repo root.
 
 ## Naming rules
