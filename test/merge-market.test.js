@@ -4,7 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { mergeMarkets } from '../scripts/merge-market.js';
+import { mergeMarkets, parseShare } from '../scripts/merge-market.js';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname } from 'node:path';
 import { checkImmutable, readFiles } from '../scripts/check-market.js';
 
 const ROOT = new URL('../', import.meta.url).pathname;
@@ -71,4 +75,48 @@ test('8 the merge is deterministic and does not change its inputs', { skip }, ()
   assert.equal(run(b, a).indexText, run(b, a).indexText);
   assert.equal(JSON.stringify(b), bs);
   assert.equal(JSON.stringify(a), as);
+});
+
+// ---- U1.2: the Studio one-file download (studio-market-files/1) ----
+const shareText = (folder) => `${JSON.stringify({ format: 'studio-market-files/1', files: { 'index.json': folder.indexText, ...folder.files } }, null, 2)}\n`;
+
+test('9 parseShare turns the one file into a market folder, and refuses bad files by rule id only', () => {
+  const ok = parseShare(shareText({ indexText: '{}', files: { 'artefacts/a.b/0.1.0.json': 'x' } }));
+  assert.deepEqual([ok.ok, ok.folder.indexText, Object.keys(ok.folder.files)], [true, '{}', ['artefacts/a.b/0.1.0.json']]);
+  const f = (files, format = 'studio-market-files/1') => parseShare(JSON.stringify({ format, files })).id;
+  assert.equal(parseShare('{nope').id, 'SHARE-JSON');
+  assert.equal(f({}, 'other'), 'SHARE-FORMAT');
+  assert.equal(parseShare(JSON.stringify({ format: 'studio-market-files/1' })).id, 'SHARE-FILES');
+  assert.equal(f({ 'artefacts/a/1.0.0.json': 'x' }), 'SHARE-NO-INDEX');
+  for (const bad of ['../x.json', '/abs.json', 'artefacts/a/../b/1.0.0.json', 'artefacts\\a\\1.0.0.json', 'other.json']) assert.equal(f({ 'index.json': '{}', [bad]: 'x' }), 'SHARE-PATH', bad);
+  assert.equal(f({ 'index.json': '{}', 'artefacts/a/1.0.0.json': 7 }), 'SHARE-TEXT');
+  assert.ok(!JSON.stringify(parseShare(JSON.stringify({ format: 'studio-market-files/1', files: { 'index.json': 'SECRET', '/x': 'y' } }))).includes('SECRET'));
+});
+
+test('10 merging the one-file form gives the same result as merging the folder', { skip }, () => {
+  const viaFile = parseShare(shareText(add()));
+  assert.equal(viaFile.ok, true);
+  assert.deepEqual(run(base(), viaFile.folder), run(base(), add()));
+});
+
+test('11 the command line, from the one file into a scratch copy: no manual renames, same bytes as the committed market', { skip }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'mkt-u12-'));
+  try {
+    const b = base();
+    writeFileSync(join(dir, 'share.json'), shareText(add()));
+    const into = join(dir, 'market');
+    for (const [p, t] of Object.entries(b.files)) { mkdirSync(dirname(join(into, p)), { recursive: true }); writeFileSync(join(into, p), t); }
+    writeFileSync(join(into, 'index.json'), b.indexText);
+    const r = spawnSync(process.execPath, [join(ROOT, 'scripts/merge-market.js'), '--ccis', CCIS, '--from-file', join(dir, 'share.json'), '--into', into], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /merged 22 artefact\(s\)/);
+    assert.equal(readFileSync(join(into, 'index.json'), 'utf8'), head().indexText);
+    assert.deepEqual(readFiles(into), head().files);
+    const again = spawnSync(process.execPath, [join(ROOT, 'scripts/merge-market.js'), '--ccis', CCIS, '--from-file', join(dir, 'share.json'), '--into', into], { encoding: 'utf8' });
+    assert.equal(again.status, 1); assert.match(again.stdout, /merge refused: 22 finding/);
+    writeFileSync(join(dir, 'bad.json'), '{"format":"nope"}');
+    const bad = spawnSync(process.execPath, [join(ROOT, 'scripts/merge-market.js'), '--ccis', CCIS, '--from-file', join(dir, 'bad.json'), '--into', into], { encoding: 'utf8' });
+    assert.equal(bad.status, 1); assert.match(bad.stderr, /SHARE-FORMAT bad\.json/); assert.ok(!bad.stderr.includes(dir));
+    assert.equal(spawnSync(process.execPath, [join(ROOT, 'scripts/merge-market.js'), '--ccis', CCIS], { encoding: 'utf8' }).status, 2);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

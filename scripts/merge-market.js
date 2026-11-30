@@ -1,5 +1,7 @@
 // Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.
 //   node scripts/merge-market.js --ccis <ccis-checkout> --from <market-folder>
+//   node scripts/merge-market.js --ccis <ccis-checkout> --from-file <studio-market-files.json>   (the one file the Studio downloads, task U1.2)
+//   either form takes --into <market-folder> (default: this repo)
 // Adds the artefacts of another market folder (for example CCIS market-ecosystem/) to this repo and rewrites index.json
 // with the CCIS code, so the index stays sorted. Only new files are written; a released file is never touched.
 // No network. Never prints artefact text: only a rule id and a path.
@@ -9,6 +11,27 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import { readFiles } from './check-market.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
+
+// The Studio one-file download (format `studio-market-files/1`) as a market folder in memory. Copy of Studio src/publish-share.js parseShare:
+// keep the two in step. Returns { ok: true, folder: { indexText, files } } or { ok: false, id } (a rule id, never file text).
+const SHARE_FORMAT = 'studio-market-files/1';
+const SHARE_PATH = /^artefacts\/[a-z0-9][a-z0-9.-]*\/[0-9][0-9A-Za-z.+-]*\.json$/;
+export function parseShare(text) {
+  let j;
+  try { j = JSON.parse(text); } catch { return { ok: false, id: 'SHARE-JSON' }; }
+  if (!j || typeof j !== 'object' || Array.isArray(j) || j.format !== SHARE_FORMAT) return { ok: false, id: 'SHARE-FORMAT' };
+  if (!j.files || typeof j.files !== 'object' || Array.isArray(j.files)) return { ok: false, id: 'SHARE-FILES' };
+  const names = Object.keys(j.files);
+  if (names.length > 5000) return { ok: false, id: 'SHARE-TOO-MANY' };
+  if (typeof j.files['index.json'] !== 'string') return { ok: false, id: 'SHARE-NO-INDEX' };
+  const files = {};
+  for (const n of names) {
+    if (n !== 'index.json' && !SHARE_PATH.test(n)) return { ok: false, id: 'SHARE-PATH' };
+    if (typeof j.files[n] !== 'string') return { ok: false, id: 'SHARE-TEXT' };
+    if (n !== 'index.json') files[n] = j.files[n];
+  }
+  return { ok: true, folder: { indexText: j.files['index.json'], files } };
+}
 
 // Pure. base and add are { indexText, files }. Returns { ok: true, indexText, added: { path: text } } or { ok: false, findings }.
 export function mergeMarkets(base, add, { loadMarket, indexText }) {
@@ -36,12 +59,20 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
   const ccis = arg('--ccis');
   const from = arg('--from');
-  if (!ccis || !from) { console.error('usage: merge-market.js --ccis <dir> --from <market-folder>'); process.exit(2); }
+  const fromFile = arg('--from-file');
+  const into = arg('--into') ? resolve(arg('--into')) : ROOT;
+  if (!ccis || (!from && !fromFile) || (from && fromFile)) { console.error('usage: merge-market.js --ccis <dir> (--from <market-folder> | --from-file <studio-market-files.json>) [--into <market-folder>]'); process.exit(2); }
   const { loadMarket, indexText } = await import(pathToFileURL(join(resolve(ccis), 'ccis-market.js')).href);
   const folder = (root) => ({ indexText: readFileSync(join(root, 'index.json'), 'utf8'), files: readFiles(root) });
-  const r = mergeMarkets(folder(ROOT), folder(resolve(from)), { loadMarket, indexText });
+  let add;
+  if (fromFile) {
+    const s = parseShare(readFileSync(resolve(fromFile), 'utf8'));
+    if (!s.ok) { console.error(`${s.id} ${fromFile.split(/[\\/]/).pop()}`); console.log('merge refused: 1 finding(s)'); process.exit(1); }
+    add = s.folder;
+  } else add = folder(resolve(from));
+  const r = mergeMarkets(folder(into), add, { loadMarket, indexText });
   if (!r.ok) { for (const f of r.findings) console.error(`${f.id} ${f.path}`); console.log(`merge refused: ${r.findings.length} finding(s)`); process.exit(1); }
-  for (const [p, t] of Object.entries(r.added)) { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), t); }
-  writeFileSync(join(ROOT, 'index.json'), r.indexText);
+  for (const [p, t] of Object.entries(r.added)) { mkdirSync(dirname(join(into, p)), { recursive: true }); writeFileSync(join(into, p), t); }
+  writeFileSync(join(into, 'index.json'), r.indexText);
   console.log(`merged ${Object.keys(r.added).length} artefact(s)`);
 }
