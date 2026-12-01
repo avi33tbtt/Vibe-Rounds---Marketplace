@@ -39,3 +39,35 @@ jobs:
       - name: Check the market is signed (release tag)
         if: startsWith(github.ref, 'refs/tags/v')
         run: node scripts/check-market.js --ccis _ccis --signature require
+
+  # U1.8: do the four apps still name the same CCIS commit? Report only: it never blocks a push or a pull request,
+  # because the four pins are known to differ today (see docs/COMPATIBILITY.md in Studio). Read the table in the log
+  # and in the job summary. It reads the other repos at their default branch and runs Studio's scripts/check-pins.js.
+  pins:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: _market
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio
+          path: _studio
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---EMR-Enhancer-App
+          path: _emr
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---CCIS
+          path: _ccis
+          fetch-depth: 0              # the script counts commits between each pin and CCIS HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pin agreement table
+        run: |
+          node _studio/scripts/check-pins.js --studio _studio --ccis _ccis --emr _emr --marketplace _market --markdown >> "$GITHUB_STEP_SUMMARY" || true
+          node _studio/scripts/check-pins.js --studio _studio --ccis _ccis --emr _emr --marketplace _market
+

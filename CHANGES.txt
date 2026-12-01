@@ -1,5 +1,6 @@
-Marketplace changes, 2026-12-01 (U1.2)
-changed  scripts/merge-market.js
-changed  test/merge-market.test.js
-changed  docs/PUBLISHING.md
-deleted  (none)
+Marketplace changes for task U1.8 (drift guard in CI), 2026-12-01
+Paths are relative to the Marketplace repo root. No released file changed.
+
+changed  .github/workflows/ci.yml      (new report-only job "pins": runs Studio's scripts/check-pins.js on all four repos)
+new      test/ci-pin.test.js            (CCIS_SHA stays one 40-hex commit; the pins job stays in place and report only)
+changed  CHANGES.txt                    (this file)
