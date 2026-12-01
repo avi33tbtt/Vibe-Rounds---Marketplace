@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { formatFindings } from './plain-findings.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -119,7 +120,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     const allow = existsSync(rp) ? (JSON.parse(readFileSync(rp, 'utf8')).refresh ?? []) : [];
     findings.push(...checkImmutable(baseOf(ref), { indexText: readFileSync(join(ROOT, 'index.json'), 'utf8'), files: readFiles(ROOT) }, allow));
   }
-  for (const f of findings) console.error(`${f.id} ${f.path}`);
+  for (const line of formatFindings(findings)) console.error(line);   // row U2.5f: one plain-words line after the first finding of each code
   console.log(findings.length === 0 ? 'market check passed' : `market check failed: ${findings.length} finding(s)`);
   process.exit(findings.length === 0 ? 0 : 1);
 }

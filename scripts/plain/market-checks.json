@@ -1,0 +1,139 @@
+{
+  "format": "vibe-rounds-plain-errors/1",
+  "status": "draft-unreviewed",
+  "note": "Prototype. Synthetic data only. Not for clinical use. Plain-language text for the codes the Marketplace check and merge scripts print (plan row U2.5f). Owned by the Marketplace: NOT a copy. Codes never change. Wording stays draft-unreviewed until a clinician has read it (U2.6).",
+  "entries": [
+    {
+      "code": "C2-NOT-JSON",
+      "what": "A file in the items folder is not a .json file.",
+      "why": "Only item files belong there, so the shared library cannot be read as it stands.",
+      "next": "Remove the file or move it out of the items folder."
+    },
+    {
+      "code": "C2-IMM-DELETED",
+      "what": "A published item file was deleted.",
+      "why": "A published item never changes or goes, because other apps may already use it.",
+      "next": "Put the file back. To fix a mistake, publish a new version instead."
+    },
+    {
+      "code": "C2-IMM-CHANGED",
+      "what": "A published item file was changed.",
+      "why": "A published item never changes or goes, because other apps may already use it.",
+      "next": "Undo the change and publish a new version instead."
+    },
+    {
+      "code": "C2-IMM-REFRESH",
+      "what": "A refresh was listed for a draft item, but the file or its entry does not match the listing.",
+      "why": "A refresh is allowed only for the exact before and after fingerprints that were listed.",
+      "next": "Check the from and to fingerprints in refresh.json, or undo the change."
+    },
+    {
+      "code": "C2-IMM-INDEX",
+      "what": "The index file could not be read, here or on the base branch.",
+      "why": "Without it the check cannot compare what was published.",
+      "next": "Make index.json valid again by running the merge script. Do not edit it by hand."
+    },
+    {
+      "code": "C2-IMM-ENTRY",
+      "what": "An existing entry in the index was changed or removed.",
+      "why": "Index entries of published items are fixed.",
+      "next": "Undo the change to that entry. Only add new items."
+    },
+    {
+      "code": "C2-ENTRY-NOT-PASSED",
+      "what": "An index entry does not say its validation passed.",
+      "why": "Only items whose checks passed can be shared.",
+      "next": "Fix the item in Studio, build the share package again and merge again."
+    },
+    {
+      "code": "C2-SIG-MISSING",
+      "what": "The release has no signature file.",
+      "why": "A release must be signed so people can tell the index is the one a key holder approved.",
+      "next": "Sign the release on your own machine and commit index.sig.json before tagging."
+    },
+    {
+      "code": "C2-SIG-INVALID",
+      "what": "The signature does not match the index, or cannot be read.",
+      "why": "Any change to the index makes an older signature stale. A signature never shows that the content is safe.",
+      "next": "Sign again after the last change, with a key in the trusted list. The CCIS-S code shown with the finding says which check failed."
+    },
+    {
+      "code": "C2-SIG-TRUSTED-LIST",
+      "what": "The list of trusted keys is missing or not usable.",
+      "why": "Without it the signature cannot be checked.",
+      "next": "Restore trusted-keys.json. Only the owner changes that file."
+    },
+    {
+      "code": "SHARE-JSON",
+      "what": "The one-file download is not valid JSON.",
+      "why": "The files inside it cannot be read.",
+      "next": "Download it again from Studio with the button for the shared library."
+    },
+    {
+      "code": "SHARE-FORMAT",
+      "what": "This file is not a Studio one-file download for the shared library.",
+      "why": "The merge script only reads that one kind of file.",
+      "next": "Use the file called studio-market-files.json, not the EMR package file."
+    },
+    {
+      "code": "SHARE-FILES",
+      "what": "The one-file download has no list of files.",
+      "why": "There is nothing to merge.",
+      "next": "Download it again from Studio."
+    },
+    {
+      "code": "SHARE-TOO-MANY",
+      "what": "The one-file download holds more files than one merge reads.",
+      "why": "A very large merge is hard to review.",
+      "next": "Split the work into smaller shares and merge them one at a time."
+    },
+    {
+      "code": "SHARE-NO-INDEX",
+      "what": "The one-file download has no index.",
+      "why": "The index says what each file is, so the merge cannot go on.",
+      "next": "Build the share package in Studio again, then download it."
+    },
+    {
+      "code": "SHARE-PATH",
+      "what": "A file in the download has a path that does not belong in the shared library.",
+      "why": "Files must sit at fixed places so other apps can find them.",
+      "next": "Download it again from Studio. Do not rename files."
+    },
+    {
+      "code": "SHARE-TEXT",
+      "what": "A file in the download is not plain text.",
+      "why": "It cannot be read or checked.",
+      "next": "Download it again from Studio."
+    },
+    {
+      "code": "MERGE-LOAD-BASE",
+      "what": "The shared library in this folder cannot be loaded.",
+      "why": "The merge adds to what is here, so it has to be readable first.",
+      "next": "Run the check on this folder and fix what it reports, then merge again."
+    },
+    {
+      "code": "MERGE-LOAD-ADD",
+      "what": "The files you are adding cannot be loaded as a shared library.",
+      "why": "Nothing was added, because they would not pass the same checks.",
+      "next": "Build the share package in Studio again, then download and merge it."
+    },
+    {
+      "code": "MERGE-DUP",
+      "what": "An item with the same id and version is already in the shared library.",
+      "why": "A published item never changes, so the same version cannot be added twice.",
+      "next": "Publish the change as a new version in Studio."
+    },
+    {
+      "code": "MERGE-PATH-DIFF",
+      "what": "A file at this path already exists with different content.",
+      "why": "A published file never changes, so it was not overwritten.",
+      "next": "Publish the change as a new version in Studio."
+    },
+    {
+      "code": "MERGE-LOAD-RESULT",
+      "what": "The merged shared library did not load, so nothing was written.",
+      "why": "The merge refuses to leave a library that fails its own checks.",
+      "next": "Run the check on both sides and fix what it reports, then merge again."
+    }
+  ]
+}

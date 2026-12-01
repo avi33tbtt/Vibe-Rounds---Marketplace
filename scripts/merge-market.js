@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { readFiles } from './check-market.js';
+import { formatFindings } from './plain-findings.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -67,11 +68,11 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   let add;
   if (fromFile) {
     const s = parseShare(readFileSync(resolve(fromFile), 'utf8'));
-    if (!s.ok) { console.error(`${s.id} ${fromFile.split(/[\\/]/).pop()}`); console.log('merge refused: 1 finding(s)'); process.exit(1); }
+    if (!s.ok) { for (const line of formatFindings([{ id: s.id, path: fromFile.split(/[\\/]/).pop() }])) console.error(line); console.log('merge refused: 1 finding(s)'); process.exit(1); }
     add = s.folder;
   } else add = folder(resolve(from));
   const r = mergeMarkets(folder(into), add, { loadMarket, indexText });
-  if (!r.ok) { for (const f of r.findings) console.error(`${f.id} ${f.path}`); console.log(`merge refused: ${r.findings.length} finding(s)`); process.exit(1); }
+  if (!r.ok) { for (const line of formatFindings(r.findings)) console.error(line); console.log(`merge refused: ${r.findings.length} finding(s)`); process.exit(1); }
   for (const [p, t] of Object.entries(r.added)) { mkdirSync(dirname(join(into, p)), { recursive: true }); writeFileSync(join(into, p), t); }
   writeFileSync(join(into, 'index.json'), r.indexText);
   console.log(`merged ${Object.keys(r.added).length} artefact(s)`);

@@ -1,6 +1,13 @@
-Marketplace changes for task U1.8 (drift guard in CI), 2026-12-01
-Paths are relative to the Marketplace repo root. No released file changed.
+Marketplace changes for task U2.5f (plain-language check codes), 2026-12-01
+Paths are relative to the Marketplace repo root. No released file changed. Needs the U2.5a to U2.5d Studio changes applied (the copied file includes two rules added in U2.5d).
 
-changed  .github/workflows/ci.yml      (new report-only job "pins": runs Studio's scripts/check-pins.js on all four repos)
-new      test/ci-pin.test.js            (CCIS_SHA stays one 40-hex commit; the pins job stays in place and report only)
-changed  CHANGES.txt                    (this file)
+new      scripts/plain/plain-errors.json          (byte copy of Studio plain-errors.json)
+new      scripts/plain/plain-errors.js            (byte copy of Studio src/plain-errors.js)
+new      scripts/plain/PLAIN-ERRORS-SOURCE.json   (hashes of the two copies)
+new      scripts/plain/market-checks.json         (Marketplace-owned text for C2-*, SHARE-* and MERGE-* codes)
+new      scripts/plain-findings.js
+changed  scripts/check-market.js                  (prints one "in plain words" line after the first finding of each code)
+changed  scripts/merge-market.js                  (same, for a refused merge)
+new      test/plain-findings.test.js
+changed  docs/PUBLISHING.md                       (new section "If the check fails")
+changed  CHANGES.txt                              (this file)

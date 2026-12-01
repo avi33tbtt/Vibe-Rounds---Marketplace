@@ -31,6 +31,37 @@ Elements (`contextual-element`), element groups, analytics packages, pathways an
 ## What CI does not do
 It does not judge clinical content. It does not check who the author is.
 
+## If the check fails
+
+CI prints each finding as `<code> <path>` and, the first time a code appears, one line starting `in plain words:`. The code and the path are never changed. Wording is a draft until a clinician has read it. The first line of every finding is still the code, so you can search for it here.
+
+| Code | What it means | What to do |
+|---|---|---|
+| `C2-NOT-JSON` | A file in the items folder is not a .json file. Only item files belong there, so the shared library cannot be read as it stands. | Remove the file or move it out of the items folder. |
+| `C2-IMM-DELETED` | A published item file was deleted. A published item never changes or goes, because other apps may already use it. | Put the file back. To fix a mistake, publish a new version instead. |
+| `C2-IMM-CHANGED` | A published item file was changed. A published item never changes or goes, because other apps may already use it. | Undo the change and publish a new version instead. |
+| `C2-IMM-REFRESH` | A refresh was listed for a draft item, but the file or its entry does not match the listing. A refresh is allowed only for the exact before and after fingerprints that were listed. | Check the from and to fingerprints in refresh.json, or undo the change. |
+| `C2-IMM-INDEX` | The index file could not be read, here or on the base branch. Without it the check cannot compare what was published. | Make index.json valid again by running the merge script. Do not edit it by hand. |
+| `C2-IMM-ENTRY` | An existing entry in the index was changed or removed. Index entries of published items are fixed. | Undo the change to that entry. Only add new items. |
+| `C2-ENTRY-NOT-PASSED` | An index entry does not say its validation passed. Only items whose checks passed can be shared. | Fix the item in Studio, build the share package again and merge again. |
+| `C2-SIG-MISSING` | The release has no signature file. A release must be signed so people can tell the index is the one a key holder approved. | Sign the release on your own machine and commit index.sig.json before tagging. |
+| `C2-SIG-INVALID` | The signature does not match the index, or cannot be read. Any change to the index makes an older signature stale. A signature never shows that the content is safe. | Sign again after the last change, with a key in the trusted list. The CCIS-S code shown with the finding says which check failed. |
+| `C2-SIG-TRUSTED-LIST` | The list of trusted keys is missing or not usable. Without it the signature cannot be checked. | Restore trusted-keys.json. Only the owner changes that file. |
+| `SHARE-JSON` | The one-file download is not valid JSON. The files inside it cannot be read. | Download it again from Studio with the button for the shared library. |
+| `SHARE-FORMAT` | This file is not a Studio one-file download for the shared library. The merge script only reads that one kind of file. | Use the file called studio-market-files.json, not the EMR package file. |
+| `SHARE-FILES` | The one-file download has no list of files. There is nothing to merge. | Download it again from Studio. |
+| `SHARE-TOO-MANY` | The one-file download holds more files than one merge reads. A very large merge is hard to review. | Split the work into smaller shares and merge them one at a time. |
+| `SHARE-NO-INDEX` | The one-file download has no index. The index says what each file is, so the merge cannot go on. | Build the share package in Studio again, then download it. |
+| `SHARE-PATH` | A file in the download has a path that does not belong in the shared library. Files must sit at fixed places so other apps can find them. | Download it again from Studio. Do not rename files. |
+| `SHARE-TEXT` | A file in the download is not plain text. It cannot be read or checked. | Download it again from Studio. |
+| `MERGE-LOAD-BASE` | The shared library in this folder cannot be loaded. The merge adds to what is here, so it has to be readable first. | Run the check on this folder and fix what it reports, then merge again. |
+| `MERGE-LOAD-ADD` | The files you are adding cannot be loaded as a shared library. Nothing was added, because they would not pass the same checks. | Build the share package in Studio again, then download and merge it. |
+| `MERGE-DUP` | An item with the same id and version is already in the shared library. A published item never changes, so the same version cannot be added twice. | Publish the change as a new version in Studio. |
+| `MERGE-PATH-DIFF` | A file at this path already exists with different content. A published file never changes, so it was not overwritten. | Publish the change as a new version in Studio. |
+| `MERGE-LOAD-RESULT` | The merged shared library did not load, so nothing was written. The merge refuses to leave a library that fails its own checks. | Run the check on both sides and fix what it reports, then merge again. |
+
+Codes that start with `C2-M-` are the shared-library refusals `M-nnn` with a `C2-` in front (for example `C2-M-010`, a file at a path that does not match the index). Codes that start with `CCIS-V` are validation rules; the plain words come from the same list the Studio check panel uses.
+
 ## Signing a release (G4c, ED-205 to ED-207)
 - A signature (`index.sig.json`, detached Ed25519, CCIS `ccis-sign.js`) proves that the holder of a key listed in `trusted-keys.json` approved exactly these index bytes, and so every file checksum the index lists. It does not prove the content is clinically correct or safe, and it says nothing about who the key holder is beyond the trusted list.
 - `check-market.js --signature off|check|require`: `off` (default) ignores the file; `check` verifies it when present (a stale signature is `C2-SIG-INVALID` with `CCIS-S-007`); `require` also refuses a missing file (`C2-SIG-MISSING`). CI runs `require` on a tag `v*` only. Ordinary pull requests are not signed, because contributors have no key and any index change makes an old signature stale.
