@@ -30,6 +30,8 @@ jobs:
         run: node --test test/*.test.js
         env:
           CCIS_DIR: _ccis
+      - name: Check the catalog is current
+        run: node scripts/build-catalog.js --check
       - name: Check the market (push)
         if: github.event_name != 'pull_request'
         run: node scripts/check-market.js --ccis _ccis

@@ -11,10 +11,11 @@
 5. **Artefacts come from a Studio bundle or the CCIS `market-build` script.** Do not hand-edit them. How a bundle becomes a pull request is in `docs/PUBLISHING.md`.
 6. **No licensed code lists** and no FHIR resources as artefacts (ED-7, ED-20).
 7. **Text in artefacts is untrusted** and shown as plain text only.
+8. **FHIR content comes from `scripts/import-fhir.js`**, from a clean commit of the app. Do not hand-edit anything under `fhir/`, `catalog.json` or `CATALOG.md`; they are generated (`docs/CATALOG.md`).
 
 ## Pull request checklist
 
-- [ ] CI is green (`check-market` and tests).
+- [ ] CI is green (`check-market`, catalog check and tests).
 - [ ] Reviewer is not the author; reviewer's name is in the pull request.
 - [ ] No existing released file changed (checksums of released entries unchanged).
 - [ ] Every new entry has its checksum in `index.json`.

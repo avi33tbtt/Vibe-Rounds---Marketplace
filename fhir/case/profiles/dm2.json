@@ -1,0 +1,19 @@
+{
+  "key": "dm2",
+  "title": "Type 2 diabetes",
+  "template": "dm2-comprehensive",
+  "summary": [
+    {"name":"HbA1c (%)","when":["dm2-hba1c-control"],"from":[{"analytic":"dm2-hba1c-control","values":["Latest HbA1c (%)"],"day":"Latest result day"}]},
+    {"name":"eGFR","when":["dm2-hba1c-control"],"from":[{"analytic":"dm2-complications","values":["Latest eGFR"],"day":"eGFR date"},{"analytic":"dm2-safety","values":["Latest eGFR"],"day":"eGFR date"}]},
+    {"name":"UACR (mg/g)","when":["dm2-hba1c-control"],"from":[{"analytic":"dm2-complications","values":["Latest UACR (mg/g)"],"day":"UACR date"}]}
+  ],
+  "charts": [
+    {"id":"detail-chart","analytic":"dm2-hba1c-control","mode":"V4","chart":"line","value":"HbA1c","unit":"%","pairedWith":"detail"},
+    {"id":"detail-chart","analytic":"dm2-hba1c-control","mode":"V2","chart":"bar","value":"HbA1c","unit":"%","pairedWith":"detail"}
+  ],
+  "drillCodes": [
+    {"analytic":"dm2-hba1c-control","resource":"Observation","system":"LOINC","code":"4548-4","source":"terminology:LABS.hba1c"},
+    {"analytic":"dm2-complications","resource":"Observation","system":"LOINC","code":"33914-3","source":"terminology:LABS.egfr"},
+    {"analytic":"dm2-complications","resource":"Observation","system":"LOINC","code":"9318-7","source":"sql:uc4"}
+  ]
+}

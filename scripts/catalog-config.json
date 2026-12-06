@@ -1,0 +1,18 @@
+{
+  "_comment": "Settings for scripts/build-catalog.js. Topic of a CCIS artefact comes from the first dotted part of its id (or the whole id when it has no dot). An id family that is not listed stops the build, so nothing is filed by guess.",
+  "topicsByPrefix": {
+    "basic-emr": ["general"],
+    "core": ["general"],
+    "dm": ["diabetes"],
+    "ckd": ["chronic-kidney-disease"],
+    "dm-ckd": ["diabetes", "chronic-kidney-disease"],
+    "htn": ["hypertension"],
+    "snake": ["snake-envenomation"]
+  },
+  "scopeOverrides": {},
+  "emptyNotes": {
+    "ccis/pathways/cohort": "CCIS pathways are entry forms for one case. None is written for a cohort yet.",
+    "ccis/analytics/cohort": "No CCIS analytics package is written for a cohort yet. Every published package asks \"For this case\".",
+    "fhir/pathways/cohort": "The cohort app has no DM2 or HTN pathway package. Its Care pathways view is computed from the data inside the app (pathways.js) and is not a publishable definition."
+  }
+}

@@ -1,3 +1,19 @@
+Marketplace changes for the catalog arrangement (CCIS and FHIR, pathways and analytics, case and cohort), 2026-12-06
+Paths are relative to the Marketplace repo root. No released file changed. No index entry changed. index.json, refresh.json and trusted-keys.json are untouched.
+
+new      catalog.json, CATALOG.md                 (generated arrangement; unsigned navigation layer)
+new      fhir/manifest.json                       (source commit and SHA-256 of each FHIR file; analytic metadata)
+new      fhir/case/pathways/*.json, fhir/case/profiles/*.json   (byte copies from the case app: DM2, HTN, DM2+HTN)
+new      fhir/cohort/modules/*.json               (byte copies from the cohort app: DM2, HTN, DM2+HTN)
+new      scripts/import-fhir.js                   (maintainer import from the two app checkouts)
+new      scripts/build-catalog.js                 (builds and checks catalog.json and CATALOG.md)
+new      scripts/catalog-config.json              (topic by id family, scope overrides, notes for empty slots)
+new      test/catalog.test.js
+new      docs/CATALOG.md
+changed  .github/workflows/ci.yml                 (one step: node scripts/build-catalog.js --check)
+changed  README.md, CONTRIBUTING.md, docs/PUBLISHING.md   (arrangement, rule 8, rebuild step after a merge)
+changed  CHANGES.txt                              (this file)
+
 Marketplace changes for task U2.5f (plain-language check codes), 2026-12-01
 Paths are relative to the Marketplace repo root. No released file changed. Needs the U2.5a to U2.5d Studio changes applied (the copied file includes two rules added in U2.5d).
 

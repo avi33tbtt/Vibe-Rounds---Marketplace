@@ -1,0 +1,1104 @@
+{
+  "format": "vibe-market-fhir/1",
+  "sources": {
+    "case": {
+      "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+      "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6"
+    },
+    "cohort": {
+      "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+      "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89"
+    }
+  },
+  "files": [
+    {
+      "path": "fhir/case/pathways/dm2-comprehensive.json",
+      "role": "template",
+      "sha256": "37a7398b2e55827cefa6f5ff907ee21f2a7e702f1110efbde0af49e286e9c7a3",
+      "bytes": 2272,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+        "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+        "path": "templates/dm2-comprehensive.json"
+      }
+    },
+    {
+      "path": "fhir/case/pathways/dm2-htn-cardiometabolic.json",
+      "role": "template",
+      "sha256": "2f367662701be0a3268c4d5ac428fab27bbb4332be041fba5cf7769e977455e5",
+      "bytes": 3007,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+        "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+        "path": "templates/dm2-htn-cardiometabolic.json"
+      }
+    },
+    {
+      "path": "fhir/case/pathways/htn-comprehensive.json",
+      "role": "template",
+      "sha256": "ff53048d13d3b514347098146b33d177541daff68fa2f230bf7d6ba59fea5900",
+      "bytes": 2159,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+        "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+        "path": "templates/htn-comprehensive.json"
+      }
+    },
+    {
+      "path": "fhir/case/profiles/dm2-htn.json",
+      "role": "profile",
+      "sha256": "e38ae9c36f77120e6f97ae878cb4abd7107f278aadac285d8882c0c2f256aae5",
+      "bytes": 4291,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+        "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+        "path": "profiles/dm2-htn.json"
+      }
+    },
+    {
+      "path": "fhir/case/profiles/dm2.json",
+      "role": "profile",
+      "sha256": "b7e9e562dd5cb43078f2cb4bc99db1f1e218d5d0c27498df22e90db4ef89a3e6",
+      "bytes": 1291,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+        "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+        "path": "profiles/dm2.json"
+      }
+    },
+    {
+      "path": "fhir/case/profiles/htn.json",
+      "role": "profile",
+      "sha256": "aace05d65c98b02b1ae6e97f57e5f04be710636f7827a04338817694c94c71d3",
+      "bytes": 1923,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+        "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+        "path": "profiles/htn.json"
+      }
+    },
+    {
+      "path": "fhir/cohort/modules/dm2-htn.json",
+      "role": "disease-module",
+      "sha256": "d26be99b886b6808093b4785b8020f4a15886c1497815b5cff0aafc6f71faab7",
+      "bytes": 516,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+        "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+        "path": "disease-modules/dm2-htn.json"
+      }
+    },
+    {
+      "path": "fhir/cohort/modules/dm2.json",
+      "role": "disease-module",
+      "sha256": "254770ec099a3347db957f10438a36423dd8bc8bab8e2ea6d9cc11451d84c648",
+      "bytes": 6051,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+        "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+        "path": "disease-modules/dm2.json"
+      }
+    },
+    {
+      "path": "fhir/cohort/modules/htn.json",
+      "role": "disease-module",
+      "sha256": "69ad3745db97a66ab135a993bfa60018787fa2857be1e6ba970765babd622ace",
+      "bytes": 4745,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+        "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+        "path": "disease-modules/htn.json"
+      }
+    }
+  ],
+  "case": {
+    "pathways": [
+      {
+        "id": "dm2-comprehensive",
+        "title": "Type 2 diabetes comprehensive review",
+        "status": "starter",
+        "topics": [
+          "diabetes"
+        ],
+        "appliesWhen": {
+          "conditions": [
+            "diabetes",
+            "t2dm",
+            "dm2",
+            "type 2 dm",
+            "type 2 diabetes",
+            "diabetic"
+          ],
+          "minData": [
+            "problems"
+          ]
+        },
+        "steps": [
+          {
+            "analytic": "case-snapshot",
+            "optional": false
+          },
+          {
+            "analytic": "problem-list",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-hba1c-control",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-treatment",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-screening",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-safety",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-complications",
+            "optional": false
+          },
+          {
+            "analytic": "lab-trends",
+            "optional": false
+          },
+          {
+            "analytic": "medication-history",
+            "optional": false
+          },
+          {
+            "analytic": "care-gaps",
+            "optional": true
+          },
+          {
+            "analytic": "what-changed",
+            "optional": true
+          }
+        ],
+        "files": [
+          "fhir/case/pathways/dm2-comprehensive.json",
+          "fhir/case/profiles/dm2.json"
+        ]
+      },
+      {
+        "id": "htn-comprehensive",
+        "title": "Hypertension comprehensive review",
+        "status": "starter",
+        "topics": [
+          "hypertension"
+        ],
+        "appliesWhen": {
+          "conditions": [
+            "hypertension",
+            "hypertensive",
+            "htn",
+            "high blood pressure",
+            "elevated bp"
+          ],
+          "minData": [
+            "problems"
+          ]
+        },
+        "steps": [
+          {
+            "analytic": "case-snapshot",
+            "optional": false
+          },
+          {
+            "analytic": "problem-list",
+            "optional": false
+          },
+          {
+            "analytic": "htn-bp-control",
+            "optional": false
+          },
+          {
+            "analytic": "htn-treatment",
+            "optional": false
+          },
+          {
+            "analytic": "htn-safety",
+            "optional": false
+          },
+          {
+            "analytic": "htn-risk-followup",
+            "optional": false
+          },
+          {
+            "analytic": "lab-trends",
+            "optional": false
+          },
+          {
+            "analytic": "medication-history",
+            "optional": false
+          },
+          {
+            "analytic": "medication-safety",
+            "optional": true
+          },
+          {
+            "analytic": "what-changed",
+            "optional": true
+          }
+        ],
+        "files": [
+          "fhir/case/pathways/htn-comprehensive.json",
+          "fhir/case/profiles/htn.json"
+        ]
+      },
+      {
+        "id": "dm2-htn-cardiometabolic",
+        "title": "Type 2 diabetes and hypertension: cardiometabolic review",
+        "status": "starter",
+        "topics": [
+          "diabetes",
+          "hypertension"
+        ],
+        "appliesWhen": {
+          "conditions": [
+            "diabetes",
+            "t2dm",
+            "dm2",
+            "type 2 diabetes",
+            "type 2 dm",
+            "hypertension",
+            "hypertensive",
+            "htn",
+            "high blood pressure"
+          ],
+          "minData": [
+            "problems"
+          ]
+        },
+        "steps": [
+          {
+            "analytic": "case-snapshot",
+            "optional": false
+          },
+          {
+            "analytic": "problem-list",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-htn-bundle",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-hba1c-control",
+            "optional": false
+          },
+          {
+            "analytic": "htn-bp-control",
+            "optional": false
+          },
+          {
+            "analytic": "dm2-treatment",
+            "optional": true
+          },
+          {
+            "analytic": "htn-treatment",
+            "optional": true
+          },
+          {
+            "analytic": "dm2-screening",
+            "optional": true
+          },
+          {
+            "analytic": "dm2-complications",
+            "optional": true
+          },
+          {
+            "analytic": "dm2-safety",
+            "optional": true
+          },
+          {
+            "analytic": "htn-safety",
+            "optional": true
+          },
+          {
+            "analytic": "htn-risk-followup",
+            "optional": true
+          },
+          {
+            "analytic": "lab-trends",
+            "optional": true
+          },
+          {
+            "analytic": "medication-history",
+            "optional": true
+          },
+          {
+            "analytic": "what-changed",
+            "optional": true
+          }
+        ],
+        "files": [
+          "fhir/case/pathways/dm2-htn-cardiometabolic.json",
+          "fhir/case/profiles/dm2-htn.json"
+        ]
+      }
+    ],
+    "analytics": [
+      {
+        "id": "care-gaps",
+        "title": "Care gaps and screening",
+        "version": "4",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive"
+        ]
+      },
+      {
+        "id": "case-snapshot",
+        "title": "Case snapshot",
+        "version": "5",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "dm2-complications",
+        "title": "Type 2 diabetes: complications and cardiovascular protection",
+        "version": "1",
+        "topics": [
+          "diabetes"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "dm2-hba1c-control",
+        "title": "Type 2 diabetes: HbA1c control",
+        "version": "1",
+        "topics": [
+          "diabetes"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "dm2-htn-bundle",
+        "title": "Type 2 diabetes with hypertension: cardiometabolic bundle",
+        "version": "1",
+        "topics": [
+          "diabetes",
+          "hypertension"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "dm2-safety",
+        "title": "Type 2 diabetes: medication safety",
+        "version": "1",
+        "topics": [
+          "diabetes"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "dm2-screening",
+        "title": "Type 2 diabetes: monitoring and screening",
+        "version": "1",
+        "topics": [
+          "diabetes"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "dm2-treatment",
+        "title": "Type 2 diabetes: treatment and inertia",
+        "version": "1",
+        "topics": [
+          "diabetes"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "htn-bp-control",
+        "title": "Hypertension: blood pressure control",
+        "version": "1",
+        "topics": [
+          "hypertension"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "htn-risk-followup",
+        "title": "Hypertension: target organ, risk factors and follow-up",
+        "version": "1",
+        "topics": [
+          "hypertension"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "htn-safety",
+        "title": "Hypertension: monitoring and medication safety",
+        "version": "1",
+        "topics": [
+          "hypertension"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "htn-treatment",
+        "title": "Hypertension: treatment, resistance and inertia",
+        "version": "1",
+        "topics": [
+          "hypertension"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-dm-htn.js"
+        },
+        "usedBy": [
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "lab-trends",
+        "title": "Lab and vital trends",
+        "version": "5",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "medication-history",
+        "title": "Medication history",
+        "version": "2",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "medication-safety",
+        "title": "Medication safety",
+        "version": "3",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "htn-comprehensive"
+        ]
+      },
+      {
+        "id": "problem-list",
+        "title": "Problem list and chronology",
+        "version": "2",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      },
+      {
+        "id": "what-changed",
+        "title": "What changed since",
+        "version": "1",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "8a47ec18edff2bc6f27d07f7bfbc65037fdf32a6",
+          "path": "case-catalog.js"
+        },
+        "usedBy": [
+          "dm2-comprehensive",
+          "htn-comprehensive",
+          "dm2-htn-cardiometabolic"
+        ]
+      }
+    ]
+  },
+  "cohort": {
+    "modules": [
+      {
+        "key": "dm2",
+        "title": "Type 2 diabetes",
+        "version": "0.1.0",
+        "status": "demo",
+        "topics": [
+          "diabetes"
+        ],
+        "file": "fhir/cohort/modules/dm2.json",
+        "declared": [
+          "overview",
+          "control",
+          "treatment",
+          "monitoring",
+          "safety",
+          "complications",
+          "care_gaps"
+        ],
+        "notBuilt": []
+      },
+      {
+        "key": "htn",
+        "title": "Hypertension",
+        "version": "0.1.0",
+        "status": "demo",
+        "topics": [
+          "hypertension"
+        ],
+        "file": "fhir/cohort/modules/htn.json",
+        "declared": [
+          "overview",
+          "control",
+          "treatment",
+          "monitoring",
+          "safety",
+          "followup",
+          "care_gaps"
+        ],
+        "notBuilt": [
+          "followup"
+        ]
+      },
+      {
+        "key": "dm2-htn",
+        "title": "DM2 + HTN",
+        "version": "0.1.0",
+        "status": "demo",
+        "topics": [
+          "diabetes",
+          "hypertension"
+        ],
+        "file": "fhir/cohort/modules/dm2-htn.json",
+        "declared": [
+          "overview",
+          "overlap"
+        ],
+        "notBuilt": []
+      }
+    ],
+    "analytics": [
+      {
+        "id": "dm2_overview",
+        "title": "Type 2 diabetes: overview",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with Type 2 diabetes (coded diagnosis): how many, by age band and sex, and how many of the profile's listed complications each has. V2 counts any coded record. V4 counts only dated records up to the as-of date and adds new cases per year and years since diagnosis. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_control",
+        "title": "Type 2 diabetes: control",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "How well Type 2 diabetes is controlled, from the latest hba1c result of each patient: bands (by hba1c), the share at goal, and patients with no result. V2 uses the latest dated result with no date cut. V4 cuts at the as-of date and adds results in the last 12 months, control rate by year and days between tests. Goals and band edges come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_treatment",
+        "title": "Type 2 diabetes: treatment",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Drug treatment in Type 2 diabetes by the profile's drug classes: patients per class, number of classes per patient, and no drug / monotherapy / combination. A class counts when a coded prescription record exists (not that the patient is on it today), so combination means 2 or more classes ever recorded. V2 uses any record. V4 cuts at the as-of date and adds the first class started and days from diagnosis to the first drug. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_monitoring",
+        "title": "Type 2 diabetes: monitoring",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Share of Type 2 diabetes patients with each monitoring item of the profile (labs and procedures) recorded. V2 counts an item if it was ever recorded. V4 counts it only within the item's window (in days, from the profile) before the as-of date, and also shows how many had it recorded at any time up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_safety",
+        "title": "Type 2 diabetes: safety",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients in the Type 2 diabetes cohort flagged by each safety rule of the profile: a drug class record together with a latest lab result that passes the rule's comparator (some rules apply only to an age or eGFR risk group), or two drug classes recorded together. A patient with no result for the lab is never flagged. V2 uses the latest dated result with no date cut. V4 cuts drugs and labs at the as-of date. Rules and thresholds come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_complications",
+        "title": "Type 2 diabetes: complications",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "How common each complication listed in the Type 2 diabetes profile is among the cohort, overall and by age band (under 40, 40-59, 60-74, 75+, age at the as-of date). A complication counts when a coded diagnosis record exists. V2 counts any coded record. V4 counts only dated records up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_care_gaps",
+        "title": "Type 2 diabetes: care gaps",
+        "topics": [
+          "diabetes"
+        ],
+        "module": "dm2",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with a care gap in Type 2 diabetes, with their patient ids in the drill-down. A patient is above goal when the latest hba1c result misses the profile goal (same rule as the control analytic). V2 (no dates) shows above goal and patients with no hba1c result. V4 cuts at the as-of date and adds no result in the last 12 months, above goal and not tested in that window, and therapy inertia: above goal on 2 or more dates, the latest still above goal, the second above-goal result at least the profile's inertiaMinDays before the as-of date, and no drug class of the profile first recorded on or after that second result. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "htn_overview",
+        "title": "Hypertension: overview",
+        "topics": [
+          "hypertension"
+        ],
+        "module": "htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with Hypertension (coded diagnosis): how many, by age band and sex, and how many of the profile's listed complications each has. V2 counts any coded record. V4 counts only dated records up to the as-of date and adds new cases per year and years since diagnosis. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "htn_control",
+        "title": "Hypertension: control",
+        "topics": [
+          "hypertension"
+        ],
+        "module": "htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "How well Hypertension is controlled, from the latest sbp and dbp result of each patient: bands (by sbp), the share at goal (both readings must be at goal; a missing second reading counts as not at goal), and patients with no result. V2 uses the latest dated result with no date cut. V4 cuts at the as-of date and adds results in the last 12 months, control rate by year and days between tests. Goals and band edges come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "htn_treatment",
+        "title": "Hypertension: treatment",
+        "topics": [
+          "hypertension"
+        ],
+        "module": "htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Drug treatment in Hypertension by the profile's drug classes: patients per class, number of classes per patient, and no drug / monotherapy / combination. A class counts when a coded prescription record exists (not that the patient is on it today), so combination means 2 or more classes ever recorded. V2 uses any record. V4 cuts at the as-of date and adds the first class started and days from diagnosis to the first drug. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "htn_monitoring",
+        "title": "Hypertension: monitoring",
+        "topics": [
+          "hypertension"
+        ],
+        "module": "htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Share of Hypertension patients with each monitoring item of the profile (labs and procedures) recorded. V2 counts an item if it was ever recorded. V4 counts it only within the item's window (in days, from the profile) before the as-of date, and also shows how many had it recorded at any time up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "htn_safety",
+        "title": "Hypertension: safety",
+        "topics": [
+          "hypertension"
+        ],
+        "module": "htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients in the Hypertension cohort flagged by each safety rule of the profile: a drug class record together with a latest lab result that passes the rule's comparator (some rules apply only to an age or eGFR risk group), or two drug classes recorded together. A patient with no result for the lab is never flagged. V2 uses the latest dated result with no date cut. V4 cuts drugs and labs at the as-of date. Rules and thresholds come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "htn_care_gaps",
+        "title": "Hypertension: care gaps",
+        "topics": [
+          "hypertension"
+        ],
+        "module": "htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with a care gap in Hypertension, with their patient ids in the drill-down. A patient is above goal when the latest sbp or dbp result misses the profile goal (same rule as the control analytic). V2 (no dates) shows above goal and patients with no sbp result. V4 cuts at the as-of date and adds no result in the last 12 months, above goal and not tested in that window, and therapy inertia: above goal on 2 or more dates, the latest still above goal, the second above-goal result at least the profile's inertiaMinDays before the as-of date, and no drug class of the profile first recorded on or after that second result. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_htn_overview",
+        "title": "DM2 + HTN: overview",
+        "topics": [
+          "diabetes",
+          "hypertension"
+        ],
+        "module": "dm2-htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with DM2 + HTN (coded diagnosiss, all of them): how many, by age band and sex, and how many of the profile's listed complications each has. V2 counts any coded record. V4 counts only dated records up to the as-of date and adds new cases per year and years since diagnosis. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2-htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "dm2_htn_overlap",
+        "title": "DM2 + HTN: overlap",
+        "topics": [
+          "diabetes",
+          "hypertension"
+        ],
+        "module": "dm2-htn",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients who have both Type 2 diabetes and Hypertension: how many, how many have each control measure at goal (both, neither, or a missing result), coverage of the shared drug classes (acei, arb), shared monitoring (eGFR), and how many are flagged by the safety rules of the included profiles. V2 uses any coded record and the latest dated result. V4 cuts at the as-of date. Goals and rules come from the included profiles (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/dm2-htn.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "a4c393a52cb8ef599373bd4df72c61382a966a89",
+          "path": "disease-module.js"
+        }
+      }
+    ]
+  }
+}
