@@ -239,3 +239,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 8.1-8.4 | [ ] | |
 
 **Next task:** 0.1 Audit the Marketplace repo.
+
+---
+
+## FHIR EMR plan (added 2026-12-08)
+A FHIR R4 EMR is planned beside this work. See [`FHIR_EMR_INTEGRATION.md`](FHIR_EMR_INTEGRATION.md). It does not change the task order in this file.
