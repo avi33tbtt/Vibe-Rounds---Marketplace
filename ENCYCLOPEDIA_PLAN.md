@@ -228,7 +228,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 |---|---|---|
 | 0.1 | [x] | Audit note: `docs/ENCYCLOPEDIA_AUDIT.md` (2026-12-08, at `7c98b05`) |
 | 0.2 | [x] | `docs/CONVENTIONS.md` (2026-12-08): layout, ids, versions, naming; "In force" rules tested in `test/conventions.test.js`; "Proposed" rules wait for 0.3 |
-| 0.3 | [ ] | |
+| 0.3 | [ ] | Decision sheet prepared (`docs/DECISIONS_D5_D7.md`, 2026-12-08); waits for the owner to confirm D5 to D7 |
 | 1.1-1.5 | [ ] | |
 | 2.1-2.5 | [ ] | |
 | 3.1-3.4 | [ ] | |

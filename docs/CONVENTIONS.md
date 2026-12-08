@@ -33,7 +33,7 @@ Each rule is marked **In force** (already true of all 28 entries and checked by 
 ## 3. Versions
 **In force**
 - `MAJOR.MINOR.PATCH` with plain digits. Every dependency (`references`) names an exact version, never a range. `0.x` means demo content.
-- Release status values in use: `draft` only. Index `standard.version` is `0.1.0`.
+- Release status values in use: `draft` only. The index entries all say `standard` `0.1.0`, while the files' own `manifest.standard.version` is `0.2.0` for 22 entries and `0.1.0` for 6 (checked 2026-12-08). Which one is the format version to follow is open (section 6, item 5).
 
 **Proposed rules for choosing the number**
 | Change | Bump |
@@ -63,3 +63,4 @@ Studio or `market-build` makes the files; `merge-market.js` adds only new files;
 2. Where review state lives for a file that cannot change (index entry, a sidecar file, or a new version for each state). Needed before 4.x.
 3. Whether a new type may use the family of an existing artefact (for example `dm.`) or needs its own namespace.
 4. The `README.md` Status paragraph counts 22 entries and then says "28 in all" (the 28 includes six snake entries). Wording fix only; not done here, to keep this change to documentation and a test.
+5. The index says `standard` `0.1.0` for every entry but 22 files say `0.2.0` (the 6 snake entries say `0.1.0`). Find out which is meant before 1.1 writes a new schema version.
