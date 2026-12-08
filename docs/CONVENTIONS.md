@@ -2,7 +2,7 @@
 
 **Prototype. Synthetic data only. Not for clinical use.** Written 2026-12-08. Facts about today's repo are in `docs/ENCYCLOPEDIA_AUDIT.md`.
 
-Each rule is marked **In force** (already true of all 28 entries and checked by `test/conventions.test.js`) or **Proposed** (for new encyclopedia artifact types; nothing is built on it until the owner confirms D5 to D7 in chunk 0.3 and the first chunk that uses it, 1.1, adopts it). Spelling: this repo writes **artefact**; the plan says artifact; they mean the same.
+Each rule is marked **In force** (already true of all 28 entries and checked by `test/conventions.test.js`) or **Proposed** (for new encyclopedia artifact types; nothing is built on it until the first chunk that uses it, 1.1, adopts it; D5 to D7 were confirmed on 2026-12-08). Spelling: this repo writes **artefact**; the plan says artifact; they mean the same.
 
 ## 1. Folder layout
 **In force**
@@ -27,7 +27,7 @@ Each rule is marked **In force** (already true of all 28 entries and checked by 
 
 **Proposed**
 - Same pattern for every encyclopedia type. An id is never reused, renamed or given to a different meaning; a retired id stays and is marked `deprecated`.
-- An id carries no terminology code (no SNOMED CT, LOINC or RxNorm number in it), so a retired concept does not strand the id. This follows the assumption in D5 and is closed in chunk 0.3.
+- An id carries no terminology code (no SNOMED CT, LOINC or RxNorm number in it), so a retired concept does not strand the id. This is decision D5, confirmed 2026-12-08.
 - A relation set is named for what it relates (`dm.monitoring-relations`), not for a relation type.
 
 ## 3. Versions
@@ -59,7 +59,7 @@ Each rule is marked **In force** (already true of all 28 entries and checked by 
 Studio or `market-build` makes the files; `merge-market.js` adds only new files; a pull request is reviewed by someone who is not the author (CONTRIBUTING); CI runs tests, the catalog check and `check-market`. For `encyclopedia/` the matching check is a new script and is part of the first chunk that adds a type (1.5 or 4.x), not of this one.
 
 ## 6. Open, for the owner or a later chunk
-1. Does the new encyclopedia element (chunk 1.1) extend `contextual-element` in `ccis-market/1`, or live as its own type under `encyclopedia/`? Needed before 1.1. Decided with D5 and D7 in chunk 0.3.
+1. ~~Does the new encyclopedia element extend `contextual-element`, or live as its own type?~~ **Answered 2026-12-08 (D7, confirmed):** its own type under `encyclopedia/`. The type name (not `contextual-element`, for example `encyclopedia-element`) is chosen in chunk 1.1.
 2. Where review state lives for a file that cannot change (index entry, a sidecar file, or a new version for each state). Needed before 4.x.
 3. Whether a new type may use the family of an existing artefact (for example `dm.`) or needs its own namespace.
 4. The `README.md` Status paragraph counts 22 entries and then says "28 in all" (the 28 includes six snake entries). Wording fix only; not done here, to keep this change to documentation and a test.

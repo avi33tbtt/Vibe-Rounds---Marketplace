@@ -36,9 +36,9 @@ The encyclopedia is the **Marketplace repo, expanded** (`avi33tbtt/Vibe-Rounds--
 | D2 | Internal gets the full architecture; external gets no FHIR SDC forms (the EMR builds its own and maps fields to elements) | Decided |
 | D3 | Element hub with bindings and crosswalks (FHIR + SNOMED CT; LOINC for labs; ICD and local via crosswalk) | Decided |
 | D4 | Suggestion service for authors (Channel A) and EMR/analytics users (Channel B) | Decided |
-| D5 | Element ID: **own stable ID**, SNOMED CT as a binding (not the ID) | **Assumed, confirm** |
-| D6 | v1 relations are **authored only**; the interaction log is built so derived relations can be added later | **Assumed, confirm** |
-| D7 | Canonical schema is native; FHIR is a generated projection | **Assumed, confirm** |
+| D5 | Element ID: **own stable ID** in the pattern of `docs/CONVENTIONS.md` section 2; SNOMED CT is a binding, never the ID. One element is one concept. | **Confirmed** by the owner, 2026-12-08 |
+| D6 | v1 relations are **authored only**; the interaction log is built so derived relations can be added later | **Confirmed** by the owner, 2026-12-08 |
+| D7 | Canonical schema is native; FHIR is a generated projection (definitions and bindings, no FHIR resources). New elements are their own type under `encyclopedia/`, not an extension of `contextual-element`. | **Confirmed** by the owner, 2026-12-08 (reply "Confirm D5, D6, D7" to `docs/DECISIONS_D5_D7.md`, which recommended this wording) |
 
 Rationale for D5: SNOMED concepts can be retired, and composite elements (for example "fever episode") have no single code.
 
@@ -228,7 +228,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 |---|---|---|
 | 0.1 | [x] | Audit note: `docs/ENCYCLOPEDIA_AUDIT.md` (2026-12-08, at `7c98b05`) |
 | 0.2 | [x] | `docs/CONVENTIONS.md` (2026-12-08): layout, ids, versions, naming; "In force" rules tested in `test/conventions.test.js`; "Proposed" rules wait for 0.3 |
-| 0.3 | [ ] | Decision sheet prepared (`docs/DECISIONS_D5_D7.md`, 2026-12-08); waits for the owner to confirm D5 to D7 |
+| 0.3 | [x] | D5, D6, D7 confirmed by the owner 2026-12-08 and recorded in section 2 (sheet: `docs/DECISIONS_D5_D7.md`) |
 | 1.1-1.5 | [ ] | |
 | 2.1-2.5 | [ ] | |
 | 3.1-3.4 | [ ] | |
@@ -238,7 +238,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
 
-**Next task:** 0.3 Close decisions D5-D7 (owner decisions).
+**Next task:** 1.1 (Phase 1, element schema). Phase 0 is done.
 
 ---
 

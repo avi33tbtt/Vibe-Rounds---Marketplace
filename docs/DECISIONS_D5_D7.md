@@ -1,6 +1,6 @@
 # Decision sheet: D5, D6, D7 (chunk 0.3)
 
-**Prototype. Synthetic data only. Not for clinical use.** Prepared 2026-12-08 for the owner. **Nothing here is decided.** In `ENCYCLOPEDIA_PLAN.md` section 2 D5, D6 and D7 stay "Assumed, confirm" until the owner says so. Evidence is from `docs/ENCYCLOPEDIA_AUDIT.md` and a script run over the 12 `contextual-element` artefacts on 2026-12-08.
+**Prototype. Synthetic data only. Not for clinical use.** Prepared 2026-12-08 for the owner. **Status: confirmed by the owner on 2026-12-08** (D5, D6 and D7, as recommended) and recorded in `ENCYCLOPEDIA_PLAN.md` section 2. The rest of this sheet is the record of the options. Evidence is from `docs/ENCYCLOPEDIA_AUDIT.md` and a script run over the 12 `contextual-element` artefacts on 2026-12-08.
 
 ## What the repo shows today
 - An existing `contextual-element` is a **set of fields** (45 fields in 12 sets), not one clinical concept. Each field has a `key` and, for 24 of them, a `concept` or `binding` with a code.
@@ -38,4 +38,4 @@ CONVENTIONS section 6 item 1: does the new element **extend** `contextual-elemen
 - D6 | v1 relations are authored only; the interaction log is built so derived relations can be added later. | **Confirmed** (date)
 - D7 | Canonical schema is native; FHIR is a generated projection (definitions and bindings, no FHIR resources). New elements are their own type under `encyclopedia/`, not an extension of `contextual-element`. | **Confirmed** (date)
 
-**To answer:** reply "Confirm D5, D6, D7", or name the ones you change. Then S1.06c is a small edit to the plan and `DECISIONS`.
+**Answered:** "Confirm D5, D6, D7", 2026-12-08.
