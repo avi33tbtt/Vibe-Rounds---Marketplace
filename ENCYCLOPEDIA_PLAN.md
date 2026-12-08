@@ -226,7 +226,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 
 | Chunk | Status | Notes |
 |---|---|---|
-| 0.1 | [ ] | |
+| 0.1 | [x] | Audit note: `docs/ENCYCLOPEDIA_AUDIT.md` (2026-12-08, at `7c98b05`) |
 | 0.2 | [ ] | |
 | 0.3 | [ ] | |
 | 1.1-1.5 | [ ] | |
@@ -238,7 +238,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
 
-**Next task:** 0.1 Audit the Marketplace repo.
+**Next task:** 0.2 Conventions.
 
 ---
 
