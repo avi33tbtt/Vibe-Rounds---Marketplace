@@ -227,7 +227,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | Chunk | Status | Notes |
 |---|---|---|
 | 0.1 | [x] | Audit note: `docs/ENCYCLOPEDIA_AUDIT.md` (2026-12-08, at `7c98b05`) |
-| 0.2 | [ ] | |
+| 0.2 | [x] | `docs/CONVENTIONS.md` (2026-12-08): layout, ids, versions, naming; "In force" rules tested in `test/conventions.test.js`; "Proposed" rules wait for 0.3 |
 | 0.3 | [ ] | |
 | 1.1-1.5 | [ ] | |
 | 2.1-2.5 | [ ] | |
@@ -238,7 +238,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
 
-**Next task:** 0.2 Conventions.
+**Next task:** 0.3 Close decisions D5-D7 (owner decisions).
 
 ---
 
