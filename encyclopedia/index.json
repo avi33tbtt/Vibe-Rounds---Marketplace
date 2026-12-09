@@ -1,0 +1,104 @@
+{
+  "format": "vibe-encyclopedia/1",
+  "entries": [
+    {
+      "id": "ckd.core",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:b85a8fc2e51be1eee7d5a7d3cc826f13c8b75ad20d676a31b5357b311fecb23b",
+      "path": "encyclopedia/encyclopedia-element/ckd.core/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "ckd.kidney-function",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:082e960f59ae03cd978d2081b7335e82b0840da291b8be8eda0041e2b04adbda",
+      "path": "encyclopedia/encyclopedia-element/ckd.kidney-function/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.assessment-plan",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:d4f69ae2226bab3b3dbb760b8c576363d6dbf7b1d69d508c2cb7ad5824e7e034",
+      "path": "encyclopedia/encyclopedia-element/core.assessment-plan/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.event-times",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:df9164f6620b0de1abf66ae7fe8e762a38cb77aed8e43641c0b39cc95a134d70",
+      "path": "encyclopedia/encyclopedia-element/core.event-times/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.examination",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:b7da0ca0f9837082f86ad79384a5f5289d01536e251abff1b56a01a843771ca7",
+      "path": "encyclopedia/encyclopedia-element/core.examination/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.fluid-balance",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:9f827a0dc5ccd010760912ccdb1aa12f834e9c1600d545b06483dedf4d729815",
+      "path": "encyclopedia/encyclopedia-element/core.fluid-balance/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.presentation",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:3e0ce72daf5e514c487d2067bfb84e0d844abd4896405aca62ca54aa2acee67f",
+      "path": "encyclopedia/encyclopedia-element/core.presentation/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.vitals",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:9f681c3a8ad7aad3e4de5888b9740bc61e521cf56554c981fcc9dfa3e33565da",
+      "path": "encyclopedia/encyclopedia-element/core.vitals/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "dm.core",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:e612983e7dc0febe226db6aed23c29ed5ae5300a5b4568fd391f63a87a148e49",
+      "path": "encyclopedia/encyclopedia-element/dm.core/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "dm.glycaemic-monitoring",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:88e5e6d0566c5baeff8817bc8da105cbf9b7bd5e1903b29495a72d8e09fc6706",
+      "path": "encyclopedia/encyclopedia-element/dm.glycaemic-monitoring/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "htn.core",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:35ee811c4d5bed764822973cdac7047d618d16aefc62772fe504e4fa91ada532",
+      "path": "encyclopedia/encyclopedia-element/htn.core/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    }
+  ]
+}

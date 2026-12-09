@@ -1,0 +1,58 @@
+'use strict';
+// Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
+//   node scripts/build-encyclopedia-index.js            write encyclopedia/index.json
+//   node scripts/build-encyclopedia-index.js --check    write nothing; exit 1 when the index is out of date or a file is invalid
+// One entry per encyclopedia/<type>/<id>/<version>.json: id, type, version, sha256 checksum of the file bytes, path, dependencies
+// (exact versions), review status. Only `encyclopedia-element` has a validator so far; a file of another type is refused.
+
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { validateElement } = require('./element-schema');
+
+const ROOT = path.join(__dirname, '..');
+const DIR = path.join(ROOT, 'encyclopedia');
+const INDEX = path.join(DIR, 'index.json');
+const FORMAT = 'vibe-encyclopedia/1';
+const VALIDATORS = { 'encyclopedia-element': validateElement };
+const SKIP = new Set(['index.json', 'projections']);
+
+function build() {
+  const entries = [], problems = [];
+  const types = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(n => !SKIP.has(n)).sort() : [];
+  for (const type of types) {
+    const tdir = path.join(DIR, type);
+    if (!fs.statSync(tdir).isDirectory()) { problems.push(`encyclopedia/${type}: not a type folder`); continue; }
+    for (const id of fs.readdirSync(tdir).sort()) {
+      for (const f of fs.readdirSync(path.join(tdir, id)).sort()) {
+        const rel = `encyclopedia/${type}/${id}/${f}`;
+        const bytes = fs.readFileSync(path.join(ROOT, rel));
+        let obj;
+        try { obj = JSON.parse(bytes.toString('utf8')); } catch (e) { problems.push(`${rel}: not valid JSON (${e.message})`); continue; }
+        const version = f.replace(/\.json$/, '');
+        if (!/\.json$/.test(f)) { problems.push(`${rel}: not a .json file`); continue; }
+        if (obj.type !== type || obj.id !== id || obj.version !== version) problems.push(`${rel}: type, id and version inside the file must match its folder and file name`);
+        const validate = VALIDATORS[type];
+        if (!validate) problems.push(`${rel}: no validator exists yet for type "${type}"`);
+        else for (const e of validate(obj).errors) problems.push(`${rel}: ${e}`);
+        const deps = (obj.dependencies || []).filter(d => d && d.kind === 'element').map(d => ({ id: d.id, version: d.version }));
+        entries.push({ id, type, version, checksum: 'sha256:' + crypto.createHash('sha256').update(bytes).digest('hex'), path: rel, dependencies: deps, status: obj.status });
+      }
+    }
+  }
+  const have = new Set(entries.map(e => `${e.id}@${e.version}`));
+  for (const e of entries) for (const d of e.dependencies) if (!have.has(`${d.id}@${d.version}`)) problems.push(`${e.path}: depends on ${d.id} ${d.version}, which is not in the encyclopedia`);
+  return { text: JSON.stringify({ format: FORMAT, entries }, null, 2) + '\n', problems };
+}
+
+if (require.main === module) {
+  const check = process.argv.includes('--check');
+  const { text, problems } = build();
+  if (problems.length) { for (const p of problems) console.error(`ENC-INVALID ${p}`); process.exit(1); }
+  if (check) {
+    const now = fs.existsSync(INDEX) ? fs.readFileSync(INDEX, 'utf8') : '';
+    if (now !== text) { console.error('ENC-STALE encyclopedia/index.json does not match the files (a file was added, changed or removed).\nin plain words: a released file must not change; make a new version, then run: node scripts/build-encyclopedia-index.js'); process.exit(1); }
+    console.log('encyclopedia/index.json is current');
+  } else { fs.writeFileSync(INDEX, text); console.log(`wrote encyclopedia/index.json (${JSON.parse(text).entries.length} entries)`); }
+}
+module.exports = { build };

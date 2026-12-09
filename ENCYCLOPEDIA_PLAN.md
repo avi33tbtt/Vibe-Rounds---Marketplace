@@ -233,7 +233,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 1.1 | [x] | `scripts/element-schema.js` (validator in code, no separate JSON Schema file), type `encyclopedia-element`, example `docs/examples/synthetic-body-temperature.json`, `test/element-schema.test.js` |
 | 1.2-1.3 | [x] | `bindings` and `crosswalks` in `scripts/element-schema.js` and its test |
 | 1.4 | [x] | 11 ecosystem field sets as draft composite elements under `encyclopedia/encyclopedia-element/<id>/0.1.0.json` (S7.02c); `test/encyclopedia-elements.test.js`; `artefacts/` unchanged |
-| 1.5 | [ ] | |
+| 1.5 | [x] | `scripts/build-encyclopedia-index.js` (write and `--check`), `encyclopedia/index.json` (`vibe-encyclopedia/1`, sha256 per file), CI step, `test/encyclopedia-index.test.js` |
 | 2.1-2.5 | [ ] | |
 | 3.1-3.4 | [ ] | |
 | 4.1-4.6 | [ ] | |
@@ -242,7 +242,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
 
-**Next task:** 1.5 (`encyclopedia/index.json`, `--check`, CI). Phase 0 is done.
+**Next task:** 2.1 (terminology reference records). Phase 1 is done. Phase 0 is done.
 
 ---
 
