@@ -16,9 +16,9 @@ test('a set whose ends all exist is clean; a form end is only a note', () => {
   const r = run(base());
   assert.deepStrictEqual(r.errors, []);
   assert.deepStrictEqual(r.warnings, []);
-  assert.strictEqual(r.notes.length, 0);
+  assert.strictEqual(r.notes.length, 1);   // the example's fhir-path end
   const s = base(); s.relations.push(rel('t-form', 'measuredBy', el('core.body-temperature'), { kind: 'form', id: 'body-temperature' }));
-  assert.strictEqual(run(s).notes.length, 1);
+  assert.strictEqual(run(s).notes.length, 2);
 });
 
 test('a missing end is a warning in a draft set and an error in a reviewed one', () => {
