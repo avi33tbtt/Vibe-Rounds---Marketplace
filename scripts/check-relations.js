@@ -1,0 +1,99 @@
+'use strict';
+// Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
+//   node scripts/check-relations.js            report; exit 1 on an error
+//   node scripts/check-relations.js --strict   warnings count as errors too
+// Errors: a set that fails its own schema, a cycle in requires / memberOf / involves, the same relation written twice, a relation in a
+// reviewed or published set that points at something that does not exist. Warnings: the same dangling end in a draft set (drafts may point
+// at elements not written yet). Notes: ends that live outside this repo and cannot be checked here (forms are in VCF, rules and fhir-path
+// are not held here). Where each kind is looked up: element -> encyclopedia-element files (exact version when given);
+// pathway, group, analytics-spec -> index.json entries of type pathway, element-group, analytics-package (or an encyclopedia element for a group).
+
+const fs = require('fs');
+const path = require('path');
+const { validateRelationSet } = require('./relation-schema');
+
+const ROOT = path.join(__dirname, '..');
+const ACYCLIC = ['requires', 'memberOf', 'involves'];
+const UNCHECKED = ['form', 'rule', 'fhir-path'];
+const INDEX_TYPE = { pathway: 'pathway', group: 'element-group', 'analytics-spec': 'analytics-package' };
+
+// sets: [{ file, set }], elements: [{id, version}], market: [{id, type}]
+function checkRelations({ sets, elements, market }) {
+  const errors = [], warnings = [], notes = [];
+  const elementKey = new Set(elements.map(e => `${e.id}@${e.version}`)), elementId = new Set(elements.map(e => e.id));
+  const marketKey = new Set(market.map(e => `${e.type}|${e.id}`));
+  const edges = {}, seenRel = new Map();
+
+  for (const { file, set } of sets) {
+    const v = validateRelationSet(set);
+    if (!v.ok) { for (const e of v.errors) errors.push(`${file}: ${e}`); continue; }
+    const strict = ['reviewed', 'published'].includes(set.status);
+    set.relations.forEach(r => {
+      const where = `${file}: relation ${r.id}`;
+      for (const side of ['from', 'to']) {
+        const e = r[side];
+        if (UNCHECKED.includes(e.kind)) { notes.push(`${where}: ${side} ${e.kind} "${e.id}" is held outside this repo, not checked`); continue; }
+        let found;
+        if (e.kind === 'element') found = e.version ? elementKey.has(`${e.id}@${e.version}`) : elementId.has(e.id);
+        else if (e.kind === 'group') found = marketKey.has(`element-group|${e.id}`) || elementId.has(e.id);
+        else found = marketKey.has(`${INDEX_TYPE[e.kind]}|${e.id}`);
+        if (!found) (strict ? errors : warnings).push(`${where}: ${side} ${e.kind} "${e.id}${e.version ? ' ' + e.version : ''}" does not exist`);
+      }
+      const key = `${r.relationType}|${r.from.kind}:${r.from.id}|${r.to.kind}:${r.to.id}`;
+      if (seenRel.has(key)) errors.push(`${where}: the same relation is already written in ${seenRel.get(key)}`);
+      else seenRel.set(key, `${file}: ${r.id}`);
+      if (ACYCLIC.includes(r.relationType)) {
+        const t = (edges[r.relationType] = edges[r.relationType] || new Map());
+        const f = `${r.from.kind}:${r.from.id}`;
+        if (!t.has(f)) t.set(f, []);
+        t.get(f).push({ to: `${r.to.kind}:${r.to.id}`, at: `${file}: ${r.id}` });
+      }
+    });
+  }
+
+  for (const [type, graph] of Object.entries(edges)) {
+    const state = new Map(), stack = [];
+    const visit = n => {
+      state.set(n, 1); stack.push(n);
+      for (const { to } of graph.get(n) || []) {
+        if (state.get(to) === 1) errors.push(`cycle in ${type}: ${[...stack.slice(stack.indexOf(to)), to].join(' -> ')}`);
+        else if (!state.has(to)) visit(to);
+      }
+      stack.pop(); state.set(n, 2);
+    };
+    for (const n of [...graph.keys()].sort()) if (!state.has(n)) visit(n);
+  }
+  return { errors, warnings, notes };
+}
+
+function load(root = ROOT) {
+  const readAll = type => {
+    const dir = path.join(root, 'encyclopedia', type);
+    if (!fs.existsSync(dir)) return [];
+    return fs.readdirSync(dir).sort().flatMap(id => fs.readdirSync(path.join(dir, id)).sort().map(f => {
+      const file = `encyclopedia/${type}/${id}/${f}`;
+      try { return { file, obj: JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')) }; } catch (e) { return { file, obj: null, bad: e.message }; }
+    }));
+  };
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
+  const market = (Array.isArray(idx) ? idx : idx.entries).map(e => ({ id: e.id, type: e.type }));
+  const rs = readAll('relation-set');
+  return {
+    sets: rs.map(x => ({ file: x.file, set: x.obj === null ? { format: 'unreadable', error: x.bad } : x.obj })),
+    elements: readAll('encyclopedia-element').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
+    market
+  };
+}
+
+module.exports = { checkRelations, load };
+
+if (require.main === module) {
+  const strict = process.argv.includes('--strict');
+  const r = checkRelations(load());
+  for (const n of r.notes) console.log(`note    ${n}`);
+  for (const w of r.warnings) console.log(`warning ${w}`);
+  for (const e of r.errors) console.error(`ERROR   ${e}`);
+  const bad = r.errors.length + (strict ? r.warnings.length : 0);
+  console.log(`${r.errors.length} error(s), ${r.warnings.length} warning(s), ${r.notes.length} note(s)`);
+  process.exit(bad ? 1 : 0);
+}
