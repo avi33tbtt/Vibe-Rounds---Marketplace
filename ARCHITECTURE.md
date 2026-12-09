@@ -36,7 +36,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `ARCHITECTURE.md` (222 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
-- `ENCYCLOPEDIA_PLAN.md` (252 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
+- `ENCYCLOPEDIA_PLAN.md` (253 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
 - `README.md` (37 lines): Vibe Rounds Marketplace
 - `CHANGES.txt` (29 lines)
@@ -147,11 +147,23 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/core.assessment-plan/`
 - `0.1.0.json` (17 lines)
 
+### `encyclopedia/encyclopedia-element/core.blood-pressure/`
+- `0.1.0.json` (25 lines)
+
+### `encyclopedia/encyclopedia-element/core.body-mass-index/`
+- `0.1.0.json` (33 lines)
+
+### `encyclopedia/encyclopedia-element/core.body-temperature/`
+- `0.1.0.json` (33 lines)
+
 ### `encyclopedia/encyclopedia-element/core.event-times/`
 - `0.1.0.json` (17 lines)
 
 ### `encyclopedia/encyclopedia-element/core.examination/`
 - `0.1.0.json` (17 lines)
+
+### `encyclopedia/encyclopedia-element/core.fever/`
+- `0.1.0.json` (25 lines)
 
 ### `encyclopedia/encyclopedia-element/core.fluid-balance/`
 - `0.1.0.json` (31 lines)
@@ -168,11 +180,23 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/dm.glycaemic-monitoring/`
 - `0.1.0.json` (31 lines)
 
+### `encyclopedia/encyclopedia-element/dm.hba1c/`
+- `0.1.0.json` (33 lines)
+
+### `encyclopedia/encyclopedia-element/dm.type-2-diabetes/`
+- `0.1.0.json` (25 lines)
+
 ### `encyclopedia/encyclopedia-element/htn.core/`
 - `0.1.0.json` (37 lines)
 
+### `encyclopedia/encyclopedia-element/htn.hypertension/`
+- `0.1.0.json` (25 lines)
+
 ### `encyclopedia/relation-set/core.fever-relations/`
 - `0.1.0.json` (34 lines)
+
+### `encyclopedia/relation-set/core.metabolic-risk-relations/`
+- `0.1.0.json` (94 lines)
 
 ### `encyclopedia/relation-set/dm.hba1c-relations/`
 - `0.1.0.json` (34 lines)
@@ -215,7 +239,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 15 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `conventions.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `vcf-relations-moved.test.js`
+- 16 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `conventions.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relations-authored.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.
