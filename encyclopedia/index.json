@@ -99,6 +99,24 @@
       "path": "encyclopedia/encyclopedia-element/htn.core/0.1.0.json",
       "dependencies": [],
       "status": "draft"
+    },
+    {
+      "id": "core.fever-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "checksum": "sha256:ad4943a6b841b307be7525e172e9e038736d89d2b851c45106187ffe042c7559",
+      "path": "encyclopedia/relation-set/core.fever-relations/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "dm.hba1c-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "checksum": "sha256:0f7ce5725cc17f6aa637b061899104218b0ee20583f1a0e0df5d064258649b73",
+      "path": "encyclopedia/relation-set/dm.hba1c-relations/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
     }
   ]
 }

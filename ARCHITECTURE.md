@@ -33,7 +33,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `index.json` (1 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (213 lines): Marketplace architecture
+- `ARCHITECTURE.md` (215 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (251 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -136,7 +136,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-fever-relations.json` (31 lines)
 
 ### `encyclopedia/`
-- `index.json` (104 lines)
+- `index.json` (122 lines)
 
 ### `encyclopedia/encyclopedia-element/ckd.core/`
 - `0.1.0.json` (25 lines)
@@ -171,6 +171,12 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/htn.core/`
 - `0.1.0.json` (37 lines)
 
+### `encyclopedia/relation-set/core.fever-relations/`
+- `0.1.0.json` (34 lines)
+
+### `encyclopedia/relation-set/dm.hba1c-relations/`
+- `0.1.0.json` (34 lines)
+
 ### `fhir/`
 - `manifest.json` (1104 lines)
 
@@ -191,7 +197,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### `scripts/`
 - `build-catalog.js` (240 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
-- `build-encyclopedia-index.js` (58 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
+- `build-encyclopedia-index.js` (59 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
 - `check-market.js` (126 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `element-schema.js` (160 lines): Encyclopedia element, chunks 1.1 to 1.3 (ENCYCLOPEDIA_PLAN.md section 4, decisions D5 and D7, docs/CONVENTIONS.md). Pure, no dependencies.
 - `import-fhir.js` (125 lines): Import the DM2 and HTN content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
@@ -208,7 +214,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 13 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `conventions.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`
+- 14 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `conventions.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.
