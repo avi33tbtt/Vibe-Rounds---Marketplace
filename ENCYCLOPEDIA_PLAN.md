@@ -33,8 +33,8 @@ The encyclopedia is the **Marketplace repo, expanded** (`avi33tbtt/Vibe-Rounds--
 | # | Decision | Status |
 |---|---|---|
 | D1 | Encyclopedia = expanded Marketplace | Decided |
-| D2 | Internal gets the full architecture; external gets no FHIR SDC forms (the EMR builds its own and maps fields to elements) | Decided |
-| D3 | Element hub with bindings and crosswalks (FHIR + SNOMED CT; LOINC for labs; ICD and local via crosswalk) | Decided |
+| D2 | Internal gets the full architecture; external gets no FHIR SDC forms (the EMR builds its own and maps fields to elements). **Reconciled for the new FHIR EMR (EMR-2):** that EMR is part of our own stack and uses VCF SDC forms; D2 still holds for any other external EMR | Decided; reconciliation **Confirmed** by the owner, 2026-12-08 (EMR programme D-05) |
+| D3 | Element hub with bindings and crosswalks (FHIR + SNOMED CT; LOINC for labs; ICD and local via crosswalk). **Stands for the new FHIR EMR (EMR-3):** ICD and local codes are crosswalk entries only, never an element id or a primary binding; the EMR does not enter or store ICD | Decided; **Confirmed** by the owner, 2026-12-08 (EMR programme D-07, rule E-06) |
 | D4 | Suggestion service for authors (Channel A) and EMR/analytics users (Channel B) | Decided |
 | D5 | Element ID: **own stable ID** in the pattern of `docs/CONVENTIONS.md` section 2; SNOMED CT is a binding, never the ID. One element is one concept. | **Confirmed** by the owner, 2026-12-08 |
 | D6 | v1 relations are **authored only**; the interaction log is built so derived relations can be added later | **Confirmed** by the owner, 2026-12-08 |
@@ -229,6 +229,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 0.1 | [x] | Audit note: `docs/ENCYCLOPEDIA_AUDIT.md` (2026-12-08, at `7c98b05`) |
 | 0.2 | [x] | `docs/CONVENTIONS.md` (2026-12-08): layout, ids, versions, naming; "In force" rules tested in `test/conventions.test.js`; "Proposed" rules wait for 0.3 |
 | 0.3 | [x] | D5, D6, D7 confirmed by the owner 2026-12-08 and recorded in section 2 (sheet: `docs/DECISIONS_D5_D7.md`) |
+| EMR-2, EMR-3 | [x] | D2 reconciled and D3 confirmed for the new FHIR EMR, recorded in section 2 (owner confirmation 2026-12-08, EMR programme D-05 and D-07) |
 | 1.1-1.5 | [ ] | |
 | 2.1-2.5 | [ ] | |
 | 3.1-3.4 | [ ] | |

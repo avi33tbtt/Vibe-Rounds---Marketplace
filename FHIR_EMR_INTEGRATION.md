@@ -12,7 +12,7 @@ These rows are **not** part of this repo's "do next" order until the owner asks 
 
 ## Rows for this repo
 - [ ] **EMR-1** Report any `fhir/` package that matches a concept only by ICD10 or local code; add the SNOMED CT, LOINC or RxNorm code as a new version at the source app.
-- [ ] **EMR-2** Reconcile D2 ("external gets no FHIR SDC forms"): the new FHIR EMR is treated as part of our own stack and uses VCF forms. Owner to confirm.
-- [ ] **EMR-3** D3 stands: ICD and local codes are crosswalks only.
+- [x] **EMR-2** Reconcile D2 ("external gets no FHIR SDC forms"): the new FHIR EMR is treated as part of our own stack and uses VCF forms. Confirmed by the owner 2026-12-08 (EMR programme D-05); recorded in `ENCYCLOPEDIA_PLAN.md` section 2.
+- [x] **EMR-3** D3 stands: ICD and local codes are crosswalks only. Confirmed by the owner 2026-12-08 (EMR programme D-07); recorded in `ENCYCLOPEDIA_PLAN.md` section 2.
 
 `ccis-market/1` and everything under `artefacts/` is unchanged.
