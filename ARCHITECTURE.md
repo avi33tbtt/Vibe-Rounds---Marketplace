@@ -33,9 +33,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `index.json` (1 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
+- `ARCHITECTURE.md` (171 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
-- `ENCYCLOPEDIA_PLAN.md` (246 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
+- `ENCYCLOPEDIA_PLAN.md` (247 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
 - `README.md` (37 lines): Vibe Rounds Marketplace
 - `CHANGES.txt` (29 lines)

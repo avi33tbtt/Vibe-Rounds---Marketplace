@@ -59,7 +59,7 @@ Each rule is marked **In force** (already true of all 28 entries and checked by 
 Studio or `market-build` makes the files; `merge-market.js` adds only new files; a pull request is reviewed by someone who is not the author (CONTRIBUTING); CI runs tests, the catalog check and `check-market`. For `encyclopedia/` the matching check is a new script and is part of the first chunk that adds a type (1.5 or 4.x), not of this one.
 
 ## 6. Open, for the owner or a later chunk
-1. ~~Does the new encyclopedia element extend `contextual-element`, or live as its own type?~~ **Answered 2026-12-08 (D7, confirmed):** its own type under `encyclopedia/`. The type name (not `contextual-element`, for example `encyclopedia-element`) is chosen in chunk 1.1.
+1. ~~Does the new encyclopedia element extend `contextual-element`, or live as its own type?~~ **Answered 2026-12-08 (D7, confirmed):** its own type under `encyclopedia/`. The type name (not `contextual-element`, for example `encyclopedia-element`) is chosen in chunk 1.1: `encyclopedia-element`.
 2. Where review state lives for a file that cannot change (index entry, a sidecar file, or a new version for each state). Needed before 4.x.
 3. Whether a new type may use the family of an existing artefact (for example `dm.`) or needs its own namespace.
 4. The `README.md` Status paragraph counts 22 entries and then says "28 in all" (the 28 includes six snake entries). Wording fix only; not done here, to keep this change to documentation and a test.

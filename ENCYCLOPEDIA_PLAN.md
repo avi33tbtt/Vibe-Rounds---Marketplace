@@ -230,7 +230,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 0.2 | [x] | `docs/CONVENTIONS.md` (2026-12-08): layout, ids, versions, naming; "In force" rules tested in `test/conventions.test.js`; "Proposed" rules wait for 0.3 |
 | 0.3 | [x] | D5, D6, D7 confirmed by the owner 2026-12-08 and recorded in section 2 (sheet: `docs/DECISIONS_D5_D7.md`) |
 | EMR-2, EMR-3 | [x] | D2 reconciled and D3 confirmed for the new FHIR EMR, recorded in section 2 (owner confirmation 2026-12-08, EMR programme D-05 and D-07) |
-| 1.1-1.5 | [ ] | |
+| 1.1 | [x] | `scripts/element-schema.js` (validator in code, no separate JSON Schema file), type `encyclopedia-element`, example `docs/examples/synthetic-body-temperature.json`, `test/element-schema.test.js` |
+| 1.2-1.5 | [ ] | |
 | 2.1-2.5 | [ ] | |
 | 3.1-3.4 | [ ] | |
 | 4.1-4.6 | [ ] | |
@@ -239,7 +240,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
 
-**Next task:** 1.1 (Phase 1, element schema). Phase 0 is done.
+**Next task:** 1.2 and 1.3 (bindings and crosswalks). Phase 0 is done.
 
 ---
 
