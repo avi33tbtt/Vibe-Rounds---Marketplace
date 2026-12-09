@@ -1,0 +1,31 @@
+{
+  "format": "vibe-encyclopedia-relation-set/1",
+  "type": "relation-set",
+  "id": "core.fever-relations",
+  "version": "0.1.0",
+  "name": "Fever relations (synthetic example)",
+  "status": "draft",
+  "governance": { "provenance": "Synthetic example for chunk 3.1. Not reviewed, not clinical knowledge.", "license": "No terminology content copied." },
+  "relations": [
+    {
+      "id": "fever-requires-temperature",
+      "relationType": "requires",
+      "from": { "kind": "element", "id": "core.fever" },
+      "to": { "kind": "element", "id": "core.body-temperature", "version": "0.1.0" },
+      "rationale": "Judging fever needs a measured temperature.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "temperature-measured-by-form",
+      "relationType": "measuredBy",
+      "from": { "kind": "element", "id": "core.body-temperature" },
+      "to": { "kind": "fhir-path", "id": "Observation.valueQuantity" },
+      "rationale": "A temperature is carried in an Observation quantity.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    }
+  ]
+}
