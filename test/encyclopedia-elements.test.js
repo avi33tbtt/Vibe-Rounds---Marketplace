@@ -9,7 +9,9 @@ const { validateElement } = require('../scripts/element-schema');
 
 const root = path.join(__dirname, '..');
 const dir = path.join(root, 'encyclopedia', 'encyclopedia-element');
-const ids = fs.readdirSync(dir).sort();
+const added = ['core.fever', 'core.body-temperature', 'dm.type-2-diabetes', 'dm.hba1c', 'htn.hypertension', 'core.blood-pressure', 'core.body-mass-index']; // S7.04c, not migrated
+const allIds = fs.readdirSync(dir).sort();
+const ids = allIds.filter(i => !added.includes(i));
 const load = id => JSON.parse(fs.readFileSync(path.join(dir, id, '0.1.0.json'), 'utf8'));
 
 test('the 11 migrated elements are all there and all validate', () => {

@@ -1,0 +1,94 @@
+{
+  "format": "vibe-encyclopedia-relation-set/1",
+  "type": "relation-set",
+  "id": "core.metabolic-risk-relations",
+  "version": "0.1.0",
+  "name": "Metabolic risk relations: diabetes, hypertension, blood pressure, HbA1c, BMI",
+  "status": "draft",
+  "governance": {
+    "provenance": "Authored by S7.04c (encyclopedia 3.2) for the slice named in ENCYCLOPEDIA_PLAN.md (diabetes, hypertension, metabolic risk). Synthetic; nothing reviewed, no reviewer, no evidence. Relations only say which readings to look for; trigger rules and time windows stay out of this format. Codes on the named elements are demo codes, not checked against a release (S0.10).",
+    "license": "Synthetic demo content; no terminology content copied."
+  },
+  "relations": [
+    {
+      "id": "hypertension-signals-blood-pressure",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.blood-pressure"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): a recorded hypertension with no recent blood pressure reading may call for one. A prompt to measure or check, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-blood-pressure",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.blood-pressure"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no recent blood pressure reading may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-hba1c",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.hba1c"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension with no HbA1c on record may call for a glycaemic check, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-body-mass-index",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.body-mass-index"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension with no body mass index on record may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-body-mass-index",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.body-mass-index"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no body mass index on record may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    }
+  ]
+}

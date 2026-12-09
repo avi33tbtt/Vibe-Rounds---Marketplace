@@ -237,14 +237,15 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 2.1-2.5 | [ ] | |
 | 3.1 | [x] | `scripts/relation-schema.js` (type `relation-set`, five relation types, authored only), example `docs/examples/synthetic-fever-relations.json`, `test/relation-schema.test.js` |
 | 3.3 | [x] | `scripts/check-relations.js` (dangling ends, cycles in requires, memberOf and involves, duplicates; draft sets warn, reviewed sets fail; `--strict`), CI step, `test/check-relations.test.js` |
-| 3.2, 3.4 | [ ] | |
+| 3.2 | [x] | 7 draft elements (`core.fever`, `core.body-temperature`, `dm.type-2-diabetes`, `dm.hba1c`, `htn.hypertension`, `core.blood-pressure`, `core.body-mass-index`) and relation set `core.metabolic-risk-relations` (5 draft signals); `check-relations.js --strict` clean; `test/relations-authored.test.js` |
+| 3.4 | [ ] | |
 | 4.1-4.6 | [ ] | |
 | 5.1-5.3 | [ ] | |
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
 
-**Next task:** 3.2 (author initial relations, and the elements they name), then 3.4. Phases 0 and 1 are done; 3.1, 3.3 and the VCF move (S6.16) are done. Phase 0 is done.
+**Next task:** 3.4 (graph queries). Phases 0 and 1 are done; 3.1, 3.2, 3.3 and the VCF move (S6.16) are done. Phase 0 is done.
 
 ---
 

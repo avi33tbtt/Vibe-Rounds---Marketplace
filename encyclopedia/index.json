@@ -29,6 +29,33 @@
       "status": "draft"
     },
     {
+      "id": "core.blood-pressure",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:47dce0eac3b066093b65dd29482c7d496aef591fbdf7a3e8dcd3ab5a9a65cdb3",
+      "path": "encyclopedia/encyclopedia-element/core.blood-pressure/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.body-mass-index",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:27c3bb0d4e7efabbe0c7644e3faedf5906751f86606528cbc14f7337b8fbbea9",
+      "path": "encyclopedia/encyclopedia-element/core.body-mass-index/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.body-temperature",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:6c2a36c32a4a47ad775c2f738a2342e725e783a80fe601e28ac5a8141582b07d",
+      "path": "encyclopedia/encyclopedia-element/core.body-temperature/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "core.event-times",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -43,6 +70,15 @@
       "version": "0.1.0",
       "checksum": "sha256:b7da0ca0f9837082f86ad79384a5f5289d01536e251abff1b56a01a843771ca7",
       "path": "encyclopedia/encyclopedia-element/core.examination/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.fever",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:3d37a5972eb218523e05164d1c84d7e14d7184b1399e4df81844a6054999cd4f",
+      "path": "encyclopedia/encyclopedia-element/core.fever/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },
@@ -92,6 +128,24 @@
       "status": "draft"
     },
     {
+      "id": "dm.hba1c",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:92deadd6e548a1f823f4c52b7401659e74545b85b8d295f75026112d095e810d",
+      "path": "encyclopedia/encyclopedia-element/dm.hba1c/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "dm.type-2-diabetes",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:451ed3008f051e4cadfc40357748056e34f1424a18c2b6cae8c2fcc19421ffee",
+      "path": "encyclopedia/encyclopedia-element/dm.type-2-diabetes/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "htn.core",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -101,11 +155,29 @@
       "status": "draft"
     },
     {
+      "id": "htn.hypertension",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:545460ec38b334ffe38a10b29c6d756b27cdf786cc5bab978ba5abefea83d003",
+      "path": "encyclopedia/encyclopedia-element/htn.hypertension/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "core.fever-relations",
       "type": "relation-set",
       "version": "0.1.0",
       "checksum": "sha256:ad4943a6b841b307be7525e172e9e038736d89d2b851c45106187ffe042c7559",
       "path": "encyclopedia/relation-set/core.fever-relations/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.metabolic-risk-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "checksum": "sha256:90496482c5975c5ee67f2a6ad5f594aef0274901536e381ac6f2328663523f28",
+      "path": "encyclopedia/relation-set/core.metabolic-risk-relations/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },
