@@ -1,0 +1,22 @@
+{
+  "format": "vibe-encyclopedia-terminology/1",
+  "type": "terminology-reference",
+  "id": "terminology.snomed-ct",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": "SNOMED CT",
+  "system": "http://snomed.info/sct",
+  "role": "anchor",
+  "publisher": "SNOMED International",
+  "sourceUrl": "https://www.snomed.org/",
+  "usedFor": "Conditions, findings, procedures (anchor codes for elements)",
+  "release": null,
+  "license": {
+    "redistributed": false,
+    "note": "SNOMED CT is licensed through SNOMED International and its national members. Only the owner's own licensed release may be loaded; no SNOMED CT content is held here. Licence enquiry is programme row S0.10 (owner). Plain summary, not legal advice."
+  },
+  "governance": {
+    "reviewStatus": "draft",
+    "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+  }
+}

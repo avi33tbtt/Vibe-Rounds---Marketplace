@@ -3,19 +3,20 @@
 //   node scripts/build-encyclopedia-index.js            write encyclopedia/index.json
 //   node scripts/build-encyclopedia-index.js --check    write nothing; exit 1 when the index is out of date or a file is invalid
 // One entry per encyclopedia/<type>/<id>/<version>.json: id, type, version, sha256 checksum of the file bytes, path, dependencies
-// (exact versions), review status. Only `encyclopedia-element` and `relation-set` have a validator so far; a file of another type is refused.
+// (exact versions), review status. Only `encyclopedia-element`, `relation-set` and `terminology-reference` have a validator so far; a file of another type is refused.
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { validateElement } = require('./element-schema');
 const { validateRelationSet } = require('./relation-schema');
+const { validateTerminology } = require('./terminology-schema');
 
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'encyclopedia');
 const INDEX = path.join(DIR, 'index.json');
 const FORMAT = 'vibe-encyclopedia/1';
-const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet };
+const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology };
 const SKIP = new Set(['index.json', 'projections']);
 
 function build() {

@@ -1,0 +1,22 @@
+{
+  "format": "vibe-encyclopedia-terminology/1",
+  "type": "terminology-reference",
+  "id": "terminology.icd-10",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": "ICD-10",
+  "system": "http://hl7.org/fhir/sid/icd-10",
+  "role": "crosswalk-only",
+  "publisher": "World Health Organization",
+  "sourceUrl": "https://icd.who.int/",
+  "usedFor": "Crosswalk entries on condition elements only; never an element id or a primary binding (D3, V-024)",
+  "release": null,
+  "license": {
+    "redistributed": false,
+    "note": "ICD-10 is a WHO publication with its own copyright terms; national modifications differ. No ICD-10 content is held here. It is read-side crosswalk only, and the EMR does not enter or store ICD. Plain summary, not legal advice."
+  },
+  "governance": {
+    "reviewStatus": "draft",
+    "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+  }
+}

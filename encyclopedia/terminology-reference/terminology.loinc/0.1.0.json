@@ -1,0 +1,22 @@
+{
+  "format": "vibe-encyclopedia-terminology/1",
+  "type": "terminology-reference",
+  "id": "terminology.loinc",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": "LOINC",
+  "system": "http://loinc.org",
+  "role": "anchor",
+  "publisher": "Regenstrief Institute",
+  "sourceUrl": "https://loinc.org/",
+  "usedFor": "Laboratory tests and vital signs (anchor codes for observation elements)",
+  "release": null,
+  "license": {
+    "redistributed": false,
+    "note": "LOINC is distributed by the Regenstrief Institute under its own licence terms (free account, attribution). No LOINC content is held here. Account is programme row S0.10 (owner). Plain summary, not legal advice."
+  },
+  "governance": {
+    "reviewStatus": "draft",
+    "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+  }
+}

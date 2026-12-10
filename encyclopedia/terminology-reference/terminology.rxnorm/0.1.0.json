@@ -1,0 +1,22 @@
+{
+  "format": "vibe-encyclopedia-terminology/1",
+  "type": "terminology-reference",
+  "id": "terminology.rxnorm",
+  "version": "0.1.0",
+  "status": "draft",
+  "name": "RxNorm",
+  "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "role": "anchor",
+  "publisher": "US National Library of Medicine",
+  "sourceUrl": "https://www.nlm.nih.gov/research/umls/rxnorm/",
+  "usedFor": "Drugs (anchor codes for medication elements)",
+  "release": null,
+  "license": {
+    "redistributed": false,
+    "note": "RxNorm is published by the US National Library of Medicine under its terms of use. No RxNorm content is held here. Account is programme row S0.10 (owner). Plain summary, not legal advice."
+  },
+  "governance": {
+    "reviewStatus": "draft",
+    "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+  }
+}

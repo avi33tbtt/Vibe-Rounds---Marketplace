@@ -189,6 +189,42 @@
       "path": "encyclopedia/relation-set/dm.hba1c-relations/0.1.0.json",
       "dependencies": [],
       "status": "draft"
+    },
+    {
+      "id": "terminology.icd-10",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "checksum": "sha256:20b17ec8bd15504c05f312579a08ff21f33794810e0e876aff2a90d8ee24d4a5",
+      "path": "encyclopedia/terminology-reference/terminology.icd-10/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "terminology.loinc",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "checksum": "sha256:1983f4c74886a9018fa77a5d7d3010db48c7ddc4feb76a6ce967b701d391bc47",
+      "path": "encyclopedia/terminology-reference/terminology.loinc/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "terminology.rxnorm",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "checksum": "sha256:89bc411644c6b89e4e08f1ebb1f41c5530508588b119c662651d299ccf5406ca",
+      "path": "encyclopedia/terminology-reference/terminology.rxnorm/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "terminology.snomed-ct",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "checksum": "sha256:a3a099adfa21e485937d4ead523afce332968b93412c401b08d3a2ca86610705",
+      "path": "encyclopedia/terminology-reference/terminology.snomed-ct/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
     }
   ]
 }

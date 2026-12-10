@@ -10,11 +10,11 @@ const script = path.join(root, 'scripts', 'build-encyclopedia-index.js');
 const file = path.join(root, 'encyclopedia', 'encyclopedia-element', 'core.vitals', '0.1.0.json');
 const run = () => spawnSync('node', [script, '--check'], { encoding: 'utf8' });
 
-test('the committed index is current and lists the 18 elements and 3 relation sets', () => {
+test('the committed index is current and lists the 18 elements, 3 relation sets and 4 terminology records', () => {
   assert.strictEqual(run().status, 0);
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
   assert.strictEqual(idx.format, 'vibe-encyclopedia/1');
-  assert.strictEqual(idx.entries.length, 21);
+  assert.strictEqual(idx.entries.length, 25);
   assert.ok(idx.entries.every(e => /^sha256:[0-9a-f]{64}$/.test(e.checksum) && e.status === 'draft'));
 });
 
