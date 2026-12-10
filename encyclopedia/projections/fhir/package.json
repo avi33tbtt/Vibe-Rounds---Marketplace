@@ -438,5 +438,83 @@
         }
       ]
     }
+  ],
+  "libraries": [
+    {
+      "resourceType": "Library",
+      "id": "core-fever-check",
+      "url": "urn:vibe-rounds:encyclopedia:library:core.fever-check",
+      "version": "0.1.0",
+      "name": "FeverCheck",
+      "title": "Fever without a temperature (draft)",
+      "status": "draft",
+      "experimental": true,
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "logic-library"
+          }
+        ]
+      },
+      "description": "The same idea as the fever prompts, as CQL text. Synthetic, not reviewed. The CQL has not been compiled or run. Status: draft.",
+      "dataRequirement": [
+        {
+          "type": "Condition",
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "urn:vibe-rounds:encyclopedia:valueset:core.fever"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "urn:vibe-rounds:encyclopedia:valueset:core.body-temperature"
+            }
+          ]
+        }
+      ],
+      "content": [
+        {
+          "contentType": "text/cql",
+          "data": "bGlicmFyeSBGZXZlckNoZWNrIHZlcnNpb24gJzAuMS4wJwoKLy8gRHJhZnQsIHN5bnRoZXRpYywgbm90IHJldmlld2VkLiBOb3QgY29tcGlsZWQgb3IgcnVuIGFueXdoZXJlLgpjb2Rlc3lzdGVtICJTTk9NRUQiOiAnaHR0cDovL3Nub21lZC5pbmZvL3NjdCcKY29kZXN5c3RlbSAiTE9JTkMiOiAnaHR0cDovL2xvaW5jLm9yZycKCmNvZGUgIkZldmVyIjogJzM4NjY2MTAwNicgZnJvbSAiU05PTUVEIiBkaXNwbGF5ICdGZXZlcicKY29kZSAiQm9keSB0ZW1wZXJhdHVyZSI6ICc4MzEwLTUnIGZyb20gIkxPSU5DIiBkaXNwbGF5ICdCb2R5IHRlbXBlcmF0dXJlJwoKY29udGV4dCBQYXRpZW50CgpkZWZpbmUgIkZldmVyIHJlY29yZGVkIjoKICBleGlzdHMgW0NvbmRpdGlvbjogIkZldmVyIl0KCmRlZmluZSAiVGVtcGVyYXR1cmUgcmVjb3JkZWQiOgogIGV4aXN0cyBbT2JzZXJ2YXRpb246ICJCb2R5IHRlbXBlcmF0dXJlIl0KCmRlZmluZSAiRmV2ZXIgd2l0aG91dCB0ZW1wZXJhdHVyZSI6CiAgIkZldmVyIHJlY29yZGVkIiBhbmQgbm90ICJUZW1wZXJhdHVyZSByZWNvcmRlZCIK"
+        }
+      ]
+    }
+  ],
+  "measures": [
+    {
+      "resourceType": "Measure",
+      "id": "dm-hba1c-recency",
+      "url": "urn:vibe-rounds:encyclopedia:measure:dm.hba1c-recency",
+      "version": "0.1.0",
+      "name": "DmHba1cRecency",
+      "title": "Days since the last HbA1c",
+      "status": "draft",
+      "experimental": true,
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:measure-kind",
+          "value": "days-since-last"
+        }
+      ],
+      "description": "How long ago HbA1c was last recorded, for one case or across a cohort. Synthetic, not reviewed. Kind: days-since-last on dm.hba1c. Apps: case, cohort. No population criteria: the apps do not read specs yet and no CQL was written for it. Status: draft.",
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "Input hba1c (measure): element dm.hba1c",
+          "resource": "urn:vibe-rounds:encyclopedia:valueset:dm.hba1c"
+        },
+        {
+          "type": "depends-on",
+          "display": "Input diabetes (group-by): element dm.type-2-diabetes",
+          "resource": "urn:vibe-rounds:encyclopedia:valueset:dm.type-2-diabetes"
+        }
+      ]
+    }
   ]
 }

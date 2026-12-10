@@ -1,11 +1,11 @@
 'use strict';
-// Encyclopedia chunk 5.2, parts 1 and 2 (elements, trajectories): FHIR package. PROTOTYPE. Synthetic data only. Not for clinical use.
+// Encyclopedia chunk 5.2, parts 1 and 2 (elements, trajectories, libraries, measures): FHIR package. PROTOTYPE. Synthetic data only. Not for clinical use.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { buildFhirPackage, projectElements, projectTrajectories, OUT } = require('../scripts/build-fhir-package');
+const { buildFhirPackage, projectElements, projectTrajectories, projectLibrariesAndMeasures, OUT } = require('../scripts/build-fhir-package');
 
 const root = path.join(__dirname, '..');
 const entries = () => JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8')).entries;
@@ -90,4 +90,37 @@ test('an element without an anchor code is a reference, never an invented value 
   assert.strictEqual(pd.status, 'active'); assert.strictEqual(pd.experimental, false);
   assert.strictEqual(pd.action[0].input, undefined);
   assert.match(pd.action[0].relatedArtifact[0].display, /no anchor code/);
+});
+
+const lib = (o = {}) => ({ id: 'a.lib', type: 'cql-library', version: '0.1.0', status: 'draft', content: { id: 'a.lib', version: '0.1.0', name: 'Lib', libraryName: 'Lib', status: 'draft', compiled: 'not-checked', dependencies: [{ kind: 'element', id: 'a.temp', version: '0.1.0' }], source: "library Lib version '0.1.0'\n", ...o } });
+const spec = (m, o = {}) => ({ id: 'a.spec', type: 'analytics-spec', version: '0.1.0', status: 'draft', content: { id: 'a.spec', version: '0.1.0', name: 'Spec', status: 'draft', apps: ['case'], inputs: [{ id: 'x', elementId: 'a.temp', role: 'measure' }], measure: { input: 'x', ...m }, ...o } });
+
+test('real content: one Library carrying the CQL text unchanged and one Measure with no population criteria', () => {
+  const p = real();
+  assert.strictEqual(p.libraries.length, 1); assert.strictEqual(p.measures.length, 1);
+  const src = JSON.parse(read('encyclopedia/cql-library/core.fever-check/0.1.0.json')).source;
+  assert.strictEqual(Buffer.from(p.libraries[0].content[0].data, 'base64').toString('utf8'), src);
+  assert.strictEqual(p.libraries[0].content[0].contentType, 'text/cql');
+  assert.match(p.libraries[0].description, /not been compiled/);
+  const m = p.measures[0];
+  assert.strictEqual(m.group, undefined); assert.strictEqual(m.identifier[0].value, 'days-since-last');
+  assert.match(m.description, /No population criteria/);
+  const vs = new Set(p.valueSets.map(v => v.url));
+  for (const r of m.relatedArtifact) assert.ok(vs.has(r.resource));
+});
+
+test('a library with a reviewed status is active; a compiled marker other than not-checked drops the warning; unbound elements are references', () => {
+  const comp = el({ kind: 'composite', anchor: {} }); comp.content.id = comp.id = 'a.comp';
+  const r = projectLibrariesAndMeasures([el(), comp, lib({ status: 'reviewed', compiled: 'ok', dependencies: [{ kind: 'element', id: 'a.temp' }, { kind: 'element', id: 'a.comp' }] })]);
+  assert.strictEqual(r.libraries[0].status, 'active');
+  assert.ok(!/not been compiled/.test(r.libraries[0].description));
+  assert.strictEqual(r.libraries[0].dataRequirement.length, 1);
+  assert.match(r.libraries[0].relatedArtifact[0].display, /no anchor code/);
+});
+
+test('only proportion-in-range gets a scoring, and its range is written in the description', () => {
+  const a = projectLibrariesAndMeasures([el(), spec({ kind: 'proportion-in-range', range: { low: 4, high: 7 } })]).measures[0];
+  assert.strictEqual(a.scoring.coding[0].code, 'proportion'); assert.match(a.description, /Range 4 to 7/);
+  const b = projectLibrariesAndMeasures([el(), spec({ kind: 'count' })]).measures[0];
+  assert.strictEqual(b.scoring, undefined);
 });

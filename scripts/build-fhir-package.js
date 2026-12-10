@@ -1,5 +1,5 @@
 'use strict';
-// Encyclopedia chunk 5.2 (parts 1 and 2: elements, trajectories): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
+// Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
 // Generated from the native source (D7): definitions and bindings only. No patient resources, no Questionnaire (plan 5.2). Never hand-edited.
 //   encyclopedia/projections/fhir/package.json
 //     observationDefinitions  one FHIR R4 ObservationDefinition per observation element (anchor code, permitted data type, UCUM unit)
@@ -9,7 +9,8 @@
 //     planDefinitions         (part 2, S7.06c) one PlanDefinition per trajectory: an `entry` action (the label stays: suggestion or indication-for-assessment, never a finding),
 //                             then one action per step in order; elements become input DataRequirements bound to the element's ValueSet; forms become relatedArtifact
 //                             references (urn, no Questionnaire); dueWithinHours becomes relatedAction offsetRange from the step before
-//   Later parts add libraries and measures (S7.06d). They are never invented before then.
+//     libraries               (part 3, S7.06d) one Library per CQL library: the CQL text carried as is (base64, text/cql), elements as dataRequirement; NOT compiled or checked
+//     measures                (part 3) one Measure per analytics spec: description, kind, inputs as references; no population criteria and no CQL invented
 // Draft stays visible: a draft element gives status "draft" and experimental true; a draft code is said so in the description. Nothing is marked active unless the element is reviewed or published.
 // Canonical ids use urn:vibe-rounds:... (no web domain is claimed).
 //   node scripts/build-fhir-package.js [--check]
@@ -27,14 +28,19 @@ const UCUM = 'http://unitsofmeasure.org';
 const idOf = id => id.replace(/\./g, '-');
 const pascal = id => id.split(/[^A-Za-z0-9]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
 
-function projectTrajectories(artifacts) {
+// An element an artifact needs: a DataRequirement bound to the element's ValueSet, or (no anchor code) a plain reference. Never an invented value set.
+function binder(artifacts) {
   const elements = new Map(artifacts.filter(a => a.type === 'encyclopedia-element').map(a => [a.id, a.content]));
   const bound = id => { const e = elements.get(id); return !!(e && e.anchor && Array.isArray(e.anchor.codes) && e.anchor.codes.length); };
-  const need = id => {
+  return id => {
     const e = elements.get(id);
     if (bound(id)) return { kind: 'input', value: { type: e.anchor.fhirResource || 'Observation', codeFilter: [{ path: 'code', valueSet: `${URN}:valueset:${id}` }] } };
     return { kind: 'ref', value: { type: 'depends-on', display: `Element ${id} (no anchor code, so no value set)`, resource: `${URN}:element:${id}|${e ? e.version : ''}` } };
   };
+}
+
+function projectTrajectories(artifacts) {
+  const need = binder(artifacts);
   const out = [];
   for (const a of artifacts.filter(x => x.type === 'trajectory-definition')) {
     const t = a.content, draft = t.status === 'draft';
@@ -96,15 +102,53 @@ function projectElements(artifacts) {
   return out;
 }
 
+
+// Part 3 (S7.06d): CQL libraries to Library, analytics specs to Measure. The CQL text is carried as it is (base64) and is NOT compiled or checked here.
+// A Measure gets no population criteria: the spec holds no formulas and no CQL is written for it (nothing is invented).
+function projectLibrariesAndMeasures(artifacts) {
+  const need = binder(artifacts);
+  const split = (deps) => { const input = [], refs = []; for (const d of deps) { const n = need(d.id); (n.kind === 'input' ? input : refs).push(n.value); } return { input, refs }; };
+  const libraries = [], measures = [];
+  for (const a of artifacts.filter(x => x.type === 'cql-library')) {
+    const l = a.content, draft = l.status === 'draft';
+    const { input, refs } = split((l.dependencies || []).filter(d => d.kind === 'element'));
+    libraries.push({
+      resourceType: 'Library', id: idOf(l.id), url: `${URN}:library:${l.id}`, version: l.version, name: l.libraryName || pascal(l.id), title: l.name,
+      status: STATUS[l.status] || 'draft', experimental: draft,
+      type: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/library-type', code: 'logic-library' }] },
+      description: `${l.description || l.name}${l.compiled === 'not-checked' ? ' The CQL has not been compiled or run.' : ''}${draft ? ' Status: draft.' : ''}`,
+      ...(refs.length ? { relatedArtifact: refs } : {}),
+      ...(input.length ? { dataRequirement: input } : {}),
+      content: [{ contentType: 'text/cql', data: Buffer.from(l.source, 'utf8').toString('base64') }],
+    });
+  }
+  for (const a of artifacts.filter(x => x.type === 'analytics-spec')) {
+    const sp = a.content, draft = sp.status === 'draft', m = sp.measure || {};
+    const input = (sp.inputs || []).find(i => i.id === m.input);
+    const range = m.kind === 'proportion-in-range' && m.range ? ` Range ${m.range.low} to ${m.range.high}.` : '';
+    const rel = [];
+    for (const i of sp.inputs || []) { const n = need(i.elementId); rel.push(n.kind === 'input' ? { type: 'depends-on', display: `Input ${i.id} (${i.role}): element ${i.elementId}`, resource: n.value.codeFilter[0].valueSet } : { ...n.value, display: `Input ${i.id} (${i.role}): ${n.value.display}` }); }
+    measures.push({
+      resourceType: 'Measure', id: idOf(sp.id), url: `${URN}:measure:${sp.id}`, version: sp.version, name: pascal(sp.id), title: m.label || sp.name,
+      status: STATUS[sp.status] || 'draft', experimental: draft,
+      identifier: [{ system: `${URN}:measure-kind`, value: m.kind }],
+      description: `${sp.description || sp.name} Kind: ${m.kind}${input ? ` on ${input.elementId}` : ''}.${range} Apps: ${(sp.apps || []).join(', ')}. No population criteria: the apps do not read specs yet and no CQL was written for it.${draft ? ' Status: draft.' : ''}`,
+      ...(m.kind === 'proportion-in-range' ? { scoring: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/measure-scoring', code: 'proportion' }] } } : {}),
+      relatedArtifact: rel,
+    });
+  }
+  return { libraries, measures };
+}
+
 function buildFhirPackage(entries, readFile) {
   const native = buildNativePackage(entries, readFile);
   if (native.problems.length) return { text: '', problems: native.problems };
   const artifacts = JSON.parse(native.text).artifacts;
-  const pkg = { format: FORMAT, source: 'encyclopedia/index.json', note: 'Definitions and bindings only. No patient resources, no Questionnaire. Draft stays draft.', ...projectElements(artifacts), planDefinitions: projectTrajectories(artifacts) };
+  const pkg = { format: FORMAT, source: 'encyclopedia/index.json', note: 'Definitions and bindings only. No patient resources, no Questionnaire. Draft stays draft.', ...projectElements(artifacts), planDefinitions: projectTrajectories(artifacts), ...(({ libraries, measures }) => ({ libraries, measures }))(projectLibrariesAndMeasures(artifacts)) };
   return { text: JSON.stringify(pkg, null, 2) + '\n', problems: [] };
 }
 
-module.exports = { buildFhirPackage, projectElements, projectTrajectories, OUT };
+module.exports = { buildFhirPackage, projectElements, projectTrajectories, projectLibrariesAndMeasures, OUT };
 
 if (require.main === module) {
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'encyclopedia', 'index.json'), 'utf8'));
@@ -114,5 +158,5 @@ if (require.main === module) {
     const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
     if (now !== text) { console.error('FHIR-STALE encyclopedia/projections/fhir/package.json does not match the index.\nin plain words: run: node scripts/build-fhir-package.js'); process.exit(1); }
     console.log('fhir package is current');
-  } else { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, text); const p = JSON.parse(text); console.log(`wrote fhir package (${p.observationDefinitions.length} ObservationDefinition, ${p.valueSets.length} ValueSet, ${p.codeSystemReferences.length} code systems, ${p.skipped.length} skipped, ${p.planDefinitions.length} PlanDefinition)`); }
+  } else { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, text); const p = JSON.parse(text); console.log(`wrote fhir package (${p.observationDefinitions.length} ObservationDefinition, ${p.valueSets.length} ValueSet, ${p.codeSystemReferences.length} code systems, ${p.skipped.length} skipped, ${p.planDefinitions.length} PlanDefinition, ${p.libraries.length} Library, ${p.measures.length} Measure)`); }
 }
