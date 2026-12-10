@@ -8,7 +8,10 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { formatFindings } from './plain-findings.js';
+
+const { listFindings } = createRequire(import.meta.url)('./build-install-list.js');
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -78,6 +81,16 @@ export async function checkMarket({ root = ROOT, ccis, files, indexText }) {
   return findings;
 }
 
+// S5.17d: the install list (install-list.json) that VCF, Case and Cohort read. Local files only; a finding carries a rule id and a path, never file text.
+export function checkInstallList({ root = ROOT } = {}) {
+  const RULES = [
+    { kind: 'missing', id: 'C2-LIST-MISSING' }, { kind: 'invalid', id: 'C2-LIST-INVALID' }, { kind: 'stale', id: 'C2-LIST-STALE' },
+    { kind: 'source', id: 'C2-LIST-SOURCE' }, { kind: 'file-missing', id: 'C2-LIST-FILE-MISSING' },
+    { kind: 'checksum', id: 'C2-LIST-CHECKSUM' }, { kind: 'slice-missing', id: 'C2-LIST-SLICE-MISSING' },
+  ];
+  return listFindings(root).map((f) => ({ id: RULES.find((r) => r.kind === f.kind).id, path: f.path }));
+}
+
 // Pure over the files it reads. mode is off | check | require. Findings carry a rule id and a path that names the CCIS-S code only:
 // no key text and no signature text is ever put in a finding (G4c).
 export async function checkSignature({ ccis, root = ROOT, mode = 'off' }) {
@@ -113,6 +126,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const mode = arg('--signature') ?? 'off';
   if (!ccis || !['off', 'check', 'require'].includes(mode)) { console.error('usage: check-market.js --ccis <dir> [--base <ref>] [--signature off|check|require]'); process.exit(2); }
   const findings = await checkMarket({ ccis });
+  findings.push(...checkInstallList());
   findings.push(...await checkSignature({ ccis, mode }));
   const ref = arg('--base');
   if (ref) {

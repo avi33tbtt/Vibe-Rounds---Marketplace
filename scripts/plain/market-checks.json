@@ -46,6 +46,48 @@
       "next": "Fix the item in Studio, build the share package again and merge again."
     },
     {
+      "code": "C2-LIST-MISSING",
+      "what": "The install list file is missing.",
+      "why": "Apps read this one file to see what they may install.",
+      "next": "Build it again with the install list script and commit it."
+    },
+    {
+      "code": "C2-LIST-INVALID",
+      "what": "The install list is not valid.",
+      "why": "Apps cannot trust a list that is not readable or has the wrong shape.",
+      "next": "Build it again with the install list script. Do not edit it by hand."
+    },
+    {
+      "code": "C2-LIST-STALE",
+      "what": "The install list is out of date.",
+      "why": "It no longer matches the files it was built from.",
+      "next": "Build it again with the install list script and commit the result."
+    },
+    {
+      "code": "C2-LIST-SOURCE",
+      "what": "A file the install list is built from is missing or does not match its recorded fingerprint.",
+      "why": "The list cannot be built from content that has changed unseen.",
+      "next": "Restore the file, or fix the manifest or index that names it, then build the list again."
+    },
+    {
+      "code": "C2-LIST-FILE-MISSING",
+      "what": "A file named in the install list is not there.",
+      "why": "An app would offer something it cannot install.",
+      "next": "Put the file back, or build the list again so it no longer names it."
+    },
+    {
+      "code": "C2-LIST-CHECKSUM",
+      "what": "A file named in the install list does not match its fingerprint.",
+      "why": "An app refuses a file that was changed after it was listed.",
+      "next": "Undo the change, or publish a new version and build the list again."
+    },
+    {
+      "code": "C2-LIST-SLICE-MISSING",
+      "what": "A relationship slice named in the install list is not there.",
+      "why": "The item would arrive without the relationships that belong to it.",
+      "next": "Publish the slice beside the item, or build the list again without it."
+    },
+    {
       "code": "C2-SIG-MISSING",
       "what": "The release has no signature file.",
       "why": "A release must be signed so people can tell the index is the one a key holder approved.",

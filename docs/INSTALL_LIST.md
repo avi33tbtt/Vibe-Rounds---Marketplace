@@ -49,3 +49,6 @@ Nothing is listed for VCF yet, on purpose:
 
 When those exist, the builder gets a source for each and the entries appear; until then a test fails if a `form` entry or a `vcf` pathway shows up without a released file behind it.
 
+
+## CI check (S5.17d)
+`scripts/check-market.js` also checks the list (`checkInstallList`), so one command covers the market and the list. It reports, by rule id and path only (never file text): `C2-LIST-MISSING`, `C2-LIST-INVALID`, `C2-LIST-STALE`, `C2-LIST-SOURCE` (a source file missing or not matching the manifest or index), `C2-LIST-FILE-MISSING`, `C2-LIST-CHECKSUM`, `C2-LIST-SLICE-MISSING`. Each has plain-words text and a row in `docs/PUBLISHING.md`. `build-install-list.js --check` stays as its own CI step. A consumer such as VCF lists from `install-list.json` alone and still verifies each entry's checksum before install.

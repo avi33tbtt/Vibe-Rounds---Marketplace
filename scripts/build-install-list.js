@@ -106,6 +106,34 @@ function verifyListFiles(list, read) {
   return problems;
 }
 
+// S5.17d: the same checks as `--check`, as { kind, path } (no file text ever). kind: missing, invalid, stale, source, file-missing, checksum, slice-missing.
+function listFindings(root) {
+  const out = [];
+  const read = p => { try { return fs.readFileSync(path.join(root, p)); } catch { return null; } };
+  const file = path.join(root, OUT);
+  if (!fs.existsSync(file)) return [{ kind: 'missing', path: OUT }];
+  let built;
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
+    const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
+    const encyclopedia = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
+    built = buildInstallList(manifest, read, index, encyclopedia);
+  } catch { return [{ kind: 'source', path: OUT }]; }
+  for (const pr of built.problems) out.push({ kind: 'source', path: pr.split(': ')[0] });
+  const have = fs.readFileSync(file, 'utf8');
+  let list;
+  try { list = JSON.parse(have); } catch { return [...out, { kind: 'invalid', path: OUT }]; }
+  if (!validateInstallList(list).ok) return [...out, { kind: 'invalid', path: OUT }];
+  if (!built.problems.length && have !== text(built.list)) out.push({ kind: 'stale', path: OUT });
+  for (const e of list.entries) {
+    const buf = read(e.path);
+    if (!buf) out.push({ kind: 'file-missing', path: e.path });
+    else if (`sha256:${sha(buf)}` !== e.checksum) out.push({ kind: 'checksum', path: e.path });
+    if (e.slicePath !== undefined && !read(e.slicePath)) out.push({ kind: 'slice-missing', path: e.slicePath });
+  }
+  return out;
+}
+
 const text = list => JSON.stringify(list, null, 2) + '\n';
 
 function run(root, check) {
@@ -134,4 +162,4 @@ if (require.main === module) {
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
   console.log(`${OUT}: ${check ? 'current' : 'written'} (${list.entries.length} entries)`);
 }
-module.exports = { buildInstallList, verifyListFiles, run, relationNeeds };
+module.exports = { buildInstallList, verifyListFiles, run, relationNeeds, listFindings };

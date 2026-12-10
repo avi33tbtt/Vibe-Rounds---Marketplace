@@ -132,8 +132,8 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `CONVENTIONS.md` (66 lines): Conventions for the encyclopedia (chunk 0.2)
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)
 - `ENCYCLOPEDIA_AUDIT.md` (57 lines): Marketplace audit (encyclopedia chunk 0.1)
-- `INSTALL_LIST.md` (51 lines): Install list (S7.12, S5.17)
-- `PUBLISHING.md` (69 lines): Publishing to the Marketplace
+- `INSTALL_LIST.md` (54 lines): Install list (S7.12, S5.17)
+- `PUBLISHING.md` (76 lines): Publishing to the Marketplace
 
 ### `docs/examples/`
 - `synthetic-body-temperature.json` (21 lines)
@@ -262,12 +262,12 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `build-catalog.js` (240 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
 - `build-encyclopedia-index.js` (74 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
 - `build-fhir-package.js` (163 lines): Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `build-install-list.js` (137 lines): S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `build-install-list.js` (165 lines): S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-native-package.js` (61 lines): Encyclopedia chunk 5.1: native package (everything, for internal apps). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-dependencies.js` (74 lines): Encyclopedia chunk 4.5: dependency and compatibility check across every artifact type. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-fhir-structure.js` (63 lines): Encyclopedia chunk 5.3 (S7.06e): structural check of the generated FHIR package against the FHIR R4 model. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-governance.js` (64 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `check-market.js` (126 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
+- `check-market.js` (140 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `check-relations.js` (99 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
 - `coding-coverage.js` (94 lines): S7.01 (integration EMR-1): coding coverage report for fhir/. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `cql-schema.js` (119 lines): Encyclopedia chunk 4.3, second half (S7.05c2): CQL library records. Pure, no dependencies, no network, no CQL translator.
@@ -294,7 +294,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `scripts/plain/`
 - `plain-errors.js` (54 lines): PLAIN-LANGUAGE ERRORS (plan row U2.5a): one data file that says, for each refusal code, what happened, why it matters and what to do next. Prototype. Synthetic data only.
 - `PLAIN-ERRORS-SOURCE.json` (16 lines)
-- `market-checks.json` (139 lines)
+- `market-checks.json` (181 lines)
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
