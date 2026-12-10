@@ -19,7 +19,16 @@
     ]
   },
   "governance": {
-    "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a SNOMED CT release (S0.10). Named by dm.hba1c-relations (S6.16).",
+    "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a SNOMED CT release (S0.10). Named by dm.hba1c-relations (S6.16). ICD-10 crosswalk added by S7.03b: draft, from general knowledge, not checked against an ICD-10 release.",
     "license": "Code reference only; no terminology content copied."
-  }
+  },
+  "crosswalks": [
+    {
+      "system": "http://hl7.org/fhir/sid/icd-10",
+      "code": "E11",
+      "mapType": "broader",
+      "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+      "reviewStatus": "draft"
+    }
+  ]
 }
