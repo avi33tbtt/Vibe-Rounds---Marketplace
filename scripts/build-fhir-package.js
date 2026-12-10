@@ -1,0 +1,82 @@
+'use strict';
+// Encyclopedia chunk 5.2 (part 1: elements): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
+// Generated from the native source (D7): definitions and bindings only. No patient resources, no Questionnaire (plan 5.2). Never hand-edited.
+//   encyclopedia/projections/fhir/package.json
+//     observationDefinitions  one FHIR R4 ObservationDefinition per observation element (anchor code, permitted data type, UCUM unit)
+//     valueSets               one ValueSet per element that has anchor codes (the anchor codes only: ICD-10 and local codes are crosswalks, never bound; D3)
+//     codeSystemReferences    the code systems used, by URI only; no code system content is held (licences)
+//     skipped                 elements with no FHIR form, with the reason (composites have no anchor)
+//   Later parts add planDefinitions (S7.06c), libraries and measures (S7.06d). Part 1 never invents them.
+// Draft stays visible: a draft element gives status "draft" and experimental true; a draft code is said so in the description. Nothing is marked active unless the element is reviewed or published.
+// Canonical ids use urn:vibe-rounds:... (no web domain is claimed).
+//   node scripts/build-fhir-package.js [--check]
+const fs = require('fs');
+const path = require('path');
+const { buildNativePackage } = require('./build-native-package');
+
+const ROOT = path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'encyclopedia', 'projections', 'fhir', 'package.json');
+const FORMAT = 'vibe-fhir-package/1';
+const URN = 'urn:vibe-rounds:encyclopedia';
+const DATA_TYPE = { quantity: 'Quantity', coded: 'CodeableConcept', boolean: 'boolean', text: 'string', 'date-time': 'dateTime' };
+const STATUS = { draft: 'draft', reviewed: 'active', published: 'active', deprecated: 'retired' };
+const UCUM = 'http://unitsofmeasure.org';
+
+function projectElements(artifacts) {
+  const out = { observationDefinitions: [], valueSets: [], codeSystemReferences: [], skipped: [] };
+  const systems = new Map();
+  const elements = artifacts.filter(a => a.type === 'encyclopedia-element').map(a => a.content);
+  for (const el of elements) {
+    const draft = el.status === 'draft';
+    const codes = (el.anchor && Array.isArray(el.anchor.codes)) ? el.anchor.codes : [];
+    if (!codes.length) { out.skipped.push({ id: el.id, version: el.version, reason: el.kind === 'composite' ? 'composite: no anchor code, so no FHIR definition' : 'no anchor code' }); continue; }
+    for (const c of codes) if (!systems.has(c.system)) systems.set(c.system, []);
+    for (const c of codes) systems.get(c.system).push(el.id);
+    const status = STATUS[el.status] || 'draft';
+    const identifier = { system: `${URN}:element`, value: `${el.id}|${el.version}` };
+    const note = draft ? ' Draft: the codes are unverified placeholders.' : '';
+    out.valueSets.push({
+      resourceType: 'ValueSet', id: el.id.replace(/\./g, '-'), url: `${URN}:valueset:${el.id}`, version: el.version,
+      name: el.id.split(/[^A-Za-z0-9]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(''), title: el.name, status, experimental: draft,
+      description: `Anchor codes of the element ${el.id}.${note}`,
+      compose: { include: [...new Set(codes.map(c => c.system))].map(system => ({ system, concept: codes.filter(c => c.system === system).map(c => ({ code: c.code })) })) },
+    });
+    if (el.kind === 'observation' && el.anchor.fhirResource === 'Observation') {
+      const od = {
+        resourceType: 'ObservationDefinition', id: el.id.replace(/\./g, '-'), status, identifier: [identifier],
+        code: { coding: codes.map(c => ({ system: c.system, code: c.code })), text: el.name },
+      };
+      const v = el.value;
+      if (v && DATA_TYPE[v.valueType]) od.permittedDataType = [DATA_TYPE[v.valueType]];
+      if (v && v.valueType === 'quantity' && v.unit) od.quantitativeDetails = { unit: { coding: [{ system: UCUM, code: v.unit }] } };
+      out.observationDefinitions.push(od);
+    }
+  }
+  const refs = artifacts.filter(a => a.type === 'terminology-reference').map(a => a.content);
+  for (const [system, ids] of [...systems].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const r = refs.find(t => t.system === system);
+    out.codeSystemReferences.push({ url: system, name: r ? r.name : null, role: r ? r.role : null, release: r ? r.release : null, usedBy: [...new Set(ids)].sort(), ...(r ? {} : { note: 'no terminology reference record for this system' }) });
+  }
+  return out;
+}
+
+function buildFhirPackage(entries, readFile) {
+  const native = buildNativePackage(entries, readFile);
+  if (native.problems.length) return { text: '', problems: native.problems };
+  const artifacts = JSON.parse(native.text).artifacts;
+  const pkg = { format: FORMAT, source: 'encyclopedia/index.json', note: 'Definitions and bindings only. No patient resources, no Questionnaire. Draft stays draft.', ...projectElements(artifacts) };
+  return { text: JSON.stringify(pkg, null, 2) + '\n', problems: [] };
+}
+
+module.exports = { buildFhirPackage, projectElements, OUT };
+
+if (require.main === module) {
+  const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'encyclopedia', 'index.json'), 'utf8'));
+  const { text, problems } = buildFhirPackage(idx.entries, p => fs.readFileSync(path.join(ROOT, p)));
+  if (problems.length) { for (const p of problems) console.error(`FHIR-INVALID ${p}`); process.exit(1); }
+  if (process.argv.includes('--check')) {
+    const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    if (now !== text) { console.error('FHIR-STALE encyclopedia/projections/fhir/package.json does not match the index.\nin plain words: run: node scripts/build-fhir-package.js'); process.exit(1); }
+    console.log('fhir package is current');
+  } else { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, text); const p = JSON.parse(text); console.log(`wrote fhir package (${p.observationDefinitions.length} ObservationDefinition, ${p.valueSets.length} ValueSet, ${p.codeSystemReferences.length} code systems, ${p.skipped.length} skipped)`); }
+}

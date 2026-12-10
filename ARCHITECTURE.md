@@ -10,7 +10,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 |---|---|
 | `index.json`, `artefacts/` | released artefacts and checksums |
 | `fhir/`, `fhir/manifest.json` | FHIR-edition content for Case and Cohort |
-| `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound`, `resolve-outbound`, `mapping-coverage`, `form-schema`, `trajectory-schema`, `support-schema`, `cql-schema`, `analytics-spec-schema`, `check-dependencies`, `check-governance`, `build-native-package` |
+| `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound`, `resolve-outbound`, `mapping-coverage`, `form-schema`, `trajectory-schema`, `support-schema`, `cql-schema`, `analytics-spec-schema`, `check-dependencies`, `check-governance`, `build-native-package`, `build-fhir-package` |
 | `test/` | one test per script / rule |
 | `trusted-keys.json`, `refresh.json` | signature trust and refresh config |
 | `ENCYCLOPEDIA_PLAN.md`, `docs/` | Encyclopedia plan (grep a chunk id, e.g. "4.2"), conventions, decisions D5 to D7 |
@@ -33,16 +33,16 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `index.json` (1 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (285 lines): Marketplace architecture
+- `ARCHITECTURE.md` (286 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
-- `ENCYCLOPEDIA_PLAN.md` (263 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
+- `ENCYCLOPEDIA_PLAN.md` (264 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
 - `README.md` (37 lines): Vibe Rounds Marketplace
 - `CHANGES.txt` (29 lines)
 
 ### `.github/workflows/`
-- `ci.yml` (87 lines)
+- `ci.yml` (89 lines)
 
 ### `artefacts/basic-emr/`
 - `0.1.0.json` (1 lines)
@@ -204,6 +204,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/form/core.vitals-form/`
 - `0.1.0.json` (21 lines)
 
+### `encyclopedia/projections/native/`
+- `package.json` (1320 lines)
+
 ### `encyclopedia/relation-set/core.fever-relations/`
 - `0.1.0.json` (65 lines)
 
@@ -250,6 +253,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `analytics-spec-schema.js` (136 lines): Encyclopedia chunk 4.4: analytics specs, what the case and cohort apps may compute on elements. Pure, no dependencies.
 - `build-catalog.js` (240 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
 - `build-encyclopedia-index.js` (74 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
+- `build-native-package.js` (61 lines): Encyclopedia chunk 5.1: native package (everything, for internal apps). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-dependencies.js` (74 lines): Encyclopedia chunk 4.5: dependency and compatibility check across every artifact type. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-governance.js` (64 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-market.js` (126 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
@@ -279,7 +283,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 31 `.js` files (tests, one per module or route): `analytics-spec-schema.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-governance.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `form-schema.test.js`, `graph-queries.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `support-schema.test.js`, `terminology-schema.test.js`, `trajectory-schema.test.js`, `vcf-relations-moved.test.js`
+- 32 `.js` files (tests, one per module or route): `analytics-spec-schema.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-governance.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `form-schema.test.js`, `graph-queries.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `support-schema.test.js`, `terminology-schema.test.js`, `trajectory-schema.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.

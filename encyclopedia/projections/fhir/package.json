@@ -1,0 +1,371 @@
+{
+  "format": "vibe-fhir-package/1",
+  "source": "encyclopedia/index.json",
+  "note": "Definitions and bindings only. No patient resources, no Questionnaire. Draft stays draft.",
+  "observationDefinitions": [
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "core-blood-pressure",
+      "status": "draft",
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "core.blood-pressure|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "85354-9"
+          }
+        ],
+        "text": "Blood pressure panel"
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "core-body-mass-index",
+      "status": "draft",
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "core.body-mass-index|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "39156-5"
+          }
+        ],
+        "text": "Body mass index"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "kg/m2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "core-body-temperature",
+      "status": "draft",
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "core.body-temperature|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8310-5"
+          }
+        ],
+        "text": "Body temperature"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "Cel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "dm-hba1c",
+      "status": "draft",
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "dm.hba1c|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "4548-4"
+          }
+        ],
+        "text": "HbA1c"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "valueSets": [
+    {
+      "resourceType": "ValueSet",
+      "id": "core-blood-pressure",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:core.blood-pressure",
+      "version": "0.1.0",
+      "name": "CoreBloodPressure",
+      "title": "Blood pressure panel",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element core.blood-pressure. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "85354-9"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "core-body-mass-index",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:core.body-mass-index",
+      "version": "0.1.0",
+      "name": "CoreBodyMassIndex",
+      "title": "Body mass index",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element core.body-mass-index. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "39156-5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "core-body-temperature",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:core.body-temperature",
+      "version": "0.1.0",
+      "name": "CoreBodyTemperature",
+      "title": "Body temperature",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element core.body-temperature. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "8310-5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "core-fever",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:core.fever",
+      "version": "0.1.0",
+      "name": "CoreFever",
+      "title": "Fever",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element core.fever. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              {
+                "code": "386661006"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "dm-hba1c",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.hba1c",
+      "version": "0.1.0",
+      "name": "DmHba1c",
+      "title": "HbA1c",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.hba1c. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "4548-4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "dm-type-2-diabetes",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.type-2-diabetes",
+      "version": "0.1.0",
+      "name": "DmType2Diabetes",
+      "title": "Type 2 diabetes mellitus",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.type-2-diabetes. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              {
+                "code": "44054006"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "htn-hypertension",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:htn.hypertension",
+      "version": "0.1.0",
+      "name": "HtnHypertension",
+      "title": "Hypertension",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element htn.hypertension. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              {
+                "code": "38341003"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "codeSystemReferences": [
+    {
+      "url": "http://loinc.org",
+      "name": "LOINC",
+      "role": "anchor",
+      "release": null,
+      "usedBy": [
+        "core.blood-pressure",
+        "core.body-mass-index",
+        "core.body-temperature",
+        "dm.hba1c"
+      ]
+    },
+    {
+      "url": "http://snomed.info/sct",
+      "name": "SNOMED CT",
+      "role": "anchor",
+      "release": null,
+      "usedBy": [
+        "core.fever",
+        "dm.type-2-diabetes",
+        "htn.hypertension"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "id": "ckd.core",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "ckd.kidney-function",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "core.assessment-plan",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "core.event-times",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "core.examination",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "core.fluid-balance",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "core.presentation",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "core.vitals",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "dm.core",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "dm.glycaemic-monitoring",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    },
+    {
+      "id": "htn.core",
+      "version": "0.1.0",
+      "reason": "composite: no anchor code, so no FHIR definition"
+    }
+  ]
+}

@@ -42,6 +42,8 @@ jobs:
         run: node scripts/check-governance.js
       - name: Check the native package is current
         run: node scripts/build-native-package.js --check
+      - name: Check the FHIR package is current
+        run: node scripts/build-fhir-package.js --check
       - name: Check the coding coverage of fhir/ (stack coding rule)
         run: node scripts/coding-coverage.js
       - name: Check the market (push)
