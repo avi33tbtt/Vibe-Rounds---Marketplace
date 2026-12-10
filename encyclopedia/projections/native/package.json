@@ -1,0 +1,1320 @@
+{
+  "format": "vibe-native-package/1",
+  "source": "encyclopedia/index.json",
+  "count": 30,
+  "artifacts": [
+    {
+      "id": "dm.hba1c-recency",
+      "type": "analytics-spec",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:858676f49e9dee7cfa908218a3775cebf6bafdc2796d66825e9fa34b1ab5e21b",
+      "content": {
+        "format": "vibe-encyclopedia-analytics-spec/1",
+        "type": "analytics-spec",
+        "id": "dm.hba1c-recency",
+        "version": "0.1.0",
+        "name": "Days since the last HbA1c (draft)",
+        "description": "How long ago HbA1c was last recorded, for one case or across a cohort. Synthetic, not reviewed.",
+        "status": "draft",
+        "apps": [
+          "case",
+          "cohort"
+        ],
+        "dependencies": [
+          {
+            "kind": "element",
+            "id": "dm.hba1c",
+            "version": "0.1.0"
+          },
+          {
+            "kind": "element",
+            "id": "dm.type-2-diabetes",
+            "version": "0.1.0"
+          }
+        ],
+        "inputs": [
+          {
+            "id": "hba1c",
+            "elementId": "dm.hba1c",
+            "role": "measure"
+          },
+          {
+            "id": "diabetes",
+            "elementId": "dm.type-2-diabetes",
+            "role": "group-by"
+          }
+        ],
+        "measure": {
+          "kind": "days-since-last",
+          "input": "hba1c",
+          "label": "Days since the last HbA1c"
+        },
+        "relatedPackage": {
+          "id": "dm.glycaemic-monitoring-gap",
+          "version": "0.1.0"
+        },
+        "governance": {
+          "provenance": "Authored by S7.05d (encyclopedia 4.4), synthetic, not reviewed. The related package computes a time since HbA1c among other things; the two are not checked to give the same answer. Not a clinical recommendation.",
+          "license": "Synthetic demo content; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.fever-check",
+      "type": "cql-library",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:f765ef4c65e35a0adbdc3025a73efa36ca94e2bf50f69fe844f943f9bab5f656",
+      "content": {
+        "format": "vibe-encyclopedia-cql-library/1",
+        "type": "cql-library",
+        "id": "core.fever-check",
+        "version": "0.1.0",
+        "name": "Fever without a temperature (draft)",
+        "description": "The same idea as the fever prompts, as CQL text. Synthetic, not reviewed.",
+        "status": "draft",
+        "libraryName": "FeverCheck",
+        "language": "cql",
+        "compiled": "not-checked",
+        "dependencies": [
+          {
+            "kind": "element",
+            "id": "core.fever",
+            "version": "0.1.0"
+          },
+          {
+            "kind": "element",
+            "id": "core.body-temperature",
+            "version": "0.1.0"
+          }
+        ],
+        "source": "library FeverCheck version '0.1.0'\n\n// Draft, synthetic, not reviewed. Not compiled or run anywhere.\ncodesystem \"SNOMED\": 'http://snomed.info/sct'\ncodesystem \"LOINC\": 'http://loinc.org'\n\ncode \"Fever\": '386661006' from \"SNOMED\" display 'Fever'\ncode \"Body temperature\": '8310-5' from \"LOINC\" display 'Body temperature'\n\ncontext Patient\n\ndefine \"Fever recorded\":\n  exists [Condition: \"Fever\"]\n\ndefine \"Temperature recorded\":\n  exists [Observation: \"Body temperature\"]\n\ndefine \"Fever without temperature\":\n  \"Fever recorded\" and not \"Temperature recorded\"\n",
+        "governance": {
+          "provenance": "Authored by S7.05c2 (encyclopedia 4.3), synthetic, not reviewed. Read by static checks only; it has not been compiled or run (no CQL translator here). Codes are the anchor codes of the listed elements.",
+          "license": "Synthetic demo content; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.fever-support",
+      "type": "decision-support-package",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:a37c1bc0faaa2741218fad5bd2ab8c9eddcf8e60fd42746779288192bf14c970",
+      "content": {
+        "format": "vibe-encyclopedia-decision-support/1",
+        "type": "decision-support-package",
+        "id": "core.fever-support",
+        "version": "0.1.0",
+        "name": "Fever prompts (draft)",
+        "description": "Three prompts around a recorded fever. Synthetic, not reviewed; prompts for a clinician, not orders.",
+        "status": "draft",
+        "dependencies": [
+          {
+            "kind": "element",
+            "id": "core.fever",
+            "version": "0.1.0"
+          },
+          {
+            "kind": "element",
+            "id": "core.body-temperature",
+            "version": "0.1.0"
+          }
+        ],
+        "rules": [
+          {
+            "id": "fever-recorded",
+            "kind": "trigger",
+            "elements": [
+              "core.fever"
+            ],
+            "label": "indication-for-assessment",
+            "message": "A fever is recorded. Consider assessing the cause."
+          },
+          {
+            "id": "fever-needs-temperature",
+            "kind": "missing-data",
+            "whenPresent": "core.fever",
+            "expect": "core.body-temperature",
+            "withinDays": 1,
+            "message": "A fever is recorded but no temperature reading is recorded in the last day."
+          },
+          {
+            "id": "temperature-check-applies",
+            "kind": "eligibility",
+            "include": [
+              "core.fever"
+            ],
+            "message": "The temperature check applies when a fever is recorded."
+          }
+        ],
+        "governance": {
+          "provenance": "Authored by S7.05c1 (encyclopedia 4.3), synthetic, not reviewed. Mirrors the demo relation fever signals body temperature (core.fever-relations); the 1 day window is a placeholder, not a clinical recommendation.",
+          "license": "Synthetic demo content; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "ckd.core",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:b85a8fc2e51be1eee7d5a7d3cc826f13c8b75ad20d676a31b5357b311fecb23b",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "ckd.core",
+        "version": "0.1.0",
+        "name": "Chronic kidney disease core",
+        "definition": "Records the kidney disease stage as entered and the recorded cause. Nothing here derives a stage from a measurement. Migrated field set (ckdStage, ckdCause); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "ckd_stage",
+            "localCode": "ckd-stage"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/ckd.core/0.1.0.json (sha256 2b178efe3ce469a1eaedec41a3251c77efeec7a831aab90f6fde0bc0975d6cab) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "ckd.kidney-function",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:082e960f59ae03cd978d2081b7335e82b0840da291b8be8eda0041e2b04adbda",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "ckd.kidney-function",
+        "version": "0.1.0",
+        "name": "Kidney function measurements",
+        "definition": "Records repeated eGFR, creatinine and albumin-creatinine ratio values as entered or taken from a device. A missing value is never zero. Migrated field set (egfr, creat, uacr); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "egfr",
+            "localCode": "egfr"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "creat",
+            "localCode": "creatinine"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "uacr",
+            "localCode": "albumin-creatinine-ratio"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/ckd.kidney-function/0.1.0.json (sha256 a978f0cc7f3b5e413509429b7bdd95fdcfcc54d60ccf5ae74a2b5055c66db51c) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.assessment-plan",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:d4f69ae2226bab3b3dbb760b8c576363d6dbf7b1d69d508c2cb7ad5824e7e034",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.assessment-plan",
+        "version": "0.1.0",
+        "name": "Assessment and plan",
+        "definition": "Records the assessment and the plan as free text written by a clinician. The plan holds what a clinician wrote; the element never suggests, orders or automates anything. Migrated field set (assessment, plan); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "governance": {
+          "provenance": "Migrated from artefacts/core.assessment-plan/0.1.0.json (sha256 b7a6d279f8f6580457666ccaf55ca7d9a57616cd34fe347a9c124945c53046b7) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.blood-pressure",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:47dce0eac3b066093b65dd29482c7d496aef591fbdf7a3e8dcd3ab5a9a65cdb3",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.blood-pressure",
+        "version": "0.1.0",
+        "name": "Blood pressure panel",
+        "definition": "A blood pressure reading with systolic and diastolic parts, taken together. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.component",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by core.metabolic-risk-relations (S7.04c).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.body-mass-index",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:27c3bb0d4e7efabbe0c7644e3faedf5906751f86606528cbc14f7337b8fbbea9",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.body-mass-index",
+        "version": "0.1.0",
+        "name": "Body mass index",
+        "definition": "A body mass index value, calculated from height and weight. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "kg/m2",
+          "plausibleRange": {
+            "low": 8,
+            "high": 100
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by core.metabolic-risk-relations (S7.04c).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.body-temperature",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:6c2a36c32a4a47ad775c2f738a2342e725e783a80fe601e28ac5a8141582b07d",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.body-temperature",
+        "version": "0.1.0",
+        "name": "Body temperature",
+        "definition": "A measured body temperature. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "Cel",
+          "plausibleRange": {
+            "low": 25,
+            "high": 45
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by core.fever-relations (S6.16); same code as docs/examples.",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.event-times",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:df9164f6620b0de1abf66ae7fe8e762a38cb77aed8e43641c0b39cc95a134d70",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.event-times",
+        "version": "0.1.0",
+        "name": "Event times",
+        "definition": "Records when an event began and arrived, with how certain the start time is. An unknown time is never replaced by a default. Migrated field set (onsetTime, onsetTimeCertainty, arrivalTime); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "governance": {
+          "provenance": "Migrated from artefacts/core.event-times/0.1.0.json (sha256 57e79718c40e8bf6acb5b45246fb4a14e8bf2333fe1e8c7a551ffcb0b3ac2c22) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.examination",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:b7da0ca0f9837082f86ad79384a5f5289d01536e251abff1b56a01a843771ca7",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.examination",
+        "version": "0.1.0",
+        "name": "Examination",
+        "definition": "Records the examination findings as free text written by a clinician. Migrated field set (exam); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "governance": {
+          "provenance": "Migrated from artefacts/core.examination/0.1.0.json (sha256 f0ca369471d012ea00eeda0db8ce7efa894a59c5e7f20f390868639f9d553e38) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.fever",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:ce2a5e9c13037e0d2a26629fcd46856deb6f26f16c50d24cd69614dbb25abb91",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.fever",
+        "version": "0.1.0",
+        "name": "Fever",
+        "definition": "A recorded fever (raised body temperature) as a finding. Not a diagnosis of its cause. Synthetic, not reviewed.",
+        "kind": "condition",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "Condition",
+          "fhirPath": "Condition.code",
+          "codes": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "386661006",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a SNOMED CT release (S0.10). Named by core.fever-relations (S6.16). ICD-10 crosswalk added by S7.03b: draft, from general knowledge, not checked against an ICD-10 release.",
+          "license": "Code reference only; no terminology content copied."
+        },
+        "crosswalks": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "R50.9",
+            "mapType": "related",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.fluid-balance",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:9f827a0dc5ccd010760912ccdb1aa12f834e9c1600d545b06483dedf4d729815",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.fluid-balance",
+        "version": "0.1.0",
+        "name": "Fluid balance",
+        "definition": "Records fluid intake and urine output totals over 24 hours. A missing total is never read as zero. Migrated field set (intake, output, balance, catheter, ioNotes); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "intake",
+            "localCode": "fluid-intake-24h"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "output",
+            "localCode": "urine-output-24h"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/core.fluid-balance/0.1.0.json (sha256 4f7fe89ead0d12c925e5aaa6480a48576fa815afabbfc42e9eb8f967ebfdcd60) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.presentation",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:3e0ce72daf5e514c487d2067bfb84e0d844abd4896405aca62ca54aa2acee67f",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.presentation",
+        "version": "0.1.0",
+        "name": "Presentation",
+        "definition": "Records the presenting complaint, its history and the past medical history as free text written by a clinician. Migrated field set (cc, hpi, pmh); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "governance": {
+          "provenance": "Migrated from artefacts/core.presentation/0.1.0.json (sha256 ea1156da2739a56299f0bc57ce75b76f8b2f869a8cb7e892a83a0aefd5434db2) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.vitals",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:9f681c3a8ad7aad3e4de5888b9740bc61e521cf56554c981fcc9dfa3e33565da",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.vitals",
+        "version": "0.1.0",
+        "name": "Vital signs",
+        "definition": "Records repeated vital sign readings as entered or taken from a device. Migrated field set (hr, bpSys, bpDia, rr, temp, spo2); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "hr",
+            "localCode": "pulse-rate"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "bp_sys",
+            "localCode": "systolic-pressure"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "bp_dia",
+            "localCode": "diastolic-pressure"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "rr",
+            "localCode": "respiratory-rate"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "temp",
+            "localCode": "temperature"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "spo2",
+            "localCode": "oxygen-saturation"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/core.vitals/0.1.0.json (sha256 5b7d213429bb30433b850b20a2207687ab61272d8409d1f0b239148b1ad012aa) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "dm.core",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:e612983e7dc0febe226db6aed23c29ed5ae5300a5b4568fd391f63a87a148e49",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.core",
+        "version": "0.1.0",
+        "name": "Diabetes core",
+        "definition": "Records the diabetes type, duration as entered, medicines taken and reported complications. It suggests no regimen. Migrated field set (dmType, dmDuration, dmMeds, dmComp, dmHypo); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "dm_type",
+            "localCode": "dm-type"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/dm.core/0.1.0.json (sha256 a9bf87d54d7e3b1603fab5086eb9ce32063b9639a6afeb82b35fe7da35a295a7) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "dm.glycaemic-monitoring",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:88e5e6d0566c5baeff8817bc8da105cbf9b7bd5e1903b29495a72d8e09fc6706",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.glycaemic-monitoring",
+        "version": "0.1.0",
+        "name": "Glycaemic monitoring",
+        "definition": "Records repeated glucose and HbA1c readings as entered or taken from a device. A missing reading is never zero. Migrated field set (glu, hba1c); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "glu",
+            "localCode": "glucose"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "hba1c",
+            "localCode": "hba1c"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/dm.glycaemic-monitoring/0.1.0.json (sha256 470f0042b99fe3c0cad73f86227298863b1af642fa4cc4443c9bcf66400d2f42) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "dm.hba1c",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:92deadd6e548a1f823f4c52b7401659e74545b85b8d295f75026112d095e810d",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.hba1c",
+        "version": "0.1.0",
+        "name": "HbA1c",
+        "definition": "A measured glycated haemoglobin (HbA1c). A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "%",
+          "plausibleRange": {
+            "low": 3,
+            "high": 20
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by dm.hba1c-relations (S6.16).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "dm.type-2-diabetes",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:0b6034c2d5b0daa2597fb9daf40458c9f5f7c6014fc8bbd2b0dba4bd896ee108",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.type-2-diabetes",
+        "version": "0.1.0",
+        "name": "Type 2 diabetes mellitus",
+        "definition": "A recorded diagnosis of type 2 diabetes. Synthetic, not reviewed.",
+        "kind": "condition",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "Condition",
+          "fhirPath": "Condition.code",
+          "codes": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a SNOMED CT release (S0.10). Named by dm.hba1c-relations (S6.16). ICD-10 crosswalk added by S7.03b: draft, from general knowledge, not checked against an ICD-10 release.",
+          "license": "Code reference only; no terminology content copied."
+        },
+        "crosswalks": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "E11",
+            "mapType": "broader",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "htn.core",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:35ee811c4d5bed764822973cdac7047d618d16aefc62772fe504e4fa91ada532",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "htn.core",
+        "version": "0.1.0",
+        "name": "Hypertension core",
+        "definition": "Records the hypertension type as entered and blood pressure readings that reuse the shared vital sign concepts. It stores no reference values. Migrated field set (htnType, sbp, dbp); not one clinical concept. Synthetic demo, not reviewed.",
+        "kind": "composite",
+        "status": "draft",
+        "anchor": {
+          "codes": []
+        },
+        "bindings": [
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "htn_type",
+            "localCode": "htn-type"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "sbp",
+            "localCode": "systolic-pressure"
+          },
+          {
+            "scope": "internal",
+            "app": "emr",
+            "formField": "dbp",
+            "localCode": "diastolic-pressure"
+          }
+        ],
+        "governance": {
+          "provenance": "Migrated from artefacts/htn.core/0.1.0.json (sha256 fc0d6f79e927d0cf65bc0ea1d06fa729e19d1149855c03be04d9b4f8bd2bcd87) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
+          "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "htn.hypertension",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:85fe073995ac33d154744c9fa9f935f69841e9445f1f828ba9a19e9db7b3aee6",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "htn.hypertension",
+        "version": "0.1.0",
+        "name": "Hypertension",
+        "definition": "A recorded diagnosis of hypertension. Synthetic, not reviewed.",
+        "kind": "condition",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "Condition",
+          "fhirPath": "Condition.code",
+          "codes": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "38341003",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a SNOMED CT release (S0.10). Named by core.metabolic-risk-relations (S7.04c). ICD-10 crosswalk added by S7.03b: draft, from general knowledge, not checked against an ICD-10 release.",
+          "license": "Code reference only; no terminology content copied."
+        },
+        "crosswalks": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I10",
+            "mapType": "narrower",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I11",
+            "mapType": "narrower",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I12",
+            "mapType": "narrower",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I13",
+            "mapType": "narrower",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I15",
+            "mapType": "narrower",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.vitals-form",
+      "type": "form",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:258408fb25cfb4b26f4bc2342d3502a2177f55017e6a6602af7b79695722d6af",
+      "content": {
+        "format": "vibe-encyclopedia-form/1",
+        "type": "form",
+        "id": "core.vitals-form",
+        "version": "0.1.0",
+        "name": "Vitals check (draft)",
+        "description": "Two measured values asked together at the bedside. Synthetic, not reviewed.",
+        "status": "draft",
+        "dependencies": [
+          {
+            "kind": "element",
+            "id": "core.body-temperature",
+            "version": "0.1.0"
+          },
+          {
+            "kind": "element",
+            "id": "core.body-mass-index",
+            "version": "0.1.0"
+          }
+        ],
+        "fields": [
+          {
+            "id": "temperature",
+            "label": "Body temperature",
+            "elementId": "core.body-temperature",
+            "input": "number",
+            "unit": "Cel",
+            "required": true,
+            "help": "Leave empty if not measured; empty is never zero."
+          },
+          {
+            "id": "bmi",
+            "label": "Body mass index",
+            "elementId": "core.body-mass-index",
+            "input": "number",
+            "unit": "kg/m2",
+            "required": false
+          }
+        ],
+        "governance": {
+          "provenance": "Authored by S7.05a (encyclopedia 4.1), synthetic, not reviewed. Fields point at elements; the codes stay on the elements and are not checked against a release (S0.10).",
+          "license": "Synthetic demo content; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.fever-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:0a359d84c320d37d9b22daa3088f49f02ad8d4229dd6a97bcf03e70101949a0c",
+      "content": {
+        "format": "vibe-encyclopedia-relation-set/1",
+        "type": "relation-set",
+        "id": "core.fever-relations",
+        "version": "0.1.0",
+        "name": "Fever relations (moved from VCF)",
+        "status": "draft",
+        "governance": {
+          "provenance": "Moved by S6.16 from VCF relationships/drafts/fever-temperature.json (vcf/relationship/1, id fever-temperature, version 1, status proposed, origin human, createdBy demo-author, source T-072e demo (synthetic), checksum sha256:19a54717bfa38d15baf17555c4b7443e1723f62cfb9a2ce81b7f56b5522177c3). Review state unchanged: it had no reviewer and no evidence, so it is draft here. The trigger code SNOMED CT 386661006 (fever) is the anchor code of element core.fever; the checks (no temperature reading with LOINC 8310-5 and no completed form 'body-temperature' in 7 days) are the `when` of the signals relation (S5.09b, copied unchanged from VCF). Demo codes, not checked against a release (S0.10). Elements core.fever and core.body-temperature are not yet written in the encyclopedia (chunk 3.3 reports that).",
+          "license": "Synthetic demo content; no terminology content copied."
+        },
+        "relations": [
+          {
+            "id": "fever-signals-body-temperature",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "core.fever"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.body-temperature"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): a recorded fever with no temperature reading or completed temperature form in the last 7 days may call for a temperature form. A prompt to measure, not a diagnosis. Original VCF wording kept.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0",
+            "when": {
+              "all": [
+                {
+                  "not": {
+                    "op": "form-completed",
+                    "formId": "body-temperature",
+                    "withinDays": 7
+                  }
+                },
+                {
+                  "not": {
+                    "op": "recency",
+                    "concept": "http://loinc.org|8310-5",
+                    "state": "within",
+                    "days": 7
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "body-temperature-measured-by-form",
+            "relationType": "measuredBy",
+            "from": {
+              "kind": "element",
+              "id": "core.body-temperature"
+            },
+            "to": {
+              "kind": "form",
+              "id": "body-temperature"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): the VCF form 'body-temperature' (version 1 in VCF) is the form that suggests-form points at. The form stays in VCF.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.metabolic-risk-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:90496482c5975c5ee67f2a6ad5f594aef0274901536e381ac6f2328663523f28",
+      "content": {
+        "format": "vibe-encyclopedia-relation-set/1",
+        "type": "relation-set",
+        "id": "core.metabolic-risk-relations",
+        "version": "0.1.0",
+        "name": "Metabolic risk relations: diabetes, hypertension, blood pressure, HbA1c, BMI",
+        "status": "draft",
+        "governance": {
+          "provenance": "Authored by S7.04c (encyclopedia 3.2) for the slice named in ENCYCLOPEDIA_PLAN.md (diabetes, hypertension, metabolic risk). Synthetic; nothing reviewed, no reviewer, no evidence. Relations only say which readings to look for; trigger rules and time windows stay out of this format. Codes on the named elements are demo codes, not checked against a release (S0.10).",
+          "license": "Synthetic demo content; no terminology content copied."
+        },
+        "relations": [
+          {
+            "id": "hypertension-signals-blood-pressure",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.blood-pressure"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): a recorded hypertension with no recent blood pressure reading may call for one. A prompt to measure or check, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-blood-pressure",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.blood-pressure"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no recent blood pressure reading may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-hba1c",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.hba1c"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension with no HbA1c on record may call for a glycaemic check, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-body-mass-index",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.body-mass-index"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension with no body mass index on record may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-body-mass-index",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.body-mass-index"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no body mass index on record may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm.hba1c-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:7c2e65ce0ee183c0ed9ce02330026a602ea4b834593787f7ef5d9e22c7e89793",
+      "content": {
+        "format": "vibe-encyclopedia-relation-set/1",
+        "type": "relation-set",
+        "id": "dm.hba1c-relations",
+        "version": "0.1.0",
+        "name": "Type 2 diabetes and HbA1c relations (moved from VCF)",
+        "status": "draft",
+        "governance": {
+          "provenance": "Moved by S6.16 from VCF relationships/drafts/dm2-hba1c.json (vcf/relationship/1, id dm2-hba1c, version 1, status proposed, origin human, createdBy demo-author, source T-082 demo (synthetic), checksum sha256:3ab9f16c130890c640d8532921df0dbca33169eba87b3d1c8745d8a4df356a02). Review state unchanged: it had no reviewer and no evidence, so it is draft here. The trigger code SNOMED CT 44054006 (type 2 diabetes mellitus) is the anchor code of element dm.type-2-diabetes; the checks (no HbA1c result with LOINC 4548-4 and no completed form 'hba1c' in 90 days) are the `when` of the signals relation (S5.09b, copied unchanged from VCF). Demo codes, not checked against a release (S0.10). Elements dm.type-2-diabetes and dm.hba1c are not yet written in the encyclopedia (chunk 3.3 reports that).",
+          "license": "Synthetic demo content; no terminology content copied."
+        },
+        "relations": [
+          {
+            "id": "type-2-diabetes-signals-hba1c",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.hba1c"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no HbA1c result or completed HbA1c form in the last 90 days may call for the HbA1c form. A prompt to measure, not a diagnosis. Original VCF wording kept.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0",
+            "when": {
+              "all": [
+                {
+                  "not": {
+                    "op": "form-completed",
+                    "formId": "hba1c",
+                    "withinDays": 90
+                  }
+                },
+                {
+                  "not": {
+                    "op": "recency",
+                    "concept": "http://loinc.org|4548-4",
+                    "state": "within",
+                    "days": 90
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "hba1c-measured-by-form",
+            "relationType": "measuredBy",
+            "from": {
+              "kind": "element",
+              "id": "dm.hba1c"
+            },
+            "to": {
+              "kind": "form",
+              "id": "hba1c"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): the VCF form 'hba1c' (version 1 in VCF) is the form that suggests-form points at. The form stays in VCF.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminology.icd-10",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:20b17ec8bd15504c05f312579a08ff21f33794810e0e876aff2a90d8ee24d4a5",
+      "content": {
+        "format": "vibe-encyclopedia-terminology/1",
+        "type": "terminology-reference",
+        "id": "terminology.icd-10",
+        "version": "0.1.0",
+        "status": "draft",
+        "name": "ICD-10",
+        "system": "http://hl7.org/fhir/sid/icd-10",
+        "role": "crosswalk-only",
+        "publisher": "World Health Organization",
+        "sourceUrl": "https://icd.who.int/",
+        "usedFor": "Crosswalk entries on condition elements only; never an element id or a primary binding (D3, V-024)",
+        "release": null,
+        "license": {
+          "redistributed": false,
+          "note": "ICD-10 is a WHO publication with its own copyright terms; national modifications differ. No ICD-10 content is held here. It is read-side crosswalk only, and the EMR does not enter or store ICD. Plain summary, not legal advice."
+        },
+        "governance": {
+          "reviewStatus": "draft",
+          "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+        }
+      }
+    },
+    {
+      "id": "terminology.loinc",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:1983f4c74886a9018fa77a5d7d3010db48c7ddc4feb76a6ce967b701d391bc47",
+      "content": {
+        "format": "vibe-encyclopedia-terminology/1",
+        "type": "terminology-reference",
+        "id": "terminology.loinc",
+        "version": "0.1.0",
+        "status": "draft",
+        "name": "LOINC",
+        "system": "http://loinc.org",
+        "role": "anchor",
+        "publisher": "Regenstrief Institute",
+        "sourceUrl": "https://loinc.org/",
+        "usedFor": "Laboratory tests and vital signs (anchor codes for observation elements)",
+        "release": null,
+        "license": {
+          "redistributed": false,
+          "note": "LOINC is distributed by the Regenstrief Institute under its own licence terms (free account, attribution). No LOINC content is held here. Account is programme row S0.10 (owner). Plain summary, not legal advice."
+        },
+        "governance": {
+          "reviewStatus": "draft",
+          "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+        }
+      }
+    },
+    {
+      "id": "terminology.rxnorm",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:89bc411644c6b89e4e08f1ebb1f41c5530508588b119c662651d299ccf5406ca",
+      "content": {
+        "format": "vibe-encyclopedia-terminology/1",
+        "type": "terminology-reference",
+        "id": "terminology.rxnorm",
+        "version": "0.1.0",
+        "status": "draft",
+        "name": "RxNorm",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "role": "anchor",
+        "publisher": "US National Library of Medicine",
+        "sourceUrl": "https://www.nlm.nih.gov/research/umls/rxnorm/",
+        "usedFor": "Drugs (anchor codes for medication elements)",
+        "release": null,
+        "license": {
+          "redistributed": false,
+          "note": "RxNorm is published by the US National Library of Medicine under its terms of use. No RxNorm content is held here. Account is programme row S0.10 (owner). Plain summary, not legal advice."
+        },
+        "governance": {
+          "reviewStatus": "draft",
+          "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+        }
+      }
+    },
+    {
+      "id": "terminology.snomed-ct",
+      "type": "terminology-reference",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:a3a099adfa21e485937d4ead523afce332968b93412c401b08d3a2ca86610705",
+      "content": {
+        "format": "vibe-encyclopedia-terminology/1",
+        "type": "terminology-reference",
+        "id": "terminology.snomed-ct",
+        "version": "0.1.0",
+        "status": "draft",
+        "name": "SNOMED CT",
+        "system": "http://snomed.info/sct",
+        "role": "anchor",
+        "publisher": "SNOMED International",
+        "sourceUrl": "https://www.snomed.org/",
+        "usedFor": "Conditions, findings, procedures (anchor codes for elements)",
+        "release": null,
+        "license": {
+          "redistributed": false,
+          "note": "SNOMED CT is licensed through SNOMED International and its national members. Only the owner's own licensed release may be loaded; no SNOMED CT content is held here. Licence enquiry is programme row S0.10 (owner). Plain summary, not legal advice."
+        },
+        "governance": {
+          "reviewStatus": "draft",
+          "provenance": "Written by Claude for chunk 2.1 on 2026-12-10 from the programme coding rule (VCC V-024, Encyclopedia D3). No real release is loaded (demo subsets only); not reviewed."
+        }
+      }
+    },
+    {
+      "id": "core.fever-trajectory",
+      "type": "trajectory-definition",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:07b7643c37faecd994956bd450ada5a3da02b46c0b83d0202c83c613910fc49d",
+      "content": {
+        "format": "vibe-encyclopedia-trajectory/1",
+        "type": "trajectory-definition",
+        "id": "core.fever-trajectory",
+        "version": "0.1.0",
+        "name": "Fever follow-up (draft)",
+        "description": "A recorded fever leads to a temperature check and a recheck. Synthetic, not reviewed; not a clinical protocol.",
+        "status": "draft",
+        "dependencies": [
+          {
+            "kind": "element",
+            "id": "core.fever",
+            "version": "0.1.0"
+          },
+          {
+            "kind": "element",
+            "id": "core.body-temperature",
+            "version": "0.1.0"
+          },
+          {
+            "kind": "form",
+            "id": "core.vitals-form",
+            "version": "0.1.0"
+          }
+        ],
+        "entry": {
+          "elements": [
+            "core.fever"
+          ],
+          "label": "indication-for-assessment"
+        },
+        "steps": [
+          {
+            "id": "measure",
+            "label": "Measure and record the temperature",
+            "forms": [
+              "core.vitals-form"
+            ]
+          },
+          {
+            "id": "recheck",
+            "label": "Recheck the temperature",
+            "elements": [
+              "core.body-temperature"
+            ],
+            "dueWithinHours": 6
+          }
+        ],
+        "governance": {
+          "provenance": "Authored by S7.05b (encyclopedia 4.2), synthetic, not reviewed. Interval of 6 hours is a placeholder borrowed from the planned fever chart (S7.11), not a clinical recommendation.",
+          "license": "Synthetic demo content; no terminology content copied."
+        }
+      }
+    }
+  ]
+}

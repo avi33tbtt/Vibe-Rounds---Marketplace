@@ -40,6 +40,8 @@ jobs:
         run: node scripts/check-dependencies.js
       - name: Check the encyclopedia governance (review status, provenance, license)
         run: node scripts/check-governance.js
+      - name: Check the native package is current
+        run: node scripts/build-native-package.js --check
       - name: Check the coding coverage of fhir/ (stack coding rule)
         run: node scripts/coding-coverage.js
       - name: Check the market (push)

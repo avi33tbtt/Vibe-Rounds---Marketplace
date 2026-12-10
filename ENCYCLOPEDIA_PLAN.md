@@ -249,7 +249,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 4.4 | [x] | `scripts/analytics-spec-schema.js` (type `analytics-spec`: apps case and cohort, one measure input and group-by inputs on elements, six measure kinds, no formulas; inputs read against elements; optional related `ccis-market/1` package must exist), draft `encyclopedia/analytics-spec/dm.hba1c-recency`, index checks it, `test/analytics-spec-schema.test.js` (S7.05d) |
 | 4.5 | [x] | `scripts/check-dependencies.js` (all artifact types: dependencies go down only terminology, element, form/CQL/support/spec, trajectory; cycles, missing, reviewed-on-draft are errors, deprecated a warning, newer version a note; `dependents` listed), CI step, `test/check-dependencies.test.js` (S7.05e). Versions stay exact (CONVENTIONS section 3); no version ranges were added |
 | 4.6 | [x] | `scripts/check-governance.js` (one rule set over every file the index lists, all 8 types: provenance and license present, reviewer named when reviewed or published and absent on a draft, status values, index and file agree, `governance.reviewStatus` agrees with status; draft relations inside a reviewed artifact warn; reports only, marks nothing reviewed), CI step, `test/check-governance.test.js` (S7.05f). Real content: 30 artifacts, all draft, 0 errors |
-| 5.1-5.3 | [ ] | |
+| 5.1 | [x] | `scripts/build-native-package.js` (one generated file `encyclopedia/projections/native/package.json`: all indexed artifacts, content unchanged, source checksum beside each, no dates; `--check`; `verifyNativePackage`), CI step, `test/build-native-package.test.js` (S7.06a). Re-run it after every index change |
+| 5.2-5.3 | [ ] | |
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |
