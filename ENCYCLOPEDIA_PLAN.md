@@ -246,7 +246,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 4.1 | [x] | `scripts/form-schema.js` (type `form`: fields point at elements, exact dependencies, checked against each element's type and unit), draft `encyclopedia/form/core.vitals-form`, index checks it, `test/form-schema.test.js` (S7.05a) |
 | 4.2 | [x] | `scripts/trajectory-schema.js` (type `trajectory-definition`: entry elements always a suggestion or an indication for assessment, ordered steps naming forms and elements, exact dependencies), draft `encyclopedia/trajectory-definition/core.fever-trajectory`, index checks that named elements and forms exist, `test/trajectory-schema.test.js` (S7.05b) |
 | 4.3 | [x] | `scripts/support-schema.js` (type `decision-support-package`: trigger, eligibility and missing-data rules on elements, as data) and `scripts/cql-schema.js` (type `cql-library`: CQL text as data; static checks of header, codesystems and anchor codes against the listed elements; `compiled` is always `not-checked`, so "CQL compiles" is NOT verified), drafts `core.fever-support` and `core.fever-check`, index checks both, `test/support-schema.test.js`, `test/cql-schema.test.js` (S7.05c1, S7.05c2) |
-| 4.4-4.6 | [ ] | |
+| 4.4 | [x] | `scripts/analytics-spec-schema.js` (type `analytics-spec`: apps case and cohort, one measure input and group-by inputs on elements, six measure kinds, no formulas; inputs read against elements; optional related `ccis-market/1` package must exist), draft `encyclopedia/analytics-spec/dm.hba1c-recency`, index checks it, `test/analytics-spec-schema.test.js` (S7.05d) |
+| 4.5-4.6 | [ ] | |
 | 5.1-5.3 | [ ] | |
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |

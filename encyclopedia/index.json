@@ -2,6 +2,24 @@
   "format": "vibe-encyclopedia/1",
   "entries": [
     {
+      "id": "dm.hba1c-recency",
+      "type": "analytics-spec",
+      "version": "0.1.0",
+      "checksum": "sha256:858676f49e9dee7cfa908218a3775cebf6bafdc2796d66825e9fa34b1ab5e21b",
+      "path": "encyclopedia/analytics-spec/dm.hba1c-recency/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "dm.hba1c",
+          "version": "0.1.0"
+        },
+        {
+          "id": "dm.type-2-diabetes",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
       "id": "core.fever-check",
       "type": "cql-library",
       "version": "0.1.0",

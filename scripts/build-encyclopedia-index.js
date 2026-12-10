@@ -3,7 +3,7 @@
 //   node scripts/build-encyclopedia-index.js            write encyclopedia/index.json
 //   node scripts/build-encyclopedia-index.js --check    write nothing; exit 1 when the index is out of date or a file is invalid
 // One entry per encyclopedia/<type>/<id>/<version>.json: id, type, version, sha256 checksum of the file bytes, path, dependencies
-// (exact versions), review status. Only `encyclopedia-element`, `relation-set`, `terminology-reference`, `form`, `trajectory-definition` and `decision-support-package` and `cql-library` have a validator so far; a file of another type is refused.
+// (exact versions), review status. Only `encyclopedia-element`, `relation-set`, `terminology-reference`, `form`, `trajectory-definition` and `decision-support-package` and `cql-library` and `analytics-spec` have a validator so far; a file of another type is refused.
 
 const fs = require('fs');
 const path = require('path');
@@ -15,12 +15,13 @@ const { validateForm, checkFormAgainstElements } = require('./form-schema');
 const { validateTrajectory, checkTrajectoryAgainst } = require('./trajectory-schema');
 const { validateSupport, checkSupportAgainstElements } = require('./support-schema');
 const { validateCqlLibrary, checkCqlAgainstElements } = require('./cql-schema');
+const { validateAnalyticsSpec, checkSpecAgainstElements } = require('./analytics-spec-schema');
 
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'encyclopedia');
 const INDEX = path.join(DIR, 'index.json');
 const FORMAT = 'vibe-encyclopedia/1';
-const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology, form: validateForm, 'trajectory-definition': validateTrajectory, 'decision-support-package': validateSupport, 'cql-library': validateCqlLibrary };
+const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology, form: validateForm, 'trajectory-definition': validateTrajectory, 'decision-support-package': validateSupport, 'cql-library': validateCqlLibrary, 'analytics-spec': validateAnalyticsSpec };
 const SKIP = new Set(['index.json', 'projections']);
 
 function build() {
@@ -53,6 +54,8 @@ function build() {
   for (const o of parsed) if (o.type === 'form' && validateForm(o).ok) for (const m of checkFormAgainstElements(o, elements)) problems.push(`encyclopedia/form/${o.id}/${o.version}.json: ${m}`);
   for (const o of parsed) if (o.type === 'decision-support-package' && validateSupport(o).ok) for (const m of checkSupportAgainstElements(o, elements)) problems.push(`encyclopedia/decision-support-package/${o.id}/${o.version}.json: ${m}`);
   for (const o of parsed) if (o.type === 'cql-library' && validateCqlLibrary(o).ok) for (const m of checkCqlAgainstElements(o, elements)) problems.push(`encyclopedia/cql-library/${o.id}/${o.version}.json: ${m}`);
+  const packageExists = (id, v) => fs.existsSync(path.join(ROOT, 'artefacts', id, `${v}.json`));
+  for (const o of parsed) if (o.type === 'analytics-spec' && validateAnalyticsSpec(o).ok) for (const m of checkSpecAgainstElements(o, elements, { packageExists })) problems.push(`encyclopedia/analytics-spec/${o.id}/${o.version}.json: ${m}`);
   const forms = parsed.filter(o => o.type === 'form');
   for (const o of parsed) if (o.type === 'trajectory-definition' && validateTrajectory(o).ok) for (const m of checkTrajectoryAgainst(o, { elements, forms })) problems.push(`encyclopedia/trajectory-definition/${o.id}/${o.version}.json: ${m}`);
   return { text: JSON.stringify({ format: FORMAT, entries }, null, 2) + '\n', problems };
