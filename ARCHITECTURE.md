@@ -33,7 +33,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `index.json` (1 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (222 lines): Marketplace architecture
+- `ARCHITECTURE.md` (246 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (253 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -225,6 +225,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `check-market.js` (126 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `check-relations.js` (99 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
 - `element-schema.js` (160 lines): Encyclopedia element, chunks 1.1 to 1.3 (ENCYCLOPEDIA_PLAN.md section 4, decisions D5 and D7, docs/CONVENTIONS.md). Pure, no dependencies.
+- `graph-queries.js` (110 lines): Encyclopedia chunk 3.4: graph queries over the relation sets. By code and id only, no LLM, no patient data kept. Prototype, synthetic data only.
 - `import-fhir.js` (125 lines): Import the DM2 and HTN content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
 - `merge-market.js` (79 lines): Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.
@@ -239,7 +240,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 16 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `conventions.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relations-authored.test.js`, `vcf-relations-moved.test.js`
+- 17 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `conventions.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `graph-queries.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relations-authored.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.
