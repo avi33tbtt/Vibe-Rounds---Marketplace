@@ -1,10 +1,12 @@
 'use strict';
-// S7.12b: builds install-list.json from fhir/manifest.json. PROTOTYPE. Synthetic data only. Not for clinical use.
+// S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
 //   node scripts/build-install-list.js            write install-list.json
 //   node scripts/build-install-list.js --check    fail if the file is missing, stale, or a listed file is missing or changed
 // Listed: Case pathways and profiles, Cohort disease modules (every file of the manifest, once). Not listed: Case and Cohort analytics,
 // which live inside the apps (manifest `implementedIn`) or inside a module file, so they have no file of their own to verify.
-// Artefacts of ccis-market come in S7.12c. Deterministic: no timestamps. Checksum is read from the file itself and must equal the manifest's.
+// S7.12c: every pathway and analytics-package of index.json (ccis-market), once per version. Contextual elements and element groups are
+// parts those refer to, not installable items. Any other type is reported, never skipped silently.
+// Deterministic: no timestamps. Checksum is read from the file itself and must equal the manifest's or the index's.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -14,9 +16,17 @@ const ROOT = path.join(__dirname, '..');
 const OUT = 'install-list.json';
 const sha = buf => crypto.createHash('sha256').update(buf).digest('hex');
 const UNVERSIONED = 'unversioned';
+const CCIS_KINDS = { pathway: 'pathway', 'analytics-package': 'analytic' };
+const CCIS_PARTS = ['contextual-element', 'element-group'];
 
-// Pure. manifest: parsed fhir/manifest.json. read(path) -> Buffer or null. Returns { list, problems }.
-function buildInstallList(manifest, read) {
+// What a CCIS artefact needs in the data: analytics name element.field inputs, pathways name elements.
+const ccisNeeds = a => [...new Set([
+  ...(a.inputs ?? []).map(i => i.element && i.field ? `${i.element}.${i.field}` : null),
+  ...(a.elements ?? []).map(e => typeof e === 'string' ? e : e.element ?? e.id),
+].filter(Boolean))].sort();
+
+// Pure. manifest: parsed fhir/manifest.json. read(path) -> Buffer or null. index: parsed index.json. Returns { list, problems }.
+function buildInstallList(manifest, read, index = { entries: [] }) {
   const problems = [];
   const files = new Map((manifest.files ?? []).map(f => [f.path, f]));
   const listed = new Set();
@@ -38,6 +48,18 @@ function buildInstallList(manifest, read) {
   }
   for (const m of manifest.cohort?.modules ?? []) entry('disease-module', m.key, m.version, m.status, m.title, m.file, ['cohort'], []);
   for (const f of files.keys()) if (!listed.has(f)) problems.push(`${f}: in the manifest but not listed`);
+  for (const a of index.entries ?? []) {
+    if (CCIS_PARTS.includes(a.type)) continue;
+    const kind = CCIS_KINDS[a.type];
+    if (!kind) { problems.push(`${a.path}: index type "${a.type}" has no install kind`); continue; }
+    const buf = read(a.path);
+    if (!buf) { problems.push(`${a.path}: file is missing`); continue; }
+    const checksum = `sha256:${sha(buf)}`;
+    if (checksum !== a.checksum) problems.push(`${a.path}: checksum differs from index.json`);
+    let body;
+    try { body = JSON.parse(buf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
+    entries.push({ id: a.id, kind, version: a.version, status: a.status, title: body.manifest?.name, checksum, path: a.path, fits: ['case'], dataNeeds: ccisNeeds(body) });
+  }
   for (const e of entries) if (e.title === undefined) delete e.title;
   entries.sort((a, b) => (a.kind + a.id < b.kind + b.id ? -1 : 1));
   const list = { format: FORMAT, entries };
@@ -51,7 +73,8 @@ const text = list => JSON.stringify(list, null, 2) + '\n';
 function run(root, check) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
   const read = p => { try { return fs.readFileSync(path.join(root, p)); } catch { return null; } };
-  const { list, problems } = buildInstallList(manifest, read);
+  const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
+  const { list, problems } = buildInstallList(manifest, read, index);
   const out = path.join(root, OUT);
   if (check) {
     const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;

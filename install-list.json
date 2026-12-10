@@ -2,6 +2,180 @@
   "format": "vibe-market-install-list/1",
   "entries": [
     {
+      "id": "ckd.kidney-function-completeness",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Chronic kidney disease: kidney-function documentation completeness",
+      "checksum": "sha256:b36bd03719a9c23088004998f590e4c16bda056f01606e34da05f016cb90015e",
+      "path": "artefacts/ckd.kidney-function-completeness/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "ckd.kidney-function.creat",
+        "ckd.kidney-function.egfr",
+        "ckd.kidney-function.uacr"
+      ]
+    },
+    {
+      "id": "ckd.kidney-function-monitoring-gap",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "CKD: time since the latest kidney-function record",
+      "checksum": "sha256:1dc9dbd26df68c4a41b22d7666f3619ac215b3ad166c0fdb8130446f38dad06c",
+      "path": "artefacts/ckd.kidney-function-monitoring-gap/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "ckd.kidney-function.creat",
+        "ckd.kidney-function.egfr",
+        "ckd.kidney-function.uacr"
+      ]
+    },
+    {
+      "id": "core.vitals-documentation-completeness",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Vital signs: documentation completeness",
+      "checksum": "sha256:ac56157dc2a73aa04a58d74354f66a8110a51d094a764ff66f315dc46d02bd34",
+      "path": "artefacts/core.vitals-documentation-completeness/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "core.vitals.bpDia",
+        "core.vitals.bpSys",
+        "core.vitals.hr",
+        "core.vitals.rr",
+        "core.vitals.spo2",
+        "core.vitals.temp"
+      ]
+    },
+    {
+      "id": "dm-ckd.paired-renal-glycaemic-documentation",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "DM and CKD: time between the latest HbA1c and the latest eGFR record",
+      "checksum": "sha256:85c9f9f2a0e90267315a81f57905af697ac6e6efe2d52c0137e5367257eb0592",
+      "path": "artefacts/dm-ckd.paired-renal-glycaemic-documentation/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "ckd.kidney-function.egfr",
+        "dm.glycaemic-monitoring.hba1c"
+      ]
+    },
+    {
+      "id": "dm.glycaemic-documentation-completeness",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Diabetes: glycaemic documentation completeness",
+      "checksum": "sha256:979191ffb560b3d990cb79f9a2eea05b4ecff7cdc51d03319980ae07b78f3f03",
+      "path": "artefacts/dm.glycaemic-documentation-completeness/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "dm.glycaemic-monitoring.glu",
+        "dm.glycaemic-monitoring.hba1c"
+      ]
+    },
+    {
+      "id": "dm.glycaemic-monitoring-gap",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Diabetes: time since the latest glycaemic record",
+      "checksum": "sha256:1516f027056eac34848b996c4ea5bba25c6a42d37cfc249496c788ae642e2f29",
+      "path": "artefacts/dm.glycaemic-monitoring-gap/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "dm.glycaemic-monitoring.glu",
+        "dm.glycaemic-monitoring.hba1c"
+      ]
+    },
+    {
+      "id": "snake.bite-to-antivenom-interval",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Bite-to-anti-snake-venom interval",
+      "checksum": "sha256:87e7ed435a85c382b89eaf9161169d3df5d13248862ac8c1cf81537076e32b16",
+      "path": "artefacts/snake.bite-to-antivenom-interval/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "snake.envenomation-timing.antivenomStartTime",
+        "snake.envenomation-timing.antivenomStatus",
+        "snake.envenomation-timing.biteTime",
+        "snake.envenomation-timing.biteTimeCertainty"
+      ]
+    },
+    {
+      "id": "snake.bite-to-antivenom-interval",
+      "kind": "analytic",
+      "version": "0.1.1",
+      "status": "draft",
+      "title": "Bite-to-anti-snake-venom interval",
+      "checksum": "sha256:24652fc31e4ee731970658094d6ac4c605ba46acf709d1cb952caf98451dbf10",
+      "path": "artefacts/snake.bite-to-antivenom-interval/0.1.1.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "snake.envenomation-timing.antivenomStartTime",
+        "snake.envenomation-timing.antivenomStatus",
+        "snake.envenomation-timing.biteTime",
+        "snake.envenomation-timing.biteTimeCertainty"
+      ]
+    },
+    {
+      "id": "snake.clotting-documentation-completeness",
+      "kind": "analytic",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Clotting-test documentation completeness",
+      "checksum": "sha256:7eb44c6e62704a7ae3c1a9fa365a465f6abc5bcd53d944cc0bed479c6d544110",
+      "path": "artefacts/snake.clotting-documentation-completeness/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "snake.envenomation-timing.clottingResult",
+        "snake.envenomation-timing.clottingResultReadTime",
+        "snake.envenomation-timing.clottingTestStartTime",
+        "snake.envenomation-timing.clottingTestStatus"
+      ]
+    },
+    {
+      "id": "snake.clotting-documentation-completeness",
+      "kind": "analytic",
+      "version": "0.1.1",
+      "status": "draft",
+      "title": "Clotting-test documentation completeness",
+      "checksum": "sha256:6005691003a96ffe22e3df2eabaa0e619d7d1ae014d8374d3ad569ba038b6728",
+      "path": "artefacts/snake.clotting-documentation-completeness/0.1.1.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "snake.envenomation-timing.clottingResult",
+        "snake.envenomation-timing.clottingResultReadTime",
+        "snake.envenomation-timing.clottingTestStartTime",
+        "snake.envenomation-timing.clottingTestStatus"
+      ]
+    },
+    {
       "id": "dm2",
       "kind": "disease-module",
       "version": "0.1.0",
@@ -39,6 +213,94 @@
         "cohort"
       ],
       "dataNeeds": []
+    },
+    {
+      "id": "basic-emr",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Basic EMR documentation",
+      "checksum": "sha256:ad4ef0a584450c35d878485540b51b5b09e394ae9b8de97e77dc7dcd8f053909",
+      "path": "artefacts/basic-emr/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "core.assessment-plan",
+        "core.event-times",
+        "core.examination",
+        "core.fluid-balance",
+        "core.presentation",
+        "core.vitals"
+      ]
+    },
+    {
+      "id": "ckd",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Chronic kidney disease documentation",
+      "checksum": "sha256:a1446e8eb0223d8514772c9c8d8f05844c0ebf851fbc30a14c745e8d2d0569f5",
+      "path": "artefacts/ckd/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "ckd.core",
+        "ckd.kidney-function",
+        "core.assessment-plan",
+        "core.event-times",
+        "core.examination",
+        "core.fluid-balance",
+        "core.presentation",
+        "core.vitals"
+      ]
+    },
+    {
+      "id": "dm",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Diabetes documentation",
+      "checksum": "sha256:441a8d8772c2a8955fd6de3b43b6356f2ef6767b0d8b034331157d1c7016ba3b",
+      "path": "artefacts/dm/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "core.assessment-plan",
+        "core.event-times",
+        "core.examination",
+        "core.fluid-balance",
+        "core.presentation",
+        "core.vitals",
+        "dm.core",
+        "dm.glycaemic-monitoring"
+      ]
+    },
+    {
+      "id": "dm-ckd",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Diabetes and kidney disease documentation",
+      "checksum": "sha256:14d25f6773552bc1282e045796a1ee680e1aadeab8f36b1bfba86b7a37ba0791",
+      "path": "artefacts/dm-ckd/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "ckd.core",
+        "ckd.kidney-function",
+        "core.assessment-plan",
+        "core.event-times",
+        "core.examination",
+        "core.fluid-balance",
+        "core.presentation",
+        "core.vitals",
+        "dm.core",
+        "dm.glycaemic-monitoring"
+      ]
     },
     {
       "id": "dm2-comprehensive",
@@ -83,6 +345,21 @@
       ],
       "dataNeeds": [
         "problems"
+      ]
+    },
+    {
+      "id": "snake.documentation-path",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Snake envenomation: documentation path",
+      "checksum": "sha256:fda440830d0135e76f341764b423ac7d597b02ccb61a4c89a9918b159a6b0a09",
+      "path": "artefacts/snake.documentation-path/0.1.0.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "snake.envenomation-timing"
       ]
     },
     {

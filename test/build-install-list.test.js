@@ -10,7 +10,7 @@ const { run } = require('../scripts/build-install-list');
 const root = path.join(__dirname, '..');
 const copy = () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'il-'));
-  fs.cpSync(path.join(root, 'fhir'), path.join(d, 'fhir'), { recursive: true });
+  for (const p of ['fhir', 'artefacts', 'index.json']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
   return d;
 };
 
@@ -18,7 +18,14 @@ test('the committed install-list.json is current and lists every manifest file o
   const r = run(root, true);
   assert.deepStrictEqual(r.problems, []);
   const m = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
-  assert.deepStrictEqual(r.list.entries.map(e => e.path).sort(), m.files.map(f => f.path).sort());
+  assert.deepStrictEqual(r.list.entries.filter(e => e.path.startsWith('fhir/')).map(e => e.path).sort(), m.files.map(f => f.path).sort());
+});
+test('every released pathway and analytics package of index.json is listed once, and no part', () => {
+  const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
+  const want = index.entries.filter(e => ['pathway', 'analytics-package'].includes(e.type)).map(e => e.path).sort();
+  const { entries } = run(root, true).list;
+  assert.deepStrictEqual(entries.filter(e => e.path.startsWith('artefacts/')).map(e => e.path).sort(), want);
+  assert.deepStrictEqual(entries.find(e => e.id === 'dm.glycaemic-monitoring-gap').dataNeeds, ['dm.glycaemic-monitoring.glu', 'dm.glycaemic-monitoring.hba1c']);
 });
 test('a missing install-list.json is reported by --check', () => {
   const d = copy();
@@ -42,4 +49,17 @@ test('a stale list is reported by --check', () => {
   const f = path.join(d, 'install-list.json');
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('"starter"', '"draft"'));
   assert.ok(run(d, true).problems.some(p => /not current/.test(p)));
+});
+test('a changed artefact is reported', () => {
+  const d = copy();
+  fs.appendFileSync(path.join(d, 'artefacts', 'dm', '0.1.0.json'), ' ');
+  assert.ok(run(d, false).problems.some(p => /dm\/0\.1\.0\.json: checksum differs from index\.json/.test(p)));
+});
+test('an index type without an install kind is reported', () => {
+  const d = copy();
+  const f = path.join(d, 'index.json');
+  const index = JSON.parse(fs.readFileSync(f, 'utf8'));
+  index.entries.find(e => e.type === 'element-group').type = 'rule-pack';
+  fs.writeFileSync(f, JSON.stringify(index));
+  assert.ok(run(d, false).problems.some(p => /"rule-pack" has no install kind/.test(p)));
 });

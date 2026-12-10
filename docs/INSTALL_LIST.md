@@ -18,3 +18,10 @@ Format `vibe-market-install-list/1`: `{ format, entries: [...] }`. No timestamps
 | `title` | optional display text |
 
 `kind`, `id` and `version` together are unique. Check the shape: `node scripts/install-list-schema.js install-list.json`. Whether each file exists and matches its checksum is S7.12d, not this schema.
+
+## Where entries come from
+- `fhir/manifest.json`: Case pathways and profiles, Cohort disease modules (S7.12b).
+- `index.json` (S7.12c): every `pathway` and `analytics-package` version under `artefacts/`, marked `fits: ["case"]`; `dataNeeds` are the element or `element.field` names inside the file. Contextual elements and element groups are not listed.
+- **No app can run the `artefacts/` (CCIS format) entries yet.** `fits` says where they are meant to go (D-08), not that the app loads them. An app must offer only the formats it reads.
+- No connectome slice is published beside any of these files, so no entry has `slicePath`.
+- Not listed: encyclopedia analytics specs (not in `index.json`; no app reads them).
