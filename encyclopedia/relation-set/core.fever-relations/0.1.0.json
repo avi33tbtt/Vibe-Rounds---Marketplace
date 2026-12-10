@@ -6,25 +6,56 @@
   "name": "Fever relations (moved from VCF)",
   "status": "draft",
   "governance": {
-    "provenance": "Moved by S6.16 from VCF relationships/drafts/fever-temperature.json (vcf/relationship/1, id fever-temperature, version 1, status proposed, origin human, createdBy demo-author, source T-072e demo (synthetic), checksum sha256:19a54717bfa38d15baf17555c4b7443e1723f62cfb9a2ce81b7f56b5522177c3). Review state unchanged: it had no reviewer and no evidence, so it is draft here. Trigger code SNOMED CT 386661006 (fever) and the checks (no temperature reading with LOINC 8310-5 and no completed form 'body-temperature' in 7 days) stay in VCF until S5.09; this format has no place for them. Demo codes, not checked against a release (S0.10). Elements core.fever and core.body-temperature are not yet written in the encyclopedia (chunk 3.3 reports that).",
+    "provenance": "Moved by S6.16 from VCF relationships/drafts/fever-temperature.json (vcf/relationship/1, id fever-temperature, version 1, status proposed, origin human, createdBy demo-author, source T-072e demo (synthetic), checksum sha256:19a54717bfa38d15baf17555c4b7443e1723f62cfb9a2ce81b7f56b5522177c3). Review state unchanged: it had no reviewer and no evidence, so it is draft here. The trigger code SNOMED CT 386661006 (fever) is the anchor code of element core.fever; the checks (no temperature reading with LOINC 8310-5 and no completed form 'body-temperature' in 7 days) are the `when` of the signals relation (S5.09b, copied unchanged from VCF). Demo codes, not checked against a release (S0.10). Elements core.fever and core.body-temperature are not yet written in the encyclopedia (chunk 3.3 reports that).",
     "license": "Synthetic demo content; no terminology content copied."
   },
   "relations": [
     {
       "id": "fever-signals-body-temperature",
       "relationType": "signals",
-      "from": { "kind": "element", "id": "core.fever" },
-      "to": { "kind": "element", "id": "core.body-temperature" },
+      "from": {
+        "kind": "element",
+        "id": "core.fever"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.body-temperature"
+      },
       "rationale": "Demo only (draft / synthetic, not reviewed): a recorded fever with no temperature reading or completed temperature form in the last 7 days may call for a temperature form. A prompt to measure, not a diagnosis. Original VCF wording kept.",
       "source": "authored",
       "reviewStatus": "draft",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "op": "form-completed",
+              "formId": "body-temperature",
+              "withinDays": 7
+            }
+          },
+          {
+            "not": {
+              "op": "recency",
+              "concept": "http://loinc.org|8310-5",
+              "state": "within",
+              "days": 7
+            }
+          }
+        ]
+      }
     },
     {
       "id": "body-temperature-measured-by-form",
       "relationType": "measuredBy",
-      "from": { "kind": "element", "id": "core.body-temperature" },
-      "to": { "kind": "form", "id": "body-temperature" },
+      "from": {
+        "kind": "element",
+        "id": "core.body-temperature"
+      },
+      "to": {
+        "kind": "form",
+        "id": "body-temperature"
+      },
       "rationale": "Demo only (draft / synthetic, not reviewed): the VCF form 'body-temperature' (version 1 in VCF) is the form that suggests-form points at. The form stays in VCF.",
       "source": "authored",
       "reviewStatus": "draft",

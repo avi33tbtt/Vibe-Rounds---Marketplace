@@ -36,6 +36,8 @@ jobs:
         run: node scripts/build-encyclopedia-index.js --check
       - name: Check the encyclopedia relations
         run: node scripts/check-relations.js
+      - name: Check the coding coverage of fhir/ (stack coding rule)
+        run: node scripts/coding-coverage.js
       - name: Check the market (push)
         if: github.event_name != 'pull_request'
         run: node scripts/check-market.js --ccis _ccis

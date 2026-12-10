@@ -6,25 +6,56 @@
   "name": "Type 2 diabetes and HbA1c relations (moved from VCF)",
   "status": "draft",
   "governance": {
-    "provenance": "Moved by S6.16 from VCF relationships/drafts/dm2-hba1c.json (vcf/relationship/1, id dm2-hba1c, version 1, status proposed, origin human, createdBy demo-author, source T-082 demo (synthetic), checksum sha256:3ab9f16c130890c640d8532921df0dbca33169eba87b3d1c8745d8a4df356a02). Review state unchanged: it had no reviewer and no evidence, so it is draft here. Trigger code SNOMED CT 44054006 (type 2 diabetes mellitus) and the checks (no HbA1c result with LOINC 4548-4 and no completed form 'hba1c' in 90 days) stay in VCF until S5.09; this format has no place for them. Demo codes, not checked against a release (S0.10). Elements dm.type-2-diabetes and dm.hba1c are not yet written in the encyclopedia (chunk 3.3 reports that).",
+    "provenance": "Moved by S6.16 from VCF relationships/drafts/dm2-hba1c.json (vcf/relationship/1, id dm2-hba1c, version 1, status proposed, origin human, createdBy demo-author, source T-082 demo (synthetic), checksum sha256:3ab9f16c130890c640d8532921df0dbca33169eba87b3d1c8745d8a4df356a02). Review state unchanged: it had no reviewer and no evidence, so it is draft here. The trigger code SNOMED CT 44054006 (type 2 diabetes mellitus) is the anchor code of element dm.type-2-diabetes; the checks (no HbA1c result with LOINC 4548-4 and no completed form 'hba1c' in 90 days) are the `when` of the signals relation (S5.09b, copied unchanged from VCF). Demo codes, not checked against a release (S0.10). Elements dm.type-2-diabetes and dm.hba1c are not yet written in the encyclopedia (chunk 3.3 reports that).",
     "license": "Synthetic demo content; no terminology content copied."
   },
   "relations": [
     {
       "id": "type-2-diabetes-signals-hba1c",
       "relationType": "signals",
-      "from": { "kind": "element", "id": "dm.type-2-diabetes" },
-      "to": { "kind": "element", "id": "dm.hba1c" },
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.hba1c"
+      },
       "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no HbA1c result or completed HbA1c form in the last 90 days may call for the HbA1c form. A prompt to measure, not a diagnosis. Original VCF wording kept.",
       "source": "authored",
       "reviewStatus": "draft",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "op": "form-completed",
+              "formId": "hba1c",
+              "withinDays": 90
+            }
+          },
+          {
+            "not": {
+              "op": "recency",
+              "concept": "http://loinc.org|4548-4",
+              "state": "within",
+              "days": 90
+            }
+          }
+        ]
+      }
     },
     {
       "id": "hba1c-measured-by-form",
       "relationType": "measuredBy",
-      "from": { "kind": "element", "id": "dm.hba1c" },
-      "to": { "kind": "form", "id": "hba1c" },
+      "from": {
+        "kind": "element",
+        "id": "dm.hba1c"
+      },
+      "to": {
+        "kind": "form",
+        "id": "hba1c"
+      },
       "rationale": "Demo only (draft / synthetic, not reviewed): the VCF form 'hba1c' (version 1 in VCF) is the form that suggests-form points at. The form stays in VCF.",
       "source": "authored",
       "reviewStatus": "draft",
