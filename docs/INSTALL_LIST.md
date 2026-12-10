@@ -42,5 +42,10 @@ Rules checked by the schema: `form`, `relation` and `module-link` must fit `vcf`
 Every `relation-set` of `encyclopedia/index.json` is listed once, `kind: relation`, `fits: ["vcf"]`, checksum equal to the index's (a difference fails the build). `dataNeeds` are what the set's `when` conditions read: `<system>|<code>` for a recency check, `form:<formId>` for a completed-form check; a set with no `when` has none.
 Module links: no file of that kind exists yet (no connectome slice is published beside any module), so none is listed and none is invented. They are added when such files exist.
 
-Pathways and forms for VCF are added in S5.17c.
+### Pathways and forms (S5.17c)
+Nothing is listed for VCF yet, on purpose:
+- **Forms:** a form is listed only when it is a released VCF form under `fhir/vcf/` (S7.07b, blocked on S5.02 and S5.03). That folder does not exist, so there is no `form` entry. The encyclopedia's own form (`core.vitals-form`) is not a released VCF form and is not listed.
+- **Pathways:** the 8 listed pathways are in Case and CCIS formats and fit `case` only. VCF reads neither, and no relation yet says when to recommend one (S5.12). The fever pathway is S7.11. None is marked `vcf`.
+
+When those exist, the builder gets a source for each and the entries appear; until then a test fails if a `form` entry or a `vcf` pathway shows up without a released file behind it.
 

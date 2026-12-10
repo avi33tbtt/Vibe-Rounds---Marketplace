@@ -132,7 +132,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `CONVENTIONS.md` (66 lines): Conventions for the encyclopedia (chunk 0.2)
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)
 - `ENCYCLOPEDIA_AUDIT.md` (57 lines): Marketplace audit (encyclopedia chunk 0.1)
-- `INSTALL_LIST.md` (46 lines): Install list (S7.12, S5.17)
+- `INSTALL_LIST.md` (51 lines): Install list (S7.12, S5.17)
 - `PUBLISHING.md` (69 lines): Publishing to the Marketplace
 
 ### `docs/examples/`
