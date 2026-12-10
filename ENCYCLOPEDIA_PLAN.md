@@ -237,7 +237,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 2.1 | [x] | `terminology-reference` records (S7.03a) |
 | 2.2 | [x] | Draft ICD-10 crosswalks on `dm.type-2-diabetes` (E11), `htn.hypertension` (I10 to I13, I15), `core.fever` (R50.9); `test/crosswalks.test.js` (S7.03b). No local codes exist for these elements, none invented |
 | 2.3 | [x] | `scripts/resolve-inbound.js`: code from SNOMED CT, LOINC, RxNorm or ICD-10 to an element (anchor, then crosswalk, ambiguous listed, unmapped with reason, draft labelled, `reviewedOnly`); `test/resolve-inbound.test.js` (S7.03c) |
-| 2.4-2.5 | [ ] | |
+| 2.4 | [x] | `scripts/resolve-outbound.js`: element to its codes (primary and crosswalk, draft labelled) and a FHIR definition (not a resource, D7); `systems` filter with `missing` shown; `reviewedOnly`; `test/resolve-outbound.test.js`, including a round trip against 2.3 (S7.03d) |
+| 2.5 | [ ] | |
 | 3.1 | [x] | `scripts/relation-schema.js` (type `relation-set`, five relation types, authored only), example `docs/examples/synthetic-fever-relations.json`, `test/relation-schema.test.js` |
 | 3.3 | [x] | `scripts/check-relations.js` (dangling ends, cycles in requires, memberOf and involves, duplicates; draft sets warn, reviewed sets fail; `--strict`), CI step, `test/check-relations.test.js` |
 | 3.2 | [x] | 7 draft elements (`core.fever`, `core.body-temperature`, `dm.type-2-diabetes`, `dm.hba1c`, `htn.hypertension`, `core.blood-pressure`, `core.body-mass-index`) and relation set `core.metabolic-risk-relations` (5 draft signals); `check-relations.js --strict` clean; `test/relations-authored.test.js` |

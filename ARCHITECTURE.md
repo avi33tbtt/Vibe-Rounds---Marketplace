@@ -10,7 +10,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 |---|---|
 | `index.json`, `artefacts/` | released artefacts and checksums |
 | `fhir/`, `fhir/manifest.json` | FHIR-edition content for Case and Cohort |
-| `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound` |
+| `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound`, `resolve-outbound` |
 | `test/` | one test per script / rule |
 | `trusted-keys.json`, `refresh.json` | signature trust and refresh config |
 | `ENCYCLOPEDIA_PLAN.md`, `docs/` | Encyclopedia plan (grep a chunk id, e.g. "4.2"), conventions, decisions D5 to D7 |
@@ -36,7 +36,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `ARCHITECTURE.md` (261 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
-- `ENCYCLOPEDIA_PLAN.md` (255 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
+- `ENCYCLOPEDIA_PLAN.md` (256 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
 - `README.md` (37 lines): Vibe Rounds Marketplace
 - `CHANGES.txt` (29 lines)
@@ -244,6 +244,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.
 - `refresh-market.js` (52 lines): Marketplace refresh (row G0b, ED-192). Prototype. Synthetic data only. Not for clinical use.
 - `relation-schema.js` (146 lines): Encyclopedia chunk 3.1 (ENCYCLOPEDIA_PLAN.md section 5, decision D6, docs/CONNECTOME_SLICES.md in the EMR repo). Pure, no dependencies.
+- `resolve-inbound.js` (69 lines): Encyclopedia chunk 2.3: inbound resolver, a code from any system -> element. By code only, no LLM, no network, no patient data.
 - `terminology-schema.js` (70 lines): Encyclopedia chunk 2.1 (ENCYCLOPEDIA_PLAN.md section 9, docs/CONVENTIONS.md): terminology reference records. Pure, no dependencies.
 - `catalog-config.json` (18 lines)
 
@@ -254,7 +255,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 21 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `graph-queries.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `terminology-schema.test.js`, `vcf-relations-moved.test.js`
+- 22 `.js` files (tests, one per module or route): `catalog.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `graph-queries.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `terminology-schema.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.
