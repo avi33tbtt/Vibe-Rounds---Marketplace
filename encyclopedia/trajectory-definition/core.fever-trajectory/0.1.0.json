@@ -1,0 +1,23 @@
+{
+  "format": "vibe-encyclopedia-trajectory/1",
+  "type": "trajectory-definition",
+  "id": "core.fever-trajectory",
+  "version": "0.1.0",
+  "name": "Fever follow-up (draft)",
+  "description": "A recorded fever leads to a temperature check and a recheck. Synthetic, not reviewed; not a clinical protocol.",
+  "status": "draft",
+  "dependencies": [
+    { "kind": "element", "id": "core.fever", "version": "0.1.0" },
+    { "kind": "element", "id": "core.body-temperature", "version": "0.1.0" },
+    { "kind": "form", "id": "core.vitals-form", "version": "0.1.0" }
+  ],
+  "entry": { "elements": ["core.fever"], "label": "indication-for-assessment" },
+  "steps": [
+    { "id": "measure", "label": "Measure and record the temperature", "forms": ["core.vitals-form"] },
+    { "id": "recheck", "label": "Recheck the temperature", "elements": ["core.body-temperature"], "dueWithinHours": 6 }
+  ],
+  "governance": {
+    "provenance": "Authored by S7.05b (encyclopedia 4.2), synthetic, not reviewed. Interval of 6 hours is a placeholder borrowed from the planned fever chart (S7.11), not a clinical recommendation.",
+    "license": "Synthetic demo content; no terminology content copied."
+  }
+}

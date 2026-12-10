@@ -243,6 +243,28 @@
       "path": "encyclopedia/terminology-reference/terminology.snomed-ct/0.1.0.json",
       "dependencies": [],
       "status": "draft"
+    },
+    {
+      "id": "core.fever-trajectory",
+      "type": "trajectory-definition",
+      "version": "0.1.0",
+      "checksum": "sha256:07b7643c37faecd994956bd450ada5a3da02b46c0b83d0202c83c613910fc49d",
+      "path": "encyclopedia/trajectory-definition/core.fever-trajectory/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "core.fever",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.body-temperature",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.vitals-form",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
     }
   ]
 }
