@@ -2,6 +2,24 @@
   "format": "vibe-encyclopedia/1",
   "entries": [
     {
+      "id": "core.fever-support",
+      "type": "decision-support-package",
+      "version": "0.1.0",
+      "checksum": "sha256:a37c1bc0faaa2741218fad5bd2ab8c9eddcf8e60fd42746779288192bf14c970",
+      "path": "encyclopedia/decision-support-package/core.fever-support/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "core.fever",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.body-temperature",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
       "id": "ckd.core",
       "type": "encyclopedia-element",
       "version": "0.1.0",

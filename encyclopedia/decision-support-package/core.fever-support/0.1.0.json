@@ -1,0 +1,22 @@
+{
+  "format": "vibe-encyclopedia-decision-support/1",
+  "type": "decision-support-package",
+  "id": "core.fever-support",
+  "version": "0.1.0",
+  "name": "Fever prompts (draft)",
+  "description": "Three prompts around a recorded fever. Synthetic, not reviewed; prompts for a clinician, not orders.",
+  "status": "draft",
+  "dependencies": [
+    { "kind": "element", "id": "core.fever", "version": "0.1.0" },
+    { "kind": "element", "id": "core.body-temperature", "version": "0.1.0" }
+  ],
+  "rules": [
+    { "id": "fever-recorded", "kind": "trigger", "elements": ["core.fever"], "label": "indication-for-assessment", "message": "A fever is recorded. Consider assessing the cause." },
+    { "id": "fever-needs-temperature", "kind": "missing-data", "whenPresent": "core.fever", "expect": "core.body-temperature", "withinDays": 1, "message": "A fever is recorded but no temperature reading is recorded in the last day." },
+    { "id": "temperature-check-applies", "kind": "eligibility", "include": ["core.fever"], "message": "The temperature check applies when a fever is recorded." }
+  ],
+  "governance": {
+    "provenance": "Authored by S7.05c1 (encyclopedia 4.3), synthetic, not reviewed. Mirrors the demo relation fever signals body temperature (core.fever-relations); the 1 day window is a placeholder, not a clinical recommendation.",
+    "license": "Synthetic demo content; no terminology content copied."
+  }
+}
