@@ -10,7 +10,7 @@ const { run } = require('../scripts/build-install-list');
 const root = path.join(__dirname, '..');
 const copy = () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'il-'));
-  for (const p of ['fhir', 'artefacts', 'index.json']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
+  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
   return d;
 };
 
@@ -90,4 +90,24 @@ test('a list that is not JSON, or has a bad shape, fails --check', () => {
 });
 test('CI runs the check', () => {
   assert.match(fs.readFileSync(path.join(root, '.github', 'workflows', 'ci.yml'), 'utf8'), /node scripts\/build-install-list\.js --check/);
+});
+
+test('S5.17b: every relation set of the encyclopedia is listed once for VCF with its checksum', () => {
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
+  const want = idx.entries.filter(e => e.type === 'relation-set');
+  assert.ok(want.length >= 3);
+  const got = run(root, true).list.entries.filter(e => e.kind === 'relation');
+  assert.deepStrictEqual(got.map(e => e.path).sort(), want.map(e => e.path).sort());
+  for (const w of want) assert.strictEqual(got.find(e => e.path === w.path).checksum, w.checksum);
+  assert.ok(want.some(e => /^(core|dm)\./.test(e.id)) && got.every(e => e.fits.length === 1 && e.fits[0] === 'vcf'));
+  assert.deepStrictEqual(got.find(e => e.id === 'core.fever-relations').dataNeeds, ['form:body-temperature', 'http://loinc.org|8310-5']);
+  assert.deepStrictEqual(got.find(e => e.id === 'core.metabolic-risk-relations').dataNeeds, []);
+});
+test('S5.17b: a changed or missing relation set is reported', () => {
+  const d = copy();
+  const f = path.join(d, 'encyclopedia', 'relation-set', 'dm.hba1c-relations', '0.1.0.json');
+  fs.appendFileSync(f, ' ');
+  assert.ok(run(d, false).problems.some(p => /dm\.hba1c-relations.*checksum differs from encyclopedia\/index\.json/.test(p)));
+  fs.rmSync(f);
+  assert.ok(run(d, false).problems.some(p => /dm\.hba1c-relations.*file is missing/.test(p)));
 });

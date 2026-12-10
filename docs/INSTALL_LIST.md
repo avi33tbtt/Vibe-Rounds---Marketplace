@@ -38,5 +38,9 @@ Same file, same entry shape. VCF lists the entries whose `fits` contains `vcf`.
 
 Rules checked by the schema: `form`, `relation` and `module-link` must fit `vcf`; `vcf` may not be named on any other kind than these and `pathway`. Installing is not activating: nothing is recommended until an admin activates it (S5.11).
 
-The entries themselves are added in S5.17b (relations, module links) and S5.17c (pathways, forms).
+### Relations (S5.17b)
+Every `relation-set` of `encyclopedia/index.json` is listed once, `kind: relation`, `fits: ["vcf"]`, checksum equal to the index's (a difference fails the build). `dataNeeds` are what the set's `when` conditions read: `<system>|<code>` for a recency check, `form:<formId>` for a completed-form check; a set with no `when` has none.
+Module links: no file of that kind exists yet (no connectome slice is published beside any module), so none is listed and none is invented. They are added when such files exist.
+
+Pathways and forms for VCF are added in S5.17c.
 

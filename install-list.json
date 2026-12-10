@@ -397,6 +397,51 @@
         "case"
       ],
       "dataNeeds": []
+    },
+    {
+      "id": "core.fever-relations",
+      "kind": "relation",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Fever relations (moved from VCF)",
+      "checksum": "sha256:0a359d84c320d37d9b22daa3088f49f02ad8d4229dd6a97bcf03e70101949a0c",
+      "path": "encyclopedia/relation-set/core.fever-relations/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "form:body-temperature",
+        "http://loinc.org|8310-5"
+      ]
+    },
+    {
+      "id": "core.metabolic-risk-relations",
+      "kind": "relation",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Metabolic risk relations: diabetes, hypertension, blood pressure, HbA1c, BMI",
+      "checksum": "sha256:90496482c5975c5ee67f2a6ad5f594aef0274901536e381ac6f2328663523f28",
+      "path": "encyclopedia/relation-set/core.metabolic-risk-relations/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "dm.hba1c-relations",
+      "kind": "relation",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Type 2 diabetes and HbA1c relations (moved from VCF)",
+      "checksum": "sha256:7c2e65ce0ee183c0ed9ce02330026a602ea4b834593787f7ef5d9e22c7e89793",
+      "path": "encyclopedia/relation-set/dm.hba1c-relations/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "form:hba1c",
+        "http://loinc.org|4548-4"
+      ]
     }
   ]
 }

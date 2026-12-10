@@ -7,6 +7,8 @@
 // which live inside the apps (manifest `implementedIn`) or inside a module file, so they have no file of their own to verify.
 // S7.12c: every pathway and analytics-package of index.json (ccis-market), once per version. Contextual elements and element groups are
 // parts those refer to, not installable items. Any other type is reported, never skipped silently.
+// S5.17b: every `relation-set` of encyclopedia/index.json, once (kind `relation`, fits `vcf`). `dataNeeds` = what its `when` conditions read:
+// `<system>|<code>` for recency, `form:<formId>` for form-completed. Module links: no file of that kind exists yet, so none is listed (none invented).
 // Deterministic: no timestamps. Checksum is read from the file itself and must equal the manifest's or the index's.
 const fs = require('fs');
 const path = require('path');
@@ -26,8 +28,19 @@ const ccisNeeds = a => [...new Set([
   ...(a.elements ?? []).map(e => typeof e === 'string' ? e : e.element ?? e.id),
 ].filter(Boolean))].sort();
 
+// What a relation set's conditions read (the closed `when` grammar of relation-schema.js): recency concepts and completed forms.
+const whenNeeds = (x, out = new Set()) => {
+  if (x === null || typeof x !== 'object') return out;
+  if (x.op === 'recency' && typeof x.concept === 'string') out.add(x.concept);
+  else if (x.op === 'form-completed' && typeof x.formId === 'string') out.add(`form:${x.formId}`);
+  else for (const k of ['all', 'any']) if (Array.isArray(x[k])) x[k].forEach(c => whenNeeds(c, out));
+  if (x.not !== undefined) whenNeeds(x.not, out);
+  return out;
+};
+const relationNeeds = set => [...(set.relations ?? []).reduce((o, r) => whenNeeds(r.when, o), new Set())].sort();
+
 // Pure. manifest: parsed fhir/manifest.json. read(path) -> Buffer or null. index: parsed index.json. Returns { list, problems }.
-function buildInstallList(manifest, read, index = { entries: [] }) {
+function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia = { entries: [] }) {
   const problems = [];
   const files = new Map((manifest.files ?? []).map(f => [f.path, f]));
   const listed = new Set();
@@ -61,6 +74,16 @@ function buildInstallList(manifest, read, index = { entries: [] }) {
     try { body = JSON.parse(buf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
     entries.push({ id: a.id, kind, version: a.version, status: a.status, title: body.manifest?.name, checksum, path: a.path, fits: ['case'], dataNeeds: ccisNeeds(body) });
   }
+  for (const a of encyclopedia.entries ?? []) {
+    if (a.type !== 'relation-set') continue;
+    const buf = read(a.path);
+    if (!buf) { problems.push(`${a.path}: file is missing`); continue; }
+    const checksum = `sha256:${sha(buf)}`;
+    if (checksum !== a.checksum) problems.push(`${a.path}: checksum differs from encyclopedia/index.json`);
+    let body;
+    try { body = JSON.parse(buf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
+    entries.push({ id: a.id, kind: 'relation', version: a.version, status: a.status, title: body.name, checksum, path: a.path, fits: ['vcf'], dataNeeds: relationNeeds(body) });
+  }
   for (const e of entries) if (e.title === undefined) delete e.title;
   entries.sort((a, b) => (a.kind + a.id < b.kind + b.id ? -1 : 1));
   const list = { format: FORMAT, entries };
@@ -89,7 +112,8 @@ function run(root, check) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
   const read = p => { try { return fs.readFileSync(path.join(root, p)); } catch { return null; } };
   const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
-  const { list, problems } = buildInstallList(manifest, read, index);
+  const encyclopedia = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
+  const { list, problems } = buildInstallList(manifest, read, index, encyclopedia);
   const out = path.join(root, OUT);
   if (check) {
     const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
@@ -110,4 +134,4 @@ if (require.main === module) {
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
   console.log(`${OUT}: ${check ? 'current' : 'written'} (${list.entries.length} entries)`);
 }
-module.exports = { buildInstallList, verifyListFiles, run };
+module.exports = { buildInstallList, verifyListFiles, run, relationNeeds };
