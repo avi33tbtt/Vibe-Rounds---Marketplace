@@ -261,6 +261,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `build-fhir-package.js` (163 lines): Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-native-package.js` (61 lines): Encyclopedia chunk 5.1: native package (everything, for internal apps). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-dependencies.js` (74 lines): Encyclopedia chunk 4.5: dependency and compatibility check across every artifact type. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `check-fhir-structure.js` (63 lines): Encyclopedia chunk 5.3 (S7.06e): structural check of the generated FHIR package against the FHIR R4 model. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-governance.js` (64 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-market.js` (126 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `check-relations.js` (99 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
@@ -282,6 +283,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `trajectory-schema.js` (115 lines): Encyclopedia chunk 4.2 (ENCYCLOPEDIA_PLAN.md sections 4 and 6, docs/CONVENTIONS.md): trajectory definitions, a pathway as ordered steps
 - `catalog-config.json` (18 lines)
 
+### `scripts/fhir-roundtrip/`
+- `RoundTrip.java` (24 lines)
+
 ### `scripts/plain/`
 - `plain-errors.js` (54 lines): PLAIN-LANGUAGE ERRORS (plan row U2.5a): one data file that says, for each refusal code, what happened, why it matters and what to do next. Prototype. Synthetic data only.
 - `PLAIN-ERRORS-SOURCE.json` (16 lines)
@@ -289,7 +293,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 33 `.js` files (tests, one per module or route): `analytics-spec-schema.test.js`, `build-fhir-package.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-governance.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `form-schema.test.js`, `graph-queries.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `support-schema.test.js`, `terminology-schema.test.js`, `trajectory-schema.test.js`, `vcf-relations-moved.test.js`
+- 34 `.js` files (tests, one per module or route): `analytics-spec-schema.test.js`, `build-fhir-package.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `form-schema.test.js`, `graph-queries.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `support-schema.test.js`, `terminology-schema.test.js`, `trajectory-schema.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.
