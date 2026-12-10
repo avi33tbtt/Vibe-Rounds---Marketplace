@@ -10,6 +10,9 @@ const FORMAT = 'vibe-market-install-list/1';
 const KINDS = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link'];
 const STATUSES = ['draft', 'starter', 'demo', 'reviewed', 'published', 'deprecated'];
 const APPS = ['case', 'cohort', 'vcf'];
+// S5.17a: VCF installs only these kinds; the first three are VCF's alone to need, so they must name it.
+const VCF_KINDS = ['form', 'relation', 'module-link', 'pathway'];
+const VCF_ONLY_NEEDS = ['form', 'relation', 'module-link'];
 const ID = /^[A-Za-z][A-Za-z0-9._-]{0,80}$/;
 const VERSION = /^[0-9A-Za-z][0-9A-Za-z.+-]{0,30}$/;
 const CHECKSUM = /^sha256:[0-9a-f]{64}$/;
@@ -43,6 +46,10 @@ function validateInstallList(l) {
     if ('title' in e && !isText(e.title)) bad(`${at}.title`, 'must be non-empty text');
     if (!Array.isArray(e.fits) || e.fits.length === 0 || e.fits.some(a => !APPS.includes(a)) || new Set(e.fits).size !== e.fits.length) bad(`${at}.fits`, `must be a non-empty list of distinct values from ${APPS.join(', ')}`);
     if (!Array.isArray(e.dataNeeds) || e.dataNeeds.some(d => !isText(d)) || new Set(e.dataNeeds).size !== e.dataNeeds.length) bad(`${at}.dataNeeds`, 'must be a list of distinct non-empty texts (may be empty)');
+    if (Array.isArray(e.fits) && KINDS.includes(e.kind)) {
+      if (e.fits.includes('vcf') && !VCF_KINDS.includes(e.kind)) bad(`${at}.fits`, `vcf installs only ${VCF_KINDS.join(', ')}`);
+      if (VCF_ONLY_NEEDS.includes(e.kind) && !e.fits.includes('vcf')) bad(`${at}.fits`, `a ${e.kind} entry must fit vcf`);
+    }
     const key = `${e.kind}|${e.id}|${e.version}`;
     if (seen.has(key)) bad(`${at}`, `duplicate kind, id and version: ${key}`);
     seen.add(key);
@@ -76,6 +83,9 @@ function selftest() {
   assert.match(errs(x => { delete x.entries[0].dataNeeds; }), /dataNeeds.*required/);
   assert.match(errs(x => { x.entries.push({ ...x.entries[0] }); }), /duplicate/);
   assert.strictEqual(validateInstallList(null).ok, false);
+  for (const kind of VCF_KINDS) { const x = example(); Object.assign(x.entries[0], { kind, fits: ['vcf'] }); assert.deepStrictEqual(validateInstallList(x), { ok: true, errors: [] }); }
+  for (const kind of VCF_ONLY_NEEDS) assert.match(errs(x => { x.entries[0].kind = kind; }), /must fit vcf/);
+  for (const kind of ['profile', 'analytic', 'disease-module']) assert.match(errs(x => { Object.assign(x.entries[0], { kind, fits: ['vcf'] }); }), /vcf installs only/);
   console.log('scripts/install-list-schema.js selftest: ok');
 }
 
@@ -92,4 +102,4 @@ if (require.main === module) {
     process.exit(code);
   }
 }
-module.exports = { validateInstallList, FORMAT, KINDS, STATUSES, APPS };
+module.exports = { validateInstallList, FORMAT, KINDS, STATUSES, APPS, VCF_KINDS };

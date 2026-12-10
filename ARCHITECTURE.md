@@ -132,7 +132,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `CONVENTIONS.md` (66 lines): Conventions for the encyclopedia (chunk 0.2)
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)
 - `ENCYCLOPEDIA_AUDIT.md` (57 lines): Marketplace audit (encyclopedia chunk 0.1)
-- `INSTALL_LIST.md` (27 lines): Install list (S7.12, S5.17)
+- `INSTALL_LIST.md` (42 lines): Install list (S7.12, S5.17)
 - `PUBLISHING.md` (69 lines): Publishing to the Marketplace
 
 ### `docs/examples/`
@@ -275,7 +275,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `form-schema.js` (116 lines): Encyclopedia chunk 4.1 (ENCYCLOPEDIA_PLAN.md section 6, docs/CONVENTIONS.md): internal forms built from elements. Pure, no dependencies.
 - `graph-queries.js` (110 lines): Encyclopedia chunk 3.4: graph queries over the relation sets. By code and id only, no LLM, no patient data kept. Prototype, synthetic data only.
 - `import-fhir.js` (132 lines): Import the DM2 and HTN content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
-- `install-list-schema.js` (95 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `install-list-schema.js` (105 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `mapping-coverage.js` (73 lines): Encyclopedia chunk 2.5: mapping coverage report, mapped vs unmapped by element and by system.
 - `merge-market.js` (79 lines): Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.

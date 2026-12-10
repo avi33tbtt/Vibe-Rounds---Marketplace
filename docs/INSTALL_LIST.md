@@ -25,3 +25,18 @@ Format `vibe-market-install-list/1`: `{ format, entries: [...] }`. No timestamps
 - **No app can run the `artefacts/` (CCIS format) entries yet.** `fits` says where they are meant to go (D-08), not that the app loads them. An app must offer only the formats it reads.
 - No connectome slice is published beside any of these files, so no entry has `slicePath`.
 - Not listed: encyclopedia analytics specs (not in `index.json`; no app reads them).
+
+## Entries for VCF (S5.17a)
+Same file, same entry shape. VCF lists the entries whose `fits` contains `vcf`.
+
+| `kind` | What VCF installs | `dataNeeds` |
+|---|---|---|
+| `form` | a released form (none until S7.07b) | what the form reads from the patient's data |
+| `relation` | a relation set (contextual element suggestions) | what its conditions read; may be empty |
+| `pathway` | a pathway to recommend | what the pathway needs |
+| `module-link` | a link from a concept to a Case or Cohort analytics module | what its condition reads |
+
+Rules checked by the schema: `form`, `relation` and `module-link` must fit `vcf`; `vcf` may not be named on any other kind than these and `pathway`. Installing is not activating: nothing is recommended until an admin activates it (S5.11).
+
+The entries themselves are added in S5.17b (relations, module links) and S5.17c (pathways, forms).
+
