@@ -1,0 +1,21 @@
+{
+  "format": "vibe-encyclopedia-form/1",
+  "type": "form",
+  "id": "core.vitals-form",
+  "version": "0.1.0",
+  "name": "Vitals check (draft)",
+  "description": "Two measured values asked together at the bedside. Synthetic, not reviewed.",
+  "status": "draft",
+  "dependencies": [
+    { "kind": "element", "id": "core.body-temperature", "version": "0.1.0" },
+    { "kind": "element", "id": "core.body-mass-index", "version": "0.1.0" }
+  ],
+  "fields": [
+    { "id": "temperature", "label": "Body temperature", "elementId": "core.body-temperature", "input": "number", "unit": "Cel", "required": true, "help": "Leave empty if not measured; empty is never zero." },
+    { "id": "bmi", "label": "Body mass index", "elementId": "core.body-mass-index", "input": "number", "unit": "kg/m2", "required": false }
+  ],
+  "governance": {
+    "provenance": "Authored by S7.05a (encyclopedia 4.1), synthetic, not reviewed. Fields point at elements; the codes stay on the elements and are not checked against a release (S0.10).",
+    "license": "Synthetic demo content; no terminology content copied."
+  }
+}

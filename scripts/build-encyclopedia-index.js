@@ -3,7 +3,7 @@
 //   node scripts/build-encyclopedia-index.js            write encyclopedia/index.json
 //   node scripts/build-encyclopedia-index.js --check    write nothing; exit 1 when the index is out of date or a file is invalid
 // One entry per encyclopedia/<type>/<id>/<version>.json: id, type, version, sha256 checksum of the file bytes, path, dependencies
-// (exact versions), review status. Only `encyclopedia-element`, `relation-set` and `terminology-reference` have a validator so far; a file of another type is refused.
+// (exact versions), review status. Only `encyclopedia-element`, `relation-set`, `terminology-reference` and `form` have a validator so far; a file of another type is refused.
 
 const fs = require('fs');
 const path = require('path');
@@ -11,16 +11,17 @@ const crypto = require('crypto');
 const { validateElement } = require('./element-schema');
 const { validateRelationSet } = require('./relation-schema');
 const { validateTerminology } = require('./terminology-schema');
+const { validateForm, checkFormAgainstElements } = require('./form-schema');
 
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'encyclopedia');
 const INDEX = path.join(DIR, 'index.json');
 const FORMAT = 'vibe-encyclopedia/1';
-const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology };
+const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology, form: validateForm };
 const SKIP = new Set(['index.json', 'projections']);
 
 function build() {
-  const entries = [], problems = [];
+  const entries = [], problems = [], parsed = [];
   const types = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter(n => !SKIP.has(n)).sort() : [];
   for (const type of types) {
     const tdir = path.join(DIR, type);
@@ -37,6 +38,7 @@ function build() {
         const validate = VALIDATORS[type];
         if (!validate) problems.push(`${rel}: no validator exists yet for type "${type}"`);
         else for (const e of validate(obj).errors) problems.push(`${rel}: ${e}`);
+        parsed.push(obj);
         const deps = (obj.dependencies || []).filter(d => d && d.kind === 'element').map(d => ({ id: d.id, version: d.version }));
         entries.push({ id, type, version, checksum: 'sha256:' + crypto.createHash('sha256').update(bytes).digest('hex'), path: rel, dependencies: deps, status: obj.status });
       }
@@ -44,6 +46,8 @@ function build() {
   }
   const have = new Set(entries.map(e => `${e.id}@${e.version}`));
   for (const e of entries) for (const d of e.dependencies) if (!have.has(`${d.id}@${d.version}`)) problems.push(`${e.path}: depends on ${d.id} ${d.version}, which is not in the encyclopedia`);
+  const elements = parsed.filter(o => o.type === 'encyclopedia-element');
+  for (const o of parsed) if (o.type === 'form' && validateForm(o).ok) for (const m of checkFormAgainstElements(o, elements)) problems.push(`encyclopedia/form/${o.id}/${o.version}.json: ${m}`);
   return { text: JSON.stringify({ format: FORMAT, entries }, null, 2) + '\n', problems };
 }
 

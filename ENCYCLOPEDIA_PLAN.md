@@ -243,7 +243,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 3.3 | [x] | `scripts/check-relations.js` (dangling ends, cycles in requires, memberOf and involves, duplicates; draft sets warn, reviewed sets fail; `--strict`), CI step, `test/check-relations.test.js` |
 | 3.2 | [x] | 7 draft elements (`core.fever`, `core.body-temperature`, `dm.type-2-diabetes`, `dm.hba1c`, `htn.hypertension`, `core.blood-pressure`, `core.body-mass-index`) and relation set `core.metabolic-risk-relations` (5 draft signals); `check-relations.js --strict` clean; `test/relations-authored.test.js` |
 | 3.4 | [x] | `scripts/graph-queries.js` (`fromElement`, `fromDisease`, `fromAvailable`; by id and code, draft left out unless `includeDraft`), `test/graph-queries.test.js` |
-| 4.1-4.6 | [ ] | |
+| 4.1 | [x] | `scripts/form-schema.js` (type `form`: fields point at elements, exact dependencies, checked against each element's type and unit), draft `encyclopedia/form/core.vitals-form`, index checks it, `test/form-schema.test.js` (S7.05a) |
+| 4.2-4.6 | [ ] | |
 | 5.1-5.3 | [ ] | |
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |

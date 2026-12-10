@@ -164,6 +164,24 @@
       "status": "draft"
     },
     {
+      "id": "core.vitals-form",
+      "type": "form",
+      "version": "0.1.0",
+      "checksum": "sha256:258408fb25cfb4b26f4bc2342d3502a2177f55017e6a6602af7b79695722d6af",
+      "path": "encyclopedia/form/core.vitals-form/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "core.body-temperature",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.body-mass-index",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
       "id": "core.fever-relations",
       "type": "relation-set",
       "version": "0.1.0",
