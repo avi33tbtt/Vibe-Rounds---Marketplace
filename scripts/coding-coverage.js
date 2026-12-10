@@ -50,9 +50,26 @@ function walk(dir) {
   }).sort();
 }
 
+// S7.13: a Case pathway file is a byte copy of the Case app's template and carries words only. Its draft condition codes are in
+// fhir/manifest.json (case.pathways[].appliesWhen.codes), so they are read from there and added to the package before it is judged.
+function manifestPathwayCodes(fhirDir) {
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(fhirDir, 'manifest.json'), 'utf8'));
+    return new Map(((m.case && m.case.pathways) || []).map((p) => [p.id, (p.appliesWhen && p.appliesWhen.codes) || []]));
+  } catch (e) { return new Map(); }
+}
+
 function coverage(fhirDir) {
   const root = path.resolve(fhirDir, '..');
-  const packages = walk(fhirDir).map((f) => reportFor(path.relative(root, f).split(path.sep).join('/'), JSON.parse(fs.readFileSync(f, 'utf8'))));
+  const pcodes = manifestPathwayCodes(fhirDir);
+  const load = (f) => {
+    const pkg = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const rel = path.relative(fhirDir, f).split(path.sep).join('/');
+    const m = /^case\/pathways\/([^/]+)\.json$/.exec(rel);
+    const extra = m && pcodes.get(m[1]);
+    return extra && extra.length && pkg.appliesWhen ? { ...pkg, appliesWhen: { ...pkg.appliesWhen, codes: extra } } : pkg;
+  };
+  const packages = walk(fhirDir).map((f) => reportFor(path.relative(root, f).split(path.sep).join('/'), load(f)));
   const violations = packages.flatMap((p) => p.findings.filter((x) => x.level === 'violation').map((x) => ({ file: p.file, ...x })));
   return { packages, violations };
 }

@@ -24,6 +24,13 @@ export const REPOS = {
 export const CASE_TEMPLATES = ['dm2-comprehensive', 'htn-comprehensive', 'dm2-htn-cardiometabolic'];
 export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn'];
 
+// S7.13: a DRAFT SNOMED CT condition code for each pathway, beside the words in `appliesWhen.conditions`. The codes live here and in
+// fhir/manifest.json (case.pathways[].appliesWhen.codes), never in the copied template files, which stay byte for byte as in the Case app.
+// Written from memory and NOT verified against a SNOMED CT release (S0.10); real codes replace them in S10.
+const DM2 = { system: 'SNOMED', code: '44054006', display: 'Type 2 diabetes mellitus', status: 'draft' };
+const HTN = { system: 'SNOMED', code: '38341003', display: 'Hypertensive disorder', status: 'draft' };
+export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN] };
+
 const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'] };
 // Topic of a case analytic from its id. Shared analytics (case-snapshot, lab-trends ...) are `general`.
 export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : ['general']);
@@ -63,7 +70,7 @@ export function importFhir({ caseDir, cohortDir }) {
     for (const { k, p } of profiles) if (p.template === key) f.push(copyFile(cs, `profiles/${k}.json`, `fhir/case/profiles/${k}.json`, 'profile'));
     pathways.push({
       id: key, title: t.title, status: t.status, topics: caseTopics(key),
-      appliesWhen: t.appliesWhen, steps: t.steps.map((s) => ({ analytic: s.analytic, optional: !!s.optional })), files: f.map((x) => x.path)
+      appliesWhen: { ...t.appliesWhen, codes: PATHWAY_CODES[key] }, steps: t.steps.map((s) => ({ analytic: s.analytic, optional: !!s.optional })), files: f.map((x) => x.path)
     });
     files.push(...f);
   }

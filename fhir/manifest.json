@@ -131,6 +131,14 @@
           ],
           "minData": [
             "problems"
+          ],
+          "codes": [
+            {
+              "system": "SNOMED",
+              "code": "44054006",
+              "display": "Type 2 diabetes mellitus",
+              "status": "draft"
+            }
           ]
         },
         "steps": [
@@ -201,6 +209,14 @@
           ],
           "minData": [
             "problems"
+          ],
+          "codes": [
+            {
+              "system": "SNOMED",
+              "code": "38341003",
+              "display": "Hypertensive disorder",
+              "status": "draft"
+            }
           ]
         },
         "steps": [
@@ -272,6 +288,20 @@
           ],
           "minData": [
             "problems"
+          ],
+          "codes": [
+            {
+              "system": "SNOMED",
+              "code": "44054006",
+              "display": "Type 2 diabetes mellitus",
+              "status": "draft"
+            },
+            {
+              "system": "SNOMED",
+              "code": "38341003",
+              "display": "Hypertensive disorder",
+              "status": "draft"
+            }
           ]
         },
         "steps": [
