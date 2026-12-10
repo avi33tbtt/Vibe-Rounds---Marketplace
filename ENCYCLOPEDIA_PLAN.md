@@ -120,7 +120,7 @@ Dependency direction: pathway -> forms and CQL -> elements -> terminology refere
 ## 7. Lifecycle (every artifact)
 
 1. **Author** in Studio against the canonical schema.
-2. **Validate**: schema, terminology codes resolve, dependencies exist, CQL compiles, projections are valid, unmapped codes flagged.
+2. **Validate**: schema, terminology codes resolve, dependencies exist, CQL compiles (only if someone adopts the optional CQL export; not required for the apps), projections are valid, unmapped codes flagged.
 3. **Review** clinically: draft -> reviewed -> published -> deprecated, with a named reviewer.
 4. **Version and publish** to the Marketplace (stable ID, semantic version, dependencies, license notes).
 5. **Project** to the native package and the FHIR package.
@@ -182,7 +182,7 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 ### Phase 4: Artifact types and packaging
 - **4.1 Internal forms** built from elements.
 - **4.2 Trajectories and pathways** linked to elements and forms.
-- **4.3 CQL libraries and decision-support packages** (triggers, eligibility, missing-data checks).
+- **4.3 CQL libraries and decision-support packages** (triggers, eligibility, missing-data checks). *Owner decision 2026-12-10: the CQL part is an optional export so others can extend it; no VibeRounds app runs CQL, and the decision-support packages and analytics specs are what the apps use.*
 - **4.4 Analytics specs** for case and cohort apps, expressed on elements.
 - **4.5 Dependency and compatibility metadata.**
 - **4.6 Review status, provenance and license fields** across all artifact types.
@@ -250,8 +250,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 4.5 | [x] | `scripts/check-dependencies.js` (all artifact types: dependencies go down only terminology, element, form/CQL/support/spec, trajectory; cycles, missing, reviewed-on-draft are errors, deprecated a warning, newer version a note; `dependents` listed), CI step, `test/check-dependencies.test.js` (S7.05e). Versions stay exact (CONVENTIONS section 3); no version ranges were added |
 | 4.6 | [x] | `scripts/check-governance.js` (one rule set over every file the index lists, all 8 types: provenance and license present, reviewer named when reviewed or published and absent on a draft, status values, index and file agree, `governance.reviewStatus` agrees with status; draft relations inside a reviewed artifact warn; reports only, marks nothing reviewed), CI step, `test/check-governance.test.js` (S7.05f). Real content: 30 artifacts, all draft, 0 errors |
 | 5.1 | [x] | `scripts/build-native-package.js` (one generated file `encyclopedia/projections/native/package.json`: all indexed artifacts, content unchanged, source checksum beside each, no dates; `--check`; `verifyNativePackage`), CI step, `test/build-native-package.test.js` (S7.06a). Re-run it after every index change |
-| 5.2 | [ ] | Part 1 done (S7.06b): `scripts/build-fhir-package.js` writes `encyclopedia/projections/fhir/package.json`: ObservationDefinition and ValueSet per element (anchor codes only, UCUM unit, draft stays draft and experimental), code system references by URI, composites skipped with a reason; `test/build-fhir-package.test.js`. Part 2 done (S7.06c): one PlanDefinition per trajectory (entry action keeps its label, steps in order, element inputs bound to the element's ValueSet, forms as urn references with no Questionnaire, due time as relatedAction offsetRange). Part 3 done (S7.06d): one Library per CQL library (CQL text carried unchanged as base64 `text/cql`, not compiled or checked) and one Measure per analytics spec (kind, inputs as references, scoring only for proportion-in-range, no population criteria and no CQL invented). 5.2 stays open until 5.3 validates the output |
-| 5.3 | [ ] | |
+| 5.2 | [ ] | Part 1 done (S7.06b): `scripts/build-fhir-package.js` writes `encyclopedia/projections/fhir/package.json`: ObservationDefinition and ValueSet per element (anchor codes only, UCUM unit, draft stays draft and experimental), code system references by URI, composites skipped with a reason; `test/build-fhir-package.test.js`. Part 2 done (S7.06c): one PlanDefinition per trajectory (entry action keeps its label, steps in order, element inputs bound to the element's ValueSet, forms as urn references with no Questionnaire, due time as relatedAction offsetRange). Part 3 done (S7.06d): one Library per CQL library (optional export, not run by any app) (CQL text carried unchanged as base64 `text/cql`, not compiled or checked) and one Measure per analytics spec (kind, inputs as references, scoring only for proportion-in-range, no population criteria and no CQL invented). 5.2 stays open until 5.3 validates the output |
+| 5.3 | [ ] | Partly done (S7.06e): `scripts/check-fhir-structure.js` reads every generated resource with the R4 model bundled in the HL7 validator jar and flags what R4 does not allow (found and fixed two errors: `status` on ObservationDefinition, `relatedArtifact` on a PlanDefinition action); needs the 200 MB jar (`VALIDATOR_JAR`), exits 2 "NOT RUN" without it; `test/check-fhir-structure.test.js`. The full HL7 validator (profiles, invariants, terminology) was NOT run: it needs the R4 core package from packages.fhir.org, which was unreachable. Stays open until it is run where that package is available |
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |
 | 8.1-8.4 | [ ] | |

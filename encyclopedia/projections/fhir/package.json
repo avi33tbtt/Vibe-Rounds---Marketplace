@@ -6,7 +6,14 @@
     {
       "resourceType": "ObservationDefinition",
       "id": "core-blood-pressure",
-      "status": "draft",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
       "identifier": [
         {
           "system": "urn:vibe-rounds:encyclopedia:element",
@@ -26,7 +33,14 @@
     {
       "resourceType": "ObservationDefinition",
       "id": "core-body-mass-index",
-      "status": "draft",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
       "identifier": [
         {
           "system": "urn:vibe-rounds:encyclopedia:element",
@@ -59,7 +73,14 @@
     {
       "resourceType": "ObservationDefinition",
       "id": "core-body-temperature",
-      "status": "draft",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
       "identifier": [
         {
           "system": "urn:vibe-rounds:encyclopedia:element",
@@ -92,7 +113,14 @@
     {
       "resourceType": "ObservationDefinition",
       "id": "dm-hba1c",
-      "status": "draft",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
       "identifier": [
         {
           "system": "urn:vibe-rounds:encyclopedia:element",
@@ -399,7 +427,7 @@
         {
           "id": "measure",
           "title": "Measure and record the temperature",
-          "relatedArtifact": [
+          "documentation": [
             {
               "type": "depends-on",
               "display": "Form core.vitals-form",
@@ -457,7 +485,7 @@
           }
         ]
       },
-      "description": "The same idea as the fever prompts, as CQL text. Synthetic, not reviewed. The CQL has not been compiled or run. Status: draft.",
+      "description": "The same idea as the fever prompts, as CQL text. Synthetic, not reviewed. Optional export: no app here runs this CQL. It has not been compiled or run. Status: draft.",
       "dataRequirement": [
         {
           "type": "Condition",

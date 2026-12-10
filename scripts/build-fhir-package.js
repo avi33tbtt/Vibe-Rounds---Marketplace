@@ -2,12 +2,13 @@
 // Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
 // Generated from the native source (D7): definitions and bindings only. No patient resources, no Questionnaire (plan 5.2). Never hand-edited.
 //   encyclopedia/projections/fhir/package.json
-//     observationDefinitions  one FHIR R4 ObservationDefinition per observation element (anchor code, permitted data type, UCUM unit)
+//     observationDefinitions  one FHIR R4 ObservationDefinition per observation element (anchor code, permitted data type, UCUM unit). R4 has no status on it,
+//                             so the element's status (draft stays draft) is a meta tag
 //     valueSets               one ValueSet per element that has anchor codes (the anchor codes only: ICD-10 and local codes are crosswalks, never bound; D3)
 //     codeSystemReferences    the code systems used, by URI only; no code system content is held (licences)
 //     skipped                 elements with no FHIR form, with the reason (composites have no anchor)
 //     planDefinitions         (part 2, S7.06c) one PlanDefinition per trajectory: an `entry` action (the label stays: suggestion or indication-for-assessment, never a finding),
-//                             then one action per step in order; elements become input DataRequirements bound to the element's ValueSet; forms become relatedArtifact
+//                             then one action per step in order; elements become input DataRequirements bound to the element's ValueSet; forms become documentation (RelatedArtifact)
 //                             references (urn, no Questionnaire); dueWithinHours becomes relatedAction offsetRange from the step before
 //     libraries               (part 3, S7.06d) one Library per CQL library: the CQL text carried as is (base64, text/cql), elements as dataRequirement; NOT compiled or checked
 //     measures                (part 3) one Measure per analytics spec: description, kind, inputs as references; no population criteria and no CQL invented
@@ -44,7 +45,7 @@ function projectTrajectories(artifacts) {
   const out = [];
   for (const a of artifacts.filter(x => x.type === 'trajectory-definition')) {
     const t = a.content, draft = t.status === 'draft';
-    const place = (action, ids) => { for (const id of ids || []) { const n = need(id); (n.kind === 'input' ? (action.input = action.input || []) : (action.relatedArtifact = action.relatedArtifact || [])).push(n.value); } };
+    const place = (action, ids) => { for (const id of ids || []) { const n = need(id); (n.kind === 'input' ? (action.input = action.input || []) : (action.documentation = action.documentation || [])).push(n.value); } };
     const entry = { id: 'entry', title: `Entry (${t.entry.label})`, description: `Label: ${t.entry.label}. This may bring a person to the pathway; it never confirms anything.` };
     place(entry, t.entry.elements);
     const actions = [entry];
@@ -52,7 +53,7 @@ function projectTrajectories(artifacts) {
     for (const st of t.steps || []) {
       const act = { id: st.id, title: st.label };
       place(act, st.elements);
-      for (const f of st.forms || []) { const d = (t.dependencies || []).find(x => x.kind === 'form' && x.id === f); (act.relatedArtifact = act.relatedArtifact || []).push({ type: 'depends-on', display: `Form ${f}`, resource: `${URN}:form:${f}|${d ? d.version : ''}` }); }
+      for (const f of st.forms || []) { const d = (t.dependencies || []).find(x => x.kind === 'form' && x.id === f); (act.documentation = act.documentation || []).push({ type: 'depends-on', display: `Form ${f}`, resource: `${URN}:form:${f}|${d ? d.version : ''}` }); }
       if (st.dueWithinHours !== undefined) act.relatedAction = [{ actionId: prev, relationship: 'after-end', offsetRange: { high: { value: st.dueWithinHours, unit: 'h', system: UCUM, code: 'h' } } }];
       actions.push(act); prev = st.id;
     }
@@ -85,7 +86,7 @@ function projectElements(artifacts) {
     });
     if (el.kind === 'observation' && el.anchor.fhirResource === 'Observation') {
       const od = {
-        resourceType: 'ObservationDefinition', id: el.id.replace(/\./g, '-'), status, identifier: [identifier],
+        resourceType: 'ObservationDefinition', id: el.id.replace(/\./g, '-'), meta: { tag: [{ system: `${URN}:status`, code: el.status }] }, identifier: [identifier],
         code: { coding: codes.map(c => ({ system: c.system, code: c.code })), text: el.name },
       };
       const v = el.value;
@@ -116,7 +117,7 @@ function projectLibrariesAndMeasures(artifacts) {
       resourceType: 'Library', id: idOf(l.id), url: `${URN}:library:${l.id}`, version: l.version, name: l.libraryName || pascal(l.id), title: l.name,
       status: STATUS[l.status] || 'draft', experimental: draft,
       type: { coding: [{ system: 'http://terminology.hl7.org/CodeSystem/library-type', code: 'logic-library' }] },
-      description: `${l.description || l.name}${l.compiled === 'not-checked' ? ' The CQL has not been compiled or run.' : ''}${draft ? ' Status: draft.' : ''}`,
+      description: `${l.description || l.name}${' Optional export: no app here runs this CQL.'}${l.compiled === 'not-checked' ? ' It has not been compiled or run.' : ''}${draft ? ' Status: draft.' : ''}`,
       ...(refs.length ? { relatedArtifact: refs } : {}),
       ...(input.length ? { dataRequirement: input } : {}),
       content: [{ contentType: 'text/cql', data: Buffer.from(l.source, 'utf8').toString('base64') }],

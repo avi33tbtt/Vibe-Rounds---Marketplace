@@ -73,7 +73,7 @@ test('real content: the fever trajectory becomes one PlanDefinition with entry, 
   const vs = new Set(p.valueSets.map(v => v.url));
   for (const a of pd.action) for (const i of a.input || []) assert.ok(vs.has(i.codeFilter[0].valueSet));
   assert.strictEqual(pd.action[2].relatedAction[0].offsetRange.high.value, 6);
-  assert.match(pd.action[1].relatedArtifact[0].resource, /:form:core\.vitals-form\|0\.1\.0$/);
+  assert.match(pd.action[1].documentation[0].resource, /:form:core\.vitals-form\|0\.1\.0$/);
   assert.ok(!JSON.stringify(pd).includes('Questionnaire'));
 });
 
@@ -89,7 +89,7 @@ test('an element without an anchor code is a reference, never an invented value 
   const [pd] = projectTrajectories([comp, traj({ status: 'reviewed', entry: { elements: ['a.comp'], label: 'suggestion' } })]);
   assert.strictEqual(pd.status, 'active'); assert.strictEqual(pd.experimental, false);
   assert.strictEqual(pd.action[0].input, undefined);
-  assert.match(pd.action[0].relatedArtifact[0].display, /no anchor code/);
+  assert.match(pd.action[0].documentation[0].display, /no anchor code/);
 });
 
 const lib = (o = {}) => ({ id: 'a.lib', type: 'cql-library', version: '0.1.0', status: 'draft', content: { id: 'a.lib', version: '0.1.0', name: 'Lib', libraryName: 'Lib', status: 'draft', compiled: 'not-checked', dependencies: [{ kind: 'element', id: 'a.temp', version: '0.1.0' }], source: "library Lib version '0.1.0'\n", ...o } });
@@ -101,7 +101,7 @@ test('real content: one Library carrying the CQL text unchanged and one Measure 
   const src = JSON.parse(read('encyclopedia/cql-library/core.fever-check/0.1.0.json')).source;
   assert.strictEqual(Buffer.from(p.libraries[0].content[0].data, 'base64').toString('utf8'), src);
   assert.strictEqual(p.libraries[0].content[0].contentType, 'text/cql');
-  assert.match(p.libraries[0].description, /not been compiled/);
+  assert.match(p.libraries[0].description, /not been compiled/); assert.match(p.libraries[0].description, /Optional export/);
   const m = p.measures[0];
   assert.strictEqual(m.group, undefined); assert.strictEqual(m.identifier[0].value, 'days-since-last');
   assert.match(m.description, /No population criteria/);
