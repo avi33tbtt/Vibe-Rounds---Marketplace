@@ -1,0 +1,125 @@
+{
+  "format": "vibe-market-install-list/1",
+  "entries": [
+    {
+      "id": "dm2",
+      "kind": "disease-module",
+      "version": "0.1.0",
+      "status": "demo",
+      "title": "Type 2 diabetes",
+      "checksum": "sha256:254770ec099a3347db957f10438a36423dd8bc8bab8e2ea6d9cc11451d84c648",
+      "path": "fhir/cohort/modules/dm2.json",
+      "fits": [
+        "cohort"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "dm2-htn",
+      "kind": "disease-module",
+      "version": "0.1.0",
+      "status": "demo",
+      "title": "DM2 + HTN",
+      "checksum": "sha256:d26be99b886b6808093b4785b8020f4a15886c1497815b5cff0aafc6f71faab7",
+      "path": "fhir/cohort/modules/dm2-htn.json",
+      "fits": [
+        "cohort"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "htn",
+      "kind": "disease-module",
+      "version": "0.1.0",
+      "status": "demo",
+      "title": "Hypertension",
+      "checksum": "sha256:69ad3745db97a66ab135a993bfa60018787fa2857be1e6ba970765babd622ace",
+      "path": "fhir/cohort/modules/htn.json",
+      "fits": [
+        "cohort"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "dm2-comprehensive",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "Type 2 diabetes comprehensive review",
+      "checksum": "sha256:37a7398b2e55827cefa6f5ff907ee21f2a7e702f1110efbde0af49e286e9c7a3",
+      "path": "fhir/case/pathways/dm2-comprehensive.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
+      "id": "dm2-htn-cardiometabolic",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "Type 2 diabetes and hypertension: cardiometabolic review",
+      "checksum": "sha256:2f367662701be0a3268c4d5ac428fab27bbb4332be041fba5cf7769e977455e5",
+      "path": "fhir/case/pathways/dm2-htn-cardiometabolic.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
+      "id": "htn-comprehensive",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "Hypertension comprehensive review",
+      "checksum": "sha256:ff53048d13d3b514347098146b33d177541daff68fa2f230bf7d6ba59fea5900",
+      "path": "fhir/case/pathways/htn-comprehensive.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
+      "id": "dm2",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:b7e9e562dd5cb43078f2cb4bc99db1f1e218d5d0c27498df22e90db4ef89a3e6",
+      "path": "fhir/case/profiles/dm2.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "dm2-htn",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:e38ae9c36f77120e6f97ae878cb4abd7107f278aadac285d8882c0c2f256aae5",
+      "path": "fhir/case/profiles/dm2-htn.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "htn",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:aace05d65c98b02b1ae6e97f57e5f04be710636f7827a04338817694c94c71d3",
+      "path": "fhir/case/profiles/htn.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    }
+  ]
+}
