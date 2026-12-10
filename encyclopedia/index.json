@@ -2,6 +2,24 @@
   "format": "vibe-encyclopedia/1",
   "entries": [
     {
+      "id": "core.fever-check",
+      "type": "cql-library",
+      "version": "0.1.0",
+      "checksum": "sha256:f765ef4c65e35a0adbdc3025a73efa36ca94e2bf50f69fe844f943f9bab5f656",
+      "path": "encyclopedia/cql-library/core.fever-check/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "core.fever",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.body-temperature",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
       "id": "core.fever-support",
       "type": "decision-support-package",
       "version": "0.1.0",

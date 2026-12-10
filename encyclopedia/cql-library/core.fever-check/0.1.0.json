@@ -1,0 +1,29 @@
+{
+  "format": "vibe-encyclopedia-cql-library/1",
+  "type": "cql-library",
+  "id": "core.fever-check",
+  "version": "0.1.0",
+  "name": "Fever without a temperature (draft)",
+  "description": "The same idea as the fever prompts, as CQL text. Synthetic, not reviewed.",
+  "status": "draft",
+  "libraryName": "FeverCheck",
+  "language": "cql",
+  "compiled": "not-checked",
+  "dependencies": [
+    {
+      "kind": "element",
+      "id": "core.fever",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "element",
+      "id": "core.body-temperature",
+      "version": "0.1.0"
+    }
+  ],
+  "source": "library FeverCheck version '0.1.0'\n\n// Draft, synthetic, not reviewed. Not compiled or run anywhere.\ncodesystem \"SNOMED\": 'http://snomed.info/sct'\ncodesystem \"LOINC\": 'http://loinc.org'\n\ncode \"Fever\": '386661006' from \"SNOMED\" display 'Fever'\ncode \"Body temperature\": '8310-5' from \"LOINC\" display 'Body temperature'\n\ncontext Patient\n\ndefine \"Fever recorded\":\n  exists [Condition: \"Fever\"]\n\ndefine \"Temperature recorded\":\n  exists [Observation: \"Body temperature\"]\n\ndefine \"Fever without temperature\":\n  \"Fever recorded\" and not \"Temperature recorded\"\n",
+  "governance": {
+    "provenance": "Authored by S7.05c2 (encyclopedia 4.3), synthetic, not reviewed. Read by static checks only; it has not been compiled or run (no CQL translator here). Codes are the anchor codes of the listed elements.",
+    "license": "Synthetic demo content; no terminology content copied."
+  }
+}
