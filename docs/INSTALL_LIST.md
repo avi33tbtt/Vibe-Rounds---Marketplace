@@ -17,7 +17,7 @@ Format `vibe-market-install-list/1`: `{ format, entries: [...] }`. No timestamps
 | `dataNeeds` | what the item needs in the data (for example `problems`); may be empty |
 | `title` | optional display text |
 
-`kind`, `id` and `version` together are unique. Check the shape: `node scripts/install-list-schema.js install-list.json`. Whether each file exists and matches its checksum is S7.12d, not this schema.
+`kind`, `id` and `version` together are unique. Check the shape: `node scripts/install-list-schema.js install-list.json`. Whether each file exists and matches its checksum is not the schema's job: `node scripts/build-install-list.js --check` (run in CI) does that, and also checks each `slicePath`.
 
 ## Where entries come from
 - `fhir/manifest.json`: Case pathways and profiles, Cohort disease modules (S7.12b).

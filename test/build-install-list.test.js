@@ -63,3 +63,31 @@ test('an index type without an install kind is reported', () => {
   fs.writeFileSync(f, JSON.stringify(index));
   assert.ok(run(d, false).problems.some(p => /"rule-pack" has no install kind/.test(p)));
 });
+
+// S7.12d: planted faults in the committed list, as CI runs it.
+const built = () => { const d = copy(); assert.deepStrictEqual(run(d, false).problems, []); return d; };
+const plant = (d, change) => {
+  const f = path.join(d, 'install-list.json');
+  const list = JSON.parse(fs.readFileSync(f, 'utf8'));
+  change(list.entries[0], list);
+  fs.writeFileSync(f, JSON.stringify(list, null, 2) + '\n');
+  return run(d, true).problems.join('\n');
+};
+test('a listed path with no file fails --check', () => {
+  assert.match(plant(built(), e => { e.path = 'fhir/none.json'; }), /file is missing: fhir\/none\.json/);
+});
+test('a wrong checksum in the list fails --check', () => {
+  assert.match(plant(built(), e => { e.checksum = 'sha256:' + '0'.repeat(64); }), /wrong checksum/);
+});
+test('a missing slice fails --check', () => {
+  assert.match(plant(built(), e => { e.slicePath = 'fhir/none.slice.json'; }), /slice is missing: fhir\/none\.slice\.json/);
+});
+test('a list that is not JSON, or has a bad shape, fails --check', () => {
+  const d = built();
+  assert.match(plant(d, (e, l) => { l.entries = 'x'; }), /list\.entries/);
+  fs.writeFileSync(path.join(d, 'install-list.json'), '{');
+  assert.match(run(d, true).problems.join('\n'), /is not JSON/);
+});
+test('CI runs the check', () => {
+  assert.match(fs.readFileSync(path.join(root, '.github', 'workflows', 'ci.yml'), 'utf8'), /node scripts\/build-install-list\.js --check/);
+});

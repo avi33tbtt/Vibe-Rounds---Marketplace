@@ -2,6 +2,7 @@
 // S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
 //   node scripts/build-install-list.js            write install-list.json
 //   node scripts/build-install-list.js --check    fail if the file is missing, stale, or a listed file is missing or changed
+// S7.12d: --check also reads the committed list itself: shape, every `path` present with that checksum, every `slicePath` present.
 // Listed: Case pathways and profiles, Cohort disease modules (every file of the manifest, once). Not listed: Case and Cohort analytics,
 // which live inside the apps (manifest `implementedIn`) or inside a module file, so they have no file of their own to verify.
 // S7.12c: every pathway and analytics-package of index.json (ccis-market), once per version. Contextual elements and element groups are
@@ -68,6 +69,20 @@ function buildInstallList(manifest, read, index = { entries: [] }) {
   return { list, problems };
 }
 
+// Pure. The list as committed, checked against the files, without trusting the sources it was built from.
+function verifyListFiles(list, read) {
+  const v = validateInstallList(list);
+  if (!v.ok) return v.errors;
+  const problems = [];
+  for (const e of list.entries) {
+    const buf = read(e.path);
+    if (!buf) problems.push(`${OUT}: ${e.id}: file is missing: ${e.path}`);
+    else if (`sha256:${sha(buf)}` !== e.checksum) problems.push(`${OUT}: ${e.id}: wrong checksum: ${e.path}`);
+    if (e.slicePath !== undefined && !read(e.slicePath)) problems.push(`${OUT}: ${e.id}: slice is missing: ${e.slicePath}`);
+  }
+  return problems;
+}
+
 const text = list => JSON.stringify(list, null, 2) + '\n';
 
 function run(root, check) {
@@ -79,7 +94,12 @@ function run(root, check) {
   if (check) {
     const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;
     if (have === null) problems.push(`${OUT}: missing; run node scripts/build-install-list.js`);
-    else if (have !== text(list)) problems.push(`${OUT}: not current; run node scripts/build-install-list.js`);
+    else {
+      if (have !== text(list)) problems.push(`${OUT}: not current; run node scripts/build-install-list.js`);
+      let committed;
+      try { committed = JSON.parse(have); } catch { problems.push(`${OUT}: is not JSON`); }
+      if (committed !== undefined) problems.push(...verifyListFiles(committed, read));
+    }
   } else if (!problems.length) fs.writeFileSync(out, text(list));
   return { list, problems };
 }
@@ -90,4 +110,4 @@ if (require.main === module) {
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
   console.log(`${OUT}: ${check ? 'current' : 'written'} (${list.entries.length} entries)`);
 }
-module.exports = { buildInstallList, run };
+module.exports = { buildInstallList, verifyListFiles, run };
