@@ -367,5 +367,76 @@
       "version": "0.1.0",
       "reason": "composite: no anchor code, so no FHIR definition"
     }
+  ],
+  "planDefinitions": [
+    {
+      "resourceType": "PlanDefinition",
+      "id": "core-fever-trajectory",
+      "url": "urn:vibe-rounds:encyclopedia:plandefinition:core.fever-trajectory",
+      "version": "0.1.0",
+      "name": "CoreFeverTrajectory",
+      "title": "Fever follow-up (draft)",
+      "status": "draft",
+      "experimental": true,
+      "description": "A recorded fever leads to a temperature check and a recheck. Synthetic, not reviewed; not a clinical protocol. Status: draft.",
+      "action": [
+        {
+          "id": "entry",
+          "title": "Entry (indication-for-assessment)",
+          "description": "Label: indication-for-assessment. This may bring a person to the pathway; it never confirms anything.",
+          "input": [
+            {
+              "type": "Condition",
+              "codeFilter": [
+                {
+                  "path": "code",
+                  "valueSet": "urn:vibe-rounds:encyclopedia:valueset:core.fever"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "Measure and record the temperature",
+          "relatedArtifact": [
+            {
+              "type": "depends-on",
+              "display": "Form core.vitals-form",
+              "resource": "urn:vibe-rounds:encyclopedia:form:core.vitals-form|0.1.0"
+            }
+          ]
+        },
+        {
+          "id": "recheck",
+          "title": "Recheck the temperature",
+          "input": [
+            {
+              "type": "Observation",
+              "codeFilter": [
+                {
+                  "path": "code",
+                  "valueSet": "urn:vibe-rounds:encyclopedia:valueset:core.body-temperature"
+                }
+              ]
+            }
+          ],
+          "relatedAction": [
+            {
+              "actionId": "measure",
+              "relationship": "after-end",
+              "offsetRange": {
+                "high": {
+                  "value": 6,
+                  "unit": "h",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "h"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

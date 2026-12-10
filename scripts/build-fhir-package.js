@@ -1,12 +1,15 @@
 'use strict';
-// Encyclopedia chunk 5.2 (part 1: elements): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
+// Encyclopedia chunk 5.2 (parts 1 and 2: elements, trajectories): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
 // Generated from the native source (D7): definitions and bindings only. No patient resources, no Questionnaire (plan 5.2). Never hand-edited.
 //   encyclopedia/projections/fhir/package.json
 //     observationDefinitions  one FHIR R4 ObservationDefinition per observation element (anchor code, permitted data type, UCUM unit)
 //     valueSets               one ValueSet per element that has anchor codes (the anchor codes only: ICD-10 and local codes are crosswalks, never bound; D3)
 //     codeSystemReferences    the code systems used, by URI only; no code system content is held (licences)
 //     skipped                 elements with no FHIR form, with the reason (composites have no anchor)
-//   Later parts add planDefinitions (S7.06c), libraries and measures (S7.06d). Part 1 never invents them.
+//     planDefinitions         (part 2, S7.06c) one PlanDefinition per trajectory: an `entry` action (the label stays: suggestion or indication-for-assessment, never a finding),
+//                             then one action per step in order; elements become input DataRequirements bound to the element's ValueSet; forms become relatedArtifact
+//                             references (urn, no Questionnaire); dueWithinHours becomes relatedAction offsetRange from the step before
+//   Later parts add libraries and measures (S7.06d). They are never invented before then.
 // Draft stays visible: a draft element gives status "draft" and experimental true; a draft code is said so in the description. Nothing is marked active unless the element is reviewed or published.
 // Canonical ids use urn:vibe-rounds:... (no web domain is claimed).
 //   node scripts/build-fhir-package.js [--check]
@@ -21,6 +24,39 @@ const URN = 'urn:vibe-rounds:encyclopedia';
 const DATA_TYPE = { quantity: 'Quantity', coded: 'CodeableConcept', boolean: 'boolean', text: 'string', 'date-time': 'dateTime' };
 const STATUS = { draft: 'draft', reviewed: 'active', published: 'active', deprecated: 'retired' };
 const UCUM = 'http://unitsofmeasure.org';
+const idOf = id => id.replace(/\./g, '-');
+const pascal = id => id.split(/[^A-Za-z0-9]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+
+function projectTrajectories(artifacts) {
+  const elements = new Map(artifacts.filter(a => a.type === 'encyclopedia-element').map(a => [a.id, a.content]));
+  const bound = id => { const e = elements.get(id); return !!(e && e.anchor && Array.isArray(e.anchor.codes) && e.anchor.codes.length); };
+  const need = id => {
+    const e = elements.get(id);
+    if (bound(id)) return { kind: 'input', value: { type: e.anchor.fhirResource || 'Observation', codeFilter: [{ path: 'code', valueSet: `${URN}:valueset:${id}` }] } };
+    return { kind: 'ref', value: { type: 'depends-on', display: `Element ${id} (no anchor code, so no value set)`, resource: `${URN}:element:${id}|${e ? e.version : ''}` } };
+  };
+  const out = [];
+  for (const a of artifacts.filter(x => x.type === 'trajectory-definition')) {
+    const t = a.content, draft = t.status === 'draft';
+    const place = (action, ids) => { for (const id of ids || []) { const n = need(id); (n.kind === 'input' ? (action.input = action.input || []) : (action.relatedArtifact = action.relatedArtifact || [])).push(n.value); } };
+    const entry = { id: 'entry', title: `Entry (${t.entry.label})`, description: `Label: ${t.entry.label}. This may bring a person to the pathway; it never confirms anything.` };
+    place(entry, t.entry.elements);
+    const actions = [entry];
+    let prev = 'entry';
+    for (const st of t.steps || []) {
+      const act = { id: st.id, title: st.label };
+      place(act, st.elements);
+      for (const f of st.forms || []) { const d = (t.dependencies || []).find(x => x.kind === 'form' && x.id === f); (act.relatedArtifact = act.relatedArtifact || []).push({ type: 'depends-on', display: `Form ${f}`, resource: `${URN}:form:${f}|${d ? d.version : ''}` }); }
+      if (st.dueWithinHours !== undefined) act.relatedAction = [{ actionId: prev, relationship: 'after-end', offsetRange: { high: { value: st.dueWithinHours, unit: 'h', system: UCUM, code: 'h' } } }];
+      actions.push(act); prev = st.id;
+    }
+    out.push({
+      resourceType: 'PlanDefinition', id: idOf(t.id), url: `${URN}:plandefinition:${t.id}`, version: t.version, name: pascal(t.id), title: t.name,
+      status: STATUS[t.status] || 'draft', experimental: draft, description: `${t.description || t.name}${draft ? ' Status: draft.' : ''}`, action: actions,
+    });
+  }
+  return out;
+}
 
 function projectElements(artifacts) {
   const out = { observationDefinitions: [], valueSets: [], codeSystemReferences: [], skipped: [] };
@@ -64,11 +100,11 @@ function buildFhirPackage(entries, readFile) {
   const native = buildNativePackage(entries, readFile);
   if (native.problems.length) return { text: '', problems: native.problems };
   const artifacts = JSON.parse(native.text).artifacts;
-  const pkg = { format: FORMAT, source: 'encyclopedia/index.json', note: 'Definitions and bindings only. No patient resources, no Questionnaire. Draft stays draft.', ...projectElements(artifacts) };
+  const pkg = { format: FORMAT, source: 'encyclopedia/index.json', note: 'Definitions and bindings only. No patient resources, no Questionnaire. Draft stays draft.', ...projectElements(artifacts), planDefinitions: projectTrajectories(artifacts) };
   return { text: JSON.stringify(pkg, null, 2) + '\n', problems: [] };
 }
 
-module.exports = { buildFhirPackage, projectElements, OUT };
+module.exports = { buildFhirPackage, projectElements, projectTrajectories, OUT };
 
 if (require.main === module) {
   const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'encyclopedia', 'index.json'), 'utf8'));
@@ -78,5 +114,5 @@ if (require.main === module) {
     const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
     if (now !== text) { console.error('FHIR-STALE encyclopedia/projections/fhir/package.json does not match the index.\nin plain words: run: node scripts/build-fhir-package.js'); process.exit(1); }
     console.log('fhir package is current');
-  } else { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, text); const p = JSON.parse(text); console.log(`wrote fhir package (${p.observationDefinitions.length} ObservationDefinition, ${p.valueSets.length} ValueSet, ${p.codeSystemReferences.length} code systems, ${p.skipped.length} skipped)`); }
+  } else { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, text); const p = JSON.parse(text); console.log(`wrote fhir package (${p.observationDefinitions.length} ObservationDefinition, ${p.valueSets.length} ValueSet, ${p.codeSystemReferences.length} code systems, ${p.skipped.length} skipped, ${p.planDefinitions.length} PlanDefinition)`); }
 }

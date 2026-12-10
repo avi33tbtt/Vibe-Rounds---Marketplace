@@ -1,11 +1,11 @@
 'use strict';
-// Encyclopedia chunk 5.2, part 1 (elements): FHIR package. PROTOTYPE. Synthetic data only. Not for clinical use.
+// Encyclopedia chunk 5.2, parts 1 and 2 (elements, trajectories): FHIR package. PROTOTYPE. Synthetic data only. Not for clinical use.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { buildFhirPackage, projectElements, OUT } = require('../scripts/build-fhir-package');
+const { buildFhirPackage, projectElements, projectTrajectories, OUT } = require('../scripts/build-fhir-package');
 
 const root = path.join(__dirname, '..');
 const entries = () => JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8')).entries;
@@ -59,4 +59,35 @@ test('a changed source file stops the build', () => {
 test('--check passes on the real package', () => {
   const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'build-fhir-package.js'), '--check'], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, r.stderr);
+});
+
+const traj = (o = {}) => ({ id: 'a.path', type: 'trajectory-definition', version: '0.1.0', status: 'draft', content: { id: 'a.path', version: '0.1.0', name: 'Path', status: 'draft', dependencies: [{ kind: 'form', id: 'a.form', version: '0.2.0' }], entry: { elements: ['a.temp'], label: 'suggestion' }, steps: [{ id: 's1', label: 'One', forms: ['a.form'] }, { id: 's2', label: 'Two', elements: ['a.temp'], dueWithinHours: 4 }], ...o } });
+
+test('real content: the fever trajectory becomes one PlanDefinition with entry, two steps, bindings and a 6 hour offset', () => {
+  const p = real();
+  assert.strictEqual(p.planDefinitions.length, 1);
+  const pd = p.planDefinitions[0];
+  assert.deepStrictEqual([pd.status, pd.experimental], ['draft', true]);
+  assert.deepStrictEqual(pd.action.map(a => a.id), ['entry', 'measure', 'recheck']);
+  assert.match(pd.action[0].title, /indication-for-assessment/);
+  const vs = new Set(p.valueSets.map(v => v.url));
+  for (const a of pd.action) for (const i of a.input || []) assert.ok(vs.has(i.codeFilter[0].valueSet));
+  assert.strictEqual(pd.action[2].relatedAction[0].offsetRange.high.value, 6);
+  assert.match(pd.action[1].relatedArtifact[0].resource, /:form:core\.vitals-form\|0\.1\.0$/);
+  assert.ok(!JSON.stringify(pd).includes('Questionnaire'));
+});
+
+test('a step with no due time has no relatedAction; the offset follows the step before; the entry label is kept', () => {
+  const [pd] = projectTrajectories([el(), traj()]);
+  assert.strictEqual(pd.action[1].relatedAction, undefined);
+  assert.strictEqual(pd.action[2].relatedAction[0].actionId, 's1');
+  assert.match(pd.action[0].title, /suggestion/);
+});
+
+test('an element without an anchor code is a reference, never an invented value set; a reviewed trajectory is active', () => {
+  const comp = el({ kind: 'composite', anchor: {} }); comp.content.id = comp.id = 'a.comp';
+  const [pd] = projectTrajectories([comp, traj({ status: 'reviewed', entry: { elements: ['a.comp'], label: 'suggestion' } })]);
+  assert.strictEqual(pd.status, 'active'); assert.strictEqual(pd.experimental, false);
+  assert.strictEqual(pd.action[0].input, undefined);
+  assert.match(pd.action[0].relatedArtifact[0].display, /no anchor code/);
 });
