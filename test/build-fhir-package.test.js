@@ -63,10 +63,10 @@ test('--check passes on the real package', () => {
 
 const traj = (o = {}) => ({ id: 'a.path', type: 'trajectory-definition', version: '0.1.0', status: 'draft', content: { id: 'a.path', version: '0.1.0', name: 'Path', status: 'draft', dependencies: [{ kind: 'form', id: 'a.form', version: '0.2.0' }], entry: { elements: ['a.temp'], label: 'suggestion' }, steps: [{ id: 's1', label: 'One', forms: ['a.form'] }, { id: 's2', label: 'Two', elements: ['a.temp'], dueWithinHours: 4 }], ...o } });
 
-test('real content: the fever trajectory becomes one PlanDefinition with entry, two steps, bindings and a 6 hour offset', () => {
+test('real content: the fever trajectory becomes its own PlanDefinition with entry, two steps, bindings and a 6 hour offset', () => {
   const p = real();
-  assert.strictEqual(p.planDefinitions.length, 1);
-  const pd = p.planDefinitions[0];
+  assert.strictEqual(p.planDefinitions.length, 2);
+  const pd = p.planDefinitions.find(x => x.action.some(a => a.id === 'recheck'));
   assert.deepStrictEqual([pd.status, pd.experimental], ['draft', true]);
   assert.deepStrictEqual(pd.action.map(a => a.id), ['entry', 'measure', 'recheck']);
   assert.match(pd.action[0].title, /indication-for-assessment/);

@@ -425,6 +425,28 @@
       "status": "draft"
     },
     {
+      "id": "core.fever-chart",
+      "type": "trajectory-definition",
+      "version": "0.1.0",
+      "checksum": "sha256:d9f4d0ff393da5a2714197a5db325a2163425fc862638172a2224ed6f40c4fbd",
+      "path": "encyclopedia/trajectory-definition/core.fever-chart/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "core.fever",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.body-temperature",
+          "version": "0.1.0"
+        },
+        {
+          "id": "core.vitals-form",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
       "id": "core.fever-trajectory",
       "type": "trajectory-definition",
       "version": "0.1.0",

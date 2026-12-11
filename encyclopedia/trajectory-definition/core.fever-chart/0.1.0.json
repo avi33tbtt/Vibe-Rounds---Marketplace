@@ -1,0 +1,57 @@
+{
+  "format": "vibe-encyclopedia-trajectory/1",
+  "type": "trajectory-definition",
+  "id": "core.fever-chart",
+  "version": "0.1.0",
+  "name": "6 hourly fever chart (draft)",
+  "description": "Body temperature charted every 6 hours while fever is being followed. Synthetic, not reviewed; not a clinical protocol.",
+  "status": "draft",
+  "dependencies": [
+    {
+      "kind": "element",
+      "id": "core.fever",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "element",
+      "id": "core.body-temperature",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "form",
+      "id": "core.vitals-form",
+      "version": "0.1.0"
+    }
+  ],
+  "entry": {
+    "elements": [
+      "core.fever"
+    ],
+    "label": "indication-for-assessment"
+  },
+  "steps": [
+    {
+      "id": "chart",
+      "label": "Record the temperature on the chart",
+      "forms": [
+        "core.vitals-form"
+      ],
+      "elements": [
+        "core.body-temperature"
+      ],
+      "dueWithinHours": 6
+    }
+  ],
+  "governance": {
+    "provenance": "Authored by S7.11c, synthetic, not reviewed. The 6 hour interval and 4 readings in 24 hours are placeholders from the programme plan, not a clinical recommendation.",
+    "license": "Synthetic demo content; no terminology content copied."
+  },
+  "requirements": [
+    {
+      "element": "core.body-temperature",
+      "atLeast": 4,
+      "everyHours": 6,
+      "withinHours": 24
+    }
+  ]
+}

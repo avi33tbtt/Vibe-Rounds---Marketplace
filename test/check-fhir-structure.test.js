@@ -21,7 +21,7 @@ test('diffDropped reports dropped elements, dropped array items and changed valu
 
 test('every generated resource has a resourceType and an id, and the package has the five sections', () => {
   const r = resourcesOf(pkg());
-  assert.strictEqual(r.length, 35);
+  assert.strictEqual(r.length, 36);
   assert.ok(r.every(x => x.resourceType && x.id));
 });
 

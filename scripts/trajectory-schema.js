@@ -30,7 +30,7 @@ function validateTrajectory(t) {
     return true;
   };
   const text = (v, at) => { if (!isText(v)) bad(at, 'must be non-empty text'); };
-  if (!fields(t, 'trajectory', ['format', 'type', 'id', 'version', 'name', 'status', 'dependencies', 'entry', 'steps', 'governance'], ['description'])) return { ok: false, errors };
+  if (!fields(t, 'trajectory', ['format', 'type', 'id', 'version', 'name', 'status', 'dependencies', 'entry', 'steps', 'governance'], ['description', 'requirements'])) return { ok: false, errors };
   if (t.format !== FORMAT) bad('trajectory.format', `must be "${FORMAT}"`);
   if (t.type !== TYPE) bad('trajectory.type', `must be "${TYPE}"`);
   if (typeof t.id !== 'string' || !ID.test(t.id)) bad('trajectory.id', 'must match the id pattern in docs/CONVENTIONS.md section 2');
@@ -82,6 +82,23 @@ function validateTrajectory(t) {
     if (s.dueWithinHours !== undefined && (!Number.isInteger(s.dueWithinHours) || s.dueWithinHours < 1 || s.dueWithinHours > 8760)) bad(`${at}.dueWithinHours`, 'must be a whole number of hours, 1 to 8760');
     if (s.optional !== undefined && typeof s.optional !== 'boolean') bad(`${at}.optional`, 'must be true or false');
   });
+  // S7.11c: optional data needs and their rhythm, the same fields as a slice requirement (scripts/slice-schema.js)
+  if (t.requirements !== undefined) {
+    if (!Array.isArray(t.requirements) || t.requirements.length === 0) bad('trajectory.requirements', 'must be a non-empty list when present');
+    else {
+      const asked = new Set();
+      t.requirements.forEach((q, i) => {
+        const at = `trajectory.requirements[${i}]`;
+        if (!fields(q, at, ['element', 'atLeast'], ['everyHours', 'withinHours', 'note'])) return;
+        if (!deps.has(`element:${q.element}`)) bad(`${at}.element`, 'is not listed in trajectory.dependencies');
+        else if (asked.has(q.element)) bad(`${at}.element`, 'is asked for twice');
+        asked.add(q.element);
+        if (!Number.isInteger(q.atLeast) || q.atLeast < 1 || q.atLeast > 1000) bad(`${at}.atLeast`, 'must be a whole number from 1 to 1000');
+        for (const k of ['everyHours', 'withinHours']) if (k in q && !(typeof q[k] === 'number' && q[k] > 0 && q[k] <= 8760)) bad(`${at}.${k}`, 'must be a number of hours above 0 and up to 8760');
+        if ('note' in q) text(q.note, `${at}.note`);
+      });
+    }
+  }
   for (const k of deps.keys()) if (!used.has(k)) bad('trajectory.dependencies', `${k.replace(':', ' ')} is listed but nothing uses it`);
 
   if (fields(t.governance, 'trajectory.governance', ['provenance', 'license'], ['reviewStatus', 'reviewer'])) {

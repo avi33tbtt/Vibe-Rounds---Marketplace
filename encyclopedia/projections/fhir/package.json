@@ -1055,6 +1055,71 @@
   "planDefinitions": [
     {
       "resourceType": "PlanDefinition",
+      "id": "core-fever-chart",
+      "url": "urn:vibe-rounds:encyclopedia:plandefinition:core.fever-chart",
+      "version": "0.1.0",
+      "name": "CoreFeverChart",
+      "title": "6 hourly fever chart (draft)",
+      "status": "draft",
+      "experimental": true,
+      "description": "Body temperature charted every 6 hours while fever is being followed. Synthetic, not reviewed; not a clinical protocol. Status: draft.",
+      "action": [
+        {
+          "id": "entry",
+          "title": "Entry (indication-for-assessment)",
+          "description": "Label: indication-for-assessment. This may bring a person to the pathway; it never confirms anything.",
+          "input": [
+            {
+              "type": "Condition",
+              "codeFilter": [
+                {
+                  "path": "code",
+                  "valueSet": "urn:vibe-rounds:encyclopedia:valueset:core.fever"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chart",
+          "title": "Record the temperature on the chart",
+          "input": [
+            {
+              "type": "Observation",
+              "codeFilter": [
+                {
+                  "path": "code",
+                  "valueSet": "urn:vibe-rounds:encyclopedia:valueset:core.body-temperature"
+                }
+              ]
+            }
+          ],
+          "documentation": [
+            {
+              "type": "depends-on",
+              "display": "Form core.vitals-form",
+              "resource": "urn:vibe-rounds:encyclopedia:form:core.vitals-form|0.1.0"
+            }
+          ],
+          "relatedAction": [
+            {
+              "actionId": "entry",
+              "relationship": "after-end",
+              "offsetRange": {
+                "high": {
+                  "value": 6,
+                  "unit": "h",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "h"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceType": "PlanDefinition",
       "id": "core-fever-trajectory",
       "url": "urn:vibe-rounds:encyclopedia:plandefinition:core.fever-trajectory",
       "version": "0.1.0",

@@ -274,6 +274,23 @@
       ]
     },
     {
+      "id": "core.fever-chart",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "6 hourly fever chart (draft)",
+      "checksum": "sha256:d9f4d0ff393da5a2714197a5db325a2163425fc862638172a2224ed6f40c4fbd",
+      "path": "encyclopedia/trajectory-definition/core.fever-chart/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "element:core.body-temperature",
+        "element:core.fever",
+        "form:core.vitals-form"
+      ]
+    },
+    {
       "id": "core.fever-trajectory",
       "kind": "pathway",
       "version": "0.1.0",
