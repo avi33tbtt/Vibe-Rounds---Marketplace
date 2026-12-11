@@ -790,6 +790,29 @@
     },
     {
       "resourceType": "ValueSet",
+      "id": "dm-metformin",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.metformin",
+      "version": "0.1.0",
+      "name": "DmMetformin",
+      "title": "Metformin",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.metformin. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "concept": [
+              {
+                "code": "6809"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
       "id": "dm-plasma-glucose",
       "url": "urn:vibe-rounds:encyclopedia:valueset:dm.plasma-glucose",
       "version": "0.1.0",
@@ -859,6 +882,29 @@
     },
     {
       "resourceType": "ValueSet",
+      "id": "htn-amlodipine",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:htn.amlodipine",
+      "version": "0.1.0",
+      "name": "HtnAmlodipine",
+      "title": "Amlodipine",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element htn.amlodipine. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "concept": [
+              {
+                "code": "17767"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
       "id": "htn-hypertension",
       "url": "urn:vibe-rounds:encyclopedia:valueset:htn.hypertension",
       "version": "0.1.0",
@@ -874,6 +920,29 @@
             "concept": [
               {
                 "code": "38341003"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "htn-lisinopril",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:htn.lisinopril",
+      "version": "0.1.0",
+      "name": "HtnLisinopril",
+      "title": "Lisinopril",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element htn.lisinopril. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "concept": [
+              {
+                "code": "29046"
               }
             ]
           }
@@ -912,6 +981,17 @@
         "core.fever",
         "dm.type-2-diabetes",
         "htn.hypertension"
+      ]
+    },
+    {
+      "url": "http://www.nlm.nih.gov/research/umls/rxnorm",
+      "name": "RxNorm",
+      "role": "anchor",
+      "release": null,
+      "usedBy": [
+        "dm.metformin",
+        "htn.amlodipine",
+        "htn.lisinopril"
       ]
     }
   ],

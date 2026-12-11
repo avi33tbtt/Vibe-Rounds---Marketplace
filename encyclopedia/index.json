@@ -254,6 +254,15 @@
       "status": "draft"
     },
     {
+      "id": "dm.metformin",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:406abecae1bc440c07e3184c9dfa880cc03475742c6d542aea1022f94a18fa62",
+      "path": "encyclopedia/encyclopedia-element/dm.metformin/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "dm.plasma-glucose",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -281,6 +290,15 @@
       "status": "draft"
     },
     {
+      "id": "htn.amlodipine",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:6f2a9bcc34e47ef5e271e35a7b6c2a1e99e5bdfade07178d29b1f432fdf5a85f",
+      "path": "encyclopedia/encyclopedia-element/htn.amlodipine/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "htn.core",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -295,6 +313,15 @@
       "version": "0.1.0",
       "checksum": "sha256:85fe073995ac33d154744c9fa9f935f69841e9445f1f828ba9a19e9db7b3aee6",
       "path": "encyclopedia/encyclopedia-element/htn.hypertension/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "htn.lisinopril",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:4a98c64ddfd43903b07a4d127d4f4b71b25a86c60a0ca591d92829dd803ae080",
+      "path": "encyclopedia/encyclopedia-element/htn.lisinopril/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },

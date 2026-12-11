@@ -1,7 +1,7 @@
 {
   "format": "vibe-native-package/1",
   "source": "encyclopedia/index.json",
-  "count": 40,
+  "count": 43,
   "artifacts": [
     {
       "id": "dm.hba1c-recency",
@@ -971,6 +971,38 @@
       }
     },
     {
+      "id": "dm.metformin",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:406abecae1bc440c07e3184c9dfa880cc03475742c6d542aea1022f94a18fa62",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.metformin",
+        "version": "0.1.0",
+        "name": "Metformin",
+        "definition": "A medicine whose active ingredient is metformin, recorded as an RxNorm ingredient. Not a dose, brand or product. Synthetic, not reviewed.",
+        "kind": "medication",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "MedicationRequest",
+          "fhirPath": "MedicationRequest.medicationCodeableConcept",
+          "codes": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6809",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "dm.plasma-glucose",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -1092,6 +1124,38 @@
       }
     },
     {
+      "id": "htn.amlodipine",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:6f2a9bcc34e47ef5e271e35a7b6c2a1e99e5bdfade07178d29b1f432fdf5a85f",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "htn.amlodipine",
+        "version": "0.1.0",
+        "name": "Amlodipine",
+        "definition": "A medicine whose active ingredient is amlodipine, recorded as an RxNorm ingredient. Not a dose, brand or product. Synthetic, not reviewed.",
+        "kind": "medication",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "MedicationRequest",
+          "fhirPath": "MedicationRequest.medicationCodeableConcept",
+          "codes": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "17767",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "htn.core",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -1202,6 +1266,38 @@
             "reviewStatus": "draft"
           }
         ]
+      }
+    },
+    {
+      "id": "htn.lisinopril",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:4a98c64ddfd43903b07a4d127d4f4b71b25a86c60a0ca591d92829dd803ae080",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "htn.lisinopril",
+        "version": "0.1.0",
+        "name": "Lisinopril",
+        "definition": "A medicine whose active ingredient is lisinopril, recorded as an RxNorm ingredient. Not a dose, brand or product. Synthetic, not reviewed.",
+        "kind": "medication",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "MedicationRequest",
+          "fhirPath": "MedicationRequest.medicationCodeableConcept",
+          "codes": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "29046",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
       }
     },
     {
