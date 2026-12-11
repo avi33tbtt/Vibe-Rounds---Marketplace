@@ -3,20 +3,25 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { spawnSync } = require('child_process');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
 const { runSlice, format } = require('../scripts/slice-e2e');
 const { load } = require('../scripts/graph-queries');
 
 const step = (rep, id) => rep.steps.find(s => s.id === id);
 const clone = o => JSON.parse(JSON.stringify(o));
 
-test('the real slice passes author and validate; later steps say they are not built; the medicines are named as a gap', () => {
+test('the real slice passes author, validate and publish; project says NOT REAL (no validator jar); later steps say they are not built; the medicines are named as a gap', () => {
   const rep = runSlice();
   assert.strictEqual(step(rep, 'author').status, 'pass');
   assert.strictEqual(step(rep, 'validate').status, 'pass');
   assert.deepStrictEqual(step(rep, 'validate').gaps, ['dm.metformin', 'htn.amlodipine', 'htn.lisinopril']);
-  for (const id of ['publish', 'project', 'internal use', 'external suggestion', 'analytics', 'feedback']) assert.strictEqual(step(rep, id).status, 'not-built');
+  assert.strictEqual(step(rep, 'publish').status, 'pass');
+  assert.strictEqual(step(rep, 'project').status, 'not-real');
+  assert.match(step(rep, 'project').lines.join('\n'), /NOT REAL: the HL7 validator was not run/);
+  for (const id of ['internal use', 'external suggestion', 'analytics', 'feedback']) assert.strictEqual(step(rep, id).status, 'not-built');
   assert.strictEqual(rep.failed, false);
-  assert.match(format(rep), /NOT BUILT publish/);
+  assert.match(format(rep), /NOT BUILT internal use/);
 });
 
 test('planted faults fail: an element marked reviewed, an invalid element, a code in the wrong system, a cycle', () => {
@@ -34,4 +39,24 @@ test('planted faults fail: an element marked reviewed, an invalid element, a cod
 test('the command exits 0 on the real slice', () => {
   const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'slice-e2e.js')], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0); assert.match(r.stdout, /pass +author/);
+});
+
+const copyRepo = () => {
+  const dst = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-'));
+  fs.cpSync(path.join(__dirname, '..'), dst, { recursive: true, filter: f => !/[\\/]\.git([\\/]|$)/.test(f) });
+  return dst;
+};
+
+test('a stale index fails publish; a stale native package fails project (planted in a copy of the repo)', () => {
+  const a = copyRepo();
+  const f = path.join(a, 'encyclopedia', 'encyclopedia-element', 'ckd.egfr', '0.1.0.json');
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('Estimated glomerular', 'Changed glomerular'));
+  const ra = runSlice(load(), a);
+  assert.strictEqual(step(ra, 'publish').status, 'fail');
+  assert.strictEqual(ra.failed, true);
+  const b = copyRepo();
+  const n = path.join(b, 'encyclopedia', 'projections', 'native', 'package.json');
+  fs.writeFileSync(n, fs.readFileSync(n, 'utf8').replace('Fasting plasma glucose', 'Fasting plasma glucose X'));
+  assert.strictEqual(step(runSlice(load(), b), 'project').status, 'fail');
+  fs.rmSync(a, { recursive: true, force: true }); fs.rmSync(b, { recursive: true, force: true });
 });
