@@ -256,7 +256,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 7.1-7.4 | [ ] | |
 | 8.1 | [ ] | In progress (S7.10a5, 2026-12-11): 30 elements and 5 relation sets now (slice relations added, draft); 8.1 content done, 8.2 to 8.4 open; target 20 to 30 |
 | 8.2 | [ ] | Built (S7.10b4, 2026-12-11): `scripts/slice-e2e.js` runs all eight steps; it ends by listing what is not real: project (no HL7 validator jar), external suggestion (EMR to VCF is another repo), feedback (6.4, 6.5 not built). Stays open until the sub-rows are tested |
-| 8.3-8.4 | [ ] | |
+| 8.3 | [ ] | Review sheet prepared (S7.10c, in the EMR repo `docs/REVIEW_S7_10c.md`); waits for the owner |
+| 8.4 | [x] | `docs/GAPS.md` (S7.10d, 2026-12-11): what works, what is draft, 16 gaps each with its row; `test/gaps.test.js` |
 
 **Next task:** phase 4 (4.1 and on), or phase 2 (2.1 and on). Phases 0 and 1 are done; 3.1 to 3.4 and the VCF move (S6.16) are done. Phase 0 is done.
 
