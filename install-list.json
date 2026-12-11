@@ -274,6 +274,23 @@
       ]
     },
     {
+      "id": "core.fever-trajectory",
+      "kind": "pathway",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Fever follow-up (draft)",
+      "checksum": "sha256:07b7643c37faecd994956bd450ada5a3da02b46c0b83d0202c83c613910fc49d",
+      "path": "encyclopedia/trajectory-definition/core.fever-trajectory/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "element:core.body-temperature",
+        "element:core.fever",
+        "form:core.vitals-form"
+      ]
+    },
+    {
       "id": "dm",
       "kind": "pathway",
       "version": "0.1.0",

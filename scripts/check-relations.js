@@ -7,6 +7,7 @@
 // at elements not written yet). Notes: ends that live outside this repo and cannot be checked here (forms are in VCF, rules and fhir-path
 // are not held here). Where each kind is looked up: element -> encyclopedia-element files (exact version when given);
 // pathway, group, analytics-spec -> index.json entries of type pathway, element-group, analytics-package (or an encyclopedia element for a group).
+// S7.11b (owner decision A, 2026-12-11): a pathway end may also be an encyclopedia trajectory-definition (exact version when given).
 
 const fs = require('fs');
 const path = require('path');
@@ -18,10 +19,11 @@ const UNCHECKED = ['form', 'rule', 'fhir-path'];
 const INDEX_TYPE = { pathway: 'pathway', group: 'element-group', 'analytics-spec': 'analytics-package' };
 
 // sets: [{ file, set }], elements: [{id, version}], market: [{id, type}]
-function checkRelations({ sets, elements, market }) {
+function checkRelations({ sets, elements, market, trajectories = [] }) {
   const errors = [], warnings = [], notes = [];
   const elementKey = new Set(elements.map(e => `${e.id}@${e.version}`)), elementId = new Set(elements.map(e => e.id));
   const marketKey = new Set(market.map(e => `${e.type}|${e.id}`));
+  const trajectoryKey = new Set(trajectories.map(t => `${t.id}@${t.version}`)), trajectoryId = new Set(trajectories.map(t => t.id));
   const edges = {}, seenRel = new Map();
 
   for (const { file, set } of sets) {
@@ -36,6 +38,7 @@ function checkRelations({ sets, elements, market }) {
         let found;
         if (e.kind === 'element') found = e.version ? elementKey.has(`${e.id}@${e.version}`) : elementId.has(e.id);
         else if (e.kind === 'group') found = marketKey.has(`element-group|${e.id}`) || elementId.has(e.id);
+        else if (e.kind === 'pathway' && (e.version ? trajectoryKey.has(`${e.id}@${e.version}`) : trajectoryId.has(e.id))) found = true;
         else found = marketKey.has(`${INDEX_TYPE[e.kind]}|${e.id}`);
         if (!found) (strict ? errors : warnings).push(`${where}: ${side} ${e.kind} "${e.id}${e.version ? ' ' + e.version : ''}" does not exist`);
       }
@@ -81,7 +84,8 @@ function load(root = ROOT) {
   return {
     sets: rs.map(x => ({ file: x.file, set: x.obj === null ? { format: 'unreadable', error: x.bad } : x.obj })),
     elements: readAll('encyclopedia-element').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
-    market
+    market,
+    trajectories: readAll('trajectory-definition').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version }))
   };
 }
 

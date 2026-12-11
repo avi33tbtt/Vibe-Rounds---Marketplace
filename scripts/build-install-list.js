@@ -9,6 +9,7 @@
 // parts those refer to, not installable items. Any other type is reported, never skipped silently.
 // S5.17b: every `relation-set` of encyclopedia/index.json, once (kind `relation`, fits `vcf`). `dataNeeds` = what its `when` conditions read:
 // `<system>|<code>` for recency, `form:<formId>` for form-completed. Module links: no file of that kind exists yet, so none is listed (none invented).
+// S7.11b: every `trajectory-definition` of encyclopedia/index.json, once (kind `pathway`, fits `vcf`).
 // Deterministic: no timestamps. Checksum is read from the file itself and must equal the manifest's or the index's.
 const fs = require('fs');
 const path = require('path');
@@ -83,6 +84,16 @@ function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia 
       let sbody;
       try { sbody = JSON.parse(sbuf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
       entries.push({ id: a.id, kind: 'analytics-spec', version: a.version, status: a.status, title: sbody.name, checksum: schecksum, path: a.path, fits: [...(sbody.apps ?? [])], dataNeeds: [...new Set((sbody.inputs ?? []).map(i => `element:${i.elementId}`))].sort() });
+      continue;
+    }
+    if (a.type === 'trajectory-definition') {   // S7.11b: a trajectory is a pathway for VCF. dataNeeds: `element:<id>`, `form:<id>` of its dependencies
+      const tbuf = read(a.path);
+      if (!tbuf) { problems.push(`${a.path}: file is missing`); continue; }
+      const tchecksum = `sha256:${sha(tbuf)}`;
+      if (tchecksum !== a.checksum) problems.push(`${a.path}: checksum differs from encyclopedia/index.json`);
+      let tbody;
+      try { tbody = JSON.parse(tbuf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
+      entries.push({ id: a.id, kind: 'pathway', version: a.version, status: a.status, title: tbody.name, checksum: tchecksum, path: a.path, fits: ['vcf'], dataNeeds: [...new Set((tbody.dependencies ?? []).map(d => `${d.kind}:${d.id}`))].sort() });
       continue;
     }
     if (a.type !== 'relation-set') continue;

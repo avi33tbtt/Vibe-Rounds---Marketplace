@@ -112,14 +112,14 @@ test('S5.17b: a changed or missing relation set is reported', () => {
   assert.ok(run(d, false).problems.some(p => /dm\.hba1c-relations.*file is missing/.test(p)));
 });
 
-test('S5.17c: no form and no pathway is listed for VCF until a released source exists (none invented)', () => {
+test('S5.17c, S7.11b: no form or module link is listed for VCF; its only pathways are trajectory definitions', () => {
   const { entries } = run(root, true).list;
   const released = fs.existsSync(path.join(root, 'fhir', 'vcf'));
   assert.strictEqual(released, false, 'fhir/vcf/ exists now: add form entries (S7.07b) and update this test');
   assert.deepStrictEqual(entries.filter(e => e.kind === 'form'), []);
-  assert.deepStrictEqual(entries.filter(e => e.kind === 'pathway' && e.fits.includes('vcf')), []);
+  assert.ok(entries.filter(e => e.kind === 'pathway' && e.fits.includes('vcf')).every(e => e.path.startsWith('encyclopedia/trajectory-definition/')));
   assert.deepStrictEqual(entries.filter(e => e.kind === 'module-link'), []);
-  assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => e.kind === 'relation'));
+  assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => ['relation', 'pathway'].includes(e.kind)));
 });
 
 test('S7.09b1: every analytics spec of the encyclopedia is listed once for the apps it names, with its checksum and element needs', () => {
