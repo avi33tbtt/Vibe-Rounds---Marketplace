@@ -1,7 +1,7 @@
 {
   "format": "vibe-native-package/1",
   "source": "encyclopedia/index.json",
-  "count": 31,
+  "count": 33,
   "artifacts": [
     {
       "id": "dm.hba1c-recency",
@@ -613,6 +613,46 @@
       }
     },
     {
+      "id": "dm.fasting-glucose",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:5487a0d56389b10a96f70a10c878a58a95d4594e25db870d723f88e924de8774",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.fasting-glucose",
+        "version": "0.1.0",
+        "name": "Fasting plasma glucose",
+        "definition": "A glucose concentration measured in plasma or serum after fasting. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mg/dL",
+          "plausibleRange": {
+            "low": 20,
+            "high": 800
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "1558-6",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "dm.glycaemic-monitoring",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -686,6 +726,46 @@
         },
         "governance": {
           "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by dm.hba1c-relations (S6.16).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "dm.plasma-glucose",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:e03af7c3a86f5bfe7e6fc4e64725e484c52259f69b7b2a100cfd4ea48849bba2",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.plasma-glucose",
+        "version": "0.1.0",
+        "name": "Plasma glucose (any time)",
+        "definition": "A glucose concentration measured in plasma or serum, not necessarily fasting. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mg/dL",
+          "plausibleRange": {
+            "low": 20,
+            "high": 1000
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "2345-7",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }

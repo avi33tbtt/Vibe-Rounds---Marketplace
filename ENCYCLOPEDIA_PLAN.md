@@ -254,7 +254,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 5.3 | [ ] | Partly done (S7.06e): `scripts/check-fhir-structure.js` reads every generated resource with the R4 model bundled in the HL7 validator jar and flags what R4 does not allow (found and fixed two errors: `status` on ObservationDefinition, `relatedArtifact` on a PlanDefinition action); needs the 200 MB jar (`VALIDATOR_JAR`), exits 2 "NOT RUN" without it; `test/check-fhir-structure.test.js`. The full HL7 validator (profiles, invariants, terminology) was NOT run: it needs the R4 core package from packages.fhir.org, which was unreachable. Stays open until it is run where that package is available |
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |
-| 8.1-8.4 | [ ] | |
+| 8.1 | [ ] | In progress (S7.10a1, 2026-12-11): 20 elements now (2 glucose added, draft); target 20 to 30 |
+| 8.2-8.4 | [ ] | |
 
 **Next task:** phase 4 (4.1 and on), or phase 2 (2.1 and on). Phases 0 and 1 are done; 3.1 to 3.4 and the VCF move (S6.16) are done. Phase 0 is done.
 

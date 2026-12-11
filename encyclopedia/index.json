@@ -173,6 +173,15 @@
       "status": "draft"
     },
     {
+      "id": "dm.fasting-glucose",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:5487a0d56389b10a96f70a10c878a58a95d4594e25db870d723f88e924de8774",
+      "path": "encyclopedia/encyclopedia-element/dm.fasting-glucose/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "dm.glycaemic-monitoring",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -187,6 +196,15 @@
       "version": "0.1.0",
       "checksum": "sha256:92deadd6e548a1f823f4c52b7401659e74545b85b8d295f75026112d095e810d",
       "path": "encyclopedia/encyclopedia-element/dm.hba1c/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "dm.plasma-glucose",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:e03af7c3a86f5bfe7e6fc4e64725e484c52259f69b7b2a100cfd4ea48849bba2",
+      "path": "encyclopedia/encyclopedia-element/dm.plasma-glucose/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },

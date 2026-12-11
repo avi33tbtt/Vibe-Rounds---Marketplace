@@ -112,6 +112,46 @@
     },
     {
       "resourceType": "ObservationDefinition",
+      "id": "dm-fasting-glucose",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "dm.fasting-glucose|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "1558-6"
+          }
+        ],
+        "text": "Fasting plasma glucose"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/dL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
       "id": "dm-hba1c",
       "meta": {
         "tag": [
@@ -145,6 +185,46 @@
             {
               "system": "http://unitsofmeasure.org",
               "code": "%"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "dm-plasma-glucose",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "dm.plasma-glucose|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2345-7"
+          }
+        ],
+        "text": "Plasma glucose (any time)"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/dL"
             }
           ]
         }
@@ -246,6 +326,29 @@
     },
     {
       "resourceType": "ValueSet",
+      "id": "dm-fasting-glucose",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.fasting-glucose",
+      "version": "0.1.0",
+      "name": "DmFastingGlucose",
+      "title": "Fasting plasma glucose",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.fasting-glucose. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "1558-6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
       "id": "dm-hba1c",
       "url": "urn:vibe-rounds:encyclopedia:valueset:dm.hba1c",
       "version": "0.1.0",
@@ -261,6 +364,29 @@
             "concept": [
               {
                 "code": "4548-4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "dm-plasma-glucose",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.plasma-glucose",
+      "version": "0.1.0",
+      "name": "DmPlasmaGlucose",
+      "title": "Plasma glucose (any time)",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.plasma-glucose. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "2345-7"
               }
             ]
           }
@@ -324,7 +450,9 @@
         "core.blood-pressure",
         "core.body-mass-index",
         "core.body-temperature",
-        "dm.hba1c"
+        "dm.fasting-glucose",
+        "dm.hba1c",
+        "dm.plasma-glucose"
       ]
     },
     {
