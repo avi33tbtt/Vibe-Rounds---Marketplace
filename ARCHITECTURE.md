@@ -36,7 +36,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `install-list.json` (490 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (349 lines): Marketplace architecture
+- `ARCHITECTURE.md` (350 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (266 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -327,7 +327,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `relation-schema.js` (146 lines): Encyclopedia chunk 3.1 (ENCYCLOPEDIA_PLAN.md section 5, decision D6, docs/CONNECTOME_SLICES.md in the EMR repo). Pure, no dependencies.
 - `resolve-inbound.js` (69 lines): Encyclopedia chunk 2.3: inbound resolver, a code from any system -> element. By code only, no LLM, no network, no patient data.
 - `resolve-outbound.js` (68 lines): Encyclopedia chunk 2.4: outbound resolver, an element -> its codes and its FHIR representation for a consumer.
-- `slice-e2e.js` (120 lines): Encyclopedia chunk 8.2 (S7.10b): one scripted run over the diabetes and hypertension slice, step by step.
+- `slice-e2e.js` (163 lines): Encyclopedia chunk 8.2 (S7.10b): one scripted run over the diabetes and hypertension slice, step by step.
 - `support-schema.js` (124 lines): Encyclopedia chunk 4.3, first half (S7.05c1): decision-support packages, as DATA. Pure, no dependencies.
 - `terminology-schema.js` (70 lines): Encyclopedia chunk 2.1 (ENCYCLOPEDIA_PLAN.md section 9, docs/CONVENTIONS.md): terminology reference records. Pure, no dependencies.
 - `trajectory-schema.js` (115 lines): Encyclopedia chunk 4.2 (ENCYCLOPEDIA_PLAN.md sections 4 and 6, docs/CONVENTIONS.md): trajectory definitions, a pathway as ordered steps

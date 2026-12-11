@@ -19,9 +19,12 @@ test('the real slice passes author, validate and publish; project says NOT REAL 
   assert.strictEqual(step(rep, 'publish').status, 'pass');
   assert.strictEqual(step(rep, 'project').status, 'not-real');
   assert.match(step(rep, 'project').lines.join('\n'), /NOT REAL: the HL7 validator was not run/);
-  for (const id of ['internal use', 'external suggestion', 'analytics', 'feedback']) assert.strictEqual(step(rep, id).status, 'not-built');
+  assert.strictEqual(step(rep, 'internal use').status, 'pass');
+  assert.strictEqual(step(rep, 'external suggestion').status, 'not-real');
+  assert.match(step(rep, 'external suggestion').lines.join('\n'), /NOT REAL: the EMR asking VCF/);
+  for (const id of ['analytics', 'feedback']) assert.strictEqual(step(rep, id).status, 'not-built');
   assert.strictEqual(rep.failed, false);
-  assert.match(format(rep), /NOT BUILT internal use/);
+  assert.match(format(rep), /NOT BUILT analytics/);
 });
 
 test('planted faults fail: an element marked reviewed, an invalid element, a code in the wrong system, a cycle', () => {
@@ -59,4 +62,12 @@ test('a stale index fails publish; a stale native package fails project (planted
   fs.writeFileSync(n, fs.readFileSync(n, 'utf8').replace('Fasting plasma glucose', 'Fasting plasma glucose X'));
   assert.strictEqual(step(runSlice(load(), b), 'project').status, 'fail');
   fs.rmSync(a, { recursive: true, force: true }); fs.rmSync(b, { recursive: true, force: true });
+});
+
+test('internal use fails when a relation is removed; external suggestion fails when an element loses its code', () => {
+  const d = load();
+  const a = clone(d); const set = a.sets.find(x => x.id === 'core.slice-relations'); set.relations = set.relations.filter(r => r.to.id !== 'ckd.egfr');
+  assert.strictEqual(step(runSlice(a), 'internal use').status, 'fail');
+  const b = clone(d); b.elements.find(e => e.id === 'dm.ldl-cholesterol').anchor.codes = [];
+  assert.strictEqual(step(runSlice(b), 'external suggestion').status, 'fail');
 });

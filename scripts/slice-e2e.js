@@ -8,7 +8,8 @@ const { validateElement } = require('./element-schema');
 const { validateRelationSet } = require('./relation-schema');
 const { checkRelations, load: loadForRelations } = require('./check-relations');
 const { mappingCoverage } = require('./mapping-coverage');
-const { load } = require('./graph-queries');
+const { load, buildGraph, fromAvailable } = require('./graph-queries');
+const { mapFields } = require('./field-mapping');
 
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -84,8 +85,48 @@ function stepProject(root) {
   return { status: problems.length ? 'fail' : (v.status === 2 ? 'not-real' : 'pass'), lines, problems };
 }
 
+const SN = 'http://snomed.info/sct', LO = 'http://loinc.org';
+// A made-up patient with type 2 diabetes who already has an HbA1c and a creatinine result (codes only, no patient data).
+const SAMPLE_PATIENT = [{ system: SN, code: '44054006' }, { system: LO, code: '4548-4' }, { system: LO, code: '2160-0' }];
+// A made-up EMR's own field list (field name, codes it carries). A field with no code, an unknown code, or two meanings is never guessed.
+const SAMPLE_FIELDS = [
+  { field: 'lab.hba1c', codes: [{ system: LO, code: '4548-4' }] },
+  { field: 'lab.creatinine', codes: [{ system: LO, code: '2160-0' }] },
+  { field: 'lab.ldl', codes: [{ system: LO, code: '13457-7' }] },
+  { field: 'dx.type2dm', codes: [{ system: SN, code: '44054006' }] },
+  { field: 'lab.mystery', codes: [] },
+  { field: 'lab.local-code', codes: [{ system: 'http://example.org/local', code: 'X1' }] },
+  { field: 'lab.unlisted', codes: [{ system: LO, code: '99999-9' }] }
+];
+
+// internal use: the Case and Cohort side. A patient's codes in, the missing elements out (what a draft slice suggests); drafts are hidden unless asked for.
+function stepInternalUse({ elements, sets }) {
+  const g = buildGraph({ elements, sets }), lines = [], problems = [];
+  const r = fromAvailable(g, SAMPLE_PATIENT, { includeDraft: true });
+  const names = r.suggestions.map(x => x.element);
+  lines.push(`a type 2 diabetes patient with an HbA1c and a creatinine: ${r.matched.length} elements matched, ${names.length} suggested: ${names.join(', ')}`);
+  for (const must of ['ckd.egfr', 'ckd.urine-albumin-creatinine-ratio', 'dm.ldl-cholesterol', 'dm.total-cholesterol', 'dm.fasting-glucose', 'core.blood-pressure']) if (!names.includes(must)) problems.push(`not suggested: ${must}`);
+  for (const never of ['dm.hba1c', 'ckd.creatinine', 'dm.metformin', 'htn.lisinopril', 'htn.amlodipine']) if (names.includes(never)) problems.push(`wrongly suggested: ${never}`);
+  const hidden = fromAvailable(g, SAMPLE_PATIENT, {});
+  if (hidden.suggestions.length) problems.push('draft relations were used without asking for them');
+  lines.push('without the draft switch nothing is suggested (all content here is draft)');
+  return { status: problems.length ? 'fail' : 'pass', lines, problems, suggested: names };
+}
+
+// external suggestion: the outside side. An EMR's field list is mapped to elements by code only. The EMR to VCF route itself is another repo, so the step is NOT REAL here.
+function stepExternalSuggestion({ elements }) {
+  const rep = mapFields(elements, SAMPLE_FIELDS, {});
+  const lines = [], problems = [];
+  const by = Object.fromEntries(rep.fields.map(f => [f.field, f]));
+  const want = { 'lab.hba1c': 'mapped', 'lab.creatinine': 'mapped', 'lab.ldl': 'mapped', 'dx.type2dm': 'mapped', 'lab.mystery': 'unmapped', 'lab.local-code': 'unmapped', 'lab.unlisted': 'unmapped' };
+  for (const [f, st] of Object.entries(want)) if (!by[f] || by[f].status !== st) problems.push(`${f}: expected ${st}, got ${by[f] ? by[f].status : 'nothing'}`);
+  lines.push(`an EMR field list of ${rep.fields.length}: ${rep.fields.filter(f => f.status === 'mapped').length} mapped by code, ${rep.fields.filter(f => f.status === 'unmapped').length} unmapped (no code, unknown system or no match), none guessed from a name`);
+  lines.push('NOT REAL: the EMR asking VCF for suggestions (EMR to VCF, S5) is another repo and is not run here; only the Marketplace side, mapping an EMR\'s own fields to elements, is');
+  return { status: problems.length ? 'fail' : 'not-real', lines, problems };
+}
+
 const LATER = [
-  ['internal use', 'S7.10b3'], ['external suggestion', 'S7.10b3'], ['analytics', 'S7.10b4'], ['feedback', 'S7.10b4']
+  ['analytics', 'S7.10b4'], ['feedback', 'S7.10b4']
 ];
 
 function runSlice(data = load(), root = ROOT) {
@@ -95,6 +136,8 @@ function runSlice(data = load(), root = ROOT) {
     { id: 'validate', ...stepValidate(ctx) },
     { id: 'publish', ...stepPublish(root) },
     { id: 'project', ...stepProject(root) },
+    { id: 'internal use', ...stepInternalUse(ctx) },
+    { id: 'external suggestion', ...stepExternalSuggestion(ctx) },
     ...LATER.map(([id, row]) => ({ id, status: 'not-built', lines: [`not built yet (${row})`], problems: [] }))
   ];
   return { steps, failed: steps.some(s => s.status === 'fail') };
