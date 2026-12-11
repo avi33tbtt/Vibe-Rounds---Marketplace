@@ -3,13 +3,14 @@
 // PROTOTYPE. Synthetic data only. Not for clinical use.
 //   node scripts/slice-e2e.js          print each step: pass, FAIL, NOT REAL (what is only a stand-in) or NOT BUILT (later sub-row)
 // Exit 1 only when a built step fails. A step that is not real says so in words; nothing here is marked reviewed.
-// Steps (plan 8.2): author, validate (S7.10b1) | publish, project (S7.10b2: the same `--check` commands CI runs, run in the repo root given) | internal use, external suggestion (S7.10b3) | analytics, feedback (S7.10b4).
+// Steps (plan 8.2): author, validate (S7.10b1) | analytics, feedback and the closing list of what is not real (S7.10b4) | publish, project (S7.10b2: the same `--check` commands CI runs, run in the repo root given) | internal use, external suggestion (S7.10b3) | analytics, feedback (S7.10b4).
 const { validateElement } = require('./element-schema');
 const { validateRelationSet } = require('./relation-schema');
 const { checkRelations, load: loadForRelations } = require('./check-relations');
 const { mappingCoverage } = require('./mapping-coverage');
 const { load, buildGraph, fromAvailable } = require('./graph-queries');
 const { mapFields } = require('./field-mapping');
+const { readSpec, checkAvailable, loadSpecs } = require('./analytics-spec-reader');
 
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -125,9 +126,30 @@ function stepExternalSuggestion({ elements }) {
   return { status: problems.length ? 'fail' : 'not-real', lines, problems };
 }
 
-const LATER = [
-  ['analytics', 'S7.10b4'], ['feedback', 'S7.10b4']
-];
+// analytics: the Case and Cohort side. Each analytics spec is read and checked against three made-up code sets (ready, partial, missing); a gap is never filled.
+function stepAnalytics({ elements }, root) {
+  const lines = [], problems = [];
+  const specs = loadSpecs(root);
+  if (!specs.length) problems.push('no analytics spec found');
+  const held = [{ system: SN, code: '44054006' }], hba1c = [{ system: LO, code: '4548-4' }];
+  const cases = [['type 2 diabetes with HbA1c', [...held, ...hba1c], 'ready'], ['HbA1c without the diagnosis', hba1c, 'partial'], ['type 2 diabetes without HbA1c', held, 'missing'], ['fever only', [{ system: SN, code: '386661006' }], 'missing']];
+  for (const spec of specs) {
+    const plan = readSpec(spec, elements, {});
+    if (!plan.ok) { problems.push(`${spec.id}: ${plan.reason} (${(plan.problems || []).join('; ')})`); continue; }
+    const got = cases.map(([label, codes, want]) => { const r = checkAvailable(plan.plan, codes, { elements }); if (r.status !== want) problems.push(`${spec.id}, ${label}: expected ${want}, got ${r.status}`); return `${label} ${r.status}`; });
+    lines.push(`${spec.id} (${spec.status}): ${got.join('; ')}`);
+  }
+  const used = new Set(specs.flatMap(sp => sp.inputs.map(i => i.elementId)));
+  const unused = elements.filter(e => e.kind !== 'composite' && !used.has(e.id)).length;
+  lines.push(`gap: ${specs.length} spec(s) read the slice; ${unused} coded elements feed no analytics spec`);
+  return { status: problems.length ? 'fail' : 'pass', lines, problems };
+}
+
+// feedback: what happens to a suggestion afterwards (Encyclopedia 6.4 and 6.5) is not built anywhere yet, so the step is NOT REAL and does nothing.
+function stepFeedback() {
+  return { status: 'not-real', lines: ['NOT REAL: no suggestion response log and no feedback to authors exist yet (Encyclopedia 6.4, 6.5 are not scheduled); nothing is recorded or sent'], problems: [] };
+}
+
 
 function runSlice(data = load(), root = ROOT) {
   const ctx = { elements: data.elements, sets: data.sets };
@@ -138,9 +160,10 @@ function runSlice(data = load(), root = ROOT) {
     { id: 'project', ...stepProject(root) },
     { id: 'internal use', ...stepInternalUse(ctx) },
     { id: 'external suggestion', ...stepExternalSuggestion(ctx) },
-    ...LATER.map(([id, row]) => ({ id, status: 'not-built', lines: [`not built yet (${row})`], problems: [] }))
+    { id: 'analytics', ...stepAnalytics(ctx, root) },
+    { id: 'feedback', ...stepFeedback() }
   ];
-  return { steps, failed: steps.some(s => s.status === 'fail') };
+  return { steps, failed: steps.some(s => s.status === 'fail'), notReal: steps.filter(s => s.status === 'not-real').map(s => s.id), notBuilt: steps.filter(s => s.status === 'not-built').map(s => s.id) };
 }
 
 function format(rep) {
@@ -151,6 +174,9 @@ function format(rep) {
     for (const l of s.lines) out.push(`            ${l}`);
     for (const p of s.problems) out.push(`            problem: ${p}`);
   }
+  out.push('');
+  out.push(rep.failed ? 'RESULT: FAILED' : 'RESULT: passed');
+  out.push(`Not real yet: ${rep.notReal.length ? rep.notReal.join(', ') : 'none'}${rep.notBuilt.length ? `; not built: ${rep.notBuilt.join(', ')}` : ''}`);
   return out.join('\n');
 }
 

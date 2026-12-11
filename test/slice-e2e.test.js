@@ -11,7 +11,7 @@ const { load } = require('../scripts/graph-queries');
 const step = (rep, id) => rep.steps.find(s => s.id === id);
 const clone = o => JSON.parse(JSON.stringify(o));
 
-test('the real slice passes author, validate and publish; project says NOT REAL (no validator jar); later steps say they are not built; the medicines are named as a gap', () => {
+test('the real slice passes author, validate and publish; project says NOT REAL (no validator jar); external suggestion and feedback say NOT REAL; the medicines are named as a gap', () => {
   const rep = runSlice();
   assert.strictEqual(step(rep, 'author').status, 'pass');
   assert.strictEqual(step(rep, 'validate').status, 'pass');
@@ -22,9 +22,12 @@ test('the real slice passes author, validate and publish; project says NOT REAL 
   assert.strictEqual(step(rep, 'internal use').status, 'pass');
   assert.strictEqual(step(rep, 'external suggestion').status, 'not-real');
   assert.match(step(rep, 'external suggestion').lines.join('\n'), /NOT REAL: the EMR asking VCF/);
-  for (const id of ['analytics', 'feedback']) assert.strictEqual(step(rep, id).status, 'not-built');
+  assert.strictEqual(step(rep, 'analytics').status, 'pass');
+  assert.strictEqual(step(rep, 'feedback').status, 'not-real');
+  assert.deepStrictEqual(rep.notReal, ['project', 'external suggestion', 'feedback']);
+  assert.deepStrictEqual(rep.notBuilt, []);
   assert.strictEqual(rep.failed, false);
-  assert.match(format(rep), /NOT BUILT analytics/);
+  assert.match(format(rep), /Not real yet: project, external suggestion, feedback/);
 });
 
 test('planted faults fail: an element marked reviewed, an invalid element, a code in the wrong system, a cycle', () => {
@@ -70,4 +73,14 @@ test('internal use fails when a relation is removed; external suggestion fails w
   assert.strictEqual(step(runSlice(a), 'internal use').status, 'fail');
   const b = clone(d); b.elements.find(e => e.id === 'dm.ldl-cholesterol').anchor.codes = [];
   assert.strictEqual(step(runSlice(b), 'external suggestion').status, 'fail');
+});
+
+test('analytics fails when HbA1c loses its code or the spec is missing; feedback never passes', () => {
+  const d = load();
+  const a = clone(d); a.elements.find(e => e.id === 'dm.hba1c').anchor.codes = [];
+  assert.strictEqual(step(runSlice(a), 'analytics').status, 'fail');
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'slice-empty-'));
+  assert.strictEqual(step(runSlice(d, empty), 'analytics').status, 'fail');
+  fs.rmSync(empty, { recursive: true, force: true });
+  assert.strictEqual(step(runSlice(), 'feedback').status, 'not-real');
 });
