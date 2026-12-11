@@ -255,7 +255,8 @@ Suggestion labels distinguish: *suggestion*, *indication for assessment*, *confi
 | 6.1-6.5 | [ ] | |
 | 7.1-7.4 | [ ] | |
 | 8.1 | [ ] | In progress (S7.10a5, 2026-12-11): 30 elements and 5 relation sets now (slice relations added, draft); 8.1 content done, 8.2 to 8.4 open; target 20 to 30 |
-| 8.2-8.4 | [ ] | |
+| 8.2 | [ ] | In progress (S7.10b1, 2026-12-11): `scripts/slice-e2e.js` runs author and validate over the slice; publish, project, use, suggestion, analytics, feedback not built yet (S7.10b2 to b4) |
+| 8.3-8.4 | [ ] | |
 
 **Next task:** phase 4 (4.1 and on), or phase 2 (2.1 and on). Phases 0 and 1 are done; 3.1 to 3.4 and the VCF move (S6.16) are done. Phase 0 is done.
 
