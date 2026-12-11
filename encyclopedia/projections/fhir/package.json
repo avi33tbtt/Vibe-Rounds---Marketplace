@@ -152,6 +152,46 @@
     },
     {
       "resourceType": "ObservationDefinition",
+      "id": "core-body-height",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "core.body-height|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8302-2"
+          }
+        ],
+        "text": "Body height"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "cm"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
       "id": "core-body-mass-index",
       "meta": {
         "tag": [
@@ -225,6 +265,46 @@
             {
               "system": "http://unitsofmeasure.org",
               "code": "Cel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "core-body-weight",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "core.body-weight|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          }
+        ],
+        "text": "Body weight"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "kg"
             }
           ]
         }
@@ -312,6 +392,46 @@
     },
     {
       "resourceType": "ObservationDefinition",
+      "id": "dm-ldl-cholesterol",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "dm.ldl-cholesterol|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "13457-7"
+          }
+        ],
+        "text": "LDL cholesterol"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/dL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
       "id": "dm-plasma-glucose",
       "meta": {
         "tag": [
@@ -335,6 +455,46 @@
           }
         ],
         "text": "Plasma glucose (any time)"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/dL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "dm-total-cholesterol",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "dm.total-cholesterol|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2093-3"
+          }
+        ],
+        "text": "Total cholesterol"
       },
       "permittedDataType": [
         "Quantity"
@@ -446,6 +606,29 @@
     },
     {
       "resourceType": "ValueSet",
+      "id": "core-body-height",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:core.body-height",
+      "version": "0.1.0",
+      "name": "CoreBodyHeight",
+      "title": "Body height",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element core.body-height. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "8302-2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
       "id": "core-body-mass-index",
       "url": "urn:vibe-rounds:encyclopedia:valueset:core.body-mass-index",
       "version": "0.1.0",
@@ -484,6 +667,29 @@
             "concept": [
               {
                 "code": "8310-5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "core-body-weight",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:core.body-weight",
+      "version": "0.1.0",
+      "name": "CoreBodyWeight",
+      "title": "Body weight",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element core.body-weight. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "29463-7"
               }
             ]
           }
@@ -561,6 +767,29 @@
     },
     {
       "resourceType": "ValueSet",
+      "id": "dm-ldl-cholesterol",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.ldl-cholesterol",
+      "version": "0.1.0",
+      "name": "DmLdlCholesterol",
+      "title": "LDL cholesterol",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.ldl-cholesterol. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "13457-7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
       "id": "dm-plasma-glucose",
       "url": "urn:vibe-rounds:encyclopedia:valueset:dm.plasma-glucose",
       "version": "0.1.0",
@@ -576,6 +805,29 @@
             "concept": [
               {
                 "code": "2345-7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "dm-total-cholesterol",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:dm.total-cholesterol",
+      "version": "0.1.0",
+      "name": "DmTotalCholesterol",
+      "title": "Total cholesterol",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element dm.total-cholesterol. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "2093-3"
               }
             ]
           }
@@ -640,11 +892,15 @@
         "ckd.egfr",
         "ckd.urine-albumin-creatinine-ratio",
         "core.blood-pressure",
+        "core.body-height",
         "core.body-mass-index",
         "core.body-temperature",
+        "core.body-weight",
         "dm.fasting-glucose",
         "dm.hba1c",
-        "dm.plasma-glucose"
+        "dm.ldl-cholesterol",
+        "dm.plasma-glucose",
+        "dm.total-cholesterol"
       ]
     },
     {

@@ -36,7 +36,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `install-list.json` (477 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (310 lines): Marketplace architecture
+- `ARCHITECTURE.md` (316 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (265 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -140,7 +140,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-fever-relations.json` (31 lines)
 
 ### `encyclopedia/`
-- `index.json` (378 lines)
+- `index.json` (414 lines)
 
 ### `encyclopedia/analytics-spec/dm.hba1c-recency/`
 - `0.1.0.json` (24 lines)
@@ -154,8 +154,17 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/ckd.core/`
 - `0.1.0.json` (25 lines)
 
+### `encyclopedia/encyclopedia-element/ckd.creatinine/`
+- `0.1.0.json` (33 lines)
+
+### `encyclopedia/encyclopedia-element/ckd.egfr/`
+- `0.1.0.json` (33 lines)
+
 ### `encyclopedia/encyclopedia-element/ckd.kidney-function/`
 - `0.1.0.json` (37 lines)
+
+### `encyclopedia/encyclopedia-element/ckd.urine-albumin-creatinine-ratio/`
+- `0.1.0.json` (33 lines)
 
 ### `encyclopedia/encyclopedia-element/core.assessment-plan/`
 - `0.1.0.json` (17 lines)
@@ -215,10 +224,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (21 lines)
 
 ### `encyclopedia/projections/fhir/`
-- `package.json` (868 lines)
+- `package.json` (1124 lines)
 
 ### `encyclopedia/projections/native/`
-- `package.json` (1557 lines)
+- `package.json` (1717 lines)
 
 ### `encyclopedia/relation-set/core.fever-relations/`
 - `0.1.0.json` (65 lines)

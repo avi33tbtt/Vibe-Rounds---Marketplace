@@ -19,8 +19,8 @@ test('the committed package is current and repeatable', () => {
 
 test('real content: observations, value sets, code systems and skipped composites add up', () => {
   const p = real();
-  assert.strictEqual(p.observationDefinitions.length, 9);
-  assert.strictEqual(p.valueSets.length, 12);
+  assert.strictEqual(p.observationDefinitions.length, 13);
+  assert.strictEqual(p.valueSets.length, 16);
   assert.strictEqual(p.skipped.length, 11);
   assert.ok(p.skipped.every(s => /composite/.test(s.reason)));
   assert.deepStrictEqual(p.codeSystemReferences.map(c => c.url), ['http://loinc.org', 'http://snomed.info/sct']);

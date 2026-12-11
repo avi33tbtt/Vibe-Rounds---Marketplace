@@ -119,6 +119,15 @@
       "status": "draft"
     },
     {
+      "id": "core.body-height",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:b8e74b974ad91b791f88f6c71b05c01a154fda53c8603eb4df184ef088c13a21",
+      "path": "encyclopedia/encyclopedia-element/core.body-height/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "core.body-mass-index",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -133,6 +142,15 @@
       "version": "0.1.0",
       "checksum": "sha256:6c2a36c32a4a47ad775c2f738a2342e725e783a80fe601e28ac5a8141582b07d",
       "path": "encyclopedia/encyclopedia-element/core.body-temperature/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.body-weight",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:9b0db352987608ece320a6cd7214d5da036c28e907bd04a9ecc72268a0e70201",
+      "path": "encyclopedia/encyclopedia-element/core.body-weight/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },
@@ -227,11 +245,29 @@
       "status": "draft"
     },
     {
+      "id": "dm.ldl-cholesterol",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:704120a57f25f3be76fc4f47593fc74343c2ffad679686b44bf59dd9ee1ccd9b",
+      "path": "encyclopedia/encyclopedia-element/dm.ldl-cholesterol/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "dm.plasma-glucose",
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "checksum": "sha256:e03af7c3a86f5bfe7e6fc4e64725e484c52259f69b7b2a100cfd4ea48849bba2",
       "path": "encyclopedia/encyclopedia-element/dm.plasma-glucose/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "dm.total-cholesterol",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:27bb17fe609a899e7f2ec0537b6f23295e94c50bed5a9141f8f99ed2c8c43e53",
+      "path": "encyclopedia/encyclopedia-element/dm.total-cholesterol/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },

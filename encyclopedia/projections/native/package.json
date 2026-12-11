@@ -1,7 +1,7 @@
 {
   "format": "vibe-native-package/1",
   "source": "encyclopedia/index.json",
-  "count": 36,
+  "count": 40,
   "artifacts": [
     {
       "id": "dm.hba1c-recency",
@@ -408,6 +408,46 @@
       }
     },
     {
+      "id": "core.body-height",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:b8e74b974ad91b791f88f6c71b05c01a154fda53c8603eb4df184ef088c13a21",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.body-height",
+        "version": "0.1.0",
+        "name": "Body height",
+        "definition": "A measured body height or length of a person. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "cm",
+          "plausibleRange": {
+            "low": 20,
+            "high": 260
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "8302-2",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "core.body-mass-index",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -483,6 +523,46 @@
         },
         "governance": {
           "provenance": "Authored by S7.04c (encyclopedia 3.2), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by core.fever-relations (S6.16); same code as docs/examples.",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "core.body-weight",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:9b0db352987608ece320a6cd7214d5da036c28e907bd04a9ecc72268a0e70201",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "core.body-weight",
+        "version": "0.1.0",
+        "name": "Body weight",
+        "definition": "A measured body weight of a person. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "kg",
+          "plausibleRange": {
+            "low": 0.3,
+            "high": 400
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "29463-7",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -851,6 +931,46 @@
       }
     },
     {
+      "id": "dm.ldl-cholesterol",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:704120a57f25f3be76fc4f47593fc74343c2ffad679686b44bf59dd9ee1ccd9b",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.ldl-cholesterol",
+        "version": "0.1.0",
+        "name": "LDL cholesterol",
+        "definition": "A low-density lipoprotein cholesterol concentration measured in serum or plasma. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mg/dL",
+          "plausibleRange": {
+            "low": 10,
+            "high": 500
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "13457-7",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "dm.plasma-glucose",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -886,6 +1006,46 @@
         },
         "governance": {
           "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "dm.total-cholesterol",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:27bb17fe609a899e7f2ec0537b6f23295e94c50bed5a9141f8f99ed2c8c43e53",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "dm.total-cholesterol",
+        "version": "0.1.0",
+        "name": "Total cholesterol",
+        "definition": "A total cholesterol concentration measured in serum or plasma. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mg/dL",
+          "plausibleRange": {
+            "low": 50,
+            "high": 800
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "2093-3",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
