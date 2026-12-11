@@ -263,6 +263,15 @@
       "status": "draft"
     },
     {
+      "id": "dm.pathway-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "checksum": "sha256:0640911af6ef38c29966ea94f948cc3d928545e2257a47368f5ba45a38717a17",
+      "path": "encyclopedia/relation-set/dm.pathway-relations/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "terminology.icd-10",
       "type": "terminology-reference",
       "version": "0.1.0",

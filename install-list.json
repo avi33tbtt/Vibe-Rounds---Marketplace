@@ -442,6 +442,19 @@
         "form:hba1c",
         "http://loinc.org|4548-4"
       ]
+    },
+    {
+      "id": "dm.pathway-relations",
+      "kind": "relation",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Type 2 diabetes to its pathway (draft)",
+      "checksum": "sha256:0640911af6ef38c29966ea94f948cc3d928545e2257a47368f5ba45a38717a17",
+      "path": "encyclopedia/relation-set/dm.pathway-relations/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": []
     }
   ]
 }

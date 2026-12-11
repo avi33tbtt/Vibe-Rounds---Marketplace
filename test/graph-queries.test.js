@@ -8,9 +8,9 @@ const g = buildGraph(load());
 const D = { includeDraft: true };
 const SN = 'http://snomed.info/sct', LO = 'http://loinc.org';
 
-test('bottom-up: type 2 diabetes points at HbA1c, blood pressure and BMI; HbA1c is pointed at by diabetes and hypertension', () => {
+test('bottom-up: type 2 diabetes points at HbA1c, blood pressure, BMI and the dm pathway; HbA1c is pointed at by diabetes and hypertension', () => {
   const dm = fromElement(g, 'dm.type-2-diabetes', D);
-  assert.deepStrictEqual(dm.outgoing.map(r => r.to).sort(), ['element:core.blood-pressure', 'element:core.body-mass-index', 'element:dm.hba1c']);
+  assert.deepStrictEqual(dm.outgoing.map(r => r.to).sort(), ['element:core.blood-pressure', 'element:core.body-mass-index', 'element:dm.hba1c', 'pathway:dm']);
   const a1c = fromElement(g, 'dm.hba1c', D);
   assert.deepStrictEqual(a1c.incoming.map(r => r.from).sort(), ['element:dm.type-2-diabetes', 'element:htn.hypertension']);
   assert.ok(a1c.outgoing.some(r => r.relationType === 'measuredBy' && r.to === 'form:hba1c'));

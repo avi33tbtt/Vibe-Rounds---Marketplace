@@ -1,0 +1,24 @@
+{
+  "format": "vibe-encyclopedia-relation-set/1",
+  "type": "relation-set",
+  "id": "dm.pathway-relations",
+  "version": "0.1.0",
+  "name": "Type 2 diabetes to its pathway (draft)",
+  "status": "draft",
+  "governance": {
+    "provenance": "Authored by S5.12a (2026-12-11), synthetic, not reviewed. Ends: element dm.type-2-diabetes (anchor code SNOMED CT 44054006, demo code, S0.10) and the released draft pathway `dm` in index.json. No hypertension relation: index.json has no hypertension pathway (the htn-comprehensive pathway is a Case profile under fhir/, not a pathway artefact), so none is invented.",
+    "license": "Synthetic demo content; no terminology content copied."
+  },
+  "relations": [
+    {
+      "id": "type-2-diabetes-signals-dm-pathway",
+      "relationType": "signals",
+      "from": { "kind": "element", "id": "dm.type-2-diabetes" },
+      "to": { "kind": "pathway", "id": "dm" },
+      "rationale": "Demo only (draft / synthetic, not reviewed): a recorded type 2 diabetes may call for the diabetes documentation pathway. A prompt to review a pathway, not a diagnosis or an order.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    }
+  ]
+}
