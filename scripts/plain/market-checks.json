@@ -88,6 +88,12 @@
       "next": "Publish the slice beside the item, or build the list again without it."
     },
     {
+      "code": "C2-LIST-SLICE-CHECKSUM",
+      "what": "A relationship slice does not match its fingerprint in the install list.",
+      "why": "The relationships were changed after they were listed.",
+      "next": "Undo the change, or build the slices and then the install list again."
+    },
+    {
       "code": "C2-SIG-MISSING",
       "what": "The release has no signature file.",
       "why": "A release must be signed so people can tell the index is the one a key holder approved.",

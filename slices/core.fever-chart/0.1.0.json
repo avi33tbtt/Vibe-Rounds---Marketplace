@@ -1,0 +1,103 @@
+{
+  "format": "vibe-connectome-slice/1",
+  "type": "connectome-slice",
+  "id": "core.fever-chart-slice",
+  "version": "0.1.0",
+  "status": "draft",
+  "package": {
+    "kind": "pathway",
+    "id": "core.fever-chart",
+    "version": "0.1.0"
+  },
+  "governance": {
+    "provenance": "Built by scripts/build-slices.js from the package and the relation sets. Synthetic.",
+    "license": "Synthetic demo content; no terminology content copied."
+  },
+  "nodes": [
+    {
+      "kind": "pathway",
+      "id": "core.fever-chart",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "element",
+      "id": "core.fever",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "element",
+      "id": "core.body-temperature",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "form",
+      "id": "core.vitals-form",
+      "version": "0.1.0"
+    },
+    {
+      "kind": "form",
+      "id": "body-temperature"
+    }
+  ],
+  "edges": [
+    {
+      "id": "body-temperature-measured-by-form",
+      "relationType": "measuredBy",
+      "from": {
+        "kind": "element",
+        "id": "core.body-temperature"
+      },
+      "to": {
+        "kind": "form",
+        "id": "body-temperature"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): the VCF form 'body-temperature' (version 1 in VCF) is the form that suggests-form points at. The form stays in VCF.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "fever-signals-body-temperature",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "core.fever"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.body-temperature"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): a recorded fever with no temperature reading or completed temperature form in the last 7 days may call for a temperature form. A prompt to measure, not a diagnosis. Original VCF wording kept.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "op": "form-completed",
+              "formId": "body-temperature",
+              "withinDays": 7
+            }
+          },
+          {
+            "not": {
+              "op": "recency",
+              "concept": "http://loinc.org|8310-5",
+              "state": "within",
+              "days": 7
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "element": "core.body-temperature",
+      "atLeast": 4,
+      "everyHours": 6,
+      "withinHours": 24
+    }
+  ]
+}

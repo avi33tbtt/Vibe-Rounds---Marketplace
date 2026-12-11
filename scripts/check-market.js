@@ -87,6 +87,7 @@ export function checkInstallList({ root = ROOT } = {}) {
     { kind: 'missing', id: 'C2-LIST-MISSING' }, { kind: 'invalid', id: 'C2-LIST-INVALID' }, { kind: 'stale', id: 'C2-LIST-STALE' },
     { kind: 'source', id: 'C2-LIST-SOURCE' }, { kind: 'file-missing', id: 'C2-LIST-FILE-MISSING' },
     { kind: 'checksum', id: 'C2-LIST-CHECKSUM' }, { kind: 'slice-missing', id: 'C2-LIST-SLICE-MISSING' },
+    { kind: 'slice-checksum', id: 'C2-LIST-SLICE-CHECKSUM' },
   ];
   return listFindings(root).map((f) => ({ id: RULES.find((r) => r.kind === f.kind).id, path: f.path }));
 }

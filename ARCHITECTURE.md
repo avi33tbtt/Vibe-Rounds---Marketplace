@@ -33,7 +33,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `.gitattributes` (1 lines)
 - `catalog.json` (2070 lines)
 - `index.json` (1 lines)
-- `install-list.json` (524 lines)
+- `install-list.json` (528 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
 - `ARCHITECTURE.md` (353 lines): Marketplace architecture
@@ -45,7 +45,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `CHANGES.txt` (29 lines)
 
 ### `.github/workflows/`
-- `ci.yml` (91 lines)
+- `ci.yml` (93 lines)
 
 ### `artefacts/basic-emr/`
 - `0.1.0.json` (1 lines)
@@ -133,8 +133,8 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)
 - `ENCYCLOPEDIA_AUDIT.md` (57 lines): Marketplace audit (encyclopedia chunk 0.1)
 - `GAPS.md` (37 lines): Slice demo and gap list (Encyclopedia 8.4, S7.10d)
-- `INSTALL_LIST.md` (57 lines): Install list (S7.12, S5.17)
-- `PUBLISHING.md` (76 lines): Publishing to the Marketplace
+- `INSTALL_LIST.md` (58 lines): Install list (S7.12, S5.17)
+- `PUBLISHING.md` (77 lines): Publishing to the Marketplace
 - `SLICES.md` (15 lines): Connectome slices (S7.11a)
 
 ### `docs/examples/`
@@ -279,6 +279,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/terminology-reference/terminology.snomed-ct/`
 - `0.1.0.json` (22 lines)
 
+### `encyclopedia/trajectory-definition/core.fever-chart/`
+- `0.1.0.json` (57 lines)
+
 ### `encyclopedia/trajectory-definition/core.fever-trajectory/`
 - `0.1.0.json` (23 lines)
 
@@ -307,12 +310,12 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `build-catalog.js` (240 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
 - `build-encyclopedia-index.js` (74 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
 - `build-fhir-package.js` (163 lines): Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `build-install-list.js` (186 lines): S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `build-install-list.js` (196 lines): S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-native-package.js` (61 lines): Encyclopedia chunk 5.1: native package (everything, for internal apps). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-dependencies.js` (74 lines): Encyclopedia chunk 4.5: dependency and compatibility check across every artifact type. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-fhir-structure.js` (63 lines): Encyclopedia chunk 5.3 (S7.06e): structural check of the generated FHIR package against the FHIR R4 model. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-governance.js` (64 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `check-market.js` (140 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
+- `check-market.js` (141 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `check-relations.js` (103 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
 - `coding-coverage.js` (94 lines): S7.01 (integration EMR-1): coding coverage report for fhir/. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `cql-schema.js` (119 lines): Encyclopedia chunk 4.3, second half (S7.05c2): CQL library records. Pure, no dependencies, no network, no CQL translator.
@@ -321,7 +324,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `form-schema.js` (116 lines): Encyclopedia chunk 4.1 (ENCYCLOPEDIA_PLAN.md section 6, docs/CONVENTIONS.md): internal forms built from elements. Pure, no dependencies.
 - `graph-queries.js` (110 lines): Encyclopedia chunk 3.4: graph queries over the relation sets. By code and id only, no LLM, no patient data kept. Prototype, synthetic data only.
 - `import-fhir.js` (132 lines): Import the DM2 and HTN content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
-- `install-list-schema.js` (105 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `install-list-schema.js` (106 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `mapping-coverage.js` (73 lines): Encyclopedia chunk 2.5: mapping coverage report, mapped vs unmapped by element and by system.
 - `merge-market.js` (79 lines): Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.
@@ -342,11 +345,11 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `scripts/plain/`
 - `plain-errors.js` (54 lines): PLAIN-LANGUAGE ERRORS (plan row U2.5a): one data file that says, for each refusal code, what happened, why it matters and what to do next. Prototype. Synthetic data only.
 - `PLAIN-ERRORS-SOURCE.json` (16 lines)
-- `market-checks.json` (181 lines)
+- `market-checks.json` (187 lines)
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 45 `.js` files (tests, one per module or route): `analytics-spec-reader.test.js`, `analytics-spec-schema.test.js`, `author-suggestions.test.js`, `build-fhir-package.test.js`, `build-install-list.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-install-list.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `field-mapping.test.js`, `form-schema.test.js`, `gaps.test.js`, `graph-queries.test.js`, `install-list-schema.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `pathway-relations-authored.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `slice-e2e.test.js`, `slice-schema.test.js` ...
+- 46 `.js` files (tests, one per module or route): `analytics-spec-reader.test.js`, `analytics-spec-schema.test.js`, `author-suggestions.test.js`, `build-fhir-package.test.js`, `build-install-list.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-install-list.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `fever-chart.test.js`, `field-mapping.test.js`, `form-schema.test.js`, `gaps.test.js`, `graph-queries.test.js`, `install-list-schema.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `pathway-relations-authored.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `slice-e2e.test.js` ...
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.

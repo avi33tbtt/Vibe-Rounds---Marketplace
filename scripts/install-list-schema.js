@@ -35,7 +35,7 @@ function validateInstallList(l) {
   const seen = new Set();
   l.entries.forEach((e, i) => {
     const at = `entries[${i}]`;
-    if (!fields(e, at, ['id', 'kind', 'version', 'status', 'checksum', 'path', 'fits', 'dataNeeds'], ['title', 'slicePath'])) return;
+    if (!fields(e, at, ['id', 'kind', 'version', 'status', 'checksum', 'path', 'fits', 'dataNeeds'], ['title', 'slicePath', 'sliceChecksum'])) return;
     if (typeof e.id !== 'string' || !ID.test(e.id)) bad(`${at}.id`, 'must be a plain id (letters, digits, . _ -)');
     if (!KINDS.includes(e.kind)) bad(`${at}.kind`, `must be one of ${KINDS.join(', ')}`);
     if (typeof e.version !== 'string' || !VERSION.test(e.version)) bad(`${at}.version`, 'must be a plain version text');
@@ -43,6 +43,7 @@ function validateInstallList(l) {
     if (typeof e.checksum !== 'string' || !CHECKSUM.test(e.checksum)) bad(`${at}.checksum`, 'must be sha256: and 64 lowercase hex characters');
     if (!safePath(e.path)) bad(`${at}.path`, 'must be a relative path inside the repo (no .., no leading /)');
     if ('slicePath' in e && !safePath(e.slicePath)) bad(`${at}.slicePath`, 'must be a relative path inside the repo (no .., no leading /)');
+    if ('sliceChecksum' in e && (!('slicePath' in e) || typeof e.sliceChecksum !== 'string' || !CHECKSUM.test(e.sliceChecksum))) bad(`${at}.sliceChecksum`, 'must be sha256: and 64 lowercase hex characters, beside a slicePath');
     if ('title' in e && !isText(e.title)) bad(`${at}.title`, 'must be non-empty text');
     if (!Array.isArray(e.fits) || e.fits.length === 0 || e.fits.some(a => !APPS.includes(a)) || new Set(e.fits).size !== e.fits.length) bad(`${at}.fits`, `must be a non-empty list of distinct values from ${APPS.join(', ')}`);
     if (!Array.isArray(e.dataNeeds) || e.dataNeeds.some(d => !isText(d)) || new Set(e.dataNeeds).size !== e.dataNeeds.length) bad(`${at}.dataNeeds`, 'must be a list of distinct non-empty texts (may be empty)');

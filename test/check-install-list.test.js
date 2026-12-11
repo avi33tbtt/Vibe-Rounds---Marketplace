@@ -11,7 +11,7 @@ import { plainFor } from '../scripts/plain-findings.js';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const copy = () => {
   const d = mkdtempSync(join(tmpdir(), 'cil-'));
-  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'install-list.json']) cpSync(join(ROOT, p), join(d, p), { recursive: true });
+  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'slices', 'install-list.json']) cpSync(join(ROOT, p), join(d, p), { recursive: true });
   return d;
 };
 const edit = (d, f, fn) => { const p = join(d, f); writeFileSync(p, fn(readFileSync(p, 'utf8'))); };
@@ -58,8 +58,15 @@ test('a slice named in the list but absent is C2-LIST-SLICE-MISSING', () => {
   writeFileSync(join(d, 'install-list.json'), JSON.stringify(l, null, 2) + '\n');
   assert.ok(checkInstallList({ root: d }).some((x) => x.id === 'C2-LIST-SLICE-MISSING' && x.path === 'slices/none.json'));
 });
+test('an altered slice is C2-LIST-SLICE-CHECKSUM, for both packages', () => {
+  for (const id of ['core.fever-trajectory', 'core.fever-chart']) {
+    const d = copy(); const f = `slices/${id}/0.1.0.json`;
+    writeFileSync(join(d, f), readFileSync(join(d, f), 'utf8') + ' ');
+    assert.ok(checkInstallList({ root: d }).some((x) => x.id === 'C2-LIST-SLICE-CHECKSUM' && x.path === f), id);
+  }
+});
 test('every list finding code has plain-words text', () => {
-  for (const c of ['MISSING', 'INVALID', 'STALE', 'SOURCE', 'FILE-MISSING', 'CHECKSUM', 'SLICE-MISSING']) assert.ok(plainFor(`C2-LIST-${c}`), c);
+  for (const c of ['MISSING', 'INVALID', 'STALE', 'SOURCE', 'FILE-MISSING', 'CHECKSUM', 'SLICE-MISSING', 'SLICE-CHECKSUM']) assert.ok(plainFor(`C2-LIST-${c}`), c);
 });
 test('VCF can list from the list alone: its entries are relations, each with an existing file and the recorded checksum', () => {
   const l = JSON.parse(readFileSync(join(ROOT, 'install-list.json'), 'utf8'));

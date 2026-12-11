@@ -288,7 +288,9 @@
         "element:core.body-temperature",
         "element:core.fever",
         "form:core.vitals-form"
-      ]
+      ],
+      "slicePath": "slices/core.fever-chart/0.1.0.json",
+      "sliceChecksum": "sha256:3a74ca2faec895f83c5bcc0013e45588cbc028bac03d0dba8b5ec632a6acec75"
     },
     {
       "id": "core.fever-trajectory",
@@ -305,7 +307,9 @@
         "element:core.body-temperature",
         "element:core.fever",
         "form:core.vitals-form"
-      ]
+      ],
+      "slicePath": "slices/core.fever-trajectory/0.1.0.json",
+      "sliceChecksum": "sha256:c37b0691d6aa256b6286ae807c9b10b7cffa67f16c985a2e554a14e4ae394ffd"
     },
     {
       "id": "dm",

@@ -94,6 +94,10 @@ function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia 
       let tbody;
       try { tbody = JSON.parse(tbuf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
       entries.push({ id: a.id, kind: 'pathway', version: a.version, status: a.status, title: tbody.name, checksum: tchecksum, path: a.path, fits: ['vcf'], dataNeeds: [...new Set((tbody.dependencies ?? []).map(d => `${d.kind}:${d.id}`))].sort() });
+      // S7.11d: the slice beside the package (scripts/build-slices.js)
+      const slicePath = `slices/${a.id}/${a.version}.json`, slice = read(slicePath);
+      if (!slice) problems.push(`${slicePath}: slice is missing`);
+      else Object.assign(entries[entries.length - 1], { slicePath, sliceChecksum: `sha256:${sha(slice)}` });
       continue;
     }
     if (a.type !== 'relation-set') continue;
@@ -122,12 +126,15 @@ function verifyListFiles(list, read) {
     const buf = read(e.path);
     if (!buf) problems.push(`${OUT}: ${e.id}: file is missing: ${e.path}`);
     else if (`sha256:${sha(buf)}` !== e.checksum) problems.push(`${OUT}: ${e.id}: wrong checksum: ${e.path}`);
-    if (e.slicePath !== undefined && !read(e.slicePath)) problems.push(`${OUT}: ${e.id}: slice is missing: ${e.slicePath}`);
+    if (e.slicePath === undefined) continue;
+    const slice = read(e.slicePath);
+    if (!slice) problems.push(`${OUT}: ${e.id}: slice is missing: ${e.slicePath}`);
+    else if (`sha256:${sha(slice)}` !== e.sliceChecksum) problems.push(`${OUT}: ${e.id}: wrong slice checksum: ${e.slicePath}`);
   }
   return problems;
 }
 
-// S5.17d: the same checks as `--check`, as { kind, path } (no file text ever). kind: missing, invalid, stale, source, file-missing, checksum, slice-missing.
+// S5.17d: the same checks as `--check`, as { kind, path } (no file text ever). kind: missing, invalid, stale, source, file-missing, checksum, slice-missing, slice-checksum.
 function listFindings(root) {
   const out = [];
   const read = p => { try { return fs.readFileSync(path.join(root, p)); } catch { return null; } };
@@ -150,7 +157,10 @@ function listFindings(root) {
     const buf = read(e.path);
     if (!buf) out.push({ kind: 'file-missing', path: e.path });
     else if (`sha256:${sha(buf)}` !== e.checksum) out.push({ kind: 'checksum', path: e.path });
-    if (e.slicePath !== undefined && !read(e.slicePath)) out.push({ kind: 'slice-missing', path: e.slicePath });
+    if (e.slicePath === undefined) continue;
+    const slice = read(e.slicePath);
+    if (!slice) out.push({ kind: 'slice-missing', path: e.slicePath });
+    else if (`sha256:${sha(slice)}` !== e.sliceChecksum) out.push({ kind: 'slice-checksum', path: e.slicePath });
   }
   return out;
 }

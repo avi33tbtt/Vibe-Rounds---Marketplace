@@ -10,7 +10,7 @@ const { run } = require('../scripts/build-install-list');
 const root = path.join(__dirname, '..');
 const copy = () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'il-'));
-  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
+  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'slices']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
   return d;
 };
 
