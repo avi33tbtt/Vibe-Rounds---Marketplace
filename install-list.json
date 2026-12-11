@@ -290,7 +290,7 @@
         "form:core.vitals-form"
       ],
       "slicePath": "slices/core.fever-chart/0.1.0.json",
-      "sliceChecksum": "sha256:3a74ca2faec895f83c5bcc0013e45588cbc028bac03d0dba8b5ec632a6acec75"
+      "sliceChecksum": "sha256:3c0ac119fc04d27596dc17f8d9d83d996ee4c90650f42eabc69b198be76d932a"
     },
     {
       "id": "core.fever-trajectory",
@@ -309,7 +309,7 @@
         "form:core.vitals-form"
       ],
       "slicePath": "slices/core.fever-trajectory/0.1.0.json",
-      "sliceChecksum": "sha256:c37b0691d6aa256b6286ae807c9b10b7cffa67f16c985a2e554a14e4ae394ffd"
+      "sliceChecksum": "sha256:e1c273d983105bd3d9ec2e79f273ff5516cade6bb10537d86f1e4f2ca40759e1"
     },
     {
       "id": "dm",
@@ -459,7 +459,7 @@
       "version": "0.1.0",
       "status": "draft",
       "title": "Fever relations (moved from VCF)",
-      "checksum": "sha256:0a359d84c320d37d9b22daa3088f49f02ad8d4229dd6a97bcf03e70101949a0c",
+      "checksum": "sha256:0096c4429af55c74a98691b89da20657f530ac996f5598c9330727a2d0361dba",
       "path": "encyclopedia/relation-set/core.fever-relations/0.1.0.json",
       "fits": [
         "vcf"

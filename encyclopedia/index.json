@@ -347,7 +347,7 @@
       "id": "core.fever-relations",
       "type": "relation-set",
       "version": "0.1.0",
-      "checksum": "sha256:0a359d84c320d37d9b22daa3088f49f02ad8d4229dd6a97bcf03e70101949a0c",
+      "checksum": "sha256:0096c4429af55c74a98691b89da20657f530ac996f5598c9330727a2d0361dba",
       "path": "encyclopedia/relation-set/core.fever-relations/0.1.0.json",
       "dependencies": [],
       "status": "draft"

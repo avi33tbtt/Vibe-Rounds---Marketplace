@@ -14,7 +14,7 @@ test('both slices are current and valid; edges are the real fever relations; onl
   assert.deepStrictEqual(check(), []);
   for (const id of ['core.fever-trajectory', 'core.fever-chart']) {
     assert.deepStrictEqual(validateSlice(slice(id)), { ok: true, errors: [] });
-    assert.deepStrictEqual(slice(id).edges.map(e => e.id), ['body-temperature-measured-by-form', 'fever-signals-body-temperature']);
+    assert.deepStrictEqual(slice(id).edges.map(e => e.id), ['body-temperature-measured-by-form', 'fever-signals-body-temperature', 'fever-signals-fever-trajectory']);
   }
   assert.deepStrictEqual(slice('core.fever-trajectory').requirements, []);
   assert.strictEqual(slice('core.fever-chart').requirements[0].atLeast, 4);

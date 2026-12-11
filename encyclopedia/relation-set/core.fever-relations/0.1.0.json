@@ -46,6 +46,23 @@
       }
     },
     {
+      "id": "fever-signals-fever-trajectory",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "core.fever"
+      },
+      "to": {
+        "kind": "pathway",
+        "id": "core.fever-trajectory",
+        "version": "0.1.0"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): a recorded fever may call for the draft fever follow-up pathway (measure the temperature, then recheck it). A prompt to follow a pathway, not a diagnosis or a clinical protocol. Added by S5.12b2.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
       "id": "body-temperature-measured-by-form",
       "relationType": "measuredBy",
       "from": {

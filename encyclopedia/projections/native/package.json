@@ -1356,7 +1356,7 @@
       "type": "relation-set",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:0a359d84c320d37d9b22daa3088f49f02ad8d4229dd6a97bcf03e70101949a0c",
+      "checksum": "sha256:0096c4429af55c74a98691b89da20657f530ac996f5598c9330727a2d0361dba",
       "content": {
         "format": "vibe-encyclopedia-relation-set/1",
         "type": "relation-set",
@@ -1403,6 +1403,23 @@
                 }
               ]
             }
+          },
+          {
+            "id": "fever-signals-fever-trajectory",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "core.fever"
+            },
+            "to": {
+              "kind": "pathway",
+              "id": "core.fever-trajectory",
+              "version": "0.1.0"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): a recorded fever may call for the draft fever follow-up pathway (measure the temperature, then recheck it). A prompt to follow a pathway, not a diagnosis or a clinical protocol. Added by S5.12b2.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
           },
           {
             "id": "body-temperature-measured-by-form",
