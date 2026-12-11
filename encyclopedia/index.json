@@ -68,7 +68,7 @@
       "id": "ckd.creatinine",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:5562fcb22531f10248a887be817aed3afe0e2e51bd92d7d7786e943685d8dc3d",
+      "checksum": "sha256:41bc218eb9ae8fdef8f92b20ecd206621b6f932203df4d0a38d5cc043c0e7f62",
       "path": "encyclopedia/encyclopedia-element/ckd.creatinine/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -77,7 +77,7 @@
       "id": "ckd.egfr",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:db4f7820f10a49d6dfbd0c6f76ce1fe32b09cfc31de9806f395492fe4d84f759",
+      "checksum": "sha256:3475ca8f273eb5ca2e072898415554c18fec659f053b1f71b10b63bd568d10c5",
       "path": "encyclopedia/encyclopedia-element/ckd.egfr/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -95,7 +95,7 @@
       "id": "ckd.urine-albumin-creatinine-ratio",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:1a7540024f51acd900aed689ce01a90d778a2131f6fa15d524b70f0ebe074707",
+      "checksum": "sha256:453c03eb07717cea0264315d4f52712c686c961b42ad0d6271ab548b6840c3ad",
       "path": "encyclopedia/encyclopedia-element/ckd.urine-albumin-creatinine-ratio/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -122,7 +122,7 @@
       "id": "core.body-height",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:b8e74b974ad91b791f88f6c71b05c01a154fda53c8603eb4df184ef088c13a21",
+      "checksum": "sha256:83d13e28bd3f73283060e8f34fff020331ebeb7d59fe36df8c0348ff5c9d2b46",
       "path": "encyclopedia/encyclopedia-element/core.body-height/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -149,7 +149,7 @@
       "id": "core.body-weight",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:9b0db352987608ece320a6cd7214d5da036c28e907bd04a9ecc72268a0e70201",
+      "checksum": "sha256:ff2f96548406f5227d2180de87711bfbd2d771e26a5f37977ff22cf0bb8771bb",
       "path": "encyclopedia/encyclopedia-element/core.body-weight/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -221,7 +221,7 @@
       "id": "dm.fasting-glucose",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:5487a0d56389b10a96f70a10c878a58a95d4594e25db870d723f88e924de8774",
+      "checksum": "sha256:87774c37e16bc51815225e98625ad85466007863dcec73acd60c1c6d18283b39",
       "path": "encyclopedia/encyclopedia-element/dm.fasting-glucose/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -248,7 +248,7 @@
       "id": "dm.ldl-cholesterol",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:704120a57f25f3be76fc4f47593fc74343c2ffad679686b44bf59dd9ee1ccd9b",
+      "checksum": "sha256:5a1b49e5372ff968dd924974ece16343faa0468f49da19af69183698bcfca50b",
       "path": "encyclopedia/encyclopedia-element/dm.ldl-cholesterol/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -257,7 +257,7 @@
       "id": "dm.metformin",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:406abecae1bc440c07e3184c9dfa880cc03475742c6d542aea1022f94a18fa62",
+      "checksum": "sha256:1cf2f5f181fb98ae0fcd753a396430612401f5ed06f7eb1b768965908e17c5ce",
       "path": "encyclopedia/encyclopedia-element/dm.metformin/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -266,7 +266,7 @@
       "id": "dm.plasma-glucose",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:e03af7c3a86f5bfe7e6fc4e64725e484c52259f69b7b2a100cfd4ea48849bba2",
+      "checksum": "sha256:06f90f4a701d8b1a27ffca57649321f6756e6ae76e03dc24b0fb348d1d7a1c6a",
       "path": "encyclopedia/encyclopedia-element/dm.plasma-glucose/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -275,7 +275,7 @@
       "id": "dm.total-cholesterol",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:27bb17fe609a899e7f2ec0537b6f23295e94c50bed5a9141f8f99ed2c8c43e53",
+      "checksum": "sha256:355377d0a468bd4523cb4882594876a4384f97b36045cd3f1dd46fe562d11cfd",
       "path": "encyclopedia/encyclopedia-element/dm.total-cholesterol/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -293,7 +293,7 @@
       "id": "htn.amlodipine",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:6f2a9bcc34e47ef5e271e35a7b6c2a1e99e5bdfade07178d29b1f432fdf5a85f",
+      "checksum": "sha256:7998585d5b0efd390ad16f82233c406e25e656d0492ad364132d326dd3df6fc9",
       "path": "encyclopedia/encyclopedia-element/htn.amlodipine/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -320,7 +320,7 @@
       "id": "htn.lisinopril",
       "type": "encyclopedia-element",
       "version": "0.1.0",
-      "checksum": "sha256:4a98c64ddfd43903b07a4d127d4f4b71b25a86c60a0ca591d92829dd803ae080",
+      "checksum": "sha256:dfda2415434bbb738615cc4f97e4142d16caca15d88f5a96f56999bc37fadfec",
       "path": "encyclopedia/encyclopedia-element/htn.lisinopril/0.1.0.json",
       "dependencies": [],
       "status": "draft"
@@ -358,6 +358,15 @@
       "version": "0.1.0",
       "checksum": "sha256:90496482c5975c5ee67f2a6ad5f594aef0274901536e381ac6f2328663523f28",
       "path": "encyclopedia/relation-set/core.metabolic-risk-relations/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "core.slice-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "checksum": "sha256:cfcbf5bb6bd5984fba58c28f199fabc01fad018a10dfd558ce8885368edd0860",
+      "path": "encyclopedia/relation-set/core.slice-relations/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },

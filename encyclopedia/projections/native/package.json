@@ -1,7 +1,7 @@
 {
   "format": "vibe-native-package/1",
   "source": "encyclopedia/index.json",
-  "count": 43,
+  "count": 44,
   "artifacts": [
     {
       "id": "dm.hba1c-recency",
@@ -192,7 +192,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:5562fcb22531f10248a887be817aed3afe0e2e51bd92d7d7786e943685d8dc3d",
+      "checksum": "sha256:41bc218eb9ae8fdef8f92b20ecd206621b6f932203df4d0a38d5cc043c0e7f62",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -222,7 +222,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -232,7 +232,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:db4f7820f10a49d6dfbd0c6f76ce1fe32b09cfc31de9806f395492fe4d84f759",
+      "checksum": "sha256:3475ca8f273eb5ca2e072898415554c18fec659f053b1f71b10b63bd568d10c5",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -262,7 +262,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -316,7 +316,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:1a7540024f51acd900aed689ce01a90d778a2131f6fa15d524b70f0ebe074707",
+      "checksum": "sha256:453c03eb07717cea0264315d4f52712c686c961b42ad0d6271ab548b6840c3ad",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -346,7 +346,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -412,7 +412,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:b8e74b974ad91b791f88f6c71b05c01a154fda53c8603eb4df184ef088c13a21",
+      "checksum": "sha256:83d13e28bd3f73283060e8f34fff020331ebeb7d59fe36df8c0348ff5c9d2b46",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -442,7 +442,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -532,7 +532,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:9b0db352987608ece320a6cd7214d5da036c28e907bd04a9ecc72268a0e70201",
+      "checksum": "sha256:ff2f96548406f5227d2180de87711bfbd2d771e26a5f37977ff22cf0bb8771bb",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -562,7 +562,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -817,7 +817,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:5487a0d56389b10a96f70a10c878a58a95d4594e25db870d723f88e924de8774",
+      "checksum": "sha256:87774c37e16bc51815225e98625ad85466007863dcec73acd60c1c6d18283b39",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -847,7 +847,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -935,7 +935,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:704120a57f25f3be76fc4f47593fc74343c2ffad679686b44bf59dd9ee1ccd9b",
+      "checksum": "sha256:5a1b49e5372ff968dd924974ece16343faa0468f49da19af69183698bcfca50b",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -965,7 +965,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -975,7 +975,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:406abecae1bc440c07e3184c9dfa880cc03475742c6d542aea1022f94a18fa62",
+      "checksum": "sha256:1cf2f5f181fb98ae0fcd753a396430612401f5ed06f7eb1b768965908e17c5ce",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -997,7 +997,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by any relation set (S7.10a5): a signal to a medicine would read as a prescribing prompt.",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -1007,7 +1007,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:e03af7c3a86f5bfe7e6fc4e64725e484c52259f69b7b2a100cfd4ea48849bba2",
+      "checksum": "sha256:06f90f4a701d8b1a27ffca57649321f6756e6ae76e03dc24b0fb348d1d7a1c6a",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -1037,7 +1037,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -1047,7 +1047,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:27bb17fe609a899e7f2ec0537b6f23295e94c50bed5a9141f8f99ed2c8c43e53",
+      "checksum": "sha256:355377d0a468bd4523cb4882594876a4384f97b36045cd3f1dd46fe562d11cfd",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -1077,7 +1077,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a3 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -1128,7 +1128,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:6f2a9bcc34e47ef5e271e35a7b6c2a1e99e5bdfade07178d29b1f432fdf5a85f",
+      "checksum": "sha256:7998585d5b0efd390ad16f82233c406e25e656d0492ad364132d326dd3df6fc9",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -1150,7 +1150,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by any relation set (S7.10a5): a signal to a medicine would read as a prescribing prompt.",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -1273,7 +1273,7 @@
       "type": "encyclopedia-element",
       "version": "0.1.0",
       "status": "draft",
-      "checksum": "sha256:4a98c64ddfd43903b07a4d127d4f4b71b25a86c60a0ca591d92829dd803ae080",
+      "checksum": "sha256:dfda2415434bbb738615cc4f97e4142d16caca15d88f5a96f56999bc37fadfec",
       "content": {
         "format": "vibe-encyclopedia-element/1",
         "type": "encyclopedia-element",
@@ -1295,7 +1295,7 @@
           ]
         },
         "governance": {
-          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "provenance": "Authored by S7.10a4 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against an RxNorm release (S0.10). Not named by any relation set (S7.10a5): a signal to a medicine would read as a prescribing prompt.",
           "license": "Code reference only; no terminology content copied."
         }
       }
@@ -1517,6 +1517,251 @@
               "id": "core.body-mass-index"
             },
             "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes with no body mass index on record may call for one, as part of metabolic risk. A prompt to measure or check, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "core.slice-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:cfcbf5bb6bd5984fba58c28f199fabc01fad018a10dfd558ce8885368edd0860",
+      "content": {
+        "format": "vibe-encyclopedia-relation-set/1",
+        "type": "relation-set",
+        "id": "core.slice-relations",
+        "version": "0.1.0",
+        "name": "Slice relations: glucose, kidney, lipids, body size for diabetes and hypertension",
+        "status": "draft",
+        "governance": {
+          "provenance": "Authored by S7.10a5 (encyclopedia 8.1), synthetic, not reviewed, no reviewer, no evidence. Names the draft elements added in S7.10a1 to a3. No relation to the medicine elements (S7.10a4): a signal from a condition to a medicine would read as a prescribing prompt, and no relation kind says otherwise. No new ICD-10 crosswalks: no new condition was added. Codes are demo codes, not checked against a release (S0.10).",
+          "license": "Synthetic demo content; no terminology content copied."
+        },
+        "relations": [
+          {
+            "id": "type-2-diabetes-signals-fasting-glucose",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.fasting-glucose"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at glucose. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-plasma-glucose",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.plasma-glucose"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at glucose. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-creatinine",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "ckd.creatinine"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-creatinine",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "ckd.creatinine"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-egfr",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "ckd.egfr"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-egfr",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "ckd.egfr"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-urine-albumin-creatinine-ratio",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "ckd.urine-albumin-creatinine-ratio"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at kidney damage (albuminuria). A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-urine-albumin-creatinine-ratio",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "ckd.urine-albumin-creatinine-ratio"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at kidney damage (albuminuria). A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-ldl-cholesterol",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.ldl-cholesterol"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at lipids. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-ldl-cholesterol",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.ldl-cholesterol"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at lipids. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "type-2-diabetes-signals-total-cholesterol",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "dm.type-2-diabetes"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.total-cholesterol"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at lipids. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "hypertension-signals-total-cholesterol",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "htn.hypertension"
+            },
+            "to": {
+              "kind": "element",
+              "id": "dm.total-cholesterol"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at lipids. A prompt to measure, not a diagnosis.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "body-mass-index-requires-body-weight",
+            "relationType": "requires",
+            "from": {
+              "kind": "element",
+              "id": "core.body-mass-index"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.body-weight"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): body mass index is worked out from weight and height, so it needs the body weight.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          },
+          {
+            "id": "body-mass-index-requires-body-height",
+            "relationType": "requires",
+            "from": {
+              "kind": "element",
+              "id": "core.body-mass-index"
+            },
+            "to": {
+              "kind": "element",
+              "id": "core.body-height"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): body mass index is worked out from weight and height, so it needs the body height.",
             "source": "authored",
             "reviewStatus": "draft",
             "version": "0.1.0"

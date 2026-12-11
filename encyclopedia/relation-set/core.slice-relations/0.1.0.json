@@ -1,0 +1,238 @@
+{
+  "format": "vibe-encyclopedia-relation-set/1",
+  "type": "relation-set",
+  "id": "core.slice-relations",
+  "version": "0.1.0",
+  "name": "Slice relations: glucose, kidney, lipids, body size for diabetes and hypertension",
+  "status": "draft",
+  "governance": {
+    "provenance": "Authored by S7.10a5 (encyclopedia 8.1), synthetic, not reviewed, no reviewer, no evidence. Names the draft elements added in S7.10a1 to a3. No relation to the medicine elements (S7.10a4): a signal from a condition to a medicine would read as a prescribing prompt, and no relation kind says otherwise. No new ICD-10 crosswalks: no new condition was added. Codes are demo codes, not checked against a release (S0.10).",
+    "license": "Synthetic demo content; no terminology content copied."
+  },
+  "relations": [
+    {
+      "id": "type-2-diabetes-signals-fasting-glucose",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.fasting-glucose"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at glucose. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-plasma-glucose",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.plasma-glucose"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at glucose. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-creatinine",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "ckd.creatinine"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-creatinine",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "ckd.creatinine"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-egfr",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "ckd.egfr"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-egfr",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "ckd.egfr"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at kidney function. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-urine-albumin-creatinine-ratio",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "ckd.urine-albumin-creatinine-ratio"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at kidney damage (albuminuria). A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-urine-albumin-creatinine-ratio",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "ckd.urine-albumin-creatinine-ratio"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at kidney damage (albuminuria). A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-ldl-cholesterol",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.ldl-cholesterol"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at lipids. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-ldl-cholesterol",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.ldl-cholesterol"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at lipids. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "type-2-diabetes-signals-total-cholesterol",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "dm.type-2-diabetes"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.total-cholesterol"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): type 2 diabetes may call for a look at lipids. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "hypertension-signals-total-cholesterol",
+      "relationType": "signals",
+      "from": {
+        "kind": "element",
+        "id": "htn.hypertension"
+      },
+      "to": {
+        "kind": "element",
+        "id": "dm.total-cholesterol"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): hypertension may call for a look at lipids. A prompt to measure, not a diagnosis.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "body-mass-index-requires-body-weight",
+      "relationType": "requires",
+      "from": {
+        "kind": "element",
+        "id": "core.body-mass-index"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.body-weight"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): body mass index is worked out from weight and height, so it needs the body weight.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    },
+    {
+      "id": "body-mass-index-requires-body-height",
+      "relationType": "requires",
+      "from": {
+        "kind": "element",
+        "id": "core.body-mass-index"
+      },
+      "to": {
+        "kind": "element",
+        "id": "core.body-height"
+      },
+      "rationale": "Demo only (draft / synthetic, not reviewed): body mass index is worked out from weight and height, so it needs the body height.",
+      "source": "authored",
+      "reviewStatus": "draft",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -33,10 +33,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `.gitattributes` (1 lines)
 - `catalog.json` (2070 lines)
 - `index.json` (1 lines)
-- `install-list.json` (477 lines)
+- `install-list.json` (490 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (325 lines): Marketplace architecture
+- `ARCHITECTURE.md` (337 lines): Marketplace architecture
 - `CATALOG.md` (118 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (265 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -140,7 +140,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-fever-relations.json` (31 lines)
 
 ### `encyclopedia/`
-- `index.json` (441 lines)
+- `index.json` (450 lines)
 
 ### `encyclopedia/analytics-spec/dm.hba1c-recency/`
 - `0.1.0.json` (24 lines)
@@ -217,6 +217,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/dm.ldl-cholesterol/`
 - `0.1.0.json` (33 lines)
 
+### `encyclopedia/encyclopedia-element/dm.metformin/`
+- `0.1.0.json` (25 lines)
+
 ### `encyclopedia/encyclopedia-element/dm.plasma-glucose/`
 - `0.1.0.json` (33 lines)
 
@@ -226,11 +229,17 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/dm.type-2-diabetes/`
 - `0.1.0.json` (34 lines)
 
+### `encyclopedia/encyclopedia-element/htn.amlodipine/`
+- `0.1.0.json` (25 lines)
+
 ### `encyclopedia/encyclopedia-element/htn.core/`
 - `0.1.0.json` (37 lines)
 
 ### `encyclopedia/encyclopedia-element/htn.hypertension/`
 - `0.1.0.json` (62 lines)
+
+### `encyclopedia/encyclopedia-element/htn.lisinopril/`
+- `0.1.0.json` (25 lines)
 
 ### `encyclopedia/form/core.vitals-form/`
 - `0.1.0.json` (21 lines)
@@ -239,7 +248,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `package.json` (1204 lines)
 
 ### `encyclopedia/projections/native/`
-- `package.json` (1813 lines)
+- `package.json` (2058 lines)
 
 ### `encyclopedia/relation-set/core.fever-relations/`
 - `0.1.0.json` (65 lines)

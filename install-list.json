@@ -445,6 +445,19 @@
       "dataNeeds": []
     },
     {
+      "id": "core.slice-relations",
+      "kind": "relation",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Slice relations: glucose, kidney, lipids, body size for diabetes and hypertension",
+      "checksum": "sha256:cfcbf5bb6bd5984fba58c28f199fabc01fad018a10dfd558ce8885368edd0860",
+      "path": "encyclopedia/relation-set/core.slice-relations/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "dm.hba1c-relations",
       "kind": "relation",
       "version": "0.1.0",

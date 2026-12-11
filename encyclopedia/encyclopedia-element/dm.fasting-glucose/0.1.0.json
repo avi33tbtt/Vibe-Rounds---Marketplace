@@ -27,7 +27,7 @@
     ]
   },
   "governance": {
-    "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+    "provenance": "Authored by S7.10a1 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Named by relation set core.slice-relations (S7.10a5).",
     "license": "Code reference only; no terminology content copied."
   }
 }

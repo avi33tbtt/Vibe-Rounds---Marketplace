@@ -8,9 +8,9 @@ const g = buildGraph(load());
 const D = { includeDraft: true };
 const SN = 'http://snomed.info/sct', LO = 'http://loinc.org';
 
-test('bottom-up: type 2 diabetes points at HbA1c, blood pressure, BMI and the dm pathway; HbA1c is pointed at by diabetes and hypertension', () => {
+test('bottom-up: type 2 diabetes points at HbA1c, blood pressure, BMI, the dm pathway and the slice elements (S7.10a5); HbA1c is pointed at by diabetes and hypertension', () => {
   const dm = fromElement(g, 'dm.type-2-diabetes', D);
-  assert.deepStrictEqual(dm.outgoing.map(r => r.to).sort(), ['element:core.blood-pressure', 'element:core.body-mass-index', 'element:dm.hba1c', 'pathway:dm']);
+  assert.deepStrictEqual(dm.outgoing.map(r => r.to).sort(), ['element:ckd.creatinine', 'element:ckd.egfr', 'element:ckd.urine-albumin-creatinine-ratio', 'element:core.blood-pressure', 'element:core.body-mass-index', 'element:dm.fasting-glucose', 'element:dm.hba1c', 'element:dm.ldl-cholesterol', 'element:dm.plasma-glucose', 'element:dm.total-cholesterol', 'pathway:dm']);
   const a1c = fromElement(g, 'dm.hba1c', D);
   assert.deepStrictEqual(a1c.incoming.map(r => r.from).sort(), ['element:dm.type-2-diabetes', 'element:htn.hypertension']);
   assert.ok(a1c.outgoing.some(r => r.relationType === 'measuredBy' && r.to === 'form:hba1c'));
@@ -32,7 +32,7 @@ test('context-driven: a patient with type 2 diabetes and a body temperature gets
   const r = fromAvailable(g, [{ system: SN, code: '44054006' }, { system: LO, code: '8310-5' }, { system: LO, code: '99999-9' }], D);
   assert.deepStrictEqual(r.matched, ['core.body-temperature', 'dm.type-2-diabetes']);
   assert.deepStrictEqual(r.unmatched, [{ system: LO, code: '99999-9' }]);
-  assert.deepStrictEqual(r.suggestions.map(s => s.element), ['core.blood-pressure', 'core.body-mass-index', 'dm.hba1c']);
+  assert.deepStrictEqual(r.suggestions.map(s => s.element), ['ckd.creatinine', 'ckd.egfr', 'ckd.urine-albumin-creatinine-ratio', 'core.blood-pressure', 'core.body-mass-index', 'dm.fasting-glucose', 'dm.hba1c', 'dm.ldl-cholesterol', 'dm.plasma-glucose', 'dm.total-cholesterol']);
   assert.strictEqual(r.anyDraft, true);
   // HbA1c already available -> not suggested again
   const r2 = fromAvailable(g, [{ system: SN, code: '44054006' }, { system: LO, code: '4548-4' }], D);
