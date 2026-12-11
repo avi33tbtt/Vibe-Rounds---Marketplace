@@ -12,7 +12,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 |---|---|
 | `index.json`, `artefacts/` | released artefacts and checksums |
 | `fhir/`, `fhir/manifest.json` | FHIR-edition content for Case and Cohort |
-| `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound`, `resolve-outbound`, `mapping-coverage`, `form-schema`, `trajectory-schema`, `support-schema`, `cql-schema`, `analytics-spec-schema`, `check-dependencies`, `check-governance`, `build-native-package`, `build-fhir-package`, `check-fhir-structure` |
+| `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound`, `resolve-outbound`, `mapping-coverage`, `field-mapping`, `form-schema`, `trajectory-schema`, `support-schema`, `cql-schema`, `analytics-spec-schema`, `check-dependencies`, `check-governance`, `build-native-package`, `build-fhir-package`, `check-fhir-structure` |
 | `test/` | one test per script / rule |
 | `trusted-keys.json`, `refresh.json` | signature trust and refresh config |
 | `ENCYCLOPEDIA_PLAN.md`, `docs/` | Encyclopedia plan (grep a chunk id, e.g. "4.2"), conventions, decisions D5 to D7 |
@@ -223,6 +223,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/relation-set/dm.hba1c-relations/`
 - `0.1.0.json` (65 lines)
 
+### `encyclopedia/relation-set/dm.pathway-relations/`
+- `0.1.0.json` (24 lines)
+
 ### `encyclopedia/terminology-reference/terminology.icd-10/`
 - `0.1.0.json` (22 lines)
 
@@ -298,7 +301,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `plain-errors.json` (1021 lines)
 
 ### `test/`
-- 38 `.js` files (tests, one per module or route): `analytics-spec-schema.test.js`, `author-suggestions.test.js`, `build-fhir-package.test.js`, `build-install-list.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-install-list.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `form-schema.test.js`, `graph-queries.test.js`, `install-list-schema.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `support-schema.test.js`, `terminology-schema.test.js`, `trajectory-schema.test.js`, `vcf-relations-moved.test.js`
+- 39 `.js` files (tests, one per module or route): `analytics-spec-schema.test.js`, `author-suggestions.test.js`, `build-fhir-package.test.js`, `build-install-list.test.js`, `build-native-package.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-install-list.test.js`, `check-market.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `form-schema.test.js`, `graph-queries.test.js`, `install-list-schema.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `pathway-relations-authored.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js`, `relation-when.test.js`, `relations-authored.test.js`, `resolve-inbound.test.js`, `resolve-outbound.test.js`, `support-schema.test.js`, `terminology-schema.test.js`, `trajectory-schema.test.js`, `vcf-relations-moved.test.js`
 
 <!-- FILEMAP:END -->
 Refresh after adding or moving files: `python3 <EMR>/program/tools/gen_filemap.py . ARCHITECTURE.md`.
