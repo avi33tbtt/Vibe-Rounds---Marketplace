@@ -13,7 +13,7 @@ const STATUSES = ['draft', 'reviewed', 'published', 'deprecated'];
 // relationType -> allowed kinds of the two ends. coOccursWith is derived and not in v1 (D6); co-occurrence never creates a relation.
 const TYPES = {
   requires:   { from: ['element', 'pathway', 'rule', 'analytics-spec'], to: ['element'] },
-  signals:    { from: ['element', 'group'], to: ['pathway', 'element'] },
+  signals:    { from: ['element', 'group'], to: ['pathway', 'element', 'analytics-spec'] },   // S5.12c: an element may signal a Case analytic
   memberOf:   { from: ['element'], to: ['group'] },
   measuredBy: { from: ['element'], to: ['form', 'fhir-path'] },
   involves:   { from: ['pathway'], to: ['pathway'] },

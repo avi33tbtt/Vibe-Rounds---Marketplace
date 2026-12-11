@@ -67,3 +67,19 @@ test('the real repo has no error, and --strict fails while elements are missing'
   assert.strictEqual(spawnSync('node', [script]).status, 0);
   if (r.warnings.length) assert.strictEqual(spawnSync('node', [script, '--strict']).status, 1);
 });
+
+// S5.12c: an element may signal a Case analytic (signals -> analytics-spec)
+test('signals to an analytics-spec: valid shape, found by id and exact version, dangling otherwise', () => {
+  const { validateRelationSet } = require('../scripts/relation-schema');
+  const s = base();
+  s.relations = [rel('t-spec', 'signals', el('core.fever'), { kind: 'analytics-spec', id: 'dm.hba1c-recency' })];
+  assert.deepStrictEqual(validateRelationSet(s).errors, []);
+  const specs = [{ id: 'dm.hba1c-recency', version: '0.1.0' }];
+  const go = set => checkRelations({ sets: [{ file: 'a.json', set }], elements: els, market: [], specs });
+  assert.deepStrictEqual(go(s).warnings, []);
+  s.relations[0].to.version = '0.1.0'; assert.deepStrictEqual(go(s).warnings, []);
+  s.relations[0].to.version = '9.9.9'; assert.strictEqual(go(s).warnings.length, 1);
+  s.relations[0].to = { kind: 'analytics-spec', id: 'dm.nothing' }; assert.strictEqual(go(s).warnings.length, 1);
+  s.relations[0] = rel('t-bad', 'memberOf', el('core.fever'), { kind: 'analytics-spec', id: 'dm.hba1c-recency' });
+  assert.ok(validateRelationSet(s).errors.some(e => /to\.kind/.test(e)));
+});
