@@ -5,6 +5,126 @@
   "observationDefinitions": [
     {
       "resourceType": "ObservationDefinition",
+      "id": "ckd-creatinine",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "ckd.creatinine|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "2160-0"
+          }
+        ],
+        "text": "Serum creatinine"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/dL"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "ckd-egfr",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "ckd.egfr|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "62238-1"
+          }
+        ],
+        "text": "Estimated glomerular filtration rate"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mL/min/{1.73_m2}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "ckd-urine-albumin-creatinine-ratio",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "ckd.urine-albumin-creatinine-ratio|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          }
+        ],
+        "text": "Urine albumin to creatinine ratio"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/g"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceType": "ObservationDefinition",
       "id": "core-blood-pressure",
       "meta": {
         "tag": [
@@ -234,6 +354,75 @@
   "valueSets": [
     {
       "resourceType": "ValueSet",
+      "id": "ckd-creatinine",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:ckd.creatinine",
+      "version": "0.1.0",
+      "name": "CkdCreatinine",
+      "title": "Serum creatinine",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element ckd.creatinine. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "2160-0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "ckd-egfr",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:ckd.egfr",
+      "version": "0.1.0",
+      "name": "CkdEgfr",
+      "title": "Estimated glomerular filtration rate",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element ckd.egfr. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "62238-1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "ckd-urine-albumin-creatinine-ratio",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:ckd.urine-albumin-creatinine-ratio",
+      "version": "0.1.0",
+      "name": "CkdUrineAlbuminCreatinineRatio",
+      "title": "Urine albumin to creatinine ratio",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element ckd.urine-albumin-creatinine-ratio. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "9318-7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
       "id": "core-blood-pressure",
       "url": "urn:vibe-rounds:encyclopedia:valueset:core.blood-pressure",
       "version": "0.1.0",
@@ -447,6 +636,9 @@
       "role": "anchor",
       "release": null,
       "usedBy": [
+        "ckd.creatinine",
+        "ckd.egfr",
+        "ckd.urine-albumin-creatinine-ratio",
         "core.blood-pressure",
         "core.body-mass-index",
         "core.body-temperature",

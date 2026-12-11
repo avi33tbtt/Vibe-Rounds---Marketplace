@@ -1,7 +1,7 @@
 {
   "format": "vibe-native-package/1",
   "source": "encyclopedia/index.json",
-  "count": 33,
+  "count": 36,
   "artifacts": [
     {
       "id": "dm.hba1c-recency",
@@ -188,6 +188,86 @@
       }
     },
     {
+      "id": "ckd.creatinine",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:5562fcb22531f10248a887be817aed3afe0e2e51bd92d7d7786e943685d8dc3d",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "ckd.creatinine",
+        "version": "0.1.0",
+        "name": "Serum creatinine",
+        "definition": "A creatinine concentration measured in serum or plasma. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mg/dL",
+          "plausibleRange": {
+            "low": 0.1,
+            "high": 20
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "ckd.egfr",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:db4f7820f10a49d6dfbd0c6f76ce1fe32b09cfc31de9806f395492fe4d84f759",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "ckd.egfr",
+        "version": "0.1.0",
+        "name": "Estimated glomerular filtration rate",
+        "definition": "An estimated glomerular filtration rate reported by the laboratory, in mL/min/1.73 m2. It is a reported value, not computed here. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mL/min/{1.73_m2}",
+          "plausibleRange": {
+            "low": 0,
+            "high": 200
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "62238-1",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "ckd.kidney-function",
       "type": "encyclopedia-element",
       "version": "0.1.0",
@@ -228,6 +308,46 @@
         "governance": {
           "provenance": "Migrated from artefacts/ckd.kidney-function/0.1.0.json (sha256 a978f0cc7f3b5e413509429b7bdd95fdcfcc54d60ccf5ae74a2b5055c66db51c) by S7.02c. Field set kept as a composite; its local codes are bindings only, unverified, no SNOMED CT, LOINC or RxNorm code assigned.",
           "license": "Local demo codes only; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "ckd.urine-albumin-creatinine-ratio",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:1a7540024f51acd900aed689ce01a90d778a2131f6fa15d524b70f0ebe074707",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "ckd.urine-albumin-creatinine-ratio",
+        "version": "0.1.0",
+        "name": "Urine albumin to creatinine ratio",
+        "definition": "The ratio of albumin to creatinine in a urine sample. A missing result is never zero. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "mg/g",
+          "plausibleRange": {
+            "low": 0,
+            "high": 10000
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "9318-7",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S7.10a2 (encyclopedia 8.1), synthetic, not reviewed. Code written from general knowledge and not checked against a LOINC release (S0.10). Not named by a relation set yet (S7.10a5).",
+          "license": "Code reference only; no terminology content copied."
         }
       }
     },

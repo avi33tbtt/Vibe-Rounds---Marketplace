@@ -140,7 +140,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-fever-relations.json` (31 lines)
 
 ### `encyclopedia/`
-- `index.json` (351 lines)
+- `index.json` (378 lines)
 
 ### `encyclopedia/analytics-spec/dm.hba1c-recency/`
 - `0.1.0.json` (24 lines)
@@ -190,10 +190,16 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/dm.core/`
 - `0.1.0.json` (25 lines)
 
+### `encyclopedia/encyclopedia-element/dm.fasting-glucose/`
+- `0.1.0.json` (33 lines)
+
 ### `encyclopedia/encyclopedia-element/dm.glycaemic-monitoring/`
 - `0.1.0.json` (31 lines)
 
 ### `encyclopedia/encyclopedia-element/dm.hba1c/`
+- `0.1.0.json` (33 lines)
+
+### `encyclopedia/encyclopedia-element/dm.plasma-glucose/`
 - `0.1.0.json` (33 lines)
 
 ### `encyclopedia/encyclopedia-element/dm.type-2-diabetes/`
@@ -209,10 +215,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (21 lines)
 
 ### `encyclopedia/projections/fhir/`
-- `package.json` (676 lines)
+- `package.json` (868 lines)
 
 ### `encyclopedia/projections/native/`
-- `package.json` (1437 lines)
+- `package.json` (1557 lines)
 
 ### `encyclopedia/relation-set/core.fever-relations/`
 - `0.1.0.json` (65 lines)
