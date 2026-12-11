@@ -8,7 +8,7 @@ Format `vibe-market-install-list/1`: `{ format, entries: [...] }`. No timestamps
 | Field | Meaning |
 |---|---|
 | `id`, `version` | the item's own id and version text |
-| `kind` | `pathway`, `profile`, `analytic`, `disease-module`, `form`, `relation`, `module-link` |
+| `kind` | `pathway`, `profile`, `analytic`, `disease-module`, `form`, `relation`, `module-link`, `analytics-spec` |
 | `status` | `draft`, `starter`, `demo`, `reviewed`, `published`, `deprecated` (shown to the admin; nothing here means clinically reviewed) |
 | `checksum` | `sha256:` and 64 lowercase hex characters of the file at `path` |
 | `path` | repo-relative path of the file (no `..`, no leading `/`) |
@@ -52,3 +52,6 @@ When those exist, the builder gets a source for each and the entries appear; unt
 
 ## CI check (S5.17d)
 `scripts/check-market.js` also checks the list (`checkInstallList`), so one command covers the market and the list. It reports, by rule id and path only (never file text): `C2-LIST-MISSING`, `C2-LIST-INVALID`, `C2-LIST-STALE`, `C2-LIST-SOURCE` (a source file missing or not matching the manifest or index), `C2-LIST-FILE-MISSING`, `C2-LIST-CHECKSUM`, `C2-LIST-SLICE-MISSING`. Each has plain-words text and a row in `docs/PUBLISHING.md`. `build-install-list.js --check` stays as its own CI step. A consumer such as VCF lists from `install-list.json` alone and still verifies each entry's checksum before install.
+
+## Analytics specs (S7.09b1)
+Every `analytics-spec` of `encyclopedia/index.json` is listed once, `kind: analytics-spec`, `fits` = the spec's own `apps` (`case`, `cohort`; never `vcf`), checksum equal to the index's (a difference fails the build). `dataNeeds` are `element:<id>` for each input element, sorted. A spec says what is measured, not how: the app reads it with `scripts/analytics-spec-reader.js` and computes itself. Listing a spec does not make an app compute it; that is S7.09b2 to b4 (Case) and S7.09c (Cohort).

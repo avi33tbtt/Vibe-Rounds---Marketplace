@@ -104,6 +104,23 @@
       ]
     },
     {
+      "id": "dm.hba1c-recency",
+      "kind": "analytics-spec",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Days since the last HbA1c (draft)",
+      "checksum": "sha256:858676f49e9dee7cfa908218a3775cebf6bafdc2796d66825e9fa34b1ab5e21b",
+      "path": "encyclopedia/analytics-spec/dm.hba1c-recency/0.1.0.json",
+      "fits": [
+        "case",
+        "cohort"
+      ],
+      "dataNeeds": [
+        "element:dm.hba1c",
+        "element:dm.type-2-diabetes"
+      ]
+    },
+    {
       "id": "snake.bite-to-antivenom-interval",
       "kind": "analytic",
       "version": "0.1.0",

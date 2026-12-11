@@ -75,6 +75,16 @@ function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia 
     entries.push({ id: a.id, kind, version: a.version, status: a.status, title: body.manifest?.name, checksum, path: a.path, fits: ['case'], dataNeeds: ccisNeeds(body) });
   }
   for (const a of encyclopedia.entries ?? []) {
+    if (a.type === 'analytics-spec') {   // S7.09b1: what Case and Cohort may compute; read by scripts/analytics-spec-reader.js. dataNeeds: `element:<id>` of each input
+      const sbuf = read(a.path);
+      if (!sbuf) { problems.push(`${a.path}: file is missing`); continue; }
+      const schecksum = `sha256:${sha(sbuf)}`;
+      if (schecksum !== a.checksum) problems.push(`${a.path}: checksum differs from encyclopedia/index.json`);
+      let sbody;
+      try { sbody = JSON.parse(sbuf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
+      entries.push({ id: a.id, kind: 'analytics-spec', version: a.version, status: a.status, title: sbody.name, checksum: schecksum, path: a.path, fits: [...(sbody.apps ?? [])], dataNeeds: [...new Set((sbody.inputs ?? []).map(i => `element:${i.elementId}`))].sort() });
+      continue;
+    }
     if (a.type !== 'relation-set') continue;
     const buf = read(a.path);
     if (!buf) { problems.push(`${a.path}: file is missing`); continue; }

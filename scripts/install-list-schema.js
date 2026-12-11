@@ -7,7 +7,7 @@
 const fs = require('fs');
 
 const FORMAT = 'vibe-market-install-list/1';
-const KINDS = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link'];
+const KINDS = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link', 'analytics-spec'];
 const STATUSES = ['draft', 'starter', 'demo', 'reviewed', 'published', 'deprecated'];
 const APPS = ['case', 'cohort', 'vcf'];
 // S5.17a: VCF installs only these kinds; the first three are VCF's alone to need, so they must name it.

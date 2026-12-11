@@ -121,3 +121,27 @@ test('S5.17c: no form and no pathway is listed for VCF until a released source e
   assert.deepStrictEqual(entries.filter(e => e.kind === 'module-link'), []);
   assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => e.kind === 'relation'));
 });
+
+test('S7.09b1: every analytics spec of the encyclopedia is listed once for the apps it names, with its checksum and element needs', () => {
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
+  const want = idx.entries.filter(e => e.type === 'analytics-spec');
+  assert.ok(want.length >= 1);
+  const got = run(root, true).list.entries.filter(e => e.kind === 'analytics-spec');
+  assert.deepStrictEqual(got.map(e => e.path).sort(), want.map(e => e.path).sort());
+  for (const w of want) assert.strictEqual(got.find(e => e.path === w.path).checksum, w.checksum);
+  const s = got.find(e => e.id === 'dm.hba1c-recency');
+  assert.deepStrictEqual([s.fits, s.dataNeeds], [['case', 'cohort'], ['element:dm.hba1c', 'element:dm.type-2-diabetes']]);
+  assert.ok(got.every(e => !e.fits.includes('vcf')));
+});
+test('S7.09b1: a changed or missing analytics spec is reported; vcf may not be named on one', () => {
+  const d = copy();
+  const f = path.join(d, 'encyclopedia', 'analytics-spec', 'dm.hba1c-recency', '0.1.0.json');
+  fs.appendFileSync(f, ' ');
+  assert.ok(run(d, false).problems.some(p => /encyclopedia\/analytics-spec\/dm\.hba1c-recency.*checksum differs from encyclopedia\/index\.json/.test(p)));
+  fs.rmSync(f);
+  assert.ok(run(d, false).problems.some(p => /dm\.hba1c-recency.*file is missing/.test(p)));
+  const { validateInstallList } = require('../scripts/install-list-schema');
+  const list = JSON.parse(fs.readFileSync(path.join(root, 'install-list.json'), 'utf8'));
+  list.entries.find(e => e.kind === 'analytics-spec').fits = ['vcf'];
+  assert.ok(validateInstallList(list).errors.some(x => /vcf installs only/.test(x)));
+});
