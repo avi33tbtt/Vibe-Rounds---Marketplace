@@ -10,7 +10,10 @@
 // every `signals` relation ends at a pathway, a Case analytic, a Cohort module, or an element that a `measuredBy` relation ties to a form.
 // S13.06.3b1: every form of the pack passes the form schema; each field is checked against the element it names (kind, input, unit), and that element
 // (exact version) must be a part of this pack or of a pack in dependsOn.
-// Not here yet (S13.06.3b2, c): element codes, synthetic cases.
+// S13.06.3b2: every code of every element of the pack (anchor codes and crosswalks) is in a code system the repo holds a terminology reference for; an anchor code
+// must be in a system whose role is `anchor` (ICD and other crosswalk-only systems are crosswalks only, D3); a code with no text is a fault. Codes that are demo
+// placeholders (a `demo` version, or a terminology reference with no release) are not faults: they come back in `result.unverified`, and the command line prints them.
+// Not here yet (S13.06.3c): synthetic cases.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -153,11 +156,32 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
     for (const m of checkFormAgainstElements(form, elementBodies)) if (!/not found$/.test(m)) bad(at, m);
   }
 
+  // S13.06.3b2: element codes against the terminology references (encyclopedia/index.json entries of type terminology-reference)
+  const unverified = [], terms = new Map();   // system url -> { role, release, id }
+  for (const e of reg.values()) if (e.type === 'terminology-reference' && e.path && fs.existsSync(path.join(root, e.path)))
+    try { const t = readJson(path.join(root, e.path)); if (t && t.system) terms.set(t.system, { role: t.role, release: t.release, id: t.id }); } catch (e2) { /* an unreadable reference means its system is unknown */ }
+  for (const x of partList(pack, 'elements')) {
+    const f = found[`elements|${x.id}`]; if (!f) continue;
+    const at = `parts.elements: ${x.id}`; let el;
+    try { el = readJson(f.file); } catch (e) { bad(at, `cannot be read as JSON (${e.message})`); continue; }
+    const guess = [];
+    const codes = [...((el && el.anchor && Array.isArray(el.anchor.codes)) ? el.anchor.codes : []).map(c => ['anchor code', c]), ...(Array.isArray(el && el.crosswalks) ? el.crosswalks : []).map(c => ['crosswalk', c])];
+    for (const [what, c] of codes) {
+      const label = `${what} ${c && c.system} ${c && c.code}`;
+      if (!c || typeof c.code !== 'string' || c.code.trim() === '') { bad(at, `${what} in system ${c && c.system} has no code text`); continue; }
+      const t = terms.get(c.system);
+      if (!t) { bad(at, `${label}: the system is not one of the repo's terminology references (${[...terms.keys()].join(', ') || 'none found'})`); continue; }
+      if (what === 'anchor code' && t.role !== 'anchor') { bad(at, `${label}: ${t.id} is ${t.role}, so it can only be a crosswalk, never an anchor code`); continue; }
+      if (/^demo/.test(String(c.version || c.sourceVersion || '')) || !t.release) guess.push(`${what} ${t.id} ${c.code}`);
+    }
+    if (guess.length) unverified.push({ at, message: `${guess.length} code(s) unverified (draft placeholders, no release checked): ${guess.join(', ')}` });
+  }
+
   // synthetic rules file named by the pack
   const rules = pack.synthetic && pack.synthetic.rules;
   if (typeof rules === 'string' && !fs.existsSync(path.join(packDir, rules))) bad('synthetic.rules', `the file ${rules} is missing in the pack folder`);
 
-  return { ok: faults.length === 0, faults };
+  return { ok: faults.length === 0, faults, unverified };
 }
 
 function packDirs(base) {
@@ -175,6 +199,7 @@ if (require.main === module) {
   for (const d of dirs) {
     const r = checkPack(d);
     console.log(r.ok ? `ok   ${d}` : `FAIL ${d}\n${r.faults.map(f => `  ${f.at}: ${f.message}`).join('\n')}`);
+    for (const u of r.unverified || []) console.log(`  unverified ${u.at}: ${u.message}`);
     if (!r.ok) bad++;
   }
   process.exit(bad ? 1 : 0);

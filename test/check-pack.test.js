@@ -248,3 +248,44 @@ test('forms: a form may use an element of a dependsOn pack', () => {
   addPart(w, 'forms', 'temp-form', formBody('temp-form', 'core.temp'));
   assert.deepStrictEqual(checkPack(w.dir, { root: w.root }).faults, []);
 });
+
+// ---- S13.06.3b2: element codes against the terminology references ----
+function addTerm(w, id, system, role, release = null) {
+  const rel = `encyclopedia/terminology-reference/${id}/0.1.0.json`, text = JSON.stringify({ id, system, role, release });
+  write(path.join(w.root, rel), text);
+  const f = path.join(w.root, 'encyclopedia/index.json'); const idx = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { entries: [] };
+  idx.entries.push({ id, type: 'terminology-reference', version: '0.1.0', status: 'draft', checksum: sha(text), path: rel }); write(f, idx);
+}
+const LOINC = 'http://loinc.org', ICD = 'http://hl7.org/fhir/sid/icd-10';
+const coded = (id, codes, crosswalks) => elBody(id, { anchor: { codes }, ...(crosswalks ? { crosswalks } : {}) });
+const termWorld = () => { const w = world(); addTerm(w, 'terminology.loinc', LOINC, 'anchor'); addTerm(w, 'terminology.icd-10', ICD, 'crosswalk-only'); return w; };
+
+test('codes: known systems pass; demo placeholder codes are reported as unverified, not faulted', () => {
+  const w = termWorld();
+  addPart(w, 'elements', 'core.egfr', coded('core.egfr', [{ system: LOINC, code: '62238-1', version: 'demo-1' }], [{ system: ICD, code: 'N18.9', sourceVersion: 'x' }]));
+  const r = checkPack(w.dir, { root: w.root });
+  assert.deepStrictEqual(r.faults, []);
+  assert.strictEqual(r.unverified.length, 1);
+  assert.match(r.unverified[0].message, /2 code\(s\) unverified.*anchor code terminology\.loinc 62238-1.*crosswalk terminology\.icd-10 N18\.9/);
+});
+
+test('codes: an unknown system, an ICD anchor, a missing code text and an unknown crosswalk system are named', () => {
+  const w = termWorld();
+  addPart(w, 'elements', 'core.a', coded('core.a', [{ system: 'http://snomed.info/sct', code: '1', version: 'demo-1' }]));
+  addPart(w, 'elements', 'core.b', coded('core.b', [{ system: ICD, code: 'R50.9', version: 'demo-1' }]));
+  addPart(w, 'elements', 'core.c', coded('core.c', [{ system: LOINC, code: ' ' }]));
+  addPart(w, 'elements', 'core.d', coded('core.d', [{ system: LOINC, code: '1-1', version: 'demo-1' }], [{ system: 'urn:local', code: 'X1' }]));
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /parts\.elements: core\.a: anchor code http:\/\/snomed\.info\/sct 1: the system is not one of the repo's terminology references/);
+  assert.match(m, /parts\.elements: core\.b: anchor code http:\/\/hl7\.org\/fhir\/sid\/icd-10 R50\.9: terminology\.icd-10 is crosswalk-only, so it can only be a crosswalk/);
+  assert.match(m, /parts\.elements: core\.c: anchor code in system http:\/\/loinc\.org has no code text/);
+  assert.match(m, /parts\.elements: core\.d: crosswalk urn:local X1: the system is not one/);
+});
+
+test('codes: a code in a system with a release and no demo version is not unverified; no codes is fine', () => {
+  const w = world(); addTerm(w, 'terminology.loinc', LOINC, 'anchor', '2.77');
+  addPart(w, 'elements', 'core.ok', coded('core.ok', [{ system: LOINC, code: '4548-4', version: '2.77' }]));
+  addPart(w, 'elements', 'core.derived', elBody('core.derived', { kind: 'derived' }));
+  const r = checkPack(w.dir, { root: w.root });
+  assert.deepStrictEqual(r.faults, []); assert.deepStrictEqual(r.unverified, []);
+});
