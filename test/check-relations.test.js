@@ -83,3 +83,26 @@ test('signals to an analytics-spec: valid shape, found by id and exact version, 
   s.relations[0] = rel('t-bad', 'memberOf', el('core.fever'), { kind: 'analytics-spec', id: 'dm.hba1c-recency' });
   assert.ok(validateRelationSet(s).errors.some(e => /to\.kind/.test(e)));
 });
+
+// S5.12d1: an element may signal a Cohort disease module (signals -> module), looked up in install-list.json
+test('signals to a module: valid shape, found by id and exact version, dangling otherwise; the real install list is read', () => {
+  const { validateRelationSet } = require('../scripts/relation-schema');
+  const s = base();
+  s.relations = [rel('t-mod', 'signals', el('core.fever'), { kind: 'module', id: 'dm2' })];
+  assert.deepStrictEqual(validateRelationSet(s).errors, []);
+  const modules = [{ id: 'dm2', version: '0.1.0' }];
+  const go = (set, mods = modules) => checkRelations({ sets: [{ file: 'a.json', set }], elements: els, market: [], modules: mods });
+  assert.deepStrictEqual(go(s).warnings, []);
+  s.relations[0].to.version = '0.1.0'; assert.deepStrictEqual(go(s).warnings, []);
+  s.relations[0].to.version = '9.9.9'; assert.strictEqual(go(s).warnings.length, 1);
+  s.relations[0].to = { kind: 'module', id: 'nothing' }; assert.strictEqual(go(s).warnings.length, 1);
+  s.relations[0].to = { kind: 'module', id: 'dm2' }; s.status = 'reviewed';
+  assert.strictEqual(go(s, []).errors.length, 1, 'a reviewed set must name a module that exists');
+  s.status = 'draft';
+  for (const bad of [rel('t-b1', 'memberOf', el('core.fever'), { kind: 'module', id: 'dm2' }), rel('t-b2', 'requires', el('core.fever'), { kind: 'module', id: 'dm2' }), rel('t-b3', 'signals', { kind: 'module', id: 'dm2' }, el('core.fever'))]) {
+    const t = base(); t.relations = [bad];
+    assert.ok(validateRelationSet(t).errors.length > 0, bad.id + ' refused');
+  }
+  const real = load().modules.map(m => m.id).sort();
+  assert.deepStrictEqual(real, ['dm2', 'dm2-htn', 'htn'], 'the three Cohort disease modules of install-list.json');
+});

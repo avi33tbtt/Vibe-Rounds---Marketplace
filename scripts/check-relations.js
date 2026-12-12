@@ -8,6 +8,7 @@
 // are not held here). Where each kind is looked up: element -> encyclopedia-element files (exact version when given);
 // pathway, group, analytics-spec -> index.json entries of type pathway, element-group, analytics-package (or an encyclopedia element for a group).
 // S5.12c: an analytics-spec end is also looked up in encyclopedia/analytics-spec files (exact version when given).
+// S5.12d1: a `module` end (a Cohort disease module) is looked up in install-list.json, entries of kind disease-module (exact version when given); the disease modules are not in index.json.
 // S7.11b (owner decision A, 2026-12-11): a pathway end may also be an encyclopedia trajectory-definition (exact version when given).
 
 const fs = require('fs');
@@ -20,12 +21,13 @@ const UNCHECKED = ['form', 'rule', 'fhir-path'];
 const INDEX_TYPE = { pathway: 'pathway', group: 'element-group', 'analytics-spec': 'analytics-package' };
 
 // sets: [{ file, set }], elements: [{id, version}], market: [{id, type}]
-function checkRelations({ sets, elements, market, trajectories = [], specs = [] }) {
+function checkRelations({ sets, elements, market, trajectories = [], specs = [], modules = [] }) {
   const errors = [], warnings = [], notes = [];
   const elementKey = new Set(elements.map(e => `${e.id}@${e.version}`)), elementId = new Set(elements.map(e => e.id));
   const marketKey = new Set(market.map(e => `${e.type}|${e.id}`));
   const trajectoryKey = new Set(trajectories.map(t => `${t.id}@${t.version}`)), trajectoryId = new Set(trajectories.map(t => t.id));
   const specKey = new Set(specs.map(t => `${t.id}@${t.version}`)), specId = new Set(specs.map(t => t.id));   // S5.12c: encyclopedia analytics-spec files
+  const moduleKey = new Set(modules.map(t => `${t.id}@${t.version}`)), moduleId = new Set(modules.map(t => t.id));   // S5.12d1: install-list disease-module entries
   const edges = {}, seenRel = new Map();
 
   for (const { file, set } of sets) {
@@ -42,6 +44,7 @@ function checkRelations({ sets, elements, market, trajectories = [], specs = [] 
         else if (e.kind === 'group') found = marketKey.has(`element-group|${e.id}`) || elementId.has(e.id);
         else if (e.kind === 'pathway' && (e.version ? trajectoryKey.has(`${e.id}@${e.version}`) : trajectoryId.has(e.id))) found = true;
         else if (e.kind === 'analytics-spec' && (e.version ? specKey.has(`${e.id}@${e.version}`) : specId.has(e.id))) found = true;
+        else if (e.kind === 'module') found = e.version ? moduleKey.has(`${e.id}@${e.version}`) : moduleId.has(e.id);
         else found = marketKey.has(`${INDEX_TYPE[e.kind]}|${e.id}`);
         if (!found) (strict ? errors : warnings).push(`${where}: ${side} ${e.kind} "${e.id}${e.version ? ' ' + e.version : ''}" does not exist`);
       }
@@ -84,12 +87,15 @@ function load(root = ROOT) {
   const idx = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
   const market = (Array.isArray(idx) ? idx : idx.entries).map(e => ({ id: e.id, type: e.type }));
   const rs = readAll('relation-set');
+  let modules = [];   // S5.12d1: a missing or unreadable install list means no module is found (a reviewed relation to one is then an error)
+  try { const il = JSON.parse(fs.readFileSync(path.join(root, 'install-list.json'), 'utf8')); modules = (Array.isArray(il.entries) ? il.entries : []).filter(e => e && e.kind === 'disease-module').map(e => ({ id: e.id, version: e.version })); } catch (e) { /* no install list */ }
   return {
     sets: rs.map(x => ({ file: x.file, set: x.obj === null ? { format: 'unreadable', error: x.bad } : x.obj })),
     elements: readAll('encyclopedia-element').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
     market,
     trajectories: readAll('trajectory-definition').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
-    specs: readAll('analytics-spec').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version }))
+    specs: readAll('analytics-spec').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
+    modules
   };
 }
 

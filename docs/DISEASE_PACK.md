@@ -89,6 +89,7 @@ Dates are written **relative to today** (for example "91 days ago") and resolved
 A DM2 or HTN pack needs two things the format cannot say today. Both were decided on 2026-12-11 (recommended decision taken) and are built in S5.12c and S5.12d, which **S12.06 and S12.11 need**:
 
 - `signals` from an element to a Case analytic (`analytics-spec`), S5.12c;
+- `signals` from an element to a Cohort disease module (kind `module`; the end is a `disease-module` entry of `install-list.json`), S5.12d1;
 - `signals` from an element to a Cohort disease module (new end kind `module`), S5.12d.
 
 A fever pack also needs the fever pathway as a `pathway` end (S7.11); the encyclopedia trajectory `core.fever-trajectory` is not accepted as an end yet.

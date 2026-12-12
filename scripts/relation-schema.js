@@ -13,12 +13,12 @@ const STATUSES = ['draft', 'reviewed', 'published', 'deprecated'];
 // relationType -> allowed kinds of the two ends. coOccursWith is derived and not in v1 (D6); co-occurrence never creates a relation.
 const TYPES = {
   requires:   { from: ['element', 'pathway', 'rule', 'analytics-spec'], to: ['element'] },
-  signals:    { from: ['element', 'group'], to: ['pathway', 'element', 'analytics-spec'] },   // S5.12c: an element may signal a Case analytic
+  signals:    { from: ['element', 'group'], to: ['pathway', 'element', 'analytics-spec', 'module'] },   // S5.12c: an element may signal a Case analytic; S5.12d1: or a Cohort disease module
   memberOf:   { from: ['element'], to: ['group'] },
   measuredBy: { from: ['element'], to: ['form', 'fhir-path'] },
   involves:   { from: ['pathway'], to: ['pathway'] },
 };
-const KINDS = ['element', 'group', 'pathway', 'form', 'rule', 'analytics-spec', 'fhir-path'];
+const KINDS = ['element', 'group', 'pathway', 'form', 'rule', 'analytics-spec', 'module', 'fhir-path'];
 const ID = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$/;
 const REL_ID = /^[a-z][a-z0-9-]*$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
