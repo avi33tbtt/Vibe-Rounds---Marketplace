@@ -55,7 +55,7 @@ A list may be empty only if the pack says why in `governance.provenance` (for ex
 
 ## 4. What the checker will prove (S12.05)
 
-One command, `node scripts/check-pack.js <pack-dir>` (also `--all`), prints every fault with its path, never stopping at the first. Planned checks:
+One command, `node scripts/check-pack.js <pack-dir>` (also `--all [packs-dir]`), prints every fault with its path, never stopping at the first. **Built (S13.06.2, first part of S12.05):** checks 1, 2, 6, 7, the synthetic rules file existing, and the generator rule below. Checks 3, 4, 5, 8 and 9 are S13.06.3. A part is looked up in `install-list.json` (kinds relation, pathway, profile, disease-module, analytics-spec, analytic) or `encyclopedia/index.json` (forms, elements) by kind, id and exact version; a file that carries no version (Case profiles, `fhir/` pathways) is listed as `unversioned`, and its checksum pins the bytes. **Generator rule:** every Cohort module and Case profile of the pack is opened and must hold a `generator` block, or the checker names it (so DM2 and HTN need their blocks before their packs pass). Planned checks:
 
 1. Manifest shape: closed fields, id and version patterns, no unknown key.
 2. Every part exists, its checksum matches, its version is exact.

@@ -14,6 +14,7 @@ const PARTS = ['relations', 'forms', 'pathways', 'caseProfiles', 'caseModules', 
 const GENERATOR_CARRIERS = ['cohortModules', 'caseProfiles'];
 const ID = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
+const PART_VERSION = /^(\d+\.\d+\.\d+|unversioned)$/;   // a file that carries no version (Case profiles, fhir/ pathways) is listed as `unversioned`; its checksum pins the exact bytes
 const SHA = /^sha256:[0-9a-f]{64}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -64,7 +65,8 @@ function validatePack(p) {
       L.forEach((x, i) => {
         const a = `${at}[${i}]`;
         if (!fields(x, a, ['id', 'version', 'checksum'])) return;
-        id(x.id, `${a}.id`); ver(x.version, `${a}.version`);
+        id(x.id, `${a}.id`);
+        if (typeof x.version !== 'string' || !PART_VERSION.test(x.version)) bad(`${a}.version`, 'must be MAJOR.MINOR.PATCH, or "unversioned" for a file that carries no version');
         if (typeof x.checksum !== 'string' || !SHA.test(x.checksum)) bad(`${a}.checksum`, 'must be sha256:<64 hex characters>');
         const k = `${list}|${x.id}`; if (key.has(k)) bad(a, 'is listed twice'); else key.add(k);
       });
