@@ -50,3 +50,13 @@ test('the index refuses a trajectory naming a form that does not exist', () => {
   } finally { fs.writeFileSync(file, orig); }
   assert.deepStrictEqual(build().problems, []);
 });
+
+test('S12.10d2: a step may carry one SNOMED CT or LOINC code; ICD, RxNorm and malformed codes are refused', () => {
+  const withCode = code => { const t = good(); t.steps[0].code = code; return t; };
+  for (const c of [{ system: 'http://loinc.org', code: '8310-5', display: 'Body temperature' }, { system: 'http://snomed.info/sct', code: '386725007' }]) assert.strictEqual(errs(withCode(c)), '');
+  for (const system of ['http://hl7.org/fhir/sid/icd-10', 'http://www.nlm.nih.gov/research/umls/rxnorm']) assert.match(errs(withCode({ system, code: '1' })), /SNOMED CT or LOINC/);
+  assert.match(errs(withCode({ system: 'http://loinc.org', code: 'a b' })), /not a usable code/);
+  assert.match(errs(withCode({ system: 'http://loinc.org' })), /code\.code: is required/);
+  assert.match(errs(withCode('8310-5')), /must be an object/);
+  assert.match(errs(withCode({ system: 'http://loinc.org', code: '8310-5', version: 'x' })), /not a field of this schema/);
+});

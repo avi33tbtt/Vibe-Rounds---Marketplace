@@ -32,13 +32,13 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### Root
 - `.gitattributes` (1 lines)
-- `catalog.json` (3403 lines)
+- `catalog.json` (3528 lines)
 - `index.json` (1 lines)
 - `install-list.json` (830 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (478 lines): Marketplace architecture
-- `CATALOG.md` (153 lines): Marketplace catalog
+- `ARCHITECTURE.md` (490 lines): Marketplace architecture
+- `CATALOG.md` (162 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
@@ -418,11 +418,25 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-htn-signals-old-data.json` (98 lines)
 - `synthetic-htn-signals-recent-data.json` (98 lines)
 
+### `packs/snake-bite/`
+- `pack.json` (60 lines)
+
+### `packs/snake-bite/cases/`
+- `rules.json` (33 lines)
+- `README.md` (9 lines): Snake bite pack synthetic cases
+
+### `packs/snake-bite/cases/generated/`
+- `index.json` (32 lines)
+- `synthetic-snake-bite-no-rule.json` (61 lines)
+- `synthetic-snake-bite-signals-no-data.json` (61 lines)
+- `synthetic-snake-bite-signals-old-data.json` (98 lines)
+- `synthetic-snake-bite-signals-recent-data.json` (98 lines)
+
 ### `scripts/`
 - `analytics-spec-reader.js` (69 lines): Encyclopedia chunk 7.3 (S7.09d): the one reader the Case and Cohort apps can reuse for an analytics spec. No LLM, no network, no patient data.
 - `analytics-spec-schema.js` (136 lines): Encyclopedia chunk 4.4: analytics specs, what the case and cohort apps may compute on elements. Pure, no dependencies.
 - `author-suggestions.js` (84 lines): Encyclopedia chunk 6.1: suggestions to authors (Channel A). Rules over the authored files only: no LLM, no network,
-- `build-catalog.js` (240 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
+- `build-catalog.js` (291 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
 - `build-encyclopedia-index.js` (74 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
 - `build-fhir-package.js` (163 lines): Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-install-list.js` (226 lines): S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -457,8 +471,8 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `slice-schema.js` (121 lines): S7.11a: shape of a connectome slice file. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `support-schema.js` (124 lines): Encyclopedia chunk 4.3, first half (S7.05c1): decision-support packages, as DATA. Pure, no dependencies.
 - `terminology-schema.js` (70 lines): Encyclopedia chunk 2.1 (ENCYCLOPEDIA_PLAN.md section 9, docs/CONVENTIONS.md): terminology reference records. Pure, no dependencies.
-- `trajectory-schema.js` (132 lines): Encyclopedia chunk 4.2 (ENCYCLOPEDIA_PLAN.md sections 4 and 6, docs/CONVENTIONS.md): trajectory definitions, a pathway as ordered steps
-- `catalog-config.json` (18 lines)
+- `trajectory-schema.js` (140 lines): Encyclopedia chunk 4.2 (ENCYCLOPEDIA_PLAN.md sections 4 and 6, docs/CONVENTIONS.md): trajectory definitions, a pathway as ordered steps
+- `catalog-config.json` (23 lines)
 
 ### `scripts/fhir-roundtrip/`
 - `RoundTrip.java` (24 lines)

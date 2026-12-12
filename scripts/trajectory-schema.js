@@ -3,7 +3,8 @@
 // linked to elements and forms. Pure, no dependencies.
 //   validateTrajectory(object) -> { ok, errors }                    shape of the file alone
 //   checkTrajectoryAgainst(traj, { elements, forms }) -> [problem]  every named element and form exists at the version listed
-// A trajectory holds no codes and no rules (rules are chunk 4.3). It says: what may bring a person to it (`entry`, always a suggestion
+// A trajectory holds no rules (rules are chunk 4.3). S12.10d2: a step may carry one `code` { system, code, display? } in SNOMED CT or LOINC
+// (never ICD or RxNorm; never guessed; not checked against a terminology release). Entry, elements and forms keep their codes in their own files. It says: what may bring a person to it (`entry`, always a suggestion
 // or an indication for assessment, never a confirmed finding: an element alone never confirms a pathway), then the steps in order, each
 // naming the forms to use and the elements to record, optionally due within some hours. Everything it names is listed in `dependencies`.
 // Run:  node scripts/trajectory-schema.js <file.json> [...]
@@ -17,6 +18,8 @@ const LABELS = ['suggestion', 'indication-for-assessment'];
 const ID = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$/;
 const STEP_ID = /^[a-z][a-z0-9-]{0,40}$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
+const STEP_SYSTEMS = ['http://snomed.info/sct', 'http://loinc.org'];
+const CODE = /^[A-Za-z0-9.-]{1,64}$/;
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = v => typeof v === 'string' && v.trim() !== '' && v.length <= 1000;
 
@@ -71,7 +74,7 @@ function validateTrajectory(t) {
   if (!Array.isArray(t.steps) || t.steps.length === 0) bad('trajectory.steps', 'must list at least one step');
   else t.steps.forEach((s, i) => {
     const at = `trajectory.steps[${i}]`;
-    if (!fields(s, at, ['id', 'label'], ['forms', 'elements', 'dueWithinHours', 'optional'])) return;
+    if (!fields(s, at, ['id', 'label'], ['forms', 'elements', 'dueWithinHours', 'optional', 'code'])) return;
     if (typeof s.id !== 'string' || !STEP_ID.test(s.id)) bad(`${at}.id`, 'must be lower-case letters, digits and hyphens');
     else if (seen.has(s.id)) bad(`${at}.id`, `step id ${s.id} is used twice`);
     else seen.add(s.id);
@@ -80,6 +83,11 @@ function validateTrajectory(t) {
     if (s.elements !== undefined) refs(s.elements, 'element', `${at}.elements`);
     if (!(s.forms && s.forms.length) && !(s.elements && s.elements.length)) bad(at, 'a step must name at least one form or element');
     if (s.dueWithinHours !== undefined && (!Number.isInteger(s.dueWithinHours) || s.dueWithinHours < 1 || s.dueWithinHours > 8760)) bad(`${at}.dueWithinHours`, 'must be a whole number of hours, 1 to 8760');
+    if (s.code !== undefined && fields(s.code, `${at}.code`, ['system', 'code'], ['display'])) {
+      if (!STEP_SYSTEMS.includes(s.code.system)) bad(`${at}.code.system`, `must be SNOMED CT or LOINC: ${STEP_SYSTEMS.join(' or ')}`);
+      if (typeof s.code.code !== 'string' || !CODE.test(s.code.code)) bad(`${at}.code.code`, 'is not a usable code');
+      if (s.code.display !== undefined && !(isText(s.code.display) && s.code.display.length <= 200)) bad(`${at}.code.display`, 'must be non-empty text of at most 200 characters');
+    }
     if (s.optional !== undefined && typeof s.optional !== 'boolean') bad(`${at}.optional`, 'must be true or false');
   });
   // S7.11c: optional data needs and their rhythm, the same fields as a slice requirement (scripts/slice-schema.js)
