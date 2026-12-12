@@ -8,12 +8,15 @@
 // rules file exists; and the GENERATOR rule (S13): every Cohort module and Case profile of the pack is opened and must hold a `generator` block.
 // S13.06.3a: every relation set of the pack passes the relation schema; every relation end is a part of this pack or of a pack in dependsOn;
 // every `signals` relation ends at a pathway, a Case analytic, a Cohort module, or an element that a `measuredBy` relation ties to a form.
-// Not here yet (S13.06.3b, c): element codes, forms against the form schema, synthetic cases.
+// S13.06.3b1: every form of the pack passes the form schema; each field is checked against the element it names (kind, input, unit), and that element
+// (exact version) must be a part of this pack or of a pack in dependsOn.
+// Not here yet (S13.06.3b2, c): element codes, synthetic cases.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { validatePack } = require('./pack-schema');
 const { validateRelationSet } = require('./relation-schema');
+const { validateForm, checkFormAgainstElements } = require('./form-schema');
 
 const REPO = path.join(__dirname, '..');
 // pack part list -> [{ source: 'install' | 'encyclopedia', kinds }]
@@ -130,6 +133,24 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
       if (r.relationType === 'signals' && r.to.kind === 'element' && !measured.has(r.to.id))
         bad(at, `relation ${r.id}: signals ends at element \"${r.to.id}\", which no measuredBy relation ties to a form (a signal must end in a form, a pathway, a Case analytic or a Cohort module)`);
     }
+  }
+
+  // S13.06.3b1: forms of this pack: schema, then each field against the element it names (elements of this pack or its dependsOn packs, exact version)
+  const elementBodies = [];
+  for (const p of scope) for (const x of partList(p, 'elements')) {
+    const hit = reg.get(`encyclopedia-element|${x.id}|${x.version}`), file = hit && path.join(root, hit.path);
+    if (file && fs.existsSync(file)) try { elementBodies.push(readJson(file)); } catch (e) { /* a broken element file is faulted by the parts check or left to the codes check */ }
+  }
+  for (const x of partList(pack, 'forms')) {
+    const hit = reg.get(`form|${x.id}|${x.version}`), file = hit && path.join(root, hit.path);
+    if (!file || !fs.existsSync(file)) continue;   // faulted by the parts check
+    const at = `parts.forms: ${x.id}`; let form;
+    try { form = readJson(file); } catch (e) { bad(at, `cannot be read as JSON (${e.message})`); continue; }
+    const fv = validateForm(form);
+    if (!fv.ok) { for (const m of fv.errors) bad(at, `fails the form schema: ${m}`); continue; }
+    for (const d of form.dependencies) if (!elementBodies.some(e => e.id === d.id && e.version === d.version))
+      bad(at, `depends on element ${d.id} ${d.version}, which is not a part of this pack or of a pack in dependsOn (parts.elements)`);
+    for (const m of checkFormAgainstElements(form, elementBodies)) if (!/not found$/.test(m)) bad(at, m);
   }
 
   // synthetic rules file named by the pack

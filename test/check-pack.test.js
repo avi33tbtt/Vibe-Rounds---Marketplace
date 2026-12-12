@@ -135,14 +135,16 @@ function addPart(w, list, id, body, packDir = w.dir) {
   const pk = JSON.parse(fs.readFileSync(path.join(packDir, 'pack.json'), 'utf8'));
   pk.parts[list].push({ id, version: '0.1.0', checksum: entry.checksum }); write(path.join(packDir, 'pack.json'), pk);
 }
+const elBody = (id, o = {}) => ({ id, version: '0.1.0', kind: 'observation', value: { valueType: 'quantity', unit: 'mL' }, ...o });
+const formBody = (id, elementId, o = {}) => ({ format: 'vibe-encyclopedia-form/1', type: 'form', id, version: '0.1.0', name: id, status: 'draft', dependencies: [{ kind: 'element', id: elementId, version: '0.1.0' }], fields: [{ id: 'f1', label: 'Value', elementId, input: 'number', required: false, unit: 'mL' }], governance: { provenance: 'test', license: 'CC0-1.0' }, ...o });
 const rel = (id, relationType, from, to) => ({ id, relationType, from, to, rationale: 'Demo only.', source: 'authored', reviewStatus: 'draft', version: '0.1.0' });
 const relSet = (id, relations) => ({ format: 'vibe-encyclopedia-relation-set/1', type: 'relation-set', id, version: '0.1.0', name: id, status: 'draft', governance: { provenance: 'test', license: 'CC0-1.0' }, relations });
 const el = id => ({ kind: 'element', id }), ends = (kind, id) => ({ kind, id });
 
 test('relations: a pack whose signals end in a form (through measuredBy) or a pathway passes', () => {
   const w = world();
-  for (const id of ['core.ckd', 'core.egfr']) addPart(w, 'elements', id, { id });
-  addPart(w, 'forms', 'egfr-form', { id: 'egfr-form' });
+  for (const id of ['core.ckd', 'core.egfr']) addPart(w, 'elements', id, elBody(id));
+  addPart(w, 'forms', 'egfr-form', formBody('egfr-form', 'core.egfr'));
   const pathwayId = JSON.parse(fs.readFileSync(path.join(w.dir, 'pack.json'), 'utf8')).parts.pathways[0].id;
   addPart(w, 'relations', 'ckd.relations', relSet('ckd.relations', [
     rel('ckd-signals-egfr', 'signals', el('core.ckd'), el('core.egfr')),
@@ -152,7 +154,7 @@ test('relations: a pack whose signals end in a form (through measuredBy) or a pa
 });
 
 test('relations: an end that is not a part of the pack is named; a rule or fhir-path end is not checked', () => {
-  const w = world(); addPart(w, 'elements', 'core.ckd', { id: 'core.ckd' }); addPart(w, 'forms', 'egfr-form', { id: 'egfr-form' });
+  const w = world(); addPart(w, 'elements', 'core.ckd', elBody('core.ckd')); addPart(w, 'forms', 'egfr-form', formBody('egfr-form', 'core.ckd'));
   addPart(w, 'relations', 'ckd.relations', relSet('ckd.relations', [
     rel('ckd-measured', 'measuredBy', el('core.ckd'), ends('form', 'egfr-form')),
     rel('ckd-other-form', 'measuredBy', el('core.ckd'), ends('form', 'not-in-pack')),
@@ -167,7 +169,7 @@ test('relations: an end that is not a part of the pack is named; a rule or fhir-
 });
 
 test('relations: a signal that ends at an element with no form is named', () => {
-  const w = world(); for (const id of ['core.ckd', 'core.egfr']) addPart(w, 'elements', id, { id });
+  const w = world(); for (const id of ['core.ckd', 'core.egfr']) addPart(w, 'elements', id, elBody(id));
   addPart(w, 'relations', 'ckd.relations', relSet('ckd.relations', [rel('ckd-signals-egfr', 'signals', el('core.ckd'), el('core.egfr'))]));
   const r = checkPack(w.dir, { root: w.root });
   assert.strictEqual(r.ok, false);
@@ -175,7 +177,7 @@ test('relations: a signal that ends at an element with no form is named', () => 
 });
 
 test('relations: a set that fails the relation schema is named, and a set that is not JSON too', () => {
-  const w = world(); addPart(w, 'elements', 'core.ckd', { id: 'core.ckd' });
+  const w = world(); addPart(w, 'elements', 'core.ckd', elBody('core.ckd'));
   const bad = relSet('ckd.bad', [rel('a', 'signals', el('core.ckd'), el('core.ckd'))]); delete bad.governance;
   addPart(w, 'relations', 'ckd.bad', bad);
   addPart(w, 'relations', 'ckd.text', 'not json {');
@@ -189,9 +191,9 @@ test('relations: an end may be a part of a pack in dependsOn, and a missing depe
   const own = JSON.parse(fs.readFileSync(path.join(w.dir, 'pack.json'), 'utf8'));
   const core = { ...own, id: 'core', version: '0.1.0', dependsOn: [], parts: { relations: [], forms: [], pathways: [], caseProfiles: [], caseModules: [], cohortModules: [], elements: [] } };
   const coreDir = path.join(w.root, 'packs', 'core'); write(path.join(coreDir, 'pack.json'), core); write(path.join(coreDir, 'cases', 'rules.json'), {});
-  addPart(w, 'elements', 'core.fever', { id: 'core.fever' }, coreDir);
-  addPart(w, 'forms', 'temp-form', { id: 'temp-form' }, coreDir);
-  addPart(w, 'elements', 'core.temp', { id: 'core.temp' }, coreDir);
+  addPart(w, 'elements', 'core.fever', elBody('core.fever'), coreDir);
+  addPart(w, 'forms', 'temp-form', formBody('temp-form', 'core.temp'), coreDir);
+  addPart(w, 'elements', 'core.temp', elBody('core.temp'), coreDir);
   addPart(w, 'relations', 'core.temp-relations', relSet('core.temp-relations', [rel('temp-measured', 'measuredBy', el('core.temp'), ends('form', 'temp-form'))]), coreDir);
   addPart(w, 'relations', 'ckd.uses-core', relSet('ckd.uses-core', [rel('fever-signals-temp', 'signals', el('core.fever'), el('core.temp'))]));
   assert.deepStrictEqual(checkPack(w.dir, { root: w.root }).faults, []);
@@ -199,4 +201,50 @@ test('relations: an end may be a part of a pack in dependsOn, and a missing depe
   const m = msgs(checkPack(w.dir, { root: w.root }));
   assert.match(m, /dependsOn: core@0\.1\.0: there is no pack core/);
   assert.match(m, /relation fever-signals-temp: from element "core\.fever" is not a part/);
+});
+
+// ---- S13.06.3b1: forms of a pack: schema, fields against their elements, dependencies inside the pack or dependsOn ----
+test('forms: a good form passes; one that fails the form schema or is not JSON is named', () => {
+  const w = world(); addPart(w, 'elements', 'core.egfr', elBody('core.egfr'));
+  addPart(w, 'forms', 'good-form', formBody('good-form', 'core.egfr'));
+  assert.deepStrictEqual(checkPack(w.dir, { root: w.root }).faults, []);
+  const bad = formBody('bad-form', 'core.egfr'); delete bad.governance; addPart(w, 'forms', 'bad-form', bad);
+  addPart(w, 'forms', 'text-form', 'not json {');
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /parts\.forms: bad-form: fails the form schema: form\.governance: is required/);
+  assert.match(m, /parts\.forms: text-form: cannot be read as JSON/);
+  assert.doesNotMatch(m, /good-form/);
+});
+
+test('forms: an element that is not a part of the pack, or only at another version, is named once', () => {
+  const w = world(); addPart(w, 'elements', 'core.egfr', elBody('core.egfr'));
+  addPart(w, 'forms', 'stray-form', formBody('stray-form', 'core.stray'));
+  const other = formBody('old-form', 'core.egfr'); other.dependencies[0].version = '0.2.0'; addPart(w, 'forms', 'old-form', other);
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /parts\.forms: stray-form: depends on element core\.stray 0\.1\.0, which is not a part of this pack or of a pack in dependsOn/);
+  assert.match(m, /parts\.forms: old-form: depends on element core\.egfr 0\.2\.0, which is not a part/);
+  assert.strictEqual((m.match(/stray-form/g) || []).length, 1);
+});
+
+test('forms: a field that does not fit its element (input, unit, no value) is named', () => {
+  const w = world();
+  addPart(w, 'elements', 'core.coded', elBody('core.coded', { value: { valueType: 'coded' } }));
+  addPart(w, 'elements', 'core.unit', elBody('core.unit'));
+  addPart(w, 'elements', 'core.group', elBody('core.group', { kind: 'condition', value: undefined }));
+  addPart(w, 'forms', 'input-form', formBody('input-form', 'core.coded'));
+  const u = formBody('unit-form', 'core.unit'); u.fields[0].unit = 'mg'; addPart(w, 'forms', 'unit-form', u);
+  addPart(w, 'forms', 'novalue-form', formBody('novalue-form', 'core.group'));
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /parts\.forms: input-form: input-form field f1: element core\.coded has value type coded, which needs input "choice", not "number"/);
+  assert.match(m, /parts\.forms: unit-form: unit-form field f1: element core\.unit has unit mL; the field says mg/);
+  assert.match(m, /parts\.forms: novalue-form: novalue-form field f1: element core\.group \(condition\) has no value/);
+});
+
+test('forms: a form may use an element of a dependsOn pack', () => {
+  const w = world(p => { p.dependsOn = [{ pack: 'core', version: '0.1.0' }]; });
+  const own = JSON.parse(fs.readFileSync(path.join(w.dir, 'pack.json'), 'utf8'));
+  const coreDir = path.join(w.root, 'packs', 'core'); write(path.join(coreDir, 'pack.json'), { ...own, id: 'core', dependsOn: [], parts: { relations: [], forms: [], pathways: [], caseProfiles: [], caseModules: [], cohortModules: [], elements: [] } }); write(path.join(coreDir, 'cases', 'rules.json'), {});
+  addPart(w, 'elements', 'core.temp', elBody('core.temp'), coreDir);
+  addPart(w, 'forms', 'temp-form', formBody('temp-form', 'core.temp'));
+  assert.deepStrictEqual(checkPack(w.dir, { root: w.root }).faults, []);
 });
