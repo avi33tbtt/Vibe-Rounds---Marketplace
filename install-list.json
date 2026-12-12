@@ -193,6 +193,19 @@
       ]
     },
     {
+      "id": "ckd",
+      "kind": "disease-module",
+      "version": "0.1.0",
+      "status": "demo",
+      "title": "Chronic kidney disease",
+      "checksum": "sha256:844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+      "path": "fhir/cohort/modules/ckd.json",
+      "fits": [
+        "cohort"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "dm2",
       "kind": "disease-module",
       "version": "0.1.0",
@@ -249,6 +262,21 @@
         "core.fluid-balance",
         "core.presentation",
         "core.vitals"
+      ]
+    },
+    {
+      "id": "ckd",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "CKD review",
+      "checksum": "sha256:64a9bc04bb90aceb56b2b1a4d37a3f0ca18db9f2c2d529190050e8672d11b408",
+      "path": "fhir/case/pathways/ckd.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
       ]
     },
     {
@@ -416,6 +444,18 @@
       "dataNeeds": [
         "snake.envenomation-timing"
       ]
+    },
+    {
+      "id": "ckd",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:b458d752f97cf009206448e262ded6dd5e9f65ff39ed27aa0ccc39078e169ec9",
+      "path": "fhir/case/profiles/ckd.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
     },
     {
       "id": "dm2",

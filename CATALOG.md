@@ -59,8 +59,9 @@ _None yet._ No CCIS analytics package is written for a cohort yet. Every publish
 
 ### Pathways
 
-**Case** (3)
+**Case** (4)
 
+- `ckd` CKD review (chronic-kidney-disease · demo)
 - `dm2-comprehensive` Type 2 diabetes comprehensive review (diabetes · demo)
 - `dm2-htn-cardiometabolic` Type 2 diabetes and hypertension: cardiometabolic review (diabetes, hypertension · demo)
 - `htn-comprehensive` Hypertension comprehensive review (hypertension · demo)
@@ -71,16 +72,19 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 
 ### Analytics
 
-**Case** (17)
+**Case** (20)
 
 - `care-gaps` Care gaps and screening (general · demo · rev 4 · modes V1 V3 V4) [listing: code lives in the app]
 - `case-snapshot` Case snapshot (general · demo · rev 5 · modes V1 V3 V4) [listing: code lives in the app]
+- `ckd-staging` CKD: stage, albuminuria and kidney-relevant drugs (chronic-kidney-disease · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
+- `comorbidity-burden` Comorbidity and burden (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-complications` Type 2 diabetes: complications and cardiovascular protection (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-hba1c-control` Type 2 diabetes: HbA1c control (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-htn-bundle` Type 2 diabetes with hypertension: cardiometabolic bundle (diabetes, hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-safety` Type 2 diabetes: medication safety (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-screening` Type 2 diabetes: monitoring and screening (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-treatment` Type 2 diabetes: treatment and inertia (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
+- `encounter-history` Encounter history (general · demo · rev 3 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-bp-control` Hypertension: blood pressure control (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-risk-followup` Hypertension: target organ, risk factors and follow-up (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-safety` Hypertension: monitoring and medication safety (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
@@ -91,8 +95,15 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `problem-list` Problem list and chronology (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
 - `what-changed` What changed since (general · demo · rev 2 · modes V4) [listing: code lives in the app]
 
-**Cohort** (15)
+**Cohort** (22)
 
+- `ckd_care_gaps` Chronic kidney disease: care gaps (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `ckd_complications` Chronic kidney disease: complications (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `ckd_control` Chronic kidney disease: control (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `ckd_monitoring` Chronic kidney disease: monitoring (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `ckd_overview` Chronic kidney disease: overview (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `ckd_safety` Chronic kidney disease: safety (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `ckd_treatment` Chronic kidney disease: treatment (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_care_gaps` Type 2 diabetes: care gaps (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_complications` Type 2 diabetes: complications (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_control` Type 2 diabetes: control (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
@@ -111,8 +122,8 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 
 ## Browse by topic
 
-- **chronic-kidney-disease**: 8 entries
+- **chronic-kidney-disease**: 17 entries
 - **diabetes**: 25 entries
-- **general**: 15 entries
+- **general**: 17 entries
 - **hypertension**: 16 entries
 - **snake-envenomation**: 4 entries

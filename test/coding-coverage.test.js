@@ -12,7 +12,7 @@ const codes = (pkg) => reportFor('x.json', pkg).findings.map((f) => f.code);
 
 test('the real fhir/ content has no package that matches only by ICD-10 or local codes', () => {
   const r = coverage(path.join(__dirname, '..', 'fhir'));
-  assert.strictEqual(r.packages.length, 9);
+  assert.strictEqual(r.packages.length, 12);
   assert.deepStrictEqual(r.violations, []);
   const dm2 = r.packages.find((p) => p.file === 'fhir/cohort/modules/dm2.json');
   assert.ok(dm2.systems.SNOMED > 0 && dm2.systems.LOINC > 0 && dm2.systems.RxNorm > 0 && dm2.systems.ICD10 > 0);   // all four read from the real file
@@ -20,7 +20,7 @@ test('the real fhir/ content has no package that matches only by ICD-10 or local
 
 test('S7.13: each Case pathway has a draft SNOMED CT code from the manifest and no longer matches by words only', () => {
   const r = coverage(path.join(__dirname, '..', 'fhir'));
-  const want = { 'dm2-comprehensive': ['44054006'], 'htn-comprehensive': ['38341003'], 'dm2-htn-cardiometabolic': ['44054006', '38341003'] };
+  const want = { 'dm2-comprehensive': ['44054006'], 'htn-comprehensive': ['38341003'], 'dm2-htn-cardiometabolic': ['44054006', '38341003'], ckd: ['709044004'] };
   for (const [id, c] of Object.entries(want)) {
     const p = r.packages.find((x) => x.file === `fhir/case/pathways/${id}.json`);
     assert.strictEqual(p.systems.SNOMED, c.length, id);

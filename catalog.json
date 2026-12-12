@@ -9,7 +9,7 @@
     "fhir": {
       "case": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178"
+        "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da"
       },
       "cohort": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
@@ -18,9 +18,9 @@
     }
   },
   "counts": {
-    "entries": 61,
+    "entries": 72,
     "ccis": 26,
-    "fhir": 35
+    "fhir": 46
   },
   "sections": [
     {
@@ -714,6 +714,88 @@
               "title": "Case",
               "entries": [
                 {
+                  "key": "fhir/pathways/case/ckd",
+                  "id": "ckd",
+                  "title": "CKD review",
+                  "kind": "pathway",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "sourceStatus": "starter",
+                  "appliesWhen": [
+                    "chronic kidney disease",
+                    "ckd",
+                    "renal insufficiency"
+                  ],
+                  "files": [
+                    {
+                      "path": "fhir/case/pathways/ckd.json",
+                      "role": "template",
+                      "sha256": "64a9bc04bb90aceb56b2b1a4d37a3f0ca18db9f2c2d529190050e8672d11b408",
+                      "bytes": 1707
+                    },
+                    {
+                      "path": "fhir/case/profiles/ckd.json",
+                      "role": "profile",
+                      "sha256": "b458d752f97cf009206448e262ded6dd5e9f65ff39ed27aa0ccc39078e169ec9",
+                      "bytes": 1182
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "analytic": "case-snapshot",
+                      "key": "fhir/analytics/case/case-snapshot",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "problem-list",
+                      "key": "fhir/analytics/case/problem-list",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "lab-trends",
+                      "key": "fhir/analytics/case/lab-trends",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-history",
+                      "key": "fhir/analytics/case/medication-history",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-safety",
+                      "key": "fhir/analytics/case/medication-safety",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "comorbidity-burden",
+                      "key": "fhir/analytics/case/comorbidity-burden",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "encounter-history",
+                      "key": "fhir/analytics/case/encounter-history",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "what-changed",
+                      "key": "fhir/analytics/case/what-changed",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "ckd-staging",
+                      "key": "fhir/analytics/case/ckd-staging",
+                      "optional": false
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da"
+                  }
+                },
+                {
                   "key": "fhir/pathways/case/dm2-comprehensive",
                   "id": "dm2-comprehensive",
                   "title": "Type 2 diabetes comprehensive review",
@@ -805,7 +887,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178"
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da"
                   }
                 },
                 {
@@ -924,7 +1006,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178"
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da"
                   }
                 },
                 {
@@ -1013,7 +1095,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178"
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da"
                   }
                 }
               ]
@@ -1055,7 +1137,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1078,11 +1160,62 @@
                   "usedBy": [
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
-                    "fhir/pathways/case/dm2-htn-cardiometabolic"
+                    "fhir/pathways/case/dm2-htn-cardiometabolic",
+                    "fhir/pathways/case/ckd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
+                    "path": "case-catalog.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/case/ckd-staging",
+                  "id": "ckd-staging",
+                  "title": "CKD: stage, albuminuria and kidney-relevant drugs",
+                  "kind": "analytic",
+                  "delivery": "listing",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "1",
+                  "modes": [
+                    "V1",
+                    "V3",
+                    "V4"
+                  ],
+                  "usedBy": [
+                    "fhir/pathways/case/ckd"
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
+                    "path": "case-ckd.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/case/comorbidity-burden",
+                  "id": "comorbidity-burden",
+                  "title": "Comorbidity and burden",
+                  "kind": "analytic",
+                  "delivery": "listing",
+                  "topics": [
+                    "general"
+                  ],
+                  "status": "demo",
+                  "version": "2",
+                  "modes": [
+                    "V1",
+                    "V3",
+                    "V4"
+                  ],
+                  "usedBy": [
+                    "fhir/pathways/case/ckd"
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1108,7 +1241,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1134,7 +1267,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1160,7 +1293,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1186,7 +1319,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1212,7 +1345,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1238,8 +1371,33 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/case/encounter-history",
+                  "id": "encounter-history",
+                  "title": "Encounter history",
+                  "kind": "analytic",
+                  "delivery": "listing",
+                  "topics": [
+                    "general"
+                  ],
+                  "status": "demo",
+                  "version": "3",
+                  "modes": [
+                    "V1",
+                    "V3",
+                    "V4"
+                  ],
+                  "usedBy": [
+                    "fhir/pathways/case/ckd"
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
+                    "path": "case-catalog.js"
                   }
                 },
                 {
@@ -1264,7 +1422,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1290,7 +1448,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1316,7 +1474,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1342,7 +1500,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1365,11 +1523,12 @@
                   "usedBy": [
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
-                    "fhir/pathways/case/dm2-htn-cardiometabolic"
+                    "fhir/pathways/case/dm2-htn-cardiometabolic",
+                    "fhir/pathways/case/ckd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1392,11 +1551,12 @@
                   "usedBy": [
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
-                    "fhir/pathways/case/dm2-htn-cardiometabolic"
+                    "fhir/pathways/case/dm2-htn-cardiometabolic",
+                    "fhir/pathways/case/ckd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1417,11 +1577,12 @@
                     "V4"
                   ],
                   "usedBy": [
-                    "fhir/pathways/case/htn-comprehensive"
+                    "fhir/pathways/case/htn-comprehensive",
+                    "fhir/pathways/case/ckd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1444,11 +1605,12 @@
                   "usedBy": [
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
-                    "fhir/pathways/case/dm2-htn-cardiometabolic"
+                    "fhir/pathways/case/dm2-htn-cardiometabolic",
+                    "fhir/pathways/case/ckd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1469,11 +1631,12 @@
                   "usedBy": [
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
-                    "fhir/pathways/case/dm2-htn-cardiometabolic"
+                    "fhir/pathways/case/dm2-htn-cardiometabolic",
+                    "fhir/pathways/case/ckd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "8b971959b3ba0cd0826578b66336ac8e992e7178",
+                    "commit": "51c766b0a0166d53bbf9c232bf10fa9c6a1de0da",
                     "path": "case-catalog.js"
                   }
                 }
@@ -1483,6 +1646,237 @@
               "id": "cohort",
               "title": "Cohort",
               "entries": [
+                {
+                  "key": "fhir/analytics/cohort/ckd_care_gaps",
+                  "id": "ckd_care_gaps",
+                  "title": "Chronic kidney disease: care gaps",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "Patients with a care gap in Chronic kidney disease, with their patient ids in the drill-down. A patient is above goal when the latest uacr result misses the profile goal (same rule as the control analytic). V2 (no dates) shows above goal and patients with no uacr result. V4 cuts at the as-of date and adds no result in the last 12 months, above goal and not tested in that window, and therapy inertia: above goal on 2 or more dates, the latest still above goal, the second above-goal result at least the profile's inertiaMinDays before the as-of date, and no drug class of the profile first recorded on or after that second result. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/cohort/ckd_complications",
+                  "id": "ckd_complications",
+                  "title": "Chronic kidney disease: complications",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "How common each complication listed in the Chronic kidney disease profile is among the cohort, overall and by age band (under 40, 40-59, 60-74, 75+, age at the as-of date). A complication counts when a coded diagnosis record exists. V2 counts any coded record. V4 counts only dated records up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/cohort/ckd_control",
+                  "id": "ckd_control",
+                  "title": "Chronic kidney disease: control",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "How well Chronic kidney disease is controlled, from the latest uacr result of each patient: bands (by uacr), the share at goal, and patients with no result. V2 uses the latest dated result with no date cut. V4 cuts at the as-of date and adds results in the last 12 months, control rate by year and days between tests. Goals and band edges come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/cohort/ckd_monitoring",
+                  "id": "ckd_monitoring",
+                  "title": "Chronic kidney disease: monitoring",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "Share of Chronic kidney disease patients with each monitoring item of the profile (labs and procedures) recorded. V2 counts an item if it was ever recorded. V4 counts it only within the item's window (in days, from the profile) before the as-of date, and also shows how many had it recorded at any time up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/cohort/ckd_overview",
+                  "id": "ckd_overview",
+                  "title": "Chronic kidney disease: overview",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "Patients with Chronic kidney disease (coded diagnosis): how many, by age band and sex, and how many of the profile's listed complications each has. V2 counts any coded record. V4 counts only dated records up to the as-of date and adds new cases per year and years since diagnosis. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/cohort/ckd_safety",
+                  "id": "ckd_safety",
+                  "title": "Chronic kidney disease: safety",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "Patients in the Chronic kidney disease cohort flagged by each safety rule of the profile: a drug class record together with a latest lab result that passes the rule's comparator (some rules apply only to an age or eGFR risk group), or two drug classes recorded together. A patient with no result for the lab is never flagged. V2 uses the latest dated result with no date cut. V4 cuts drugs and labs at the as-of date. Rules and thresholds come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/cohort/ckd_treatment",
+                  "id": "ckd_treatment",
+                  "title": "Chronic kidney disease: treatment",
+                  "kind": "analytic",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "chronic-kidney-disease"
+                  ],
+                  "status": "demo",
+                  "version": "0.1.0",
+                  "module": "ckd",
+                  "modes": [
+                    "V2",
+                    "V3",
+                    "V4",
+                    "V5"
+                  ],
+                  "description": "Drug treatment in Chronic kidney disease by the profile's drug classes: patients per class, number of classes per patient, and no drug / monotherapy / combination. A class counts when a coded prescription record exists (not that the patient is on it today), so combination means 2 or more classes ever recorded. V2 uses any record. V4 cuts at the as-of date and adds the first class started and days from diagnosis to the first drug. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+                  "files": [
+                    {
+                      "path": "fhir/cohort/modules/ckd.json",
+                      "role": "disease-module",
+                      "sha256": "844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+                      "bytes": 4281
+                    }
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+                    "commit": "c5d609d012ccf39c64071ee4c656e36086665fb9",
+                    "path": "disease-module.js"
+                  }
+                },
                 {
                   "key": "fhir/analytics/cohort/dm2_care_gaps",
                   "id": "dm2_care_gaps",
@@ -1996,7 +2390,16 @@
       "ccis/building-blocks/shared/ckd.kidney-function",
       "ccis/building-blocks/shared/dm-ckd.group",
       "ccis/pathways/case/ckd",
-      "ccis/pathways/case/dm-ckd"
+      "ccis/pathways/case/dm-ckd",
+      "fhir/analytics/case/ckd-staging",
+      "fhir/analytics/cohort/ckd_care_gaps",
+      "fhir/analytics/cohort/ckd_complications",
+      "fhir/analytics/cohort/ckd_control",
+      "fhir/analytics/cohort/ckd_monitoring",
+      "fhir/analytics/cohort/ckd_overview",
+      "fhir/analytics/cohort/ckd_safety",
+      "fhir/analytics/cohort/ckd_treatment",
+      "fhir/pathways/case/ckd"
     ],
     "diabetes": [
       "ccis/analytics/case/dm-ckd.paired-renal-glycaemic-documentation",
@@ -2036,6 +2439,8 @@
       "ccis/pathways/case/basic-emr",
       "fhir/analytics/case/care-gaps",
       "fhir/analytics/case/case-snapshot",
+      "fhir/analytics/case/comorbidity-burden",
+      "fhir/analytics/case/encounter-history",
       "fhir/analytics/case/lab-trends",
       "fhir/analytics/case/medication-history",
       "fhir/analytics/case/medication-safety",

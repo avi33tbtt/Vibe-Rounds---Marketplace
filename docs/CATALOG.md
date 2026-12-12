@@ -69,7 +69,7 @@ node scripts/import-fhir.js --case-app <case-app-dir> --cohort-app <cohort-app-d
 node scripts/build-catalog.js
 ```
 
-The import refuses a checkout with uncommitted changes, because the recorded commit would not describe the files. It loads each app's own modules to read analytic ids and titles, so run it only on checkouts you trust. Only the DM2 and HTN content (and the shared analytics their pathways call) is imported; other templates and analytics of the apps are left out on purpose. To add one, extend `CASE_TEMPLATES` or `COHORT_MODULES` in `scripts/import-fhir.js`.
+The import refuses a checkout with uncommitted changes, because the recorded commit would not describe the files. It loads each app's own modules to read analytic ids and titles, so run it only on checkouts you trust. Only the DM2, HTN and CKD content (and the shared analytics their pathways call) is imported; other templates and analytics of the apps are left out on purpose. To add one, extend `CASE_TEMPLATES` or `COHORT_MODULES` in `scripts/import-fhir.js`.
 
 **Check** (CI runs this on every push and pull request):
 

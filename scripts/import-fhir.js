@@ -1,4 +1,4 @@
-// Import the DM2 and HTN content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
+// Import the DM2, HTN and CKD content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
 //   node scripts/import-fhir.js --case-app <checkout> --cohort-app <checkout>
 // Maintainer script. It reads two clean git checkouts (after `npm ci` in each), copies the definition files byte for byte and
 // writes fhir/manifest.json: one record per file (sha256, size, source repo, commit and path) and one per analytic.
@@ -20,20 +20,21 @@ export const REPOS = {
   cohort: 'avi33tbtt/VibeRounds-Clinical-Analytics-App'
 };
 // What is imported. Everything else in the apps (other templates, other analytics) is left out on purpose: this market
-// carries the DM2 and HTN examples, plus the shared analytics that the DM2 and HTN pathways call.
-export const CASE_TEMPLATES = ['dm2-comprehensive', 'htn-comprehensive', 'dm2-htn-cardiometabolic'];
-export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn'];
+// carries the DM2, HTN and CKD examples, plus the analytics that their pathways call.
+export const CASE_TEMPLATES = ['dm2-comprehensive', 'htn-comprehensive', 'dm2-htn-cardiometabolic', 'ckd'];
+export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn', 'ckd'];
 
 // S7.13: a DRAFT SNOMED CT condition code for each pathway, beside the words in `appliesWhen.conditions`. The codes live here and in
 // fhir/manifest.json (case.pathways[].appliesWhen.codes), never in the copied template files, which stay byte for byte as in the Case app.
 // Written from memory and NOT verified against a SNOMED CT release (S0.10); real codes replace them in S10.
 const DM2 = { system: 'SNOMED', code: '44054006', display: 'Type 2 diabetes mellitus', status: 'draft' };
 const HTN = { system: 'SNOMED', code: '38341003', display: 'Hypertensive disorder', status: 'draft' };
-export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN] };
+const CKD = { system: 'SNOMED', code: '709044004', display: 'Chronic kidney disease', status: 'draft' };
+export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD] };
 
-const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'] };
+const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'] };
 // Topic of a case analytic from its id. Shared analytics (case-snapshot, lab-trends ...) are `general`.
-export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : ['general']);
+export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : id === 'ckd' || id.startsWith('ckd-') ? TOPICS.ckd : ['general']);
 // Ids of the pathways (dm2-comprehensive, htn-comprehensive, dm2-htn-cardiometabolic) follow the same prefixes, so caseTopics serves both.
 
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8' }).trim();
@@ -62,7 +63,7 @@ export function importFhir({ caseDir, cohortDir }) {
   const json = (src, p) => JSON.parse(readFileSync(join(src.dir, p), 'utf8'));
 
   // ---- case app: pathways (templates), their profiles, analytics ----
-  const profiles = ['dm2', 'htn', 'dm2-htn'].map((k) => ({ k, p: json(cs, `profiles/${k}.json`) }));
+  const profiles = ['dm2', 'htn', 'dm2-htn', 'ckd'].map((k) => ({ k, p: json(cs, `profiles/${k}.json`) }));
   const pathways = [];
   for (const key of CASE_TEMPLATES) {
     const t = json(cs, `templates/${key}.json`);
@@ -76,8 +77,9 @@ export function importFhir({ caseDir, cohortDir }) {
   }
   const dmHtn = require(join(cs.dir, 'case-dm-htn.js')).ANALYTICS;
   const shared = require(join(cs.dir, 'case-catalog.js')).ANALYTICS;
+  const ckd = require(join(cs.dir, 'case-ckd.js')).ANALYTICS;
   const wanted = new Set(pathways.flatMap((p) => p.steps.map((s) => s.analytic)));
-  const byId = new Map([...shared, ...dmHtn].map((a) => [a.id, a]));
+  const byId = new Map([...shared, ...dmHtn, ...ckd].map((a) => [a.id, a]));
   const caseAnalytics = [...wanted].sort().map((id) => {
     const a = byId.get(id);
     if (!a) throw new Error(`pathway step ${id} is not an analytic of the case app`);
@@ -85,7 +87,7 @@ export function importFhir({ caseDir, cohortDir }) {
     return {
       id, title: a.title, version: String(a.version), topics: caseTopics(id),
       modes: ['v1', 'v2', 'v3', 'v4', 'v5'].filter((m) => typeof a[m] === 'function').map((m) => m.toUpperCase()),
-      implementedIn: { repo: cs.repo, commit: cs.commit, path: inDmHtn ? 'case-dm-htn.js' : 'case-catalog.js' },
+      implementedIn: { repo: cs.repo, commit: cs.commit, path: inDmHtn ? 'case-dm-htn.js' : ckd.some((x) => x.id === id) ? 'case-ckd.js' : 'case-catalog.js' },
       usedBy: pathways.filter((p) => p.steps.some((s) => s.analytic === id)).map((p) => p.id)
     };
   });
