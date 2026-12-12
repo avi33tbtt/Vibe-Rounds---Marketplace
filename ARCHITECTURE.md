@@ -145,6 +145,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `hf.json` (75 lines)
 
 ### `docs/`
+- `AUTHORING_AUDIT.md` (51 lines): Authoring audit (S17.01)
 - `CATALOG.md` (94 lines): The catalog: how the market is arranged
 - `CONVENTIONS.md` (66 lines): Conventions for the encyclopedia (chunk 0.2)
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)

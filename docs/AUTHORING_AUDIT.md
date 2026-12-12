@@ -17,7 +17,7 @@
 | Case profile and Case pathway for a disease (`authored/case/`) | no | no | registered in `import-fhir.js` (`AUTHORED_CASE_DISEASES`, `PATHWAY_CODES`, `TOPICS`) | JSON by hand **plus an edit to the import script** |
 | Cohort module (`authored/cohort/`) | no | no | same registration | JSON by hand plus an edit to the import script |
 | Disease pack (`packs/<id>/pack.json`) | no | no | `pack-schema.js`, `check-pack.js`, `pack-cases.js` (generated cases) | JSON by hand; cases generated |
-| Review status and named reviewer | no | no | `check-governance.js` reads it | a file edit by a person; review notes written by hand (`docs/REVIEW_*.md`) |
+| Review status and named reviewer | no | no | `check-governance.js` reads it | a file edit by a person; review notes written by hand (`docs/REVIEW_*.md` in the EMR repo) |
 
 **Reading of the table.** There are two content families. Studio and CCIS author the **CCIS family** (`artefacts/`, `index.json`). The EMR engine, VCF and the packs read the **encyclopedia family** (`encyclopedia/`, `packs/`, `authored/`). Nothing in Studio or CCIS code mentions the encyclopedia types (checked with `grep` for `encyclopedia`, `relation-set` and `trajectory-definition`; Studio's own `PLAN.md` lists the encyclopedia only as a roadmap item, and its D1 says native CCIS is the internal format). The Marketplace holds the schemas and checks for the encyclopedia family, but no tool writes those files.
 
@@ -34,6 +34,7 @@
 | 7 | Review is a manual file edit plus a hand-written note; no record of who reviewed what | everything stays draft; nothing marks a reviewer on the owner's behalf |
 | 8 | Generated cases exist per pack, but no per-relation or per-element case | "every relation has cases" cannot be checked yet |
 | 9 | Codes are typed from general knowledge; no terminology release is loaded | all codes unverified until S10 |
+| 10 | Seven tests pin counts and lists (FHIR package, slice edges, element and relation-set totals, install entries, one context case) | adding one element and one relation set fails them until the numbers are edited (found by the S17.02 scratch run) |
 
 ## 3. Recommended route (one)
 
