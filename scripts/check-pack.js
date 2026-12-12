@@ -34,7 +34,7 @@ const WHERE = {
   caseProfiles: { source: 'install', kinds: ['profile'] },
   caseModules: { source: 'install', kinds: ['analytics-spec', 'analytic'] },
   cohortModules: { source: 'install', kinds: ['disease-module'] },
-  forms: { source: 'encyclopedia', kinds: ['form'] },
+  forms: { source: 'encyclopedia or install list', kinds: ['form'] },
   elements: { source: 'encyclopedia', kinds: ['encyclopedia-element'] }
 };
 // relation end kind -> the pack part list that must hold it (rule and fhir-path ends are held outside the repo and are not checked)
@@ -130,7 +130,7 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
     for (const x of Array.isArray(pack.parts[list]) ? pack.parts[list] : []) {
       const at = `parts.${list}: ${x && x.id}@${x && x.version}`;
       const hit = where.kinds.map(k => reg.get(`${k}|${x.id}|${x.version}`)).find(Boolean);
-      if (!hit) { bad(at, `is not in the ${where.source === 'install' ? 'install list' : 'encyclopedia index'} (kind ${where.kinds.join(' or ')}, that id and exact version)`); continue; }
+      if (!hit) { bad(at, `is not in the ${where.source === 'install' ? 'install list' : where.source === 'encyclopedia' ? 'encyclopedia index' : 'encyclopedia index or install list'} (kind ${where.kinds.join(' or ')}, that id and exact version)`); continue; }
       if (hit.checksum !== x.checksum) bad(at, `checksum in the pack (${String(x.checksum).slice(0, 19)}...) is not the released one (${hit.checksum.slice(0, 19)}...)`);
       const file = path.join(root, hit.path);
       if (!fs.existsSync(file)) bad(at, `the file ${hit.path} is missing`);
@@ -191,6 +191,8 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
     if (!file || !fs.existsSync(file)) continue;   // faulted by the parts check
     const at = `parts.forms: ${x.id}`; let form;
     try { form = readJson(file); } catch (e) { bad(at, `cannot be read as JSON (${e.message})`); continue; }
+    // S7.07c: a released VCF form (vcf/form/1, fhir/vcf/, install list kind `form`) is checked by VCF's own schema and pinned by checksum here and by import-vcf-forms.js --verify; it has no element dependencies to match
+    if (form && form.format === 'vcf/form/1') continue;
     const fv = validateForm(form);
     if (!fv.ok) { for (const m of fv.errors) bad(at, `fails the form schema: ${m}`); continue; }
     for (const d of form.dependencies) if (!elementBodies.some(e => e.id === d.id && e.version === d.version))

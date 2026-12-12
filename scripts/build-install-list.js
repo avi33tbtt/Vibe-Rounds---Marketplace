@@ -9,6 +9,7 @@
 // parts those refer to, not installable items. Any other type is reported, never skipped silently.
 // S5.17b: every `relation-set` of encyclopedia/index.json, once (kind `relation`, fits `vcf`). `dataNeeds` = what its `when` conditions read:
 // `<system>|<code>` for recency, `form:<formId>` for form-completed. Module links: no file of that kind exists yet, so none is listed (none invented).
+// S7.07c: released VCF forms of fhir/vcf/ (kind `form`, fits `vcf`).
 // S7.11b: every `trajectory-definition` of encyclopedia/index.json, once (kind `pathway`, fits `vcf`).
 // Deterministic: no timestamps. Checksum is read from the file itself and must equal the manifest's or the index's.
 const fs = require('fs');
@@ -41,7 +42,7 @@ const whenNeeds = (x, out = new Set()) => {
 const relationNeeds = set => [...(set.relations ?? []).reduce((o, r) => whenNeeds(r.when, o), new Set())].sort();
 
 // Pure. manifest: parsed fhir/manifest.json. read(path) -> Buffer or null. index: parsed index.json. Returns { list, problems }.
-function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia = { entries: [] }) {
+function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia = { entries: [] }, vcfForms = null) {
   const problems = [];
   const files = new Map((manifest.files ?? []).map(f => [f.path, f]));
   const listed = new Set();
@@ -109,6 +110,18 @@ function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia 
     try { body = JSON.parse(buf); } catch { problems.push(`${a.path}: is not JSON`); continue; }
     entries.push({ id: a.id, kind: 'relation', version: a.version, status: a.status, title: body.name, checksum, path: a.path, fits: ['vcf'], dataNeeds: relationNeeds(body) });
   }
+  // S7.07c: every released VCF form of fhir/vcf/manifest.json, once (kind `form`, fits `vcf`; status `reviewed` because a released form has a named reviewer).
+  // dataNeeds: the concepts the form is about (`<system>|<code>`). The package file of fhir/vcf/ is not an install item.
+  for (const f of vcfForms?.files ?? []) {
+    if (f.role !== 'form') continue;
+    const fbuf = read(f.path);
+    if (!fbuf) { problems.push(`${f.path}: file is missing`); continue; }
+    const fh = sha(fbuf);
+    if (fh !== f.sha256) { problems.push(`${f.path}: checksum differs from fhir/vcf/manifest.json`); continue; }
+    let fb;
+    try { fb = JSON.parse(fbuf); } catch { problems.push(`${f.path}: is not JSON`); continue; }
+    entries.push({ id: f.id, kind: 'form', version: String(f.version), status: 'reviewed', title: fb.title, checksum: `sha256:${fh}`, path: f.path, fits: ['vcf'], dataNeeds: [...new Set(fb.contextConcepts ?? [])].sort() });
+  }
   for (const e of entries) if (e.title === undefined) delete e.title;
   entries.sort((a, b) => (a.kind + a.id < b.kind + b.id ? -1 : 1));
   const list = { format: FORMAT, entries };
@@ -145,7 +158,7 @@ function listFindings(root) {
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
     const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
     const encyclopedia = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
-    built = buildInstallList(manifest, read, index, encyclopedia);
+    built = buildInstallList(manifest, read, index, encyclopedia, vcfOf(root));
   } catch { return [{ kind: 'source', path: OUT }]; }
   for (const pr of built.problems) out.push({ kind: 'source', path: pr.split(': ')[0] });
   const have = fs.readFileSync(file, 'utf8');
@@ -165,6 +178,7 @@ function listFindings(root) {
   return out;
 }
 
+const vcfOf = root => { try { return JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'vcf', 'manifest.json'), 'utf8')); } catch { return null; } };
 const text = list => JSON.stringify(list, null, 2) + '\n';
 
 function run(root, check) {
@@ -172,7 +186,7 @@ function run(root, check) {
   const read = p => { try { return fs.readFileSync(path.join(root, p)); } catch { return null; } };
   const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
   const encyclopedia = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
-  const { list, problems } = buildInstallList(manifest, read, index, encyclopedia);
+  const { list, problems } = buildInstallList(manifest, read, index, encyclopedia, vcfOf(root));
   const out = path.join(root, OUT);
   if (check) {
     const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;

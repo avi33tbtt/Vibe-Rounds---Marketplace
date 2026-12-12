@@ -18,7 +18,7 @@ test('the committed install-list.json is current and lists every manifest file o
   const r = run(root, true);
   assert.deepStrictEqual(r.problems, []);
   const m = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
-  assert.deepStrictEqual(r.list.entries.filter(e => e.path.startsWith('fhir/')).map(e => e.path).sort(), m.files.map(f => f.path).sort());
+  assert.deepStrictEqual(r.list.entries.filter(e => e.path.startsWith('fhir/') && !e.path.startsWith('fhir/vcf/')).map(e => e.path).sort(), m.files.map(f => f.path).sort());
 });
 test('every released pathway and analytics package of index.json is listed once, and no part', () => {
   const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
@@ -115,12 +115,13 @@ test('S5.17b: a changed or missing relation set is reported', () => {
 test('S5.17c, S7.11b: no form or module link is listed for VCF; its only pathways are trajectory definitions', () => {
   const { entries } = run(root, true).list;
   const released = fs.existsSync(path.join(root, 'fhir', 'vcf'));
-  // S7.07b: fhir/vcf/ now holds three released forms and a package, but install-list entries for them are not built yet (S12.06c); until then none is listed.
+  // S7.07c: fhir/vcf/ holds the released VCF forms; each is listed once as kind `form`, fits vcf, status reviewed.
   assert.strictEqual(released, true);
-  assert.deepStrictEqual(entries.filter(e => e.kind === 'form'), []);
+  assert.deepStrictEqual(entries.filter(e => e.kind === 'form').map(e => e.id), ['blood-pressure', 'body-temperature', 'hba1c']);
+  assert.ok(entries.filter(e => e.kind === 'form').every(e => e.fits.length === 1 && e.fits[0] === 'vcf' && e.status === 'reviewed' && e.path.startsWith('fhir/vcf/forms/')));
   assert.ok(entries.filter(e => e.kind === 'pathway' && e.fits.includes('vcf')).every(e => e.path.startsWith('encyclopedia/trajectory-definition/')));
   assert.deepStrictEqual(entries.filter(e => e.kind === 'module-link'), []);
-  assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => ['relation', 'pathway'].includes(e.kind)));
+  assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => ['relation', 'pathway', 'form'].includes(e.kind)));
 });
 
 test('S7.09b1: every analytics spec of the encyclopedia is listed once for the apps it names, with its checksum and element needs', () => {
