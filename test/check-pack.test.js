@@ -414,3 +414,17 @@ test('the HTN (S12.11c) pack names a missing generator when the block is removed
     fs.writeFileSync(f, orig); fs.writeFileSync(ilf, ilo); fs.writeFileSync(pkf, pko);
   }
 });
+
+// ---- S12.06c: a released VCF form is a pack part (whole-number version) ----
+test('the HTN pack lists the released VCF form blood-pressure 1 and passes; a changed checksum or a wrong version is named', () => {
+  const repo = path.join(__dirname, '..'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'htnform-'));
+  for (const x of ['install-list.json', 'fhir', 'artefacts', 'encyclopedia', 'packs']) fs.cpSync(path.join(repo, x), path.join(root, x), { recursive: true });
+  const dir = path.join(root, 'packs', 'htn'), pkf = path.join(dir, 'pack.json'), orig = fs.readFileSync(pkf, 'utf8');
+  const pk = JSON.parse(orig);
+  assert.deepStrictEqual(pk.parts.forms.map(f => `${f.id}@${f.version}`), ['blood-pressure@1']);
+  assert.deepStrictEqual(checkPack(dir, { root, emrDir: null }).faults, []);
+  pk.parts.forms[0].checksum = sha('changed'); write(pkf, pk);
+  assert.match(msgs(checkPack(dir, { root, emrDir: null })), /parts\.forms: blood-pressure.*checksum/);
+  pk.parts.forms[0].checksum = JSON.parse(orig).parts.forms[0].checksum; pk.parts.forms[0].version = '2'; write(pkf, pk);
+  assert.match(msgs(checkPack(dir, { root, emrDir: null })), /parts\.forms: blood-pressure/);
+});

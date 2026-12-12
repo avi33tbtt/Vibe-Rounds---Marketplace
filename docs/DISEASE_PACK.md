@@ -40,7 +40,7 @@ Pack ids follow the repo id rule (`^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$`, no te
 | List | Holds | Today's example (DM2) |
 |---|---|---|
 | `relations` | relation sets (the `signals` relations that make VCF suggest) | `dm.hba1c-relations`, `dm.pathway-relations` |
-| `forms` | forms VCF offers | the HbA1c form (not published yet: S7.07) |
+| `forms` | forms VCF offers; a draft form from the encyclopedia (version `MAJOR.MINOR.PATCH`) or a released VCF form from `fhir/vcf/` (whole-number version, for example `blood-pressure` `1`; S12.06c). Both ways stay open: draft forms for authoring and testing, released forms for release | the HbA1c form (not published yet: S7.07) |
 | `pathways` | the pathway shown in the EMR | `dm2-comprehensive` |
 | `caseProfiles` | Case data profiles (S13): the profile file; it may carry the `generator` block | `ckd` |
 | `caseModules` | Case analytics (analytics specs) | `dm.hba1c-recency` |

@@ -14,6 +14,7 @@ const PARTS = ['relations', 'forms', 'pathways', 'caseProfiles', 'caseModules', 
 const GENERATOR_CARRIERS = ['cohortModules', 'caseProfiles'];
 const ID = /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$/;
 const VERSION = /^\d+\.\d+\.\d+$/;
+const FORM_VERSION = /^\d+$/;   // S12.06c: a released VCF form carries a whole-number version (`1`); only the `forms` list takes it
 const PART_VERSION = /^(\d+\.\d+\.\d+|unversioned)$/;   // a file that carries no version (Case profiles, fhir/ pathways) is listed as `unversioned`; its checksum pins the exact bytes
 const SHA = /^sha256:[0-9a-f]{64}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -66,7 +67,7 @@ function validatePack(p) {
         const a = `${at}[${i}]`;
         if (!fields(x, a, ['id', 'version', 'checksum'])) return;
         id(x.id, `${a}.id`);
-        if (typeof x.version !== 'string' || !PART_VERSION.test(x.version)) bad(`${a}.version`, 'must be MAJOR.MINOR.PATCH, or "unversioned" for a file that carries no version');
+        if (typeof x.version !== 'string' || !(PART_VERSION.test(x.version) || (list === 'forms' && FORM_VERSION.test(x.version)))) bad(`${a}.version`, list === 'forms' ? 'must be MAJOR.MINOR.PATCH, "unversioned", or the whole number of a released VCF form' : 'must be MAJOR.MINOR.PATCH, or "unversioned" for a file that carries no version');
         if (typeof x.checksum !== 'string' || !SHA.test(x.checksum)) bad(`${a}.checksum`, 'must be sha256:<64 hex characters>');
         const k = `${list}|${x.id}`; if (key.has(k)) bad(a, 'is listed twice'); else key.add(k);
       });
@@ -105,6 +106,7 @@ function selftest() {
     ['a pack without a generator carrier is refused', () => has(/needs a synthetic data generator/, x => { x.parts.cohortModules = []; x.parts.caseProfiles = []; })],
     ['either carrier is enough', () => { const x = sample(); x.parts.cohortModules = []; if (!validatePack(x).ok) throw new Error('case profile alone should pass'); }],
     ['a part needs id, exact version and checksum', () => { has(/checksum.*sha256/, x => { x.parts.pathways[0].checksum = 'abc'; }); has(/version/, x => { x.parts.pathways[0].version = '^1.0.0'; }); }],
+    ['a released VCF form may carry a whole-number version, no other list may', () => { const x = sample(); x.parts.forms = [{ id: 'blood-pressure', version: '1', checksum: x.parts.pathways[0].checksum }]; if (!validatePack(x).ok) throw new Error('form version 1 should pass'); has(/forms\[0\]\.version/, y => { y.parts.forms = [{ id: 'blood-pressure', version: 'v1', checksum: y.parts.pathways[0].checksum }]; }); has(/pathways\[0\]\.version/, y => { y.parts.pathways[0].version = '1'; }); }],
     ['a part list is required, even when empty', () => has(/parts\.forms: must be a list/, x => { delete x.parts.forms; }) ],
     ['a part listed twice is refused', () => has(/listed twice/, x => { x.parts.pathways.push({ ...x.parts.pathways[0] }); })],
     ['a draft pack has no reviewer', () => has(/draft pack has no reviewer/, x => { x.governance.reviewer = 'A'; })],

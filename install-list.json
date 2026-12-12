@@ -336,7 +336,7 @@
       "version": "0.1.0",
       "status": "draft",
       "title": "Hypertension",
-      "checksum": "sha256:a0a5ce9a9a61252fc89d55034ddb862335abc12f4a17180344a989c6fbc10c42",
+      "checksum": "sha256:2147627dc9ad7a38fbb3fb535a808ae5488750994e9410a28f5d63e3748841da",
       "path": "packs/htn/pack.json",
       "fits": [
         "vcf"

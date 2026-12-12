@@ -7,12 +7,18 @@
   "status": "draft",
   "dependsOn": [],
   "governance": {
-    "provenance": "Parts released in this Marketplace (S12.11, S7.04c); demo and draft codes. No relation set, form or Case analytic spec yet: the blood pressure form is released in VCF only and a hypertension relation is not written (S12.06c, S5.12); not reviewed.",
+    "provenance": "Parts released in this Marketplace (S12.11, S7.04c, S5.03); demo and draft codes. Includes the released VCF form `blood-pressure` 1 (S12.06c: a released VCF form is a pack part). No relation set or Case analytic spec yet: a hypertension relation is not written; not reviewed.",
     "license": "CC0-1.0"
   },
   "parts": {
     "relations": [],
-    "forms": [],
+    "forms": [
+      {
+        "id": "blood-pressure",
+        "version": "1",
+        "checksum": "sha256:d16db4e18a11aa99ef6a00976218c9befd0904e9ed4fec3421869ffad3962d87"
+      }
+    ],
     "pathways": [
       {
         "id": "htn-comprehensive",
