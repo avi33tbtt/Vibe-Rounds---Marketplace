@@ -1,0 +1,329 @@
+{
+  "schema": "vibe-rounds-disease-module/1",
+  "key": "copd",
+  "title": "COPD",
+  "version": "0.1.0",
+  "status": "demo",
+  "_comment": "S13.09b. Written in the Marketplace (no app carries it): the Cohort app has no COPD until a user installs this. Codes are demo codes written from memory, not verified against SNOMED CT, LOINC or RxNorm releases (the two FEV1 LOINC codes least of all). All numbers are DEMO values, clinician review needed. Control is the latest FEV1 (percent of predicted) at or above the demo goal.",
+  "condition": {
+    "codes": [
+      {
+        "system": "SNOMED",
+        "code": "13645005"
+      },
+      {
+        "system": "ICD10",
+        "code": "J44"
+      }
+    ],
+    "terms": [
+      "copd",
+      "chronic obstructive pulmonary disease",
+      "chronic obstructive lung disease",
+      "emphysema",
+      "chronic bronchitis"
+    ],
+    "icd10Pattern": "J44%"
+  },
+  "labs": [
+    {
+      "name": "fev1fvc",
+      "loinc": "19926-5",
+      "unit": "%",
+      "terms": [
+        "fev1/fvc",
+        "fev1 fvc ratio"
+      ]
+    },
+    {
+      "name": "fev1pct",
+      "loinc": "20150-9",
+      "unit": "%",
+      "terms": [
+        "fev1",
+        "forced expiratory volume"
+      ]
+    },
+    {
+      "name": "spo2",
+      "loinc": "59408-5",
+      "unit": "%",
+      "terms": [
+        "spo2",
+        "oxygen saturation"
+      ]
+    },
+    {
+      "name": "eos",
+      "loinc": "26449-9",
+      "unit": "10*3/uL",
+      "terms": [
+        "eosinophils",
+        "eosinophil count"
+      ]
+    }
+  ],
+  "drugClasses": [
+    {
+      "name": "saba",
+      "rxnorm": [
+        "435",
+        "745752"
+      ],
+      "terms": [
+        "albuterol",
+        "salbutamol",
+        "ventolin"
+      ]
+    },
+    {
+      "name": "lama",
+      "rxnorm": [
+        "69120",
+        "1157255"
+      ],
+      "terms": [
+        "tiotropium",
+        "spiriva"
+      ]
+    },
+    {
+      "name": "laba",
+      "rxnorm": [
+        "36117",
+        "68180"
+      ],
+      "terms": [
+        "salmeterol",
+        "formoterol",
+        "laba"
+      ]
+    },
+    {
+      "name": "ics",
+      "rxnorm": [
+        "19831",
+        "41126"
+      ],
+      "terms": [
+        "budesonide",
+        "fluticasone",
+        "inhaled steroid"
+      ]
+    },
+    {
+      "name": "ocs",
+      "rxnorm": [
+        "8640",
+        "8638"
+      ],
+      "terms": [
+        "prednisone",
+        "prednisolone",
+        "oral steroid"
+      ]
+    },
+    {
+      "name": "nsbb",
+      "rxnorm": [
+        "8787",
+        "7512"
+      ],
+      "terms": [
+        "propranolol",
+        "nadolol",
+        "non-selective beta blocker"
+      ]
+    }
+  ],
+  "control": {
+    "lab": "fev1pct",
+    "goal": "above",
+    "goalThreshold": "fev1Goal",
+    "bandThresholds": [
+      "fev1Severe",
+      "fev1Goal"
+    ],
+    "bands": [
+      "under 30",
+      "30 to under 50",
+      "50 or more"
+    ]
+  },
+  "monitoring": [
+    {
+      "item": "FEV1 (percent of predicted)",
+      "kind": "lab",
+      "code": "20150-9",
+      "windowDays": 365
+    },
+    {
+      "item": "FEV1/FVC ratio",
+      "kind": "lab",
+      "code": "19926-5",
+      "windowDays": 365
+    },
+    {
+      "item": "Oxygen saturation",
+      "kind": "lab",
+      "code": "59408-5",
+      "windowDays": 180
+    },
+    {
+      "item": "Eosinophils",
+      "kind": "lab",
+      "code": "26449-9",
+      "windowDays": 365
+    }
+  ],
+  "safety": [
+    {
+      "drugClass": "nsbb",
+      "lab": "spo2",
+      "comparator": "<",
+      "threshold": "lowSpo2",
+      "message": "Non-selective beta blocker with latest oxygen saturation below the low line (review)"
+    },
+    {
+      "drugClass": "ocs",
+      "lab": "spo2",
+      "comparator": "<",
+      "threshold": "lowSpo2",
+      "message": "Oral steroid with latest oxygen saturation below the low line (review)"
+    },
+    {
+      "drugClass": "ics",
+      "lab": "eos",
+      "comparator": "<",
+      "threshold": "lowEos",
+      "message": "Inhaled steroid with latest eosinophils below the low line (review)"
+    },
+    {
+      "drugClass": "saba",
+      "withDrugClass": "nsbb",
+      "message": "Short-acting bronchodilator with a non-selective beta blocker (review)"
+    }
+  ],
+  "complications": [
+    {
+      "name": "Heart failure",
+      "codes": [
+        {
+          "system": "SNOMED",
+          "code": "84114007"
+        },
+        {
+          "system": "ICD10",
+          "code": "I50"
+        }
+      ]
+    },
+    {
+      "name": "Pneumonia",
+      "codes": [
+        {
+          "system": "SNOMED",
+          "code": "233604007"
+        },
+        {
+          "system": "ICD10",
+          "code": "J18"
+        }
+      ]
+    },
+    {
+      "name": "Lung cancer",
+      "codes": [
+        {
+          "system": "SNOMED",
+          "code": "363358000"
+        },
+        {
+          "system": "ICD10",
+          "code": "C34"
+        }
+      ]
+    }
+  ],
+  "thresholds": {
+    "fev1Goal": {
+      "value": 50,
+      "unit": "%",
+      "loinc": "20150-9",
+      "demo": true
+    },
+    "fev1Severe": {
+      "value": 30,
+      "unit": "%",
+      "loinc": "20150-9",
+      "demo": true
+    },
+    "lowSpo2": {
+      "value": 90,
+      "unit": "%",
+      "loinc": "59408-5",
+      "demo": true
+    },
+    "lowEos": {
+      "value": 0.1,
+      "unit": "10*3/uL",
+      "loinc": "26449-9",
+      "demo": true
+    },
+    "inertiaMinDays": {
+      "value": 90,
+      "unit": "days",
+      "demo": true
+    },
+    "inertiaMaxDays": {
+      "value": 180,
+      "unit": "days",
+      "demo": true
+    }
+  },
+  "generator": {
+    "cohortShare": 0.25,
+    "minAge": 45,
+    "drug": {
+      "saba": 0.7,
+      "lama": 0.45,
+      "laba": 0.4,
+      "ics": 0.35,
+      "ocs": 0.12,
+      "nsbb": 0.05
+    },
+    "attend": {
+      "FEV1 (percent of predicted)": 0.7,
+      "FEV1/FVC ratio": 0.65,
+      "Oxygen saturation": 0.8,
+      "Eosinophils": 0.5
+    },
+    "typical": {
+      "fev1pct": {
+        "median": 55,
+        "spread": 0.3
+      },
+      "fev1fvc": {
+        "median": 58,
+        "spread": 0.15
+      },
+      "spo2": {
+        "median": 94,
+        "spread": 0.025
+      },
+      "eos": {
+        "median": 0.2,
+        "spread": 0.6
+      }
+    }
+  },
+  "analytics": [
+    "overview",
+    "control",
+    "treatment",
+    "monitoring",
+    "safety",
+    "complications",
+    "care_gaps"
+  ]
+}

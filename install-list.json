@@ -206,6 +206,19 @@
       "dataNeeds": []
     },
     {
+      "id": "copd",
+      "kind": "disease-module",
+      "version": "0.1.0",
+      "status": "demo",
+      "title": "COPD",
+      "checksum": "sha256:c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
+      "path": "fhir/cohort/modules/copd.json",
+      "fits": [
+        "cohort"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "dm2",
       "kind": "disease-module",
       "version": "0.1.0",

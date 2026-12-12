@@ -32,13 +32,13 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### Root
 - `.gitattributes` (1 lines)
-- `catalog.json` (2834 lines)
+- `catalog.json` (3074 lines)
 - `index.json` (1 lines)
-- `install-list.json` (608 lines)
+- `install-list.json` (621 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (397 lines): Marketplace architecture
-- `CATALOG.md` (139 lines): Marketplace catalog
+- `ARCHITECTURE.md` (406 lines): Marketplace architecture
+- `CATALOG.md` (147 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
@@ -135,6 +135,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `hf.json` (329 lines)
 
 ### `authored/cohort/modules/`
+- `copd.json` (329 lines)
 - `hf.json` (75 lines)
 
 ### `docs/`
@@ -298,7 +299,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (23 lines)
 
 ### `fhir/`
-- `manifest.json` (1770 lines)
+- `manifest.json` (1948 lines)
 
 ### `fhir/case/pathways/`
 - `ckd.json` (32 lines)
@@ -316,6 +317,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### `fhir/cohort/modules/`
 - `ckd.json` (71 lines)
+- `copd.json` (329 lines)
 - `dm2-htn.json` (16 lines)
 - `dm2.json` (92 lines)
 - `hf.json` (75 lines)

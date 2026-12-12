@@ -104,5 +104,5 @@ test('signals to a module: valid shape, found by id and exact version, dangling 
     assert.ok(validateRelationSet(t).errors.length > 0, bad.id + ' refused');
   }
   const real = load().modules.map(m => m.id).sort();
-  assert.deepStrictEqual(real, ['ckd', 'dm2', 'dm2-htn', 'hf', 'htn'], 'the five Cohort disease modules of install-list.json');
+  assert.deepStrictEqual(real, ['ckd', 'copd', 'dm2', 'dm2-htn', 'hf', 'htn'], 'the six Cohort disease modules of install-list.json');
 });

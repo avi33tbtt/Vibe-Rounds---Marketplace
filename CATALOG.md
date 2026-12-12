@@ -97,7 +97,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `problem-list` Problem list and chronology (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
 - `what-changed` What changed since (general · demo · rev 2 · modes V4) [listing: code lives in the app]
 
-**Cohort** (29)
+**Cohort** (36)
 
 - `ckd_care_gaps` Chronic kidney disease: care gaps (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `ckd_complications` Chronic kidney disease: complications (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
@@ -106,6 +106,13 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `ckd_overview` Chronic kidney disease: overview (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `ckd_safety` Chronic kidney disease: safety (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `ckd_treatment` Chronic kidney disease: treatment (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_care_gaps` COPD: care gaps (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_complications` COPD: complications (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_control` COPD: control (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_monitoring` COPD: monitoring (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_overview` COPD: overview (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_safety` COPD: safety (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `copd_treatment` COPD: treatment (copd · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_care_gaps` Type 2 diabetes: care gaps (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_complications` Type 2 diabetes: complications (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_control` Type 2 diabetes: control (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
@@ -132,6 +139,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 ## Browse by topic
 
 - **chronic-kidney-disease**: 17 entries
+- **copd**: 7 entries
 - **diabetes**: 25 entries
 - **general**: 17 entries
 - **heart-failure**: 9 entries
