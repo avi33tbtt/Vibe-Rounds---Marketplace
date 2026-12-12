@@ -326,6 +326,24 @@
       "status": "draft"
     },
     {
+      "id": "snake.bite",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:6e05c3829fd5906478bf4b19630a0374250c4cd9e67dee449aa350a0e3821b2e",
+      "path": "encyclopedia/encyclopedia-element/snake.bite/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "snake.whole-blood-clotting-time",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "checksum": "sha256:3710c99518680329af751b65a06ddfb6f150ea844151ca498c900ad457c25abc",
+      "path": "encyclopedia/encyclopedia-element/snake.whole-blood-clotting-time/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
       "id": "core.vitals-form",
       "type": "form",
       "version": "0.1.0",
@@ -338,6 +356,20 @@
         },
         {
           "id": "core.body-mass-index",
+          "version": "0.1.0"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "snake-wbct",
+      "type": "form",
+      "version": "0.1.0",
+      "checksum": "sha256:6975c174f0ad14d5e89317f4d597af9cc886589423c82c96b0883111aa0da9a8",
+      "path": "encyclopedia/form/snake-wbct/0.1.0.json",
+      "dependencies": [
+        {
+          "id": "snake.whole-blood-clotting-time",
           "version": "0.1.0"
         }
       ],
@@ -385,6 +417,15 @@
       "version": "0.1.0",
       "checksum": "sha256:0640911af6ef38c29966ea94f948cc3d928545e2257a47368f5ba45a38717a17",
       "path": "encyclopedia/relation-set/dm.pathway-relations/0.1.0.json",
+      "dependencies": [],
+      "status": "draft"
+    },
+    {
+      "id": "snake.wbct-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "checksum": "sha256:0f775ddf945149dfe7477b4bcb615cf6bc53df794efe1eec08368dbb5d30ebc8",
+      "path": "encyclopedia/relation-set/snake.wbct-relations/0.1.0.json",
       "dependencies": [],
       "status": "draft"
     },

@@ -1,7 +1,7 @@
 {
   "format": "vibe-native-package/1",
   "source": "encyclopedia/index.json",
-  "count": 45,
+  "count": 49,
   "artifacts": [
     {
       "id": "dm.hba1c-recency",
@@ -1301,6 +1301,87 @@
       }
     },
     {
+      "id": "snake.bite",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:6e05c3829fd5906478bf4b19630a0374250c4cd9e67dee449aa350a0e3821b2e",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "snake.bite",
+        "version": "0.1.0",
+        "name": "Snake bite",
+        "definition": "A recorded snake bite as a finding. Not a diagnosis of envenomation, not a severity grade. Synthetic, not reviewed.",
+        "kind": "condition",
+        "status": "draft",
+        "anchor": {
+          "fhirResource": "Condition",
+          "fhirPath": "Condition.code",
+          "codes": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "75478009",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S12.13b, synthetic, not reviewed. Code written from memory and not checked against a SNOMED CT release (S0.10). Descriptive only: no treatment, product or dose. ICD-10 crosswalk: draft, from memory, not checked against an ICD-10 release.",
+          "license": "Code reference only; no terminology content copied."
+        },
+        "crosswalks": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "T63.0",
+            "mapType": "related",
+            "sourceVersion": "ICD-10 (WHO), edition not verified (S0.10)",
+            "reviewStatus": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "snake.whole-blood-clotting-time",
+      "type": "encyclopedia-element",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:3710c99518680329af751b65a06ddfb6f150ea844151ca498c900ad457c25abc",
+      "content": {
+        "format": "vibe-encyclopedia-element/1",
+        "type": "encyclopedia-element",
+        "id": "snake.whole-blood-clotting-time",
+        "version": "0.1.0",
+        "name": "Whole blood clotting time",
+        "definition": "The recorded time in minutes for a bedside whole blood sample to clot (the 20-minute whole blood clotting test). A recorded number only; it is not interpreted here. Synthetic, not reviewed.",
+        "kind": "observation",
+        "status": "draft",
+        "value": {
+          "valueType": "quantity",
+          "unit": "min",
+          "plausibleRange": {
+            "low": 0,
+            "high": 120
+          }
+        },
+        "anchor": {
+          "fhirResource": "Observation",
+          "fhirPath": "Observation.valueQuantity",
+          "codes": [
+            {
+              "system": "http://loinc.org",
+              "code": "3184-9",
+              "version": "demo-1"
+            }
+          ]
+        },
+        "governance": {
+          "provenance": "Authored by S12.13b, synthetic, not reviewed. Code written from memory and not checked against a LOINC release (S0.10). Descriptive only: no treatment, product or dose.",
+          "license": "Code reference only; no terminology content copied."
+        }
+      }
+    },
+    {
       "id": "core.vitals-form",
       "type": "form",
       "version": "0.1.0",
@@ -1347,6 +1428,44 @@
         ],
         "governance": {
           "provenance": "Authored by S7.05a (encyclopedia 4.1), synthetic, not reviewed. Fields point at elements; the codes stay on the elements and are not checked against a release (S0.10).",
+          "license": "Synthetic demo content; no terminology content copied."
+        }
+      }
+    },
+    {
+      "id": "snake-wbct",
+      "type": "form",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:6975c174f0ad14d5e89317f4d597af9cc886589423c82c96b0883111aa0da9a8",
+      "content": {
+        "format": "vibe-encyclopedia-form/1",
+        "type": "form",
+        "id": "snake-wbct",
+        "version": "0.1.0",
+        "name": "Whole blood clotting time (draft)",
+        "description": "One recorded value from the bedside whole blood clotting test. Records a number only; it gives no reading of it and no advice. Synthetic, not reviewed.",
+        "status": "draft",
+        "dependencies": [
+          {
+            "kind": "element",
+            "id": "snake.whole-blood-clotting-time",
+            "version": "0.1.0"
+          }
+        ],
+        "fields": [
+          {
+            "id": "clotting-time",
+            "label": "Whole blood clotting time",
+            "elementId": "snake.whole-blood-clotting-time",
+            "input": "number",
+            "unit": "min",
+            "required": true,
+            "help": "Minutes until the sample clotted. Leave empty if not measured; empty is never zero."
+          }
+        ],
+        "governance": {
+          "provenance": "Authored by S12.13b, synthetic, not reviewed. The field points at an element; the code stays on the element and is not checked against a release (S0.10).",
           "license": "Synthetic demo content; no terminology content copied."
         }
       }
@@ -1888,6 +2007,78 @@
               "id": "dm"
             },
             "rationale": "Demo only (draft / synthetic, not reviewed): a recorded type 2 diabetes may call for the diabetes documentation pathway. A prompt to review a pathway, not a diagnosis or an order.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "snake.wbct-relations",
+      "type": "relation-set",
+      "version": "0.1.0",
+      "status": "draft",
+      "checksum": "sha256:0f775ddf945149dfe7477b4bcb615cf6bc53df794efe1eec08368dbb5d30ebc8",
+      "content": {
+        "format": "vibe-encyclopedia-relation-set/1",
+        "type": "relation-set",
+        "id": "snake.wbct-relations",
+        "version": "0.1.0",
+        "name": "Snake bite and whole blood clotting time relations",
+        "status": "draft",
+        "governance": {
+          "provenance": "Authored by S12.13b, synthetic. Draft, no reviewer, not reviewed. The trigger code SNOMED CT 75478009 is the anchor code of element snake.bite; the checks (no clotting time with LOINC 3184-9 and no completed form 'snake-wbct' in 1 day) are the `when` of the signals relation. The 1-day window is a demo value (tell me to change). Demo codes, not checked against a release (S0.10). No treatment, product or dose is named anywhere.",
+          "license": "Synthetic demo content; no terminology content copied."
+        },
+        "relations": [
+          {
+            "id": "snake-bite-signals-clotting-time",
+            "relationType": "signals",
+            "from": {
+              "kind": "element",
+              "id": "snake.bite"
+            },
+            "to": {
+              "kind": "element",
+              "id": "snake.whole-blood-clotting-time"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): a recorded snake bite with no clotting time value or completed clotting time form in the last day may call for the clotting time form. A prompt to record a test, not a diagnosis and not a treatment decision.",
+            "source": "authored",
+            "reviewStatus": "draft",
+            "version": "0.1.0",
+            "when": {
+              "all": [
+                {
+                  "not": {
+                    "op": "form-completed",
+                    "formId": "snake-wbct",
+                    "withinDays": 1
+                  }
+                },
+                {
+                  "not": {
+                    "op": "recency",
+                    "concept": "http://loinc.org|3184-9",
+                    "state": "within",
+                    "days": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "clotting-time-measured-by-form",
+            "relationType": "measuredBy",
+            "from": {
+              "kind": "element",
+              "id": "snake.whole-blood-clotting-time"
+            },
+            "to": {
+              "kind": "form",
+              "id": "snake-wbct"
+            },
+            "rationale": "Demo only (draft / synthetic, not reviewed): the draft form 'snake-wbct' records the clotting time value.",
             "source": "authored",
             "reviewStatus": "draft",
             "version": "0.1.0"

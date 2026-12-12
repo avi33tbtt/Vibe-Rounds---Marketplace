@@ -12,7 +12,7 @@ const dir = path.join(root, 'encyclopedia', 'encyclopedia-element');
 const allIds = fs.readdirSync(dir).sort();
 const load = id => JSON.parse(fs.readFileSync(path.join(dir, id, '0.1.0.json'), 'utf8'));
 // elements authored after the migration (S7.04c, S7.10a, ...) say so in their provenance; the migrated 11 do not
-const added = allIds.filter(i => /^Authored by S7\./.test(load(i).governance.provenance));
+const added = allIds.filter(i => /^Authored by S(7|12)\./.test(load(i).governance.provenance));
 const ids = allIds.filter(i => !added.includes(i));
 
 test('the 11 migrated elements are all there and all validate', () => {

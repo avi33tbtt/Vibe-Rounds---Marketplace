@@ -796,6 +796,22 @@
         "vcf"
       ],
       "dataNeeds": []
+    },
+    {
+      "id": "snake.wbct-relations",
+      "kind": "relation",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Snake bite and whole blood clotting time relations",
+      "checksum": "sha256:0f775ddf945149dfe7477b4bcb615cf6bc53df794efe1eec08368dbb5d30ebc8",
+      "path": "encyclopedia/relation-set/snake.wbct-relations/0.1.0.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "form:snake-wbct",
+        "http://loinc.org|3184-9"
+      ]
     }
   ]
 }

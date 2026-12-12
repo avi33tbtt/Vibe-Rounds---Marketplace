@@ -1,0 +1,31 @@
+{
+  "format": "vibe-encyclopedia-form/1",
+  "type": "form",
+  "id": "snake-wbct",
+  "version": "0.1.0",
+  "name": "Whole blood clotting time (draft)",
+  "description": "One recorded value from the bedside whole blood clotting test. Records a number only; it gives no reading of it and no advice. Synthetic, not reviewed.",
+  "status": "draft",
+  "dependencies": [
+    {
+      "kind": "element",
+      "id": "snake.whole-blood-clotting-time",
+      "version": "0.1.0"
+    }
+  ],
+  "fields": [
+    {
+      "id": "clotting-time",
+      "label": "Whole blood clotting time",
+      "elementId": "snake.whole-blood-clotting-time",
+      "input": "number",
+      "unit": "min",
+      "required": true,
+      "help": "Minutes until the sample clotted. Leave empty if not measured; empty is never zero."
+    }
+  ],
+  "governance": {
+    "provenance": "Authored by S12.13b, synthetic, not reviewed. The field points at an element; the code stays on the element and is not checked against a release (S0.10).",
+    "license": "Synthetic demo content; no terminology content copied."
+  }
+}

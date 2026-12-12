@@ -34,10 +34,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `.gitattributes` (1 lines)
 - `catalog.json` (3403 lines)
 - `index.json` (1 lines)
-- `install-list.json` (801 lines)
+- `install-list.json` (817 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (460 lines): Marketplace architecture
+- `ARCHITECTURE.md` (476 lines): Marketplace architecture
 - `CATALOG.md` (153 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -161,7 +161,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-fever-relations.json` (31 lines)
 
 ### `encyclopedia/`
-- `index.json` (472 lines)
+- `index.json` (513 lines)
 
 ### `encyclopedia/analytics-spec/dm.hba1c-recency/`
 - `0.1.0.json` (24 lines)
@@ -266,10 +266,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (21 lines)
 
 ### `encyclopedia/projections/fhir/`
-- `package.json` (1269 lines)
+- `package.json` (1357 lines)
 
 ### `encyclopedia/projections/native/`
-- `package.json` (2139 lines)
+- `package.json` (2330 lines)
 
 ### `encyclopedia/relation-set/core.fever-relations/`
 - `0.1.0.json` (82 lines)
@@ -315,6 +315,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `fever.json` (121 lines)
 - `hf.json` (151 lines)
 - `htn-comprehensive.json` (35 lines)
+- `snake-bite.json` (121 lines)
 
 ### `fhir/case/profiles/`
 - `ckd.json` (71 lines)
@@ -324,6 +325,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `fever.json` (155 lines)
 - `hf.json` (329 lines)
 - `htn.json` (38 lines)
+- `snake-bite.json` (115 lines)
 
 ### `fhir/cohort/modules/`
 - `ckd.json` (71 lines)

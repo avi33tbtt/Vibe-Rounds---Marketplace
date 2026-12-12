@@ -509,6 +509,46 @@
           ]
         }
       }
+    },
+    {
+      "resourceType": "ObservationDefinition",
+      "id": "snake-whole-blood-clotting-time",
+      "meta": {
+        "tag": [
+          {
+            "system": "urn:vibe-rounds:encyclopedia:status",
+            "code": "draft"
+          }
+        ]
+      },
+      "identifier": [
+        {
+          "system": "urn:vibe-rounds:encyclopedia:element",
+          "value": "snake.whole-blood-clotting-time|0.1.0"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "3184-9"
+          }
+        ],
+        "text": "Whole blood clotting time"
+      },
+      "permittedDataType": [
+        "Quantity"
+      ],
+      "quantitativeDetails": {
+        "unit": {
+          "coding": [
+            {
+              "system": "http://unitsofmeasure.org",
+              "code": "min"
+            }
+          ]
+        }
+      }
     }
   ],
   "valueSets": [
@@ -948,6 +988,52 @@
           }
         ]
       }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "snake-bite",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:snake.bite",
+      "version": "0.1.0",
+      "name": "SnakeBite",
+      "title": "Snake bite",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element snake.bite. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              {
+                "code": "75478009"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "snake-whole-blood-clotting-time",
+      "url": "urn:vibe-rounds:encyclopedia:valueset:snake.whole-blood-clotting-time",
+      "version": "0.1.0",
+      "name": "SnakeWholeBloodClottingTime",
+      "title": "Whole blood clotting time",
+      "status": "draft",
+      "experimental": true,
+      "description": "Anchor codes of the element snake.whole-blood-clotting-time. Draft: the codes are unverified placeholders.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://loinc.org",
+            "concept": [
+              {
+                "code": "3184-9"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "codeSystemReferences": [
@@ -969,7 +1055,8 @@
         "dm.hba1c",
         "dm.ldl-cholesterol",
         "dm.plasma-glucose",
-        "dm.total-cholesterol"
+        "dm.total-cholesterol",
+        "snake.whole-blood-clotting-time"
       ]
     },
     {
@@ -980,7 +1067,8 @@
       "usedBy": [
         "core.fever",
         "dm.type-2-diabetes",
-        "htn.hypertension"
+        "htn.hypertension",
+        "snake.bite"
       ]
     },
     {
