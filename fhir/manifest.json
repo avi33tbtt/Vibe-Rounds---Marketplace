@@ -7,7 +7,7 @@
     },
     "cohort": {
       "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-      "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d"
+      "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4"
     }
   },
   "files": [
@@ -62,7 +62,7 @@
       "bytes": 2509,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
+        "commit": "19212787e6abe55c887ccade364c722be75a7969",
         "path": "authored/case/pathways/hf.json"
       }
     },
@@ -128,7 +128,7 @@
       "bytes": 6467,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
+        "commit": "19212787e6abe55c887ccade364c722be75a7969",
         "path": "authored/case/profiles/hf.json"
       }
     },
@@ -150,7 +150,7 @@
       "bytes": 4546,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+        "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
         "path": "disease-modules/ckd.json"
       }
     },
@@ -161,7 +161,7 @@
       "bytes": 6333,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
+        "commit": "3e697d4f5b783e1a994dcef37f51e4e911c53f08",
         "path": "authored/cohort/modules/copd.json"
       }
     },
@@ -172,18 +172,18 @@
       "bytes": 516,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+        "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
         "path": "disease-modules/dm2-htn.json"
       }
     },
     {
       "path": "fhir/cohort/modules/dm2.json",
       "role": "disease-module",
-      "sha256": "871b01c3dae57795f0927d7e21612ccc7121419d8fb011e903ae76e9a271a0f8",
-      "bytes": 6502,
+      "sha256": "46cce33df581c02fd6003e303e1447fff8c56159e97d0a13ef04158ebb1d136b",
+      "bytes": 6717,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+        "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
         "path": "disease-modules/dm2.json"
       }
     },
@@ -194,7 +194,7 @@
       "bytes": 5035,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
+        "commit": "7690a5e0480c7ce7fba362ffb2e98bf48da6aeb8",
         "path": "authored/cohort/modules/hf.json"
       }
     },
@@ -205,7 +205,7 @@
       "bytes": 4972,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+        "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
         "path": "disease-modules/htn.json"
       }
     }
@@ -1323,7 +1323,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1344,7 +1344,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1365,7 +1365,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1386,7 +1386,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1407,7 +1407,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1428,7 +1428,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1449,7 +1449,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1470,7 +1470,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1491,7 +1491,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1512,7 +1512,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1533,7 +1533,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1554,7 +1554,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1575,7 +1575,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1597,7 +1597,7 @@
         "file": "fhir/cohort/modules/dm2-htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1619,7 +1619,7 @@
         "file": "fhir/cohort/modules/dm2-htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1640,7 +1640,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1661,7 +1661,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1682,7 +1682,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1703,7 +1703,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1724,7 +1724,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1745,7 +1745,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1766,7 +1766,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1787,7 +1787,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1808,7 +1808,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1829,7 +1829,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1850,7 +1850,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1871,7 +1871,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1892,7 +1892,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1913,7 +1913,7 @@
         "file": "fhir/cohort/modules/hf.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1934,7 +1934,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1955,7 +1955,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1976,7 +1976,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -1997,7 +1997,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -2018,7 +2018,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -2039,7 +2039,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       },
@@ -2060,7 +2060,7 @@
         "file": "fhir/cohort/modules/copd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "d627eb54cfcd504ff7eb2f6c90e5930b3e4aeb9d",
+          "commit": "16d69fa6c79e666651e724bfa7381996fc7cffd4",
           "path": "disease-module.js"
         }
       }

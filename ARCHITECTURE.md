@@ -37,7 +37,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `install-list.json` (648 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (408 lines): Marketplace architecture
+- `ARCHITECTURE.md` (412 lines): Marketplace architecture
 - `CATALOG.md` (149 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -323,7 +323,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `ckd.json` (71 lines)
 - `copd.json` (329 lines)
 - `dm2-htn.json` (16 lines)
-- `dm2.json` (92 lines)
+- `dm2.json` (96 lines)
 - `hf.json` (75 lines)
 - `htn.json` (75 lines)
 
