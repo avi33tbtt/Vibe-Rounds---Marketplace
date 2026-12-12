@@ -1,0 +1,300 @@
+{
+  "key": "copd",
+  "title": "COPD",
+  "template": "copd",
+  "generator": {
+    "condition": {
+      "snomed": "13645005",
+      "name": "COPD"
+    },
+    "minAge": 45,
+    "maxAge": 85,
+    "labs": [
+      {
+        "name": "FEV1/FVC ratio",
+        "loinc": "19926-5",
+        "unit": "%",
+        "typical": 58,
+        "spread": 8
+      },
+      {
+        "name": "FEV1 percent of predicted",
+        "loinc": "20150-9",
+        "unit": "%",
+        "typical": 55,
+        "spread": 15
+      },
+      {
+        "name": "Oxygen saturation",
+        "loinc": "59408-5",
+        "unit": "%",
+        "typical": 94,
+        "spread": 2
+      },
+      {
+        "name": "Eosinophils",
+        "loinc": "26449-9",
+        "unit": "10*3/uL",
+        "typical": 0.2,
+        "spread": 0.1
+      }
+    ],
+    "drugs": [
+      {
+        "name": "SABA",
+        "rxnorm": "435",
+        "share": 0.7
+      },
+      {
+        "name": "LAMA",
+        "rxnorm": "69120",
+        "share": 0.45
+      },
+      {
+        "name": "LABA",
+        "rxnorm": "36117",
+        "share": 0.4
+      },
+      {
+        "name": "ICS",
+        "rxnorm": "19831",
+        "share": 0.35
+      },
+      {
+        "name": "OCS",
+        "rxnorm": "8640",
+        "share": 0.12
+      },
+      {
+        "name": "Non-selective beta blocker",
+        "rxnorm": "8787",
+        "share": 0.05
+      }
+    ],
+    "comorbidities": {
+      "diabetes": 0.2,
+      "hypertension": 0.4
+    }
+  },
+  "analytic": {
+    "condition": {
+      "snomed": "13645005",
+      "icd10": "J44"
+    },
+    "labs": [
+      {
+        "name": "FEV1/FVC ratio",
+        "loinc": "19926-5",
+        "unit": "%"
+      },
+      {
+        "name": "FEV1 percent of predicted",
+        "loinc": "20150-9",
+        "unit": "%"
+      },
+      {
+        "name": "Oxygen saturation",
+        "loinc": "59408-5",
+        "unit": "%"
+      },
+      {
+        "name": "Eosinophils",
+        "loinc": "26449-9",
+        "unit": "10*3/uL"
+      }
+    ],
+    "drugClasses": [
+      {
+        "name": "SABA",
+        "rxnorm": [
+          "435",
+          "745752"
+        ]
+      },
+      {
+        "name": "LAMA",
+        "rxnorm": [
+          "69120",
+          "1157255"
+        ]
+      },
+      {
+        "name": "LABA",
+        "rxnorm": [
+          "36117",
+          "68180"
+        ]
+      },
+      {
+        "name": "ICS",
+        "rxnorm": [
+          "19831",
+          "41126"
+        ]
+      },
+      {
+        "name": "OCS",
+        "rxnorm": [
+          "8640",
+          "8638"
+        ]
+      },
+      {
+        "name": "Non-selective beta blocker",
+        "rxnorm": [
+          "8787",
+          "7512"
+        ]
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "FEV1 percent of predicted (%)",
+      "when": [
+        "copd-review"
+      ],
+      "from": [
+        {
+          "analytic": "copd-review",
+          "values": [
+            "Latest FEV1 percent of predicted (%)"
+          ],
+          "day": "FEV1 percent of predicted date"
+        }
+      ]
+    },
+    {
+      "name": "Oxygen saturation (%)",
+      "when": [
+        "copd-review"
+      ],
+      "from": [
+        {
+          "analytic": "copd-review",
+          "values": [
+            "Latest Oxygen saturation (%)"
+          ],
+          "day": "Oxygen saturation date"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "detail-chart-1",
+      "analytic": "copd-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "FEV1/FVC ratio",
+      "unit": "%",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-2",
+      "analytic": "copd-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "FEV1 percent of predicted",
+      "unit": "%",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-3",
+      "analytic": "copd-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Oxygen saturation",
+      "unit": "%",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-4",
+      "analytic": "copd-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Eosinophils",
+      "unit": "10*3/uL",
+      "pairedWith": "detail"
+    }
+  ],
+  "drillCodes": [
+    {
+      "analytic": "copd-review",
+      "resource": "Condition",
+      "system": "SNOMED CT",
+      "code": "13645005",
+      "source": "terminology:CONDITIONS.copd"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "19926-5",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "20150-9",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "59408-5",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "26449-9",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "435",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "69120",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "36117",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "19831",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "8640",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "copd-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "8787",
+      "source": "sql:rx4"
+    }
+  ]
+}
