@@ -331,6 +331,19 @@
       "dataNeeds": []
     },
     {
+      "id": "dm2",
+      "kind": "pack",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Type 2 diabetes",
+      "checksum": "sha256:f5a3a91f213a640175405d10580d9a553f90b9c7940fe1dcc19b781851201417",
+      "path": "packs/dm2/pack.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "htn",
       "kind": "pack",
       "version": "0.1.0",

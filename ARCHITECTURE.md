@@ -34,10 +34,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `.gitattributes` (1 lines)
 - `catalog.json` (3193 lines)
 - `index.json` (1 lines)
-- `install-list.json` (721 lines)
+- `install-list.json` (734 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (412 lines): Marketplace architecture
+- `ARCHITECTURE.md` (428 lines): Marketplace architecture
 - `CATALOG.md` (149 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -356,6 +356,20 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-ckd-signals-old-data.json` (98 lines)
 - `synthetic-ckd-signals-recent-data.json` (98 lines)
 
+### `packs/htn/`
+- `pack.json` (70 lines)
+
+### `packs/htn/cases/`
+- `rules.json` (33 lines)
+- `README.md` (9 lines): Hypertension pack synthetic cases
+
+### `packs/htn/cases/generated/`
+- `index.json` (32 lines)
+- `synthetic-htn-no-rule.json` (61 lines)
+- `synthetic-htn-signals-no-data.json` (61 lines)
+- `synthetic-htn-signals-old-data.json` (98 lines)
+- `synthetic-htn-signals-recent-data.json` (98 lines)
+
 ### `scripts/`
 - `analytics-spec-reader.js` (69 lines): Encyclopedia chunk 7.3 (S7.09d): the one reader the Case and Cohort apps can reuse for an analytics spec. No LLM, no network, no patient data.
 - `analytics-spec-schema.js` (136 lines): Encyclopedia chunk 4.4: analytics specs, what the case and cohort apps may compute on elements. Pure, no dependencies.
@@ -385,7 +399,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `mapping-coverage.js` (73 lines): Encyclopedia chunk 2.5: mapping coverage report, mapped vs unmapped by element and by system.
 - `merge-market.js` (79 lines): Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.
 - `pack-cases.js` (154 lines): S12.07: synthetic case generator for a disease pack (docs/DISEASE_PACK.md section 5). PROTOTYPE. Synthetic data only. Not for clinical use.
-- `pack-schema.js` (129 lines): S13.06.1: shape of a disease pack manifest, format vibe-disease-pack/1 (docs/DISEASE_PACK.md section 3). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `pack-schema.js` (131 lines): S13.06.1: shape of a disease pack manifest, format vibe-disease-pack/1 (docs/DISEASE_PACK.md section 3). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.
 - `refresh-market.js` (52 lines): Marketplace refresh (row G0b, ED-192). Prototype. Synthetic data only. Not for clinical use.
 - `relation-schema.js` (146 lines): Encyclopedia chunk 3.1 (ENCYCLOPEDIA_PLAN.md section 5, decision D6, docs/CONNECTOME_SLICES.md in the EMR repo). Pure, no dependencies.

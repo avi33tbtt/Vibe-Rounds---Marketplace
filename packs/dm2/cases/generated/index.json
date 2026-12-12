@@ -1,0 +1,32 @@
+{
+  "format": "vibe-pack-cases-index/1",
+  "pack": "dm2",
+  "asOf": "2026-12-12",
+  "rules": "sha256:c56ef5e1ffee562fabc5e9324f82b389a8037a8d51757347592b962df183f04c",
+  "cases": [
+    {
+      "outcome": "signals-no-data",
+      "expected": "suggested",
+      "file": "synthetic-dm2-signals-no-data.json",
+      "sha256": "sha256:202c1e8d4d5641d9ea1c6c38402fe9ab616724bb746ff7ff2fdd68ecd9e98213"
+    },
+    {
+      "outcome": "signals-old-data",
+      "expected": "suggested",
+      "file": "synthetic-dm2-signals-old-data.json",
+      "sha256": "sha256:f332ce53fecaebd01182511591495fc44c2becf6452933cbe8e6105172d90ce8"
+    },
+    {
+      "outcome": "signals-recent-data",
+      "expected": "not-suggested",
+      "file": "synthetic-dm2-signals-recent-data.json",
+      "sha256": "sha256:56fad5be9dd9e5a47d257bf3a7c7e6a222dba9a5ba7ee926a70716c7adbd0c02"
+    },
+    {
+      "outcome": "no-rule",
+      "expected": "nothing",
+      "file": "synthetic-dm2-no-rule.json",
+      "sha256": "sha256:b3222e8c86290cc5865fd852ac5f09a6763dd1d07c127bd60cd0902bd994fb2f"
+    }
+  ]
+}

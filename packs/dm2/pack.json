@@ -1,0 +1,127 @@
+{
+  "format": "vibe-disease-pack/1",
+  "id": "dm2",
+  "version": "0.1.0",
+  "name": "Type 2 diabetes",
+  "summary": "Demo pack: type 2 diabetes pathways, relations (including the released HbA1c form), Case profile and analytics, Cohort module (each generator with its synthetic data), and nine contextual elements.",
+  "status": "draft",
+  "dependsOn": [],
+  "governance": {
+    "provenance": "Parts released in this Marketplace (S12.06, S5.12, S7.04c, S5.03); demo and draft codes. Includes the released VCF form `hba1c` 1 (S12.06c). Relation sets are draft, no reviewer; not reviewed.",
+    "license": "CC0-1.0"
+  },
+  "parts": {
+    "relations": [
+      {
+        "id": "dm.hba1c-relations",
+        "version": "0.1.0",
+        "checksum": "sha256:7c2e65ce0ee183c0ed9ce02330026a602ea4b834593787f7ef5d9e22c7e89793"
+      },
+      {
+        "id": "dm.pathway-relations",
+        "version": "0.1.0",
+        "checksum": "sha256:0640911af6ef38c29966ea94f948cc3d928545e2257a47368f5ba45a38717a17"
+      }
+    ],
+    "forms": [
+      {
+        "id": "hba1c",
+        "version": "1",
+        "checksum": "sha256:167d5b62fb6abd052cf331325bd7aa0aa1249066d9eddc719006a3b469762e15"
+      }
+    ],
+    "pathways": [
+      {
+        "id": "dm",
+        "version": "0.1.0",
+        "checksum": "sha256:441a8d8772c2a8955fd6de3b43b6356f2ef6767b0d8b034331157d1c7016ba3b"
+      },
+      {
+        "id": "dm2-comprehensive",
+        "version": "unversioned",
+        "checksum": "sha256:37a7398b2e55827cefa6f5ff907ee21f2a7e702f1110efbde0af49e286e9c7a3"
+      }
+    ],
+    "caseProfiles": [
+      {
+        "id": "dm2",
+        "version": "unversioned",
+        "checksum": "sha256:dba2b2bffe5af083697594fcce6fbb431df84f6b50da114ed98b710030018b1d"
+      }
+    ],
+    "caseModules": [
+      {
+        "id": "dm.glycaemic-documentation-completeness",
+        "version": "0.1.0",
+        "checksum": "sha256:979191ffb560b3d990cb79f9a2eea05b4ecff7cdc51d03319980ae07b78f3f03"
+      },
+      {
+        "id": "dm.glycaemic-monitoring-gap",
+        "version": "0.1.0",
+        "checksum": "sha256:1516f027056eac34848b996c4ea5bba25c6a42d37cfc249496c788ae642e2f29"
+      },
+      {
+        "id": "dm.hba1c-recency",
+        "version": "0.1.0",
+        "checksum": "sha256:858676f49e9dee7cfa908218a3775cebf6bafdc2796d66825e9fa34b1ab5e21b"
+      }
+    ],
+    "cohortModules": [
+      {
+        "id": "dm2",
+        "version": "0.1.0",
+        "checksum": "sha256:46cce33df581c02fd6003e303e1447fff8c56159e97d0a13ef04158ebb1d136b"
+      }
+    ],
+    "elements": [
+      {
+        "id": "dm.core",
+        "version": "0.1.0",
+        "checksum": "sha256:e612983e7dc0febe226db6aed23c29ed5ae5300a5b4568fd391f63a87a148e49"
+      },
+      {
+        "id": "dm.fasting-glucose",
+        "version": "0.1.0",
+        "checksum": "sha256:87774c37e16bc51815225e98625ad85466007863dcec73acd60c1c6d18283b39"
+      },
+      {
+        "id": "dm.glycaemic-monitoring",
+        "version": "0.1.0",
+        "checksum": "sha256:88e5e6d0566c5baeff8817bc8da105cbf9b7bd5e1903b29495a72d8e09fc6706"
+      },
+      {
+        "id": "dm.hba1c",
+        "version": "0.1.0",
+        "checksum": "sha256:92deadd6e548a1f823f4c52b7401659e74545b85b8d295f75026112d095e810d"
+      },
+      {
+        "id": "dm.ldl-cholesterol",
+        "version": "0.1.0",
+        "checksum": "sha256:5a1b49e5372ff968dd924974ece16343faa0468f49da19af69183698bcfca50b"
+      },
+      {
+        "id": "dm.metformin",
+        "version": "0.1.0",
+        "checksum": "sha256:1cf2f5f181fb98ae0fcd753a396430612401f5ed06f7eb1b768965908e17c5ce"
+      },
+      {
+        "id": "dm.plasma-glucose",
+        "version": "0.1.0",
+        "checksum": "sha256:06f90f4a701d8b1a27ffca57649321f6756e6ae76e03dc24b0fb348d1d7a1c6a"
+      },
+      {
+        "id": "dm.total-cholesterol",
+        "version": "0.1.0",
+        "checksum": "sha256:355377d0a468bd4523cb4882594876a4384f97b36045cd3f1dd46fe562d11cfd"
+      },
+      {
+        "id": "dm.type-2-diabetes",
+        "version": "0.1.0",
+        "checksum": "sha256:0b6034c2d5b0daa2597fb9daf40458c9f5f7c6014fc8bbd2b0dba4bd896ee108"
+      }
+    ]
+  },
+  "synthetic": {
+    "rules": "cases/rules.json"
+  }
+}

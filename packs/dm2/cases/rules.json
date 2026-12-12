@@ -1,0 +1,33 @@
+{
+  "format": "vibe-pack-case-rules/1",
+  "pack": "dm2",
+  "_comment": "PROTOTYPE. Synthetic data only. Not for clinical use. Draft codes.",
+  "trigger": {
+    "resourceType": "Condition",
+    "coding": {
+      "system": "http://snomed.info/sct",
+      "code": "44054006",
+      "display": "Type 2 diabetes mellitus"
+    },
+    "onsetDaysAgo": 1500
+  },
+  "result": {
+    "category": "laboratory",
+    "coding": {
+      "system": "http://loinc.org",
+      "code": "4548-4",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "value": 7.4,
+    "unit": "%",
+    "windowDays": 90
+  },
+  "noRule": {
+    "coding": {
+      "system": "http://snomed.info/sct",
+      "code": "195967001",
+      "display": "Asthma"
+    },
+    "onsetDaysAgo": 900
+  }
+}

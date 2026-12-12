@@ -428,3 +428,23 @@ test('the HTN pack lists the released VCF form blood-pressure 1 and passes; a ch
   pk.parts.forms[0].checksum = JSON.parse(orig).parts.forms[0].checksum; pk.parts.forms[0].version = '2'; write(pkf, pk);
   assert.match(msgs(checkPack(dir, { root, emrDir: null })), /parts\.forms: blood-pressure/);
 });
+
+test('the DM2 (S12.06c2) pack in packs/ passes, with the released hba1c form as a part, and --all finds it', () => {
+  const repo = path.join(__dirname, '..');
+  const r = checkPack(path.join(repo, 'packs', 'dm2'), { emrDir: null });
+  assert.deepStrictEqual(r.faults, []);
+  const pack = JSON.parse(fs.readFileSync(path.join(repo, 'packs', 'dm2', 'pack.json'), 'utf8'));
+  assert.deepStrictEqual(pack.parts.forms.map(f => `${f.id}@${f.version}`), ['hba1c@1']);
+  assert.strictEqual(pack.status, 'draft');
+  const cli = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), '--all'], { encoding: 'utf8', env: { ...process.env, EMR_DIR: '' } });
+  assert.strictEqual(cli.status, 0, cli.stdout + cli.stderr); assert.match(cli.stdout, /^ok .*packs[\\/]dm2/m);
+});
+
+test('the DM2 pack names its relation end when the released hba1c form is dropped from the pack', () => {
+  const repo = path.join(__dirname, '..'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'dm2form-'));
+  for (const x of ['install-list.json', 'fhir', 'artefacts', 'encyclopedia', 'packs']) fs.cpSync(path.join(repo, x), path.join(root, x), { recursive: true });
+  const dir = path.join(root, 'packs', 'dm2'), pkf = path.join(dir, 'pack.json'), pk = JSON.parse(fs.readFileSync(pkf, 'utf8'));
+  assert.deepStrictEqual(checkPack(dir, { root, emrDir: null }).faults, []);
+  pk.parts.forms = []; write(pkf, pk);
+  assert.match(msgs(checkPack(dir, { root, emrDir: null })), /hba1c/);
+});
