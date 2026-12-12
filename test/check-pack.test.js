@@ -469,3 +469,24 @@ test('the fever pack names its generator carrier when the Case fever profile is 
   pk.parts.caseProfiles = []; write(pkf, pk);
   assert.match(msgs(checkPack(dir, { root, emrDir: null })), /synthetic data generator/);
 });
+
+test('the snake bite (S12.13c) pack in packs/ passes, lists the draft clotting time form and the Case profile, and --all finds it', () => {
+  const repo = path.join(__dirname, '..');
+  assert.deepStrictEqual(checkPack(path.join(repo, 'packs', 'snake-bite'), { emrDir: null }).faults, []);
+  const pack = JSON.parse(fs.readFileSync(path.join(repo, 'packs', 'snake-bite', 'pack.json'), 'utf8'));
+  assert.deepStrictEqual(pack.parts.forms.map(f => `${f.id}@${f.version}`), ['snake-wbct@0.1.0']);
+  assert.deepStrictEqual(pack.parts.caseProfiles.map(f => f.id), ['snake-bite']);
+  assert.ok(pack.parts.pathways.some(f => f.id === 'snake-bite'));
+  assert.strictEqual(pack.status, 'draft');   // a draft form keeps the pack draft (S12.06c)
+  const cli = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), '--all'], { encoding: 'utf8', env: { ...process.env, EMR_DIR: '' } });
+  assert.strictEqual(cli.status, 0, cli.stdout + cli.stderr); assert.match(cli.stdout, /^ok .*packs[\\/]snake-bite/m);
+});
+
+test('the snake bite pack names its generator carrier when the Case profile is dropped from the pack', () => {
+  const repo = path.join(__dirname, '..'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'snakeprof-'));
+  for (const x of ['install-list.json', 'fhir', 'artefacts', 'encyclopedia', 'packs']) fs.cpSync(path.join(repo, x), path.join(root, x), { recursive: true });
+  const dir = path.join(root, 'packs', 'snake-bite'), pkf = path.join(dir, 'pack.json'), pk = JSON.parse(fs.readFileSync(pkf, 'utf8'));
+  assert.deepStrictEqual(checkPack(dir, { root, emrDir: null }).faults, []);
+  pk.parts.caseProfiles = []; write(pkf, pk);
+  assert.match(msgs(checkPack(dir, { root, emrDir: null })), /synthetic data generator/);
+});

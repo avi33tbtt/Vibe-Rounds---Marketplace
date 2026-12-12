@@ -1,0 +1,60 @@
+{
+  "format": "vibe-disease-pack/1",
+  "id": "snake-bite",
+  "version": "0.1.0",
+  "name": "Snake bite",
+  "summary": "Demo pack: snake bite and whole blood clotting time relations, the draft clotting time form, the Case snake bite pathway and profile (with its synthetic data generator) and two contextual elements. Records and prompts only: no treatment, product or dose.",
+  "status": "draft",
+  "dependsOn": [],
+  "governance": {
+    "provenance": "Parts authored in this Marketplace (S12.13a, S12.13b); demo and draft codes written from memory, not verified. The form is a draft from the encyclopedia, so the pack stays draft (S12.06c). No Cohort module or Case analytic spec; the Case profile makes its own analytic `snake-bite-review`. Relation set is draft, no reviewer; not reviewed. The CCIS-copied `snake.*` artefacts are not parts of this pack.",
+    "license": "CC0-1.0"
+  },
+  "parts": {
+    "relations": [
+      {
+        "id": "snake.wbct-relations",
+        "version": "0.1.0",
+        "checksum": "sha256:9106686cf5332ee60afa95f808c63cc94fc4651e670b6d695d15221d648a0f0d"
+      }
+    ],
+    "forms": [
+      {
+        "id": "snake-wbct",
+        "version": "0.1.0",
+        "checksum": "sha256:6975c174f0ad14d5e89317f4d597af9cc886589423c82c96b0883111aa0da9a8"
+      }
+    ],
+    "pathways": [
+      {
+        "id": "snake-bite",
+        "version": "unversioned",
+        "checksum": "sha256:8eb1a0f7bea7d84471f5da4f199692463613230e451af95b4d0d3b1862d8cb03"
+      }
+    ],
+    "caseProfiles": [
+      {
+        "id": "snake-bite",
+        "version": "unversioned",
+        "checksum": "sha256:ea1189d1c4d2b56aa0bc8b5e11144f3dabd9f2de18146eec614cade5daff53eb"
+      }
+    ],
+    "caseModules": [],
+    "cohortModules": [],
+    "elements": [
+      {
+        "id": "snake.bite",
+        "version": "0.1.0",
+        "checksum": "sha256:6e05c3829fd5906478bf4b19630a0374250c4cd9e67dee449aa350a0e3821b2e"
+      },
+      {
+        "id": "snake.whole-blood-clotting-time",
+        "version": "0.1.0",
+        "checksum": "sha256:3710c99518680329af751b65a06ddfb6f150ea844151ca498c900ad457c25abc"
+      }
+    ]
+  },
+  "synthetic": {
+    "rules": "cases/rules.json"
+  }
+}

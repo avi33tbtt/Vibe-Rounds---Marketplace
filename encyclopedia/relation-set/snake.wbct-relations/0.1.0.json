@@ -6,7 +6,7 @@
   "name": "Snake bite and whole blood clotting time relations",
   "status": "draft",
   "governance": {
-    "provenance": "Authored by S12.13b, synthetic. Draft, no reviewer, not reviewed. The trigger code SNOMED CT 75478009 is the anchor code of element snake.bite; the checks (no clotting time with LOINC 3184-9 and no completed form 'snake-wbct' in 1 day) are the `when` of the signals relation. The 1-day window is a demo value (tell me to change). Demo codes, not checked against a release (S0.10). No treatment, product or dose is named anywhere.",
+    "provenance": "Authored by S12.13b, synthetic. Draft, no reviewer, not reviewed. The trigger code SNOMED CT 75478009 is the anchor code of element snake.bite; the checks (no clotting time with LOINC 3184-9 and no completed form 'snake-wbct' in 3 days) are the `when` of the signals relation. The 3-day window is a demo value (tell me to change). Demo codes, not checked against a release (S0.10). No treatment, product or dose is named anywhere.",
     "license": "Synthetic demo content; no terminology content copied."
   },
   "relations": [
@@ -21,7 +21,7 @@
         "kind": "element",
         "id": "snake.whole-blood-clotting-time"
       },
-      "rationale": "Demo only (draft / synthetic, not reviewed): a recorded snake bite with no clotting time value or completed clotting time form in the last day may call for the clotting time form. A prompt to record a test, not a diagnosis and not a treatment decision.",
+      "rationale": "Demo only (draft / synthetic, not reviewed): a recorded snake bite with no clotting time value or completed clotting time form in the last 3 days may call for the clotting time form. A prompt to record a test, not a diagnosis and not a treatment decision.",
       "source": "authored",
       "reviewStatus": "draft",
       "version": "0.1.0",
@@ -31,7 +31,7 @@
             "not": {
               "op": "form-completed",
               "formId": "snake-wbct",
-              "withinDays": 1
+              "withinDays": 3
             }
           },
           {
@@ -39,7 +39,7 @@
               "op": "recency",
               "concept": "http://loinc.org|3184-9",
               "state": "within",
-              "days": 1
+              "days": 3
             }
           }
         ]

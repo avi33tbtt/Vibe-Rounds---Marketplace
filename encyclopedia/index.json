@@ -424,7 +424,7 @@
       "id": "snake.wbct-relations",
       "type": "relation-set",
       "version": "0.1.0",
-      "checksum": "sha256:0f775ddf945149dfe7477b4bcb615cf6bc53df794efe1eec08368dbb5d30ebc8",
+      "checksum": "sha256:9106686cf5332ee60afa95f808c63cc94fc4651e670b6d695d15221d648a0f0d",
       "path": "encyclopedia/relation-set/snake.wbct-relations/0.1.0.json",
       "dependencies": [],
       "status": "draft"

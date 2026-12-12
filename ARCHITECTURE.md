@@ -34,10 +34,10 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `.gitattributes` (1 lines)
 - `catalog.json` (3403 lines)
 - `index.json` (1 lines)
-- `install-list.json` (817 lines)
+- `install-list.json` (830 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (476 lines): Marketplace architecture
+- `ARCHITECTURE.md` (478 lines): Marketplace architecture
 - `CATALOG.md` (153 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
@@ -262,8 +262,17 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `encyclopedia/encyclopedia-element/htn.lisinopril/`
 - `0.1.0.json` (25 lines)
 
+### `encyclopedia/encyclopedia-element/snake.bite/`
+- `0.1.0.json` (34 lines)
+
+### `encyclopedia/encyclopedia-element/snake.whole-blood-clotting-time/`
+- `0.1.0.json` (33 lines)
+
 ### `encyclopedia/form/core.vitals-form/`
 - `0.1.0.json` (21 lines)
+
+### `encyclopedia/form/snake-wbct/`
+- `0.1.0.json` (31 lines)
 
 ### `encyclopedia/projections/fhir/`
 - `package.json` (1357 lines)
@@ -285,6 +294,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### `encyclopedia/relation-set/dm.pathway-relations/`
 - `0.1.0.json` (24 lines)
+
+### `encyclopedia/relation-set/snake.wbct-relations/`
+- `0.1.0.json` (65 lines)
 
 ### `encyclopedia/terminology-reference/terminology.icd-10/`
 - `0.1.0.json` (22 lines)
