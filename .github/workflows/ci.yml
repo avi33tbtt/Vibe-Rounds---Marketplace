@@ -41,6 +41,8 @@ jobs:
         run: node scripts/check-pack.js --all
         env:
           EMR_DIR: _emr
+      - name: Check the released VCF forms under fhir/vcf (S7.07)
+        run: node scripts/import-vcf-forms.js --verify
       - name: Check the catalog is current
         run: node scripts/build-catalog.js --check
       - name: Check the encyclopedia index is current
