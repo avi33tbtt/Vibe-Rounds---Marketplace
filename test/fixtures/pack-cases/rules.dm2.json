@@ -1,0 +1,21 @@
+{
+  "format": "vibe-pack-case-rules/1",
+  "pack": "dm2",
+  "_comment": "PROTOTYPE. Synthetic data only. Test rules for the generator (S12.07); the real dm2 pack rules come with S12.06.",
+  "trigger": {
+    "resourceType": "Condition",
+    "coding": { "system": "http://snomed.info/sct", "code": "44054006", "display": "Type 2 diabetes mellitus" },
+    "onsetDaysAgo": 2800
+  },
+  "result": {
+    "category": "laboratory",
+    "coding": { "system": "http://loinc.org", "code": "4548-4", "display": "Hemoglobin A1c/Hemoglobin.total in Blood" },
+    "value": 8.1,
+    "unit": "%",
+    "windowDays": 90
+  },
+  "noRule": {
+    "coding": { "system": "http://snomed.info/sct", "code": "38341003", "display": "Hypertensive disorder" },
+    "onsetDaysAgo": 1500
+  }
+}

@@ -77,6 +77,8 @@ One command, `node scripts/check-pack.js <pack-dir>` (also `--all`), prints ever
 
 Dates are written **relative to today** (for example "91 days ago") and resolved when the generator runs, so regenerating next month gives the same four outcomes. Output is a FHIR `collection` Bundle with one Patient, in the form the EMR Import tab accepts. Generated files are committed so the checker needs no clock; the checker re-derives them with a fixed date to prove the rules still produce them. Never real data; Synthea-style outside files are a different thing (S12.16 to S12.19).
 
+**Generator (S12.07, built).** `node scripts/pack-cases.js <rules.json> [--out <dir>] [--today YYYY-MM-DD]` writes the four Bundles plus `index.json` (the date used, the sha256 of the rules and of each file, the expected result). `--check` regenerates with the recorded date and names every file that differs, is missing, is extra, or whose rules changed. The rules format is `vibe-pack-case-rules/1`: `trigger` (a Condition coding and `onsetDaysAgo`), `result` (category, coding, value, unit, `windowDays`, optional `recentDaysAgo` and `oldDaysAgo`; default recent = a third of the window, old = window + 30 days) and `noRule` (a Condition the pack does not concern). Example: `test/fixtures/pack-cases/rules.dm2.json`. The first real `rules.json` comes with the DM2 pack (S12.06).
+
 ## 6. Install and activate (S12.08, S12.15)
 
 - The install list (`install-list.json`) gets a new `kind: "pack"` entry per pack with `fits: ["vcf"]`, its `status` and the manifest checksum. Needs a change in `install-list-schema.js` and `build-install-list.js` (a row in S12.08, not here).
