@@ -23,6 +23,10 @@ export const REPOS = {
 // carries the DM2, HTN and CKD examples, plus the analytics that their pathways call.
 export const CASE_TEMPLATES = ['dm2-comprehensive', 'htn-comprehensive', 'dm2-htn-cardiometabolic', 'ckd'];
 export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn', 'ckd'];
+// S13.07b: modules written here because no app carries them (a user installs them). Source: authored/cohort/modules/<key>.json, committed first;
+// the import copies it byte for byte, so it is kept on every import. It is checked by the Cohort checkout's own module validator.
+export const AUTHORED_COHORT_MODULES = ['hf'];
+const HERE = 'avi33tbtt/Vibe-Rounds---Marketplace';
 
 // S7.13: a DRAFT SNOMED CT condition code for each pathway, beside the words in `appliesWhen.conditions`. The codes live here and in
 // fhir/manifest.json (case.pathways[].appliesWhen.codes), never in the copied template files, which stay byte for byte as in the Case app.
@@ -32,7 +36,7 @@ const HTN = { system: 'SNOMED', code: '38341003', display: 'Hypertensive disorde
 const CKD = { system: 'SNOMED', code: '709044004', display: 'Chronic kidney disease', status: 'draft' };
 export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD] };
 
-const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'] };
+const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'], hf: ['heart-failure'] };
 // Topic of a case analytic from its id. Shared analytics (case-snapshot, lab-trends ...) are `general`.
 export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : id === 'ckd' || id.startsWith('ckd-') ? TOPICS.ckd : ['general']);
 // Ids of the pathways (dm2-comprehensive, htn-comprehensive, dm2-htn-cardiometabolic) follow the same prefixes, so caseTopics serves both.
@@ -53,6 +57,15 @@ function copyFile(src, srcPath, destRel, role) {
   mkdirSync(join(dest, '..'), { recursive: true });
   writeFileSync(dest, bytes);
   return { path: destRel, role, sha256: sha(bytes), bytes: bytes.length, source: { repo: src.repo, commit: src.commit, path: srcPath } };
+}
+
+// The authored file at its last commit: that commit is its provenance, so an uncommitted change is refused.
+function authored(key) {
+  const path = `authored/cohort/modules/${key}.json`;
+  if (git(ROOT, 'status', '--porcelain', '--', path) !== '') throw new Error(`${path} has uncommitted changes; provenance would not be exact`);
+  const commit = git(ROOT, 'log', '-1', '--format=%H', '--', path);
+  if (!commit) throw new Error(`${path} is not committed`);
+  return { src: { dir: resolve(ROOT), repo: HERE, commit }, path };
 }
 
 export function importFhir({ caseDir, cohortDir }) {
@@ -96,10 +109,17 @@ export function importFhir({ caseDir, cohortDir }) {
   const dm = require(join(co.dir, 'disease-module.js'));
   const loaded = dm.loadProfiles();
   const modules = [], cohortAnalytics = [];
-  for (const key of COHORT_MODULES) {
-    const prof = loaded.get(key);
+  for (const key of [...COHORT_MODULES, ...AUTHORED_COHORT_MODULES]) {
+    let prof = loaded.get(key), source = { src: co, path: `disease-modules/${key}.json` };
+    if (AUTHORED_COHORT_MODULES.includes(key)) {
+      if (prof) throw new Error(`disease module ${key} is now carried by the cohort app; remove it from AUTHORED_COHORT_MODULES`);
+      source = authored(key);
+      prof = json(source.src, source.path);
+      const v = dm.validateProfile(prof);
+      if (!v.ok || prof.key !== key) throw new Error(`${source.path} is not a valid disease module: ${v.errors.join('; ') || 'its key must be the file name'}`);
+    }
     if (!prof) throw new Error(`disease module ${key} did not load in the cohort app`);
-    const f = copyFile(co, `disease-modules/${key}.json`, `fhir/cohort/modules/${key}.json`, 'disease-module');
+    const f = copyFile(source.src, source.path, `fhir/cohort/modules/${key}.json`, 'disease-module');
     files.push(f);
     const out = [];
     dm.register({ S: (id, title) => ({ id, title }), def: (d) => out.push(d) }, new Map([[key, prof]]));
