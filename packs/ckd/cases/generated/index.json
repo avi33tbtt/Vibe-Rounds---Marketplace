@@ -1,0 +1,32 @@
+{
+  "format": "vibe-pack-cases-index/1",
+  "pack": "ckd",
+  "asOf": "2026-12-12",
+  "rules": "sha256:93e15dcf6b5b9037ecc30675b4f2cef81e45959064d257fac6e318899a1b5a83",
+  "cases": [
+    {
+      "outcome": "signals-no-data",
+      "expected": "suggested",
+      "file": "synthetic-ckd-signals-no-data.json",
+      "sha256": "sha256:bc969215512d3f3477a65c8ded82430857fcd34c5fac06995b075106cfe45249"
+    },
+    {
+      "outcome": "signals-old-data",
+      "expected": "suggested",
+      "file": "synthetic-ckd-signals-old-data.json",
+      "sha256": "sha256:8e4a15a576f8aeb54a68f2f99f3e9354141dec7f58ebededf0d7aab3224855cd"
+    },
+    {
+      "outcome": "signals-recent-data",
+      "expected": "not-suggested",
+      "file": "synthetic-ckd-signals-recent-data.json",
+      "sha256": "sha256:6cbbbf831ce7e73ef5c8a939a23c3eed87169d2de2a419eaac5cc3e40f112ba1"
+    },
+    {
+      "outcome": "no-rule",
+      "expected": "nothing",
+      "file": "synthetic-ckd-no-rule.json",
+      "sha256": "sha256:53601fd224c7c8f12468f53be1c074ca58c151e9289e9b87c39e8f16f43ffc9c"
+    }
+  ]
+}

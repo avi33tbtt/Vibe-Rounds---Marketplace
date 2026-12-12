@@ -1,0 +1,80 @@
+{
+  "format": "vibe-disease-pack/1",
+  "id": "ckd",
+  "version": "0.1.0",
+  "name": "Chronic kidney disease",
+  "summary": "Demo pack: CKD staging pathway, kidney function analytics, Case profile and Cohort module (each with its synthetic data generator), and five contextual elements.",
+  "status": "draft",
+  "dependsOn": [],
+  "governance": {
+    "provenance": "Parts released in this Marketplace (S13.02, S7.10); demo and draft codes; no relation set or form yet (open point G); not reviewed.",
+    "license": "CC0-1.0"
+  },
+  "parts": {
+    "relations": [],
+    "forms": [],
+    "pathways": [
+      {
+        "id": "ckd",
+        "version": "0.1.0",
+        "checksum": "sha256:a1446e8eb0223d8514772c9c8d8f05844c0ebf851fbc30a14c745e8d2d0569f5"
+      }
+    ],
+    "caseProfiles": [
+      {
+        "id": "ckd",
+        "version": "unversioned",
+        "checksum": "sha256:9e5bbf25c32ceaecc96fd102c27c7397d565b6babdd72cb7e3a08c4899609b2e"
+      }
+    ],
+    "caseModules": [
+      {
+        "id": "ckd.kidney-function-completeness",
+        "version": "0.1.0",
+        "checksum": "sha256:b36bd03719a9c23088004998f590e4c16bda056f01606e34da05f016cb90015e"
+      },
+      {
+        "id": "ckd.kidney-function-monitoring-gap",
+        "version": "0.1.0",
+        "checksum": "sha256:1dc9dbd26df68c4a41b22d7666f3619ac215b3ad166c0fdb8130446f38dad06c"
+      }
+    ],
+    "cohortModules": [
+      {
+        "id": "ckd",
+        "version": "0.1.0",
+        "checksum": "sha256:5273a6a4e70f8b81eb4af8aa0bb555132454645e83dda27492bb6e6ec647bbb1"
+      }
+    ],
+    "elements": [
+      {
+        "id": "ckd.core",
+        "version": "0.1.0",
+        "checksum": "sha256:b85a8fc2e51be1eee7d5a7d3cc826f13c8b75ad20d676a31b5357b311fecb23b"
+      },
+      {
+        "id": "ckd.creatinine",
+        "version": "0.1.0",
+        "checksum": "sha256:41bc218eb9ae8fdef8f92b20ecd206621b6f932203df4d0a38d5cc043c0e7f62"
+      },
+      {
+        "id": "ckd.egfr",
+        "version": "0.1.0",
+        "checksum": "sha256:3475ca8f273eb5ca2e072898415554c18fec659f053b1f71b10b63bd568d10c5"
+      },
+      {
+        "id": "ckd.kidney-function",
+        "version": "0.1.0",
+        "checksum": "sha256:082e960f59ae03cd978d2081b7335e82b0840da291b8be8eda0041e2b04adbda"
+      },
+      {
+        "id": "ckd.urine-albumin-creatinine-ratio",
+        "version": "0.1.0",
+        "checksum": "sha256:453c03eb07717cea0264315d4f52712c686c961b42ad0d6271ab548b6840c3ad"
+      }
+    ]
+  },
+  "synthetic": {
+    "rules": "cases/rules.json"
+  }
+}

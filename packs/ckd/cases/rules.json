@@ -1,0 +1,33 @@
+{
+  "format": "vibe-pack-case-rules/1",
+  "pack": "ckd",
+  "_comment": "PROTOTYPE. Synthetic data only. Not for clinical use. Draft codes.",
+  "trigger": {
+    "resourceType": "Condition",
+    "coding": {
+      "system": "http://snomed.info/sct",
+      "code": "709044004",
+      "display": "Chronic kidney disease"
+    },
+    "onsetDaysAgo": 1500
+  },
+  "result": {
+    "category": "laboratory",
+    "coding": {
+      "system": "http://loinc.org",
+      "code": "33914-3",
+      "display": "Glomerular filtration rate/1.73 sq M.predicted [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (MDRD)"
+    },
+    "value": 48,
+    "unit": "mL/min/{1.73_m2}",
+    "windowDays": 180
+  },
+  "noRule": {
+    "coding": {
+      "system": "http://snomed.info/sct",
+      "code": "195967001",
+      "display": "Asthma"
+    },
+    "onsetDaysAgo": 900
+  }
+}

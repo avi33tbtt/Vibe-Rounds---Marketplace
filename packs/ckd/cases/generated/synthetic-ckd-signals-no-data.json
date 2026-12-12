@@ -1,0 +1,61 @@
+{
+  "resourceType": "Bundle",
+  "id": "fx-synthetic-ckd-signals-no-data",
+  "meta": {
+    "tag": [
+      {
+        "system": "urn:vcf:tag",
+        "code": "synthetic",
+        "display": "Synthetic test data, not a real patient"
+      }
+    ]
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/pt-synthetic-ckd-signals-no-data",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-synthetic-ckd-signals-no-data",
+        "gender": "male",
+        "birthDate": "1960-11-15"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/cond-synthetic-ckd-signals-no-data",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-synthetic-ckd-signals-no-data",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "709044004",
+              "display": "Chronic kidney disease"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-synthetic-ckd-signals-no-data"
+        },
+        "onsetDateTime": "2022-11-03"
+      }
+    }
+  ]
+}
