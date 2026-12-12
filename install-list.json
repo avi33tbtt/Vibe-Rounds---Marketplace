@@ -328,6 +328,21 @@
       ]
     },
     {
+      "id": "copd",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "COPD review",
+      "checksum": "sha256:b7dafcaef6fa3a995047713eda407b2d1049efc015bcf1cc59d73bd8fa7f375d",
+      "path": "fhir/case/pathways/copd.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
       "id": "core.fever-chart",
       "kind": "pathway",
       "version": "0.1.0",
@@ -493,6 +508,18 @@
       "status": "draft",
       "checksum": "sha256:9e5bbf25c32ceaecc96fd102c27c7397d565b6babdd72cb7e3a08c4899609b2e",
       "path": "fhir/case/profiles/ckd.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "copd",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:519ce56433f8c699735da50c501d819652cbbae62c4ddd13663ccd2a649f5e95",
+      "path": "fhir/case/profiles/copd.json",
       "fits": [
         "case"
       ],

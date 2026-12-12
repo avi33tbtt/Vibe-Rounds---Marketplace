@@ -18,9 +18,9 @@
     }
   },
   "counts": {
-    "entries": 88,
+    "entries": 90,
     "ccis": 26,
-    "fhir": 62
+    "fhir": 64
   },
   "sections": [
     {
@@ -796,6 +796,90 @@
                   }
                 },
                 {
+                  "key": "fhir/pathways/case/copd",
+                  "id": "copd",
+                  "title": "COPD review",
+                  "kind": "pathway",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "general"
+                  ],
+                  "status": "demo",
+                  "sourceStatus": "starter",
+                  "appliesWhen": [
+                    "copd",
+                    "chronic obstructive pulmonary disease",
+                    "chronic obstructive lung disease",
+                    "emphysema",
+                    "chronic bronchitis"
+                  ],
+                  "files": [
+                    {
+                      "path": "fhir/case/pathways/copd.json",
+                      "role": "template",
+                      "sha256": "b7dafcaef6fa3a995047713eda407b2d1049efc015bcf1cc59d73bd8fa7f375d",
+                      "bytes": 2546
+                    },
+                    {
+                      "path": "fhir/case/profiles/copd.json",
+                      "role": "profile",
+                      "sha256": "519ce56433f8c699735da50c501d819652cbbae62c4ddd13663ccd2a649f5e95",
+                      "bytes": 5958
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "analytic": "case-snapshot",
+                      "key": "fhir/analytics/case/case-snapshot",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "problem-list",
+                      "key": "fhir/analytics/case/problem-list",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "lab-trends",
+                      "key": "fhir/analytics/case/lab-trends",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-history",
+                      "key": "fhir/analytics/case/medication-history",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-safety",
+                      "key": "fhir/analytics/case/medication-safety",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "comorbidity-burden",
+                      "key": "fhir/analytics/case/comorbidity-burden",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "encounter-history",
+                      "key": "fhir/analytics/case/encounter-history",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "what-changed",
+                      "key": "fhir/analytics/case/what-changed",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "copd-review",
+                      "key": "fhir/analytics/case/copd-review",
+                      "optional": false
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "33176827ee660f2ed930bf5c25ab063255e725f3"
+                  }
+                },
+                {
                   "key": "fhir/pathways/case/dm2-comprehensive",
                   "id": "dm2-comprehensive",
                   "title": "Type 2 diabetes comprehensive review",
@@ -1246,7 +1330,8 @@
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1297,12 +1382,38 @@
                   ],
                   "usedBy": [
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
                     "commit": "33176827ee660f2ed930bf5c25ab063255e725f3",
                     "path": "case-catalog.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/case/copd-review",
+                  "id": "copd-review",
+                  "title": "COPD: review",
+                  "kind": "analytic",
+                  "delivery": "listing",
+                  "topics": [
+                    "general"
+                  ],
+                  "status": "demo",
+                  "version": "1",
+                  "modes": [
+                    "V1",
+                    "V3",
+                    "V4"
+                  ],
+                  "usedBy": [
+                    "fhir/pathways/case/copd"
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "33176827ee660f2ed930bf5c25ab063255e725f3",
+                    "path": "case-profile-analytic.js"
                   }
                 },
                 {
@@ -1479,7 +1590,8 @@
                   ],
                   "usedBy": [
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1637,7 +1749,8 @@
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1666,7 +1779,8 @@
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1693,7 +1807,8 @@
                   "usedBy": [
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1722,7 +1837,8 @@
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1749,7 +1865,8 @@
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
                     "fhir/pathways/case/ckd",
-                    "fhir/pathways/case/hf"
+                    "fhir/pathways/case/hf",
+                    "fhir/pathways/case/copd"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -3028,12 +3145,14 @@
       "fhir/analytics/case/care-gaps",
       "fhir/analytics/case/case-snapshot",
       "fhir/analytics/case/comorbidity-burden",
+      "fhir/analytics/case/copd-review",
       "fhir/analytics/case/encounter-history",
       "fhir/analytics/case/lab-trends",
       "fhir/analytics/case/medication-history",
       "fhir/analytics/case/medication-safety",
       "fhir/analytics/case/problem-list",
-      "fhir/analytics/case/what-changed"
+      "fhir/analytics/case/what-changed",
+      "fhir/pathways/case/copd"
     ],
     "heart-failure": [
       "fhir/analytics/case/hf-review",

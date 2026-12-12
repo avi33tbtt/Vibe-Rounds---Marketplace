@@ -23,6 +23,17 @@
       }
     },
     {
+      "path": "fhir/case/pathways/copd.json",
+      "role": "template",
+      "sha256": "b7dafcaef6fa3a995047713eda407b2d1049efc015bcf1cc59d73bd8fa7f375d",
+      "bytes": 2546,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "db65a1ad550c442d576a2e17e97d9a16a47c576a",
+        "path": "authored/case/pathways/copd.json"
+      }
+    },
+    {
       "path": "fhir/case/pathways/dm2-comprehensive.json",
       "role": "template",
       "sha256": "37a7398b2e55827cefa6f5ff907ee21f2a7e702f1110efbde0af49e286e9c7a3",
@@ -51,7 +62,7 @@
       "bytes": 2509,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "a9cdba997b4d7a7e950dd84cd031253978213dec",
+        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
         "path": "authored/case/pathways/hf.json"
       }
     },
@@ -75,6 +86,17 @@
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
         "commit": "33176827ee660f2ed930bf5c25ab063255e725f3",
         "path": "profiles/ckd.json"
+      }
+    },
+    {
+      "path": "fhir/case/profiles/copd.json",
+      "role": "profile",
+      "sha256": "519ce56433f8c699735da50c501d819652cbbae62c4ddd13663ccd2a649f5e95",
+      "bytes": 5958,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "db65a1ad550c442d576a2e17e97d9a16a47c576a",
+        "path": "authored/case/profiles/copd.json"
       }
     },
     {
@@ -106,7 +128,7 @@
       "bytes": 6467,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "a9cdba997b4d7a7e950dd84cd031253978213dec",
+        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
         "path": "authored/case/profiles/hf.json"
       }
     },
@@ -139,7 +161,7 @@
       "bytes": 6333,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "3e697d4f5b783e1a994dcef37f51e4e911c53f08",
+        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
         "path": "authored/cohort/modules/copd.json"
       }
     },
@@ -172,7 +194,7 @@
       "bytes": 5035,
       "source": {
         "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
-        "commit": "a9cdba997b4d7a7e950dd84cd031253978213dec",
+        "commit": "af32b5110bbac68971bd4fda96879f8780fb72eb",
         "path": "authored/cohort/modules/hf.json"
       }
     },
@@ -585,6 +607,76 @@
           "fhir/case/pathways/hf.json",
           "fhir/case/profiles/hf.json"
         ]
+      },
+      {
+        "id": "copd",
+        "title": "COPD review",
+        "status": "starter",
+        "topics": [
+          "general"
+        ],
+        "appliesWhen": {
+          "conditions": [
+            "copd",
+            "chronic obstructive pulmonary disease",
+            "chronic obstructive lung disease",
+            "emphysema",
+            "chronic bronchitis"
+          ],
+          "minData": [
+            "problems"
+          ],
+          "codes": [
+            {
+              "system": "SNOMED",
+              "code": "13645005",
+              "display": "Chronic obstructive lung disease",
+              "status": "draft"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "analytic": "case-snapshot",
+            "optional": false
+          },
+          {
+            "analytic": "problem-list",
+            "optional": false
+          },
+          {
+            "analytic": "lab-trends",
+            "optional": false
+          },
+          {
+            "analytic": "medication-history",
+            "optional": false
+          },
+          {
+            "analytic": "medication-safety",
+            "optional": false
+          },
+          {
+            "analytic": "comorbidity-burden",
+            "optional": true
+          },
+          {
+            "analytic": "encounter-history",
+            "optional": true
+          },
+          {
+            "analytic": "what-changed",
+            "optional": true
+          },
+          {
+            "analytic": "copd-review",
+            "optional": false
+          }
+        ],
+        "files": [
+          "fhir/case/pathways/copd.json",
+          "fhir/case/profiles/copd.json"
+        ]
       }
     ],
     "analytics": [
@@ -631,7 +723,8 @@
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       },
       {
@@ -674,7 +767,29 @@
         },
         "usedBy": [
           "ckd",
-          "hf"
+          "hf",
+          "copd"
+        ]
+      },
+      {
+        "id": "copd-review",
+        "title": "COPD: review",
+        "version": "1",
+        "topics": [
+          "general"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "33176827ee660f2ed930bf5c25ab063255e725f3",
+          "path": "case-profile-analytic.js"
+        },
+        "usedBy": [
+          "copd"
         ]
       },
       {
@@ -828,7 +943,8 @@
         },
         "usedBy": [
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       },
       {
@@ -962,7 +1078,8 @@
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       },
       {
@@ -987,7 +1104,8 @@
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       },
       {
@@ -1010,7 +1128,8 @@
         "usedBy": [
           "htn-comprehensive",
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       },
       {
@@ -1035,7 +1154,8 @@
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       },
       {
@@ -1058,7 +1178,8 @@
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
           "ckd",
-          "hf"
+          "hf",
+          "copd"
         ]
       }
     ]

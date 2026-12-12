@@ -28,7 +28,7 @@ export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn', 'ckd'];
 export const AUTHORED_COHORT_MODULES = ['hf', 'copd'];
 // S13.08e: the same for Case: a disease profile and its pathway written here (authored/case/profiles/<key>.json, authored/case/pathways/<key>.json). The profile may carry
 // an `analytic` block, so its analytic `<key>-review` is made by the Case checkout's case-profile-analytic.js, not found in its static catalogs.
-export const AUTHORED_CASE_DISEASES = ['hf'];
+export const AUTHORED_CASE_DISEASES = ['hf', 'copd'];
 const HERE = 'avi33tbtt/Vibe-Rounds---Marketplace';
 
 // S7.13: a DRAFT SNOMED CT condition code for each pathway, beside the words in `appliesWhen.conditions`. The codes live here and in
@@ -38,7 +38,8 @@ const DM2 = { system: 'SNOMED', code: '44054006', display: 'Type 2 diabetes mell
 const HTN = { system: 'SNOMED', code: '38341003', display: 'Hypertensive disorder', status: 'draft' };
 const CKD = { system: 'SNOMED', code: '709044004', display: 'Chronic kidney disease', status: 'draft' };
 const HF = { system: 'SNOMED', code: '84114007', display: 'Heart failure', status: 'draft' };
-export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD], hf: [HF] };
+const COPD = { system: 'SNOMED', code: '13645005', display: 'Chronic obstructive lung disease', status: 'draft' };
+export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD], hf: [HF], copd: [COPD] };
 
 const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'], hf: ['heart-failure'], copd: ['copd'] };
 // Topic of a case analytic from its id. Shared analytics (case-snapshot, lab-trends ...) are `general`.
@@ -101,7 +102,7 @@ export function importFhir({ caseDir, cohortDir }) {
     P.setActive(() => ({ profiles: [profile], pathways: [t], problems: [], seeded: [] })); TR.setActive(() => ({ pathways: [t], problems: [] }));
     try {
       const chk = P.loadProfilesChecked(), tr = TR.loadTemplates();
-      const errs = [...chk.errors, ...tr.errors].filter((e) => /\bhf\b|hf-/.test(JSON.stringify(e)) || JSON.stringify(e).includes(`"${key}`));
+      const errs = [...chk.errors, ...tr.errors].filter((e) => new RegExp(`\\b${key}\\b|${key}-`).test(JSON.stringify(e)) || JSON.stringify(e).includes(`"${key}`));
       if (errs.length || !chk.profiles.some((x) => x.key === key) || !tr.templates.some((x) => x.key === key) || profile.key !== key || t.key !== key) throw new Error(`${ps.path} and ${ts.path} are not accepted by the case app: ${JSON.stringify(errs)}`);
       made.push(...PA.analytics().filter((a) => a.id === `${key}-review`));
     } finally { P.setActive(() => ({ profiles: [], pathways: [], problems: [], seeded: [] })); TR.setActive(() => ({ pathways: [], problems: [] })); }

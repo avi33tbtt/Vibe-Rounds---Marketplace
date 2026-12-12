@@ -59,9 +59,10 @@ _None yet._ No CCIS analytics package is written for a cohort yet. Every publish
 
 ### Pathways
 
-**Case** (5)
+**Case** (6)
 
 - `ckd` CKD review (chronic-kidney-disease · demo)
+- `copd` COPD review (general · demo)
 - `dm2-comprehensive` Type 2 diabetes comprehensive review (diabetes · demo)
 - `dm2-htn-cardiometabolic` Type 2 diabetes and hypertension: cardiometabolic review (diabetes, hypertension · demo)
 - `hf` Heart failure review (heart-failure · demo)
@@ -73,12 +74,13 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 
 ### Analytics
 
-**Case** (21)
+**Case** (22)
 
 - `care-gaps` Care gaps and screening (general · demo · rev 4 · modes V1 V3 V4) [listing: code lives in the app]
 - `case-snapshot` Case snapshot (general · demo · rev 5 · modes V1 V3 V4) [listing: code lives in the app]
 - `ckd-staging` CKD: stage, albuminuria and kidney-relevant drugs (chronic-kidney-disease · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `comorbidity-burden` Comorbidity and burden (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
+- `copd-review` COPD: review (general · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-complications` Type 2 diabetes: complications and cardiovascular protection (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-hba1c-control` Type 2 diabetes: HbA1c control (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-htn-bundle` Type 2 diabetes with hypertension: cardiometabolic bundle (diabetes, hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
@@ -141,7 +143,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - **chronic-kidney-disease**: 17 entries
 - **copd**: 7 entries
 - **diabetes**: 25 entries
-- **general**: 17 entries
+- **general**: 19 entries
 - **heart-failure**: 9 entries
 - **hypertension**: 16 entries
 - **snake-envenomation**: 4 entries
