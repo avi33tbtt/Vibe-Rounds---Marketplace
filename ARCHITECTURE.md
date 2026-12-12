@@ -32,13 +32,13 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### Root
 - `.gitattributes` (1 lines)
-- `catalog.json` (3193 lines)
+- `catalog.json` (3298 lines)
 - `index.json` (1 lines)
-- `install-list.json` (734 lines)
+- `install-list.json` (761 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (428 lines): Marketplace architecture
-- `CATALOG.md` (149 lines): Marketplace catalog
+- `ARCHITECTURE.md` (442 lines): Marketplace architecture
+- `CATALOG.md` (151 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
@@ -130,10 +130,12 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### `authored/case/pathways/`
 - `copd.json` (151 lines)
+- `fever.json` (121 lines)
 - `hf.json` (151 lines)
 
 ### `authored/case/profiles/`
 - `copd.json` (300 lines)
+- `fever.json` (155 lines)
 - `hf.json` (329 lines)
 
 ### `authored/cohort/modules/`
@@ -301,7 +303,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (23 lines)
 
 ### `fhir/`
-- `manifest.json` (2069 lines)
+- `manifest.json` (2178 lines)
 
 ### `fhir/case/pathways/`
 - `ckd.json` (32 lines)
@@ -356,6 +358,20 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `synthetic-ckd-signals-old-data.json` (98 lines)
 - `synthetic-ckd-signals-recent-data.json` (98 lines)
 
+### `packs/dm2/`
+- `pack.json` (127 lines)
+
+### `packs/dm2/cases/`
+- `rules.json` (33 lines)
+- `README.md` (9 lines): Type 2 diabetes pack synthetic cases
+
+### `packs/dm2/cases/generated/`
+- `index.json` (32 lines)
+- `synthetic-dm2-no-rule.json` (61 lines)
+- `synthetic-dm2-signals-no-data.json` (61 lines)
+- `synthetic-dm2-signals-old-data.json` (98 lines)
+- `synthetic-dm2-signals-recent-data.json` (98 lines)
+
 ### `packs/htn/`
 - `pack.json` (70 lines)
 
@@ -393,7 +409,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `field-mapping.js` (61 lines): Encyclopedia chunk 7.4 (field-mapping tool, S7.09a): an EMR lists its own fields with the codes it already holds; the tool says which encyclopedia element
 - `form-schema.js` (116 lines): Encyclopedia chunk 4.1 (ENCYCLOPEDIA_PLAN.md section 6, docs/CONVENTIONS.md): internal forms built from elements. Pure, no dependencies.
 - `graph-queries.js` (110 lines): Encyclopedia chunk 3.4: graph queries over the relation sets. By code and id only, no LLM, no patient data kept. Prototype, synthetic data only.
-- `import-fhir.js` (176 lines): Import the DM2, HTN and CKD content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
+- `import-fhir.js` (177 lines): Import the DM2, HTN and CKD content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
 - `import-vcf-forms.js` (106 lines): S7.07b: publish RELEASED VCF forms (and the released package that lists them) under fhir/vcf/. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `install-list-schema.js` (107 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `mapping-coverage.js` (73 lines): Encyclopedia chunk 2.5: mapping coverage report, mapped vs unmapped by element and by system.

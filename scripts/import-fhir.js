@@ -28,7 +28,7 @@ export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn', 'ckd'];
 export const AUTHORED_COHORT_MODULES = ['hf', 'copd'];
 // S13.08e: the same for Case: a disease profile and its pathway written here (authored/case/profiles/<key>.json, authored/case/pathways/<key>.json). The profile may carry
 // an `analytic` block, so its analytic `<key>-review` is made by the Case checkout's case-profile-analytic.js, not found in its static catalogs.
-export const AUTHORED_CASE_DISEASES = ['hf', 'copd'];
+export const AUTHORED_CASE_DISEASES = ['hf', 'copd', 'fever'];
 const HERE = 'avi33tbtt/Vibe-Rounds---Marketplace';
 
 // S7.13: a DRAFT SNOMED CT condition code for each pathway, beside the words in `appliesWhen.conditions`. The codes live here and in
@@ -39,9 +39,10 @@ const HTN = { system: 'SNOMED', code: '38341003', display: 'Hypertensive disorde
 const CKD = { system: 'SNOMED', code: '709044004', display: 'Chronic kidney disease', status: 'draft' };
 const HF = { system: 'SNOMED', code: '84114007', display: 'Heart failure', status: 'draft' };
 const COPD = { system: 'SNOMED', code: '13645005', display: 'Chronic obstructive lung disease', status: 'draft' };
-export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD], hf: [HF], copd: [COPD] };
+const FEVER = { system: 'SNOMED', code: '386661006', display: 'Fever', status: 'draft' };
+export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD], hf: [HF], copd: [COPD], fever: [FEVER] };
 
-const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'], hf: ['heart-failure'], copd: ['copd'] };
+const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'], hf: ['heart-failure'], copd: ['copd'], fever: ['fever'] };
 // Topic of a case analytic from its id. Shared analytics (case-snapshot, lab-trends ...) are `general`.
 export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : id === 'ckd' || id.startsWith('ckd-') ? TOPICS.ckd : id === 'hf' || id.startsWith('hf-') ? TOPICS.hf : ['general']);
 // Ids of the pathways (dm2-comprehensive, htn-comprehensive, dm2-htn-cardiometabolic) follow the same prefixes, so caseTopics serves both.

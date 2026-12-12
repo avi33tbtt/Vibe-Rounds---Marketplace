@@ -543,6 +543,21 @@
       ]
     },
     {
+      "id": "fever",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "Fever review",
+      "checksum": "sha256:b055efd744f7817c2d8b92bb1bd9ef3c921ca12a1d0546d09bb2ea5f792848ff",
+      "path": "fhir/case/pathways/fever.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
       "id": "hf",
       "kind": "pathway",
       "version": "unversioned",
@@ -630,6 +645,18 @@
       "status": "draft",
       "checksum": "sha256:e38ae9c36f77120e6f97ae878cb4abd7107f278aadac285d8882c0c2f256aae5",
       "path": "fhir/case/profiles/dm2-htn.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "fever",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:045359b65f8df5dc6838c583f54d8009f0fb18500fd2f321d93ba4ec1b9c04f4",
+      "path": "fhir/case/profiles/fever.json",
       "fits": [
         "case"
       ],

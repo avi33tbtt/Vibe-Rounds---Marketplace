@@ -1,0 +1,155 @@
+{
+  "key": "fever",
+  "title": "Fever",
+  "template": "fever",
+  "generator": {
+    "condition": {
+      "snomed": "386661006",
+      "name": "Fever"
+    },
+    "minAge": 18,
+    "maxAge": 90,
+    "labs": [
+      {
+        "name": "Body temperature",
+        "loinc": "8310-5",
+        "unit": "Cel",
+        "typical": 38.6,
+        "spread": 0.7
+      },
+      {
+        "name": "Heart rate",
+        "loinc": "8867-4",
+        "unit": "/min",
+        "typical": 98,
+        "spread": 12
+      }
+    ],
+    "drugs": [
+      {
+        "name": "Paracetamol",
+        "rxnorm": "161",
+        "share": 0.6
+      },
+      {
+        "name": "Ibuprofen",
+        "rxnorm": "5640",
+        "share": 0.3
+      }
+    ]
+  },
+  "analytic": {
+    "condition": {
+      "snomed": "386661006",
+      "icd10": "R50"
+    },
+    "labs": [
+      {
+        "name": "Body temperature",
+        "loinc": "8310-5",
+        "unit": "Cel"
+      },
+      {
+        "name": "Heart rate",
+        "loinc": "8867-4",
+        "unit": "/min"
+      }
+    ],
+    "drugClasses": [
+      {
+        "name": "Paracetamol",
+        "rxnorm": [
+          "161"
+        ]
+      },
+      {
+        "name": "Ibuprofen",
+        "rxnorm": [
+          "5640"
+        ]
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "Body temperature (Cel)",
+      "when": [
+        "fever-review"
+      ],
+      "from": [
+        {
+          "analytic": "fever-review",
+          "values": [
+            "Latest Body temperature (Cel)"
+          ],
+          "day": "Body temperature date"
+        }
+      ]
+    },
+    {
+      "name": "Heart rate (/min)",
+      "when": [
+        "fever-review"
+      ],
+      "from": [
+        {
+          "analytic": "fever-review",
+          "values": [
+            "Latest Heart rate (/min)"
+          ],
+          "day": "Heart rate date"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "detail-chart-1",
+      "analytic": "fever-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Body temperature",
+      "unit": "Cel",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-2",
+      "analytic": "fever-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Heart rate",
+      "unit": "/min",
+      "pairedWith": "detail"
+    }
+  ],
+  "drillCodes": [
+    {
+      "analytic": "fever-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "8310-5",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "fever-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "8867-4",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "fever-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "161",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "fever-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "5640",
+      "source": "sql:rx4"
+    }
+  ]
+}
