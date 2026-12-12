@@ -1,0 +1,33 @@
+{
+  "format": "vibe-pack-case-rules/1",
+  "pack": "htn",
+  "_comment": "PROTOTYPE. Synthetic data only. Not for clinical use. Draft codes.",
+  "trigger": {
+    "resourceType": "Condition",
+    "coding": {
+      "system": "http://snomed.info/sct",
+      "code": "38341003",
+      "display": "Hypertensive disorder"
+    },
+    "onsetDaysAgo": 1500
+  },
+  "result": {
+    "category": "vital-signs",
+    "coding": {
+      "system": "http://loinc.org",
+      "code": "8480-6",
+      "display": "Systolic blood pressure"
+    },
+    "value": 152,
+    "unit": "mm[Hg]",
+    "windowDays": 90
+  },
+  "noRule": {
+    "coding": {
+      "system": "http://snomed.info/sct",
+      "code": "195967001",
+      "display": "Asthma"
+    },
+    "onsetDaysAgo": 900
+  }
+}

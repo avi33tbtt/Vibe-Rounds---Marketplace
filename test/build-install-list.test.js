@@ -167,7 +167,7 @@ test('a pack whose manifest fails its schema, is not JSON, or sits in the wrong 
   const edit = (f) => { const d = copy(); const file = path.join(d, 'packs', 'ckd', 'pack.json'); f(d, file, JSON.parse(fs.readFileSync(file, 'utf8'))); return run(d, false); };
   let r = edit((d, file, m) => { m.status = 'finished'; fs.writeFileSync(file, JSON.stringify(m)); });
   assert.ok(r.problems.some(p => /packs\/ckd\/pack\.json: pack\.status/.test(p)), r.problems.join('\n'));
-  assert.ok(!r.list.entries.some(e => e.kind === 'pack'));
+  assert.ok(!r.list.entries.some(e => e.kind === 'pack' && e.id === 'ckd'));
   r = edit((d, file) => fs.writeFileSync(file, '{ not json'));
   assert.ok(r.problems.some(p => /pack\.json: is not JSON/.test(p)));
   r = edit((d, file, m) => { fs.cpSync(path.join(d, 'packs', 'ckd'), path.join(d, 'packs', 'kidney'), { recursive: true }); fs.rmSync(path.join(d, 'packs', 'ckd'), { recursive: true }); });

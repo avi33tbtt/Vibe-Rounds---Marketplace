@@ -389,3 +389,28 @@ test('the CKD pack names a missing generator when the block is removed from the 
     fs.writeFileSync(f, orig); fs.writeFileSync(ilf, ilo); fs.writeFileSync(pkf, pko);
   }
 });
+
+test('the HTN (S12.11c) pack in packs/ passes, and --all finds it', () => {
+  const repo = path.join(__dirname, '..');
+  const r = checkPack(path.join(repo, 'packs', 'htn'), { emrDir: null });
+  assert.deepStrictEqual(r.faults, []);
+  const cli = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), '--all'], { encoding: 'utf8', env: { ...process.env, EMR_DIR: '' } });
+  assert.strictEqual(cli.status, 0, cli.stdout + cli.stderr); assert.match(cli.stdout, /^ok .*packs[\\/]htn/m);
+});
+
+test('the HTN (S12.11c) pack names a missing generator when the block is removed from the module or the profile', () => {
+  const repo = path.join(__dirname, '..'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'htnreal-'));
+  for (const x of ['install-list.json', 'fhir', 'artefacts', 'encyclopedia', 'packs']) fs.cpSync(path.join(repo, x), path.join(root, x), { recursive: true });
+  const dir = path.join(root, 'packs', 'htn');
+  assert.deepStrictEqual(checkPack(dir, { root, emrDir: null }).faults, []);
+  for (const [file, label] of [['fhir/cohort/modules/htn.json', 'cohortModules'], ['fhir/case/profiles/htn.json', 'caseProfiles']]) {
+    const f = path.join(root, file), orig = fs.readFileSync(f, 'utf8'), body = JSON.parse(orig); delete body.generator;
+    const text = JSON.stringify(body, null, 2); fs.writeFileSync(f, text);
+    const ilf = path.join(root, 'install-list.json'), pkf = path.join(dir, 'pack.json'), ilo = fs.readFileSync(ilf, 'utf8'), pko = fs.readFileSync(pkf, 'utf8');   // as a re-release: new checksum in both
+    const il = JSON.parse(ilo), pk = JSON.parse(pko), e = il.entries.find(x => x.path === file); e.checksum = sha(text); pk.parts[label][0].checksum = sha(text);
+    write(ilf, il); write(pkf, pk);
+    const m = msgs(checkPack(dir, { root, emrDir: null }));
+    assert.match(m, new RegExp(`parts\\.${label}: htn: has no \`generator\` block`)); assert.doesNotMatch(m, /checksum/);
+    fs.writeFileSync(f, orig); fs.writeFileSync(ilf, ilo); fs.writeFileSync(pkf, pko);
+  }
+});

@@ -1,0 +1,64 @@
+{
+  "format": "vibe-disease-pack/1",
+  "id": "htn",
+  "version": "0.1.0",
+  "name": "Hypertension",
+  "summary": "Demo pack: hypertension comprehensive review pathway, Case profile and Cohort module (each with its synthetic data generator), and four contextual elements.",
+  "status": "draft",
+  "dependsOn": [],
+  "governance": {
+    "provenance": "Parts released in this Marketplace (S12.11, S7.04c); demo and draft codes. No relation set, form or Case analytic spec yet: the blood pressure form is released in VCF only and a hypertension relation is not written (S12.06c, S5.12); not reviewed.",
+    "license": "CC0-1.0"
+  },
+  "parts": {
+    "relations": [],
+    "forms": [],
+    "pathways": [
+      {
+        "id": "htn-comprehensive",
+        "version": "unversioned",
+        "checksum": "sha256:ff53048d13d3b514347098146b33d177541daff68fa2f230bf7d6ba59fea5900"
+      }
+    ],
+    "caseProfiles": [
+      {
+        "id": "htn",
+        "version": "unversioned",
+        "checksum": "sha256:8f5be750b3f5be6a2ca3f6c83ab43459daede602c03111b4e661a1a2cc7de343"
+      }
+    ],
+    "caseModules": [],
+    "cohortModules": [
+      {
+        "id": "htn",
+        "version": "0.1.0",
+        "checksum": "sha256:320612679b9d70454c5b9fb91a7493562b319b927d8739f7a4780ef1d4f0cfa9"
+      }
+    ],
+    "elements": [
+      {
+        "id": "htn.amlodipine",
+        "version": "0.1.0",
+        "checksum": "sha256:7998585d5b0efd390ad16f82233c406e25e656d0492ad364132d326dd3df6fc9"
+      },
+      {
+        "id": "htn.core",
+        "version": "0.1.0",
+        "checksum": "sha256:35ee811c4d5bed764822973cdac7047d618d16aefc62772fe504e4fa91ada532"
+      },
+      {
+        "id": "htn.hypertension",
+        "version": "0.1.0",
+        "checksum": "sha256:85fe073995ac33d154744c9fa9f935f69841e9445f1f828ba9a19e9db7b3aee6"
+      },
+      {
+        "id": "htn.lisinopril",
+        "version": "0.1.0",
+        "checksum": "sha256:dfda2415434bbb738615cc4f97e4142d16caca15d88f5a96f56999bc37fadfec"
+      }
+    ]
+  },
+  "synthetic": {
+    "rules": "cases/rules.json"
+  }
+}
