@@ -198,7 +198,7 @@
       "version": "0.1.0",
       "status": "demo",
       "title": "Chronic kidney disease",
-      "checksum": "sha256:844972b3e1203b4ffdc0f21fbd34e93a226ecfe3eac4c255ce57f6ccbe2b70ab",
+      "checksum": "sha256:5273a6a4e70f8b81eb4af8aa0bb555132454645e83dda27492bb6e6ec647bbb1",
       "path": "fhir/cohort/modules/ckd.json",
       "fits": [
         "cohort"
