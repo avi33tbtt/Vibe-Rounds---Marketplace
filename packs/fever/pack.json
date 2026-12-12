@@ -1,0 +1,70 @@
+{
+  "format": "vibe-disease-pack/1",
+  "id": "fever",
+  "version": "0.1.0",
+  "name": "Fever",
+  "summary": "Demo pack: fever relations, the fever chart and trajectory pathways, the Case fever pathway and profile (with its synthetic data generator), the released body-temperature form and two contextual elements.",
+  "status": "draft",
+  "dependsOn": [],
+  "governance": {
+    "provenance": "Parts released in this Marketplace (S12.12, S7.11, S5.03); demo and draft codes written from memory, not verified. Includes the released VCF form `body-temperature` 1 (S12.06c). No Cohort module or Case analytic spec; the fever profile makes its own analytic `fever-review`. Relation set is draft, no reviewer; not reviewed.",
+    "license": "CC0-1.0"
+  },
+  "parts": {
+    "relations": [
+      {
+        "id": "core.fever-relations",
+        "version": "0.1.0",
+        "checksum": "sha256:0096c4429af55c74a98691b89da20657f530ac996f5598c9330727a2d0361dba"
+      }
+    ],
+    "forms": [
+      {
+        "id": "body-temperature",
+        "version": "1",
+        "checksum": "sha256:3658bca05a5c6c8018b181336547ac8e192459790a36ae6cc235b953987a47a7"
+      }
+    ],
+    "pathways": [
+      {
+        "id": "core.fever-chart",
+        "version": "0.1.0",
+        "checksum": "sha256:d9f4d0ff393da5a2714197a5db325a2163425fc862638172a2224ed6f40c4fbd"
+      },
+      {
+        "id": "core.fever-trajectory",
+        "version": "0.1.0",
+        "checksum": "sha256:07b7643c37faecd994956bd450ada5a3da02b46c0b83d0202c83c613910fc49d"
+      },
+      {
+        "id": "fever",
+        "version": "unversioned",
+        "checksum": "sha256:b055efd744f7817c2d8b92bb1bd9ef3c921ca12a1d0546d09bb2ea5f792848ff"
+      }
+    ],
+    "caseProfiles": [
+      {
+        "id": "fever",
+        "version": "unversioned",
+        "checksum": "sha256:045359b65f8df5dc6838c583f54d8009f0fb18500fd2f321d93ba4ec1b9c04f4"
+      }
+    ],
+    "caseModules": [],
+    "cohortModules": [],
+    "elements": [
+      {
+        "id": "core.body-temperature",
+        "version": "0.1.0",
+        "checksum": "sha256:6c2a36c32a4a47ad775c2f738a2342e725e783a80fe601e28ac5a8141582b07d"
+      },
+      {
+        "id": "core.fever",
+        "version": "0.1.0",
+        "checksum": "sha256:ce2a5e9c13037e0d2a26629fcd46856deb6f26f16c50d24cd69614dbb25abb91"
+      }
+    ]
+  },
+  "synthetic": {
+    "rules": "cases/rules.json"
+  }
+}

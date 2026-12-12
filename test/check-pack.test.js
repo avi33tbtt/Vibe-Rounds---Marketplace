@@ -448,3 +448,24 @@ test('the DM2 pack names its relation end when the released hba1c form is droppe
   pk.parts.forms = []; write(pkf, pk);
   assert.match(msgs(checkPack(dir, { root, emrDir: null })), /hba1c/);
 });
+
+test('the fever (S12.12c) pack in packs/ passes, lists the Case fever pathway and profile and the released body-temperature form, and --all finds it', () => {
+  const repo = path.join(__dirname, '..');
+  assert.deepStrictEqual(checkPack(path.join(repo, 'packs', 'fever'), { emrDir: null }).faults, []);
+  const pack = JSON.parse(fs.readFileSync(path.join(repo, 'packs', 'fever', 'pack.json'), 'utf8'));
+  assert.deepStrictEqual(pack.parts.forms.map(f => `${f.id}@${f.version}`), ['body-temperature@1']);
+  assert.deepStrictEqual(pack.parts.caseProfiles.map(f => f.id), ['fever']);
+  assert.ok(pack.parts.pathways.some(f => f.id === 'fever'));
+  assert.strictEqual(pack.status, 'draft');
+  const cli = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), '--all'], { encoding: 'utf8', env: { ...process.env, EMR_DIR: '' } });
+  assert.strictEqual(cli.status, 0, cli.stdout + cli.stderr); assert.match(cli.stdout, /^ok .*packs[\\/]fever/m);
+});
+
+test('the fever pack names its generator carrier when the Case fever profile is dropped from the pack', () => {
+  const repo = path.join(__dirname, '..'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'feverprof-'));
+  for (const x of ['install-list.json', 'fhir', 'artefacts', 'encyclopedia', 'packs']) fs.cpSync(path.join(repo, x), path.join(root, x), { recursive: true });
+  const dir = path.join(root, 'packs', 'fever'), pkf = path.join(dir, 'pack.json'), pk = JSON.parse(fs.readFileSync(pkf, 'utf8'));
+  assert.deepStrictEqual(checkPack(dir, { root, emrDir: null }).faults, []);
+  pk.parts.caseProfiles = []; write(pkf, pk);
+  assert.match(msgs(checkPack(dir, { root, emrDir: null })), /synthetic data generator/);
+});

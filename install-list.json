@@ -344,6 +344,19 @@
       "dataNeeds": []
     },
     {
+      "id": "fever",
+      "kind": "pack",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Fever",
+      "checksum": "sha256:8bd7439e011f849a4a0213a0be38b7c74305061ab7d2e3990a6695a7391027fa",
+      "path": "packs/fever/pack.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "htn",
       "kind": "pack",
       "version": "0.1.0",
