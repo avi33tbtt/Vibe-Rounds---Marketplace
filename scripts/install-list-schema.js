@@ -7,12 +7,13 @@
 const fs = require('fs');
 
 const FORMAT = 'vibe-market-install-list/1';
-const KINDS = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link', 'analytics-spec'];
+const KINDS = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link', 'analytics-spec', 'pack'];
 const STATUSES = ['draft', 'starter', 'demo', 'reviewed', 'published', 'deprecated'];
 const APPS = ['case', 'cohort', 'vcf'];
 // S5.17a: VCF installs only these kinds; the first three are VCF's alone to need, so they must name it.
-const VCF_KINDS = ['form', 'relation', 'module-link', 'pathway'];
-const VCF_ONLY_NEEDS = ['form', 'relation', 'module-link'];
+// S12.08a: a disease pack (packs/<id>/pack.json) is installed and activated in VCF only, so it must name vcf.
+const VCF_KINDS = ['form', 'relation', 'module-link', 'pathway', 'pack'];
+const VCF_ONLY_NEEDS = ['form', 'relation', 'module-link', 'pack'];
 const ID = /^[A-Za-z][A-Za-z0-9._-]{0,80}$/;
 const VERSION = /^[0-9A-Za-z][0-9A-Za-z.+-]{0,30}$/;
 const CHECKSUM = /^sha256:[0-9a-f]{64}$/;

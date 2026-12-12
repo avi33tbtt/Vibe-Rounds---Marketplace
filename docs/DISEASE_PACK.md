@@ -86,7 +86,7 @@ Dates are written **relative to today** (for example "91 days ago") and resolved
 
 ## 6. Install and activate (S12.08, S12.15)
 
-- The install list (`install-list.json`) gets a new `kind: "pack"` entry per pack with `fits: ["vcf"]`, its `status` and the manifest checksum. Needs a change in `install-list-schema.js` and `build-install-list.js` (a row in S12.08, not here).
+- The install list (`install-list.json`) has a `kind: "pack"` entry per pack with `fits: ["vcf"]` (only VCF), the manifest's own `status` (never set by the builder) and the checksum of `packs/<id>/pack.json`; `dataNeeds` is empty. **Built (S12.08a):** `install-list-schema.js` and `build-install-list.js`; a manifest that fails `pack-schema.js`, is not JSON, or sits in a folder that is not its id is a problem, not an entry.
 - Installing a pack installs each part through the route VCF already has for that kind; **installing is not activating** (S5.11): an admin activates the pack, or deactivates it, in one step.
 - Case and Cohort install their own parts (pathway, modules) from the same list; they do not read the pack.
 - The admin page shows the pack's review state beside its name. Explore and install (S12.15) is a screen over the same list, built last.

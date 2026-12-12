@@ -11,7 +11,7 @@ import { plainFor } from '../scripts/plain-findings.js';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const copy = () => {
   const d = mkdtempSync(join(tmpdir(), 'cil-'));
-  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'slices', 'install-list.json']) cpSync(join(ROOT, p), join(d, p), { recursive: true });
+  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'slices', 'packs', 'install-list.json']) cpSync(join(ROOT, p), join(d, p), { recursive: true });
   return d;
 };
 const edit = (d, f, fn) => { const p = join(d, f); writeFileSync(p, fn(readFileSync(p, 'utf8'))); };

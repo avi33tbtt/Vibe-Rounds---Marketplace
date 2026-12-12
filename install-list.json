@@ -318,6 +318,19 @@
       ]
     },
     {
+      "id": "ckd",
+      "kind": "pack",
+      "version": "0.1.0",
+      "status": "draft",
+      "title": "Chronic kidney disease",
+      "checksum": "sha256:730a3cc231fd17a13c70005f6ec5fefab5a9008b5a9bd752b4001922d103b370",
+      "path": "packs/ckd/pack.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "basic-emr",
       "kind": "pathway",
       "version": "0.1.0",

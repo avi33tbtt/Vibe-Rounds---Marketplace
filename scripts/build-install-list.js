@@ -11,11 +11,14 @@
 // `<system>|<code>` for recency, `form:<formId>` for form-completed. Module links: no file of that kind exists yet, so none is listed (none invented).
 // S7.07c: released VCF forms of fhir/vcf/ (kind `form`, fits `vcf`).
 // S7.11b: every `trajectory-definition` of encyclopedia/index.json, once (kind `pathway`, fits `vcf`).
+// S12.08a: every disease pack `packs/<id>/pack.json` (kind `pack`, fits `vcf`): version, name and status are the manifest's own (status is never set here),
+// checksum is of the manifest file, dataNeeds is empty. A manifest that fails `pack-schema.js` or sits in a folder that is not its id is a problem, not an entry.
 // Deterministic: no timestamps. Checksum is read from the file itself and must equal the manifest's or the index's.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { validateInstallList, FORMAT } = require('./install-list-schema');
+const { validatePack } = require('./pack-schema');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = 'install-list.json';
@@ -42,7 +45,7 @@ const whenNeeds = (x, out = new Set()) => {
 const relationNeeds = set => [...(set.relations ?? []).reduce((o, r) => whenNeeds(r.when, o), new Set())].sort();
 
 // Pure. manifest: parsed fhir/manifest.json. read(path) -> Buffer or null. index: parsed index.json. Returns { list, problems }.
-function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia = { entries: [] }, vcfForms = null) {
+function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia = { entries: [] }, vcfForms = null, packPaths = []) {
   const problems = [];
   const files = new Map((manifest.files ?? []).map(f => [f.path, f]));
   const listed = new Set();
@@ -122,6 +125,17 @@ function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia 
     try { fb = JSON.parse(fbuf); } catch { problems.push(`${f.path}: is not JSON`); continue; }
     entries.push({ id: f.id, kind: 'form', version: String(f.version), status: 'reviewed', title: fb.title, checksum: `sha256:${fh}`, path: f.path, fits: ['vcf'], dataNeeds: [...new Set(fb.contextConcepts ?? [])].sort() });
   }
+  // S12.08a: disease packs. The pack folder is named by the pack id; nothing is listed from a manifest that fails its schema.
+  for (const pp of packPaths) {
+    const pbuf = read(pp);
+    if (!pbuf) { problems.push(`${pp}: file is missing`); continue; }
+    let pk;
+    try { pk = JSON.parse(pbuf); } catch { problems.push(`${pp}: is not JSON`); continue; }
+    const v = validatePack(pk);
+    if (!v.ok) { problems.push(...v.errors.map(er => `${pp}: ${er}`)); continue; }
+    if (pp !== `packs/${pk.id}/pack.json`) { problems.push(`${pp}: the folder must be named by the pack id "${pk.id}"`); continue; }
+    entries.push({ id: pk.id, kind: 'pack', version: pk.version, status: pk.status, title: pk.name, checksum: `sha256:${sha(pbuf)}`, path: pp, fits: ['vcf'], dataNeeds: [] });
+  }
   for (const e of entries) if (e.title === undefined) delete e.title;
   entries.sort((a, b) => (a.kind + a.id < b.kind + b.id ? -1 : 1));
   const list = { format: FORMAT, entries };
@@ -158,7 +172,7 @@ function listFindings(root) {
     const manifest = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
     const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
     const encyclopedia = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
-    built = buildInstallList(manifest, read, index, encyclopedia, vcfOf(root));
+    built = buildInstallList(manifest, read, index, encyclopedia, vcfOf(root), packsOf(root));
   } catch { return [{ kind: 'source', path: OUT }]; }
   for (const pr of built.problems) out.push({ kind: 'source', path: pr.split(': ')[0] });
   const have = fs.readFileSync(file, 'utf8');
@@ -178,6 +192,8 @@ function listFindings(root) {
   return out;
 }
 
+// S12.08a: packs/<folder>/pack.json of every pack folder, in name order.
+const packsOf = root => { try { return fs.readdirSync(path.join(root, 'packs'), { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(root, 'packs', d.name, 'pack.json'))).map(d => `packs/${d.name}/pack.json`).sort(); } catch { return []; } };
 const vcfOf = root => { try { return JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'vcf', 'manifest.json'), 'utf8')); } catch { return null; } };
 const text = list => JSON.stringify(list, null, 2) + '\n';
 
@@ -186,7 +202,7 @@ function run(root, check) {
   const read = p => { try { return fs.readFileSync(path.join(root, p)); } catch { return null; } };
   const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
   const encyclopedia = JSON.parse(fs.readFileSync(path.join(root, 'encyclopedia', 'index.json'), 'utf8'));
-  const { list, problems } = buildInstallList(manifest, read, index, encyclopedia, vcfOf(root));
+  const { list, problems } = buildInstallList(manifest, read, index, encyclopedia, vcfOf(root), packsOf(root));
   const out = path.join(root, OUT);
   if (check) {
     const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : null;

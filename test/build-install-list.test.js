@@ -10,7 +10,7 @@ const { run } = require('../scripts/build-install-list');
 const root = path.join(__dirname, '..');
 const copy = () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'il-'));
-  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'slices']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
+  for (const p of ['fhir', 'artefacts', 'index.json', 'encyclopedia', 'slices', 'packs']) fs.cpSync(path.join(root, p), path.join(d, p), { recursive: true });
   return d;
 };
 
@@ -121,7 +121,7 @@ test('S5.17c, S7.11b: no form or module link is listed for VCF; its only pathway
   assert.ok(entries.filter(e => e.kind === 'form').every(e => e.fits.length === 1 && e.fits[0] === 'vcf' && e.status === 'reviewed' && e.path.startsWith('fhir/vcf/forms/')));
   assert.ok(entries.filter(e => e.kind === 'pathway' && e.fits.includes('vcf')).every(e => e.path.startsWith('encyclopedia/trajectory-definition/')));
   assert.deepStrictEqual(entries.filter(e => e.kind === 'module-link'), []);
-  assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => ['relation', 'pathway', 'form'].includes(e.kind)));
+  assert.ok(entries.filter(e => e.fits.includes('vcf')).every(e => ['relation', 'pathway', 'form', 'pack'].includes(e.kind)));
 });
 
 test('S7.09b1: every analytics spec of the encyclopedia is listed once for the apps it names, with its checksum and element needs', () => {
@@ -146,4 +146,39 @@ test('S7.09b1: a changed or missing analytics spec is reported; vcf may not be n
   const list = JSON.parse(fs.readFileSync(path.join(root, 'install-list.json'), 'utf8'));
   list.entries.find(e => e.kind === 'analytics-spec').fits = ['vcf'];
   assert.ok(validateInstallList(list).errors.some(x => /vcf installs only/.test(x)));
+});
+
+// S12.08a: disease packs are listed (kind pack, fits vcf), with the manifest's own status, and a bad pack is a problem, never an entry.
+test('every pack folder is listed once as kind pack, fits vcf, with its manifest status and checksum', () => {
+  const crypto = require('crypto');
+  const { entries } = run(root, true).list;
+  const packs = entries.filter(e => e.kind === 'pack');
+  const folders = fs.readdirSync(path.join(root, 'packs'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+  assert.deepStrictEqual(packs.map(e => e.id).sort(), folders);
+  for (const e of packs) {
+    const buf = fs.readFileSync(path.join(root, e.path));
+    const m = JSON.parse(buf);
+    assert.strictEqual(e.path, `packs/${m.id}/pack.json`);
+    assert.deepStrictEqual([e.version, e.status, e.title, e.fits, e.dataNeeds], [m.version, m.status, m.name, ['vcf'], []]);
+    assert.strictEqual(e.checksum, `sha256:${crypto.createHash('sha256').update(buf).digest('hex')}`);
+  }
+});
+test('a pack whose manifest fails its schema, is not JSON, or sits in the wrong folder is a problem and is not listed', () => {
+  const edit = (f) => { const d = copy(); const file = path.join(d, 'packs', 'ckd', 'pack.json'); f(d, file, JSON.parse(fs.readFileSync(file, 'utf8'))); return run(d, false); };
+  let r = edit((d, file, m) => { m.status = 'finished'; fs.writeFileSync(file, JSON.stringify(m)); });
+  assert.ok(r.problems.some(p => /packs\/ckd\/pack\.json: pack\.status/.test(p)), r.problems.join('\n'));
+  assert.ok(!r.list.entries.some(e => e.kind === 'pack'));
+  r = edit((d, file) => fs.writeFileSync(file, '{ not json'));
+  assert.ok(r.problems.some(p => /pack\.json: is not JSON/.test(p)));
+  r = edit((d, file, m) => { fs.cpSync(path.join(d, 'packs', 'ckd'), path.join(d, 'packs', 'kidney'), { recursive: true }); fs.rmSync(path.join(d, 'packs', 'ckd'), { recursive: true }); });
+  assert.ok(r.problems.some(p => /folder must be named by the pack id "ckd"/.test(p)));
+});
+test('a changed pack manifest makes --check say the list is not current and the checksum wrong', () => {
+  const d = copy();
+  const file = path.join(d, 'packs', 'ckd', 'pack.json');
+  fs.copyFileSync(path.join(root, 'install-list.json'), path.join(d, 'install-list.json'));
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, 'utf8')), summary: 'changed after listing' }, null, 2) + '\n');
+  const r = run(d, true);
+  assert.ok(r.problems.some(p => /not current/.test(p)));
+  assert.ok(r.problems.some(p => /ckd: wrong checksum: packs\/ckd\/pack\.json/.test(p)), r.problems.join('\n'));
 });
