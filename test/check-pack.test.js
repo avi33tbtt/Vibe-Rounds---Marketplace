@@ -121,3 +121,82 @@ test('the real released CKD files make a passing pack, and the command line says
   const none = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), '--all', path.join(tmp, 'empty')], { encoding: 'utf8' });
   assert.strictEqual(none.status, 0);
 });
+
+// ---- S13.06.3a: relation sets of a pack: schema, ends inside the pack or dependsOn, signals end in a form or pathway ----
+const { WHERE } = require('../scripts/check-pack');
+function addPart(w, list, id, body, packDir = w.dir) {
+  const where = WHERE[list], text = typeof body === 'string' ? body : JSON.stringify(body, null, 2), rel = `${where.source}/${list}/${id}.json`;
+  write(path.join(w.root, rel), text);
+  const entry = { id, version: '0.1.0', status: 'draft', checksum: sha(text), path: rel };
+  const f = path.join(w.root, where.source === 'install' ? 'install-list.json' : 'encyclopedia/index.json');
+  const reg = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { entries: [] };
+  reg.entries.push(where.source === 'install' ? { ...entry, kind: where.kinds[0] } : { ...entry, type: where.kinds[0] });
+  write(f, reg);
+  const pk = JSON.parse(fs.readFileSync(path.join(packDir, 'pack.json'), 'utf8'));
+  pk.parts[list].push({ id, version: '0.1.0', checksum: entry.checksum }); write(path.join(packDir, 'pack.json'), pk);
+}
+const rel = (id, relationType, from, to) => ({ id, relationType, from, to, rationale: 'Demo only.', source: 'authored', reviewStatus: 'draft', version: '0.1.0' });
+const relSet = (id, relations) => ({ format: 'vibe-encyclopedia-relation-set/1', type: 'relation-set', id, version: '0.1.0', name: id, status: 'draft', governance: { provenance: 'test', license: 'CC0-1.0' }, relations });
+const el = id => ({ kind: 'element', id }), ends = (kind, id) => ({ kind, id });
+
+test('relations: a pack whose signals end in a form (through measuredBy) or a pathway passes', () => {
+  const w = world();
+  for (const id of ['core.ckd', 'core.egfr']) addPart(w, 'elements', id, { id });
+  addPart(w, 'forms', 'egfr-form', { id: 'egfr-form' });
+  const pathwayId = JSON.parse(fs.readFileSync(path.join(w.dir, 'pack.json'), 'utf8')).parts.pathways[0].id;
+  addPart(w, 'relations', 'ckd.relations', relSet('ckd.relations', [
+    rel('ckd-signals-egfr', 'signals', el('core.ckd'), el('core.egfr')),
+    rel('egfr-measured', 'measuredBy', el('core.egfr'), ends('form', 'egfr-form')),
+    rel('ckd-signals-pathway', 'signals', el('core.ckd'), ends('pathway', pathwayId))]));
+  assert.deepStrictEqual(checkPack(w.dir, { root: w.root }).faults, []);
+});
+
+test('relations: an end that is not a part of the pack is named; a rule or fhir-path end is not checked', () => {
+  const w = world(); addPart(w, 'elements', 'core.ckd', { id: 'core.ckd' }); addPart(w, 'forms', 'egfr-form', { id: 'egfr-form' });
+  addPart(w, 'relations', 'ckd.relations', relSet('ckd.relations', [
+    rel('ckd-measured', 'measuredBy', el('core.ckd'), ends('form', 'egfr-form')),
+    rel('ckd-other-form', 'measuredBy', el('core.ckd'), ends('form', 'not-in-pack')),
+    rel('ckd-fhir', 'measuredBy', el('core.ckd'), ends('fhir-path', 'Observation.value')),
+    rel('stray-requires', 'requires', el('core.stray'), el('core.ckd')),
+    rel('ckd-pathway', 'signals', el('core.ckd'), ends('pathway', 'other-pathway'))]));
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /relation ckd-other-form: to form "not-in-pack" is not a part of this pack or of a pack in dependsOn \(parts\.forms\)/);
+  assert.match(m, /relation stray-requires: from element "core\.stray" is not a part of this pack/);
+  assert.match(m, /relation ckd-pathway: to pathway "other-pathway" is not a part/);
+  assert.doesNotMatch(m, /ckd-measured|ckd-fhir/);
+});
+
+test('relations: a signal that ends at an element with no form is named', () => {
+  const w = world(); for (const id of ['core.ckd', 'core.egfr']) addPart(w, 'elements', id, { id });
+  addPart(w, 'relations', 'ckd.relations', relSet('ckd.relations', [rel('ckd-signals-egfr', 'signals', el('core.ckd'), el('core.egfr'))]));
+  const r = checkPack(w.dir, { root: w.root });
+  assert.strictEqual(r.ok, false);
+  assert.match(msgs(r), /relation ckd-signals-egfr: signals ends at element "core\.egfr", which no measuredBy relation ties to a form/);
+});
+
+test('relations: a set that fails the relation schema is named, and a set that is not JSON too', () => {
+  const w = world(); addPart(w, 'elements', 'core.ckd', { id: 'core.ckd' });
+  const bad = relSet('ckd.bad', [rel('a', 'signals', el('core.ckd'), el('core.ckd'))]); delete bad.governance;
+  addPart(w, 'relations', 'ckd.bad', bad);
+  addPart(w, 'relations', 'ckd.text', 'not json {');
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /parts\.relations: ckd\.bad: fails the relation schema: set\.governance: is required/);
+  assert.match(m, /parts\.relations: ckd\.text: cannot be read as JSON/);
+});
+
+test('relations: an end may be a part of a pack in dependsOn, and a missing dependency is faulted once, under dependsOn', () => {
+  const w = world(p => { p.dependsOn = [{ pack: 'core', version: '0.1.0' }]; });
+  const own = JSON.parse(fs.readFileSync(path.join(w.dir, 'pack.json'), 'utf8'));
+  const core = { ...own, id: 'core', version: '0.1.0', dependsOn: [], parts: { relations: [], forms: [], pathways: [], caseProfiles: [], caseModules: [], cohortModules: [], elements: [] } };
+  const coreDir = path.join(w.root, 'packs', 'core'); write(path.join(coreDir, 'pack.json'), core); write(path.join(coreDir, 'cases', 'rules.json'), {});
+  addPart(w, 'elements', 'core.fever', { id: 'core.fever' }, coreDir);
+  addPart(w, 'forms', 'temp-form', { id: 'temp-form' }, coreDir);
+  addPart(w, 'elements', 'core.temp', { id: 'core.temp' }, coreDir);
+  addPart(w, 'relations', 'core.temp-relations', relSet('core.temp-relations', [rel('temp-measured', 'measuredBy', el('core.temp'), ends('form', 'temp-form'))]), coreDir);
+  addPart(w, 'relations', 'ckd.uses-core', relSet('ckd.uses-core', [rel('fever-signals-temp', 'signals', el('core.fever'), el('core.temp'))]));
+  assert.deepStrictEqual(checkPack(w.dir, { root: w.root }).faults, []);
+  fs.rmSync(coreDir, { recursive: true });
+  const m = msgs(checkPack(w.dir, { root: w.root }));
+  assert.match(m, /dependsOn: core@0\.1\.0: there is no pack core/);
+  assert.match(m, /relation fever-signals-temp: from element "core\.fever" is not a part/);
+});

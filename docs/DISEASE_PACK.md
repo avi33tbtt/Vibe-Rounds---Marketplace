@@ -55,13 +55,13 @@ A list may be empty only if the pack says why in `governance.provenance` (for ex
 
 ## 4. What the checker will prove (S12.05)
 
-One command, `node scripts/check-pack.js <pack-dir>` (also `--all [packs-dir]`), prints every fault with its path, never stopping at the first. **Built (S13.06.2, first part of S12.05):** checks 1, 2, 6, 7, the synthetic rules file existing, and the generator rule below. Checks 3, 4, 5, 8 and 9 are S13.06.3. A part is looked up in `install-list.json` (kinds relation, pathway, profile, disease-module, analytics-spec, analytic) or `encyclopedia/index.json` (forms, elements) by kind, id and exact version; a file that carries no version (Case profiles, `fhir/` pathways) is listed as `unversioned`, and its checksum pins the bytes. **Generator rule:** every Cohort module and Case profile of the pack is opened and must hold a `generator` block, or the checker names it (so DM2 and HTN need their blocks before their packs pass). Planned checks:
+One command, `node scripts/check-pack.js <pack-dir>` (also `--all [packs-dir]`), prints every fault with its path, never stopping at the first. **Built (S13.06.2, first part of S12.05):** checks 1, 2, 6, 7, the synthetic rules file existing, the generator rule below, and (S13.06.3a) the relation half of check 4 and check 5. Checks 3, the forms half of 4, 8 and 9 are S13.06.3b and S13.06.3c. A part is looked up in `install-list.json` (kinds relation, pathway, profile, disease-module, analytics-spec, analytic) or `encyclopedia/index.json` (forms, elements) by kind, id and exact version; a file that carries no version (Case profiles, `fhir/` pathways) is listed as `unversioned`, and its checksum pins the bytes. **Generator rule:** every Cohort module and Case profile of the pack is opened and must hold a `generator` block, or the checker names it (so DM2 and HTN need their blocks before their packs pass). Planned checks:
 
 1. Manifest shape: closed fields, id and version patterns, no unknown key.
 2. Every part exists, its checksum matches, its version is exact.
 3. Every element code exists in the repo's terminology references (draft codes are allowed but reported as `unverified`).
 4. Forms pass `scripts/form-schema.js`; relation sets pass `check-relations.js` and every relation end resolves to a part of this pack or of a pack in `dependsOn`.
-5. Every `signals` relation has at least one form or pathway at its end.
+5. Every `signals` relation ends in something to act on: a pathway, a Case analytic (`analytics-spec`), a Cohort module, or an element that a `measuredBy` relation (this pack or a `dependsOn` pack) ties to a form. (Built S13.06.3a. The analytic and module ends were added when S5.12c and S5.12d made them legal signal ends.) A relation end of kind `rule` or `fhir-path` is held outside the repo and is not checked; an end of kind element, group, pathway, analytics-spec, module or form must be a part of the pack or of a `dependsOn` pack.
 6. `dependsOn` exists and has no cycle.
 7. Review rule: status `reviewed` needs a reviewer and all-reviewed parts.
 8. Synthetic cases (section 5) pass the EMR import checker and show the four outcomes.

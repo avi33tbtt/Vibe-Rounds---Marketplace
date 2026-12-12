@@ -6,11 +6,14 @@
 // disease-module, relation, analytics specs; encyclopedia/index.json for forms and elements) with the exact version AND checksum, and the file on disk still
 // hashes to it; dependsOn packs exist with that exact version and have no cycle; the review rule (a reviewed pack needs every part reviewed); the synthetic
 // rules file exists; and the GENERATOR rule (S13): every Cohort module and Case profile of the pack is opened and must hold a `generator` block.
-// Not here yet (S13.06.3): element codes, forms, relation ends, signals ending in a form or pathway, synthetic cases.
+// S13.06.3a: every relation set of the pack passes the relation schema; every relation end is a part of this pack or of a pack in dependsOn;
+// every `signals` relation ends at a pathway, a Case analytic, a Cohort module, or an element that a `measuredBy` relation ties to a form.
+// Not here yet (S13.06.3b, c): element codes, forms against the form schema, synthetic cases.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { validatePack } = require('./pack-schema');
+const { validateRelationSet } = require('./relation-schema');
 
 const REPO = path.join(__dirname, '..');
 // pack part list -> [{ source: 'install' | 'encyclopedia', kinds }]
@@ -23,6 +26,8 @@ const WHERE = {
   forms: { source: 'encyclopedia', kinds: ['form'] },
   elements: { source: 'encyclopedia', kinds: ['encyclopedia-element'] }
 };
+// relation end kind -> the pack part list that must hold it (rule and fhir-path ends are held outside the repo and are not checked)
+const END_PART = { element: 'elements', group: 'elements', pathway: 'pathways', 'analytics-spec': 'caseModules', module: 'cohortModules', form: 'forms' };
 const GENERATOR_CARRIERS = ['cohortModules', 'caseProfiles'];
 const REVIEWED = ['reviewed', 'published'];
 const sha = buf => 'sha256:' + crypto.createHash('sha256').update(buf).digest('hex');
@@ -35,6 +40,29 @@ function registry(root) {
   if (fs.existsSync(il)) for (const e of readJson(il).entries || []) add(e.kind, e);
   if (fs.existsSync(ei)) for (const e of readJson(ei).entries || []) add(e.type, e);
   return map;
+}
+
+const partList = (pack, list) => (pack && pack.parts && Array.isArray(pack.parts[list]) ? pack.parts[list] : []);
+// this pack and, through dependsOn, the packs beside it (each once)
+function inScope(pack, siblings, seen = new Set()) {
+  const out = [pack]; seen.add(pack.id);
+  for (const d of Array.isArray(pack.dependsOn) ? pack.dependsOn : []) {
+    if (!d || seen.has(d.pack)) continue;
+    const f = path.join(siblings, String(d.pack), 'pack.json');
+    let other; try { other = readJson(f); } catch (e) { continue; }   // a missing or broken dependency is faulted under dependsOn
+    if (other && typeof other === 'object' && other.parts) out.push(...inScope(other, siblings, seen));
+  }
+  return out;
+}
+// the relation sets a pack lists (files that are missing are faulted by the parts check, so they are skipped here)
+function relationSets(pack, reg, root) {
+  const res = [];
+  for (const x of partList(pack, 'relations')) {
+    const hit = reg.get(`relation|${x.id}|${x.version}`); const file = hit && path.join(root, hit.path);
+    if (!file || !fs.existsSync(file)) continue;
+    try { res.push({ id: x.id, set: readJson(file) }); } catch (e) { res.push({ id: x.id, error: e.message }); }
+  }
+  return res;
 }
 
 function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(packDir)), _stack = [] } = {}) {
@@ -81,6 +109,27 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
     let other; try { other = readJson(path.join(dir, 'pack.json')); } catch (e) { bad(at, 'its pack.json is not valid JSON'); continue; }
     if (other.version !== d.version) bad(at, `the pack is at version ${other.version}`);
     else for (const f of checkPack(dir, { root, siblings, _stack: [..._stack, pack.id] }).faults) if (/makes a cycle/.test(f.message)) bad(at, f.message);
+  }
+
+  // S13.06.3a: relation sets of this pack: schema, every end inside the pack or its dependsOn packs, every signal ends in a form or pathway
+  const scope = inScope(pack, siblings);
+  const have = {}; for (const l of new Set(Object.values(END_PART))) have[l] = new Set(scope.flatMap(p => partList(p, l).map(x => x.id)));
+  const measured = new Set();   // elements a measuredBy relation (this pack or a dependsOn pack) ties to a form
+  for (const p of scope) for (const s of relationSets(p, reg, root)) for (const r of (s.set && Array.isArray(s.set.relations) ? s.set.relations : []))
+    if (r && r.relationType === 'measuredBy' && r.from && r.to && r.to.kind === 'form') measured.add(r.from.id);
+  for (const s of relationSets(pack, reg, root)) {
+    const at = `parts.relations: ${s.id}`;
+    if (s.error) { bad(at, `cannot be read as JSON (${s.error})`); continue; }
+    const rv = validateRelationSet(s.set);
+    if (!rv.ok) { for (const m of rv.errors) bad(at, `fails the relation schema: ${m}`); continue; }
+    for (const r of s.set.relations) {
+      for (const side of ['from', 'to']) {
+        const list = END_PART[r[side].kind];
+        if (list && !have[list].has(r[side].id)) bad(at, `relation ${r.id}: ${side} ${r[side].kind} \"${r[side].id}\" is not a part of this pack or of a pack in dependsOn (parts.${list})`);
+      }
+      if (r.relationType === 'signals' && r.to.kind === 'element' && !measured.has(r.to.id))
+        bad(at, `relation ${r.id}: signals ends at element \"${r.to.id}\", which no measuredBy relation ties to a form (a signal must end in a form, a pathway, a Case analytic or a Cohort module)`);
+    }
   }
 
   // synthetic rules file named by the pack
