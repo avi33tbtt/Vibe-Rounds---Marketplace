@@ -32,7 +32,7 @@ Pack ids follow the repo id rule (`^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$`, no te
 | `status` | `draft`, `reviewed`, `published`, `deprecated`. **Derived rule below** |
 | `dependsOn` | list of `{ pack, version }` for packs this one needs (for example `fever` needs `core`); exact versions, no ranges, no cycles |
 | `governance` | `provenance`, `license`; `reviewer` and `reviewedOn` only when `status` is `reviewed` or higher |
-| `parts` | the six lists below |
+| `parts` | the seven lists below |
 | `synthetic` | `{ rules: "cases/rules.json" }` |
 
 `parts` (every entry is `{ id, version, checksum }`, the checksum being the one in `index.json`, `encyclopedia/index.json` or `fhir/manifest.json`):
@@ -42,9 +42,12 @@ Pack ids follow the repo id rule (`^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*$`, no te
 | `relations` | relation sets (the `signals` relations that make VCF suggest) | `dm.hba1c-relations`, `dm.pathway-relations` |
 | `forms` | forms VCF offers | the HbA1c form (not published yet: S7.07) |
 | `pathways` | the pathway shown in the EMR | `dm2-comprehensive` |
+| `caseProfiles` | Case data profiles (S13): the profile file; it may carry the `generator` block | `ckd` |
 | `caseModules` | Case analytics (analytics specs) | `dm.hba1c-recency` |
 | `cohortModules` | Cohort disease modules | `dm2` |
 | `elements` | the elements the relations and modules use | `dm.type-2-diabetes`, `dm.hba1c`, ... |
+
+**Generator rule (S13, owner rule 1).** Every disease comes with its own synthetic data generator. The generator is a `generator` block inside a Cohort module or a Case profile, so `cohortModules` or `caseProfiles` must list at least one part (S13.06.1, `scripts/pack-schema.js`); the checker opens that part and names it when the block is missing (S13.06.2).
 
 A list may be empty only if the pack says why in `governance.provenance` (for example, a first fever pack with no Cohort module).
 
