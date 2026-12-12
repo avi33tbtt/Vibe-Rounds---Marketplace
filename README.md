@@ -27,6 +27,9 @@ The CCIS market is in format `ccis-market/1` and lives at the repo root, because
 
 Address once Pages is live: `https://avi33tbtt.github.io/Vibe-Rounds---Marketplace/index.json`
 
+## Shared rule pack (DM2 and HTN)
+`shared/dm2-htn.rules.json` holds the codes, drug classes, thresholds and the decided rules (HbA1c 9.0 band edge, per-patient HbA1c target, blood pressure stage by either reading, goal 130/80 or 140/90) that the [case app](https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App) and the [cohort app](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App) must agree on. It is generated from `fhir/cohort/modules` by `scripts/build-rules-pack.js` (CI runs `--check`). Both apps copy it into `market-copy/shared/` and a test in each app compares its own definitions with it, so a change in one app that is not made in the pack fails a test. `shared/CLINICIAN_REVIEW.md` lists every number for review. **No clinician has reviewed any of it: every value is a demo value.** It is a plain file pack, not a CCIS artefact (the Studio cannot publish rule packs yet).
+
 ## Rules
 - A released file never changes. A change is a new version.
 - Content is synthetic demo content until a named clinician owner reviews it.

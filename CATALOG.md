@@ -85,11 +85,11 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `htn-risk-followup` Hypertension: target organ, risk factors and follow-up (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-safety` Hypertension: monitoring and medication safety (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-treatment` Hypertension: treatment, resistance and inertia (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
-- `lab-trends` Lab and vital trends (general · demo · rev 5 · modes V1 V3 V4) [listing: code lives in the app]
+- `lab-trends` Lab and vital trends (general · demo · rev 7 · modes V1 V3 V4) [listing: code lives in the app]
 - `medication-history` Medication history (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
 - `medication-safety` Medication safety (general · demo · rev 3 · modes V1 V3 V4) [listing: code lives in the app]
 - `problem-list` Problem list and chronology (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
-- `what-changed` What changed since (general · demo · rev 1 · modes V4) [listing: code lives in the app]
+- `what-changed` What changed since (general · demo · rev 2 · modes V4) [listing: code lives in the app]
 
 **Cohort** (15)
 

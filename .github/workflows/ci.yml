@@ -48,6 +48,8 @@ jobs:
         run: node scripts/build-slices.js --check
       - name: Check the install list (current, files and checksums, slices)
         run: node scripts/build-install-list.js --check
+      - name: Check the shared DM2/HTN rule pack is current
+        run: node scripts/build-rules-pack.js --check
       - name: Check the coding coverage of fhir/ (stack coding rule)
         run: node scripts/coding-coverage.js
       - name: Check the market (push)
