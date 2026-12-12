@@ -26,6 +26,9 @@ export const COHORT_MODULES = ['dm2', 'htn', 'dm2-htn', 'ckd'];
 // S13.07b: modules written here because no app carries them (a user installs them). Source: authored/cohort/modules/<key>.json, committed first;
 // the import copies it byte for byte, so it is kept on every import. It is checked by the Cohort checkout's own module validator.
 export const AUTHORED_COHORT_MODULES = ['hf'];
+// S13.08e: the same for Case: a disease profile and its pathway written here (authored/case/profiles/<key>.json, authored/case/pathways/<key>.json). The profile may carry
+// an `analytic` block, so its analytic `<key>-review` is made by the Case checkout's case-profile-analytic.js, not found in its static catalogs.
+export const AUTHORED_CASE_DISEASES = ['hf'];
 const HERE = 'avi33tbtt/Vibe-Rounds---Marketplace';
 
 // S7.13: a DRAFT SNOMED CT condition code for each pathway, beside the words in `appliesWhen.conditions`. The codes live here and in
@@ -34,11 +37,12 @@ const HERE = 'avi33tbtt/Vibe-Rounds---Marketplace';
 const DM2 = { system: 'SNOMED', code: '44054006', display: 'Type 2 diabetes mellitus', status: 'draft' };
 const HTN = { system: 'SNOMED', code: '38341003', display: 'Hypertensive disorder', status: 'draft' };
 const CKD = { system: 'SNOMED', code: '709044004', display: 'Chronic kidney disease', status: 'draft' };
-export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD] };
+const HF = { system: 'SNOMED', code: '84114007', display: 'Heart failure', status: 'draft' };
+export const PATHWAY_CODES = { 'dm2-comprehensive': [DM2], 'htn-comprehensive': [HTN], 'dm2-htn-cardiometabolic': [DM2, HTN], ckd: [CKD], hf: [HF] };
 
 const TOPICS = { dm2: ['diabetes'], htn: ['hypertension'], 'dm2-htn': ['diabetes', 'hypertension'], ckd: ['chronic-kidney-disease'], hf: ['heart-failure'] };
 // Topic of a case analytic from its id. Shared analytics (case-snapshot, lab-trends ...) are `general`.
-export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : id === 'ckd' || id.startsWith('ckd-') ? TOPICS.ckd : ['general']);
+export const caseTopics = (id) => (id.startsWith('dm2-htn') ? TOPICS['dm2-htn'] : id.startsWith('dm2-') ? TOPICS.dm2 : id.startsWith('htn-') ? TOPICS.htn : id === 'ckd' || id.startsWith('ckd-') ? TOPICS.ckd : id === 'hf' || id.startsWith('hf-') ? TOPICS.hf : ['general']);
 // Ids of the pathways (dm2-comprehensive, htn-comprehensive, dm2-htn-cardiometabolic) follow the same prefixes, so caseTopics serves both.
 
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8' }).trim();
@@ -60,13 +64,13 @@ function copyFile(src, srcPath, destRel, role) {
 }
 
 // The authored file at its last commit: that commit is its provenance, so an uncommitted change is refused.
-function authored(key) {
-  const path = `authored/cohort/modules/${key}.json`;
+function authoredAt(path) {
   if (git(ROOT, 'status', '--porcelain', '--', path) !== '') throw new Error(`${path} has uncommitted changes; provenance would not be exact`);
   const commit = git(ROOT, 'log', '-1', '--format=%H', '--', path);
   if (!commit) throw new Error(`${path} is not committed`);
   return { src: { dir: resolve(ROOT), repo: HERE, commit }, path };
 }
+const authored = (key) => authoredAt(`authored/cohort/modules/${key}.json`);
 
 export function importFhir({ caseDir, cohortDir }) {
   const cs = checkout(caseDir, REPOS.case), co = checkout(cohortDir, REPOS.cohort);
@@ -88,11 +92,28 @@ export function importFhir({ caseDir, cohortDir }) {
     });
     files.push(...f);
   }
+  // ---- case app: diseases written here (S13.08e). Checked with the checkout's own validators before anything is copied. ----
+  const P = require(join(cs.dir, 'disease-profile.js')), TR = require(join(cs.dir, 'template-routes.js')), PA = require(join(cs.dir, 'case-profile-analytic.js'));
+  const made = [];
+  for (const key of AUTHORED_CASE_DISEASES) {
+    const ps = authoredAt(`authored/case/profiles/${key}.json`), ts = authoredAt(`authored/case/pathways/${key}.json`);
+    const profile = json(ps.src, ps.path), t = json(ts.src, ts.path);
+    P.setActive(() => ({ profiles: [profile], pathways: [t], problems: [], seeded: [] })); TR.setActive(() => ({ pathways: [t], problems: [] }));
+    try {
+      const chk = P.loadProfilesChecked(), tr = TR.loadTemplates();
+      const errs = [...chk.errors, ...tr.errors].filter((e) => /\bhf\b|hf-/.test(JSON.stringify(e)) || JSON.stringify(e).includes(`"${key}`));
+      if (errs.length || !chk.profiles.some((x) => x.key === key) || !tr.templates.some((x) => x.key === key) || profile.key !== key || t.key !== key) throw new Error(`${ps.path} and ${ts.path} are not accepted by the case app: ${JSON.stringify(errs)}`);
+      made.push(...PA.analytics().filter((a) => a.id === `${key}-review`));
+    } finally { P.setActive(() => ({ profiles: [], pathways: [], problems: [], seeded: [] })); TR.setActive(() => ({ pathways: [], problems: [] })); }
+    const f = [copyFile(ts.src, ts.path, `fhir/case/pathways/${key}.json`, 'template'), copyFile(ps.src, ps.path, `fhir/case/profiles/${key}.json`, 'profile')];
+    pathways.push({ id: key, title: t.title, status: t.status, topics: caseTopics(key), appliesWhen: { ...t.appliesWhen, codes: PATHWAY_CODES[key] }, steps: t.steps.map((s) => ({ analytic: s.analytic, optional: !!s.optional })), files: f.map((x) => x.path) });
+    files.push(...f);
+  }
   const dmHtn = require(join(cs.dir, 'case-dm-htn.js')).ANALYTICS;
   const shared = require(join(cs.dir, 'case-catalog.js')).ANALYTICS;
   const ckd = require(join(cs.dir, 'case-ckd.js')).ANALYTICS;
   const wanted = new Set(pathways.flatMap((p) => p.steps.map((s) => s.analytic)));
-  const byId = new Map([...shared, ...dmHtn, ...ckd].map((a) => [a.id, a]));
+  const byId = new Map([...shared, ...dmHtn, ...ckd, ...made].map((a) => [a.id, a]));
   const caseAnalytics = [...wanted].sort().map((id) => {
     const a = byId.get(id);
     if (!a) throw new Error(`pathway step ${id} is not an analytic of the case app`);
@@ -100,7 +121,7 @@ export function importFhir({ caseDir, cohortDir }) {
     return {
       id, title: a.title, version: String(a.version), topics: caseTopics(id),
       modes: ['v1', 'v2', 'v3', 'v4', 'v5'].filter((m) => typeof a[m] === 'function').map((m) => m.toUpperCase()),
-      implementedIn: { repo: cs.repo, commit: cs.commit, path: inDmHtn ? 'case-dm-htn.js' : ckd.some((x) => x.id === id) ? 'case-ckd.js' : 'case-catalog.js' },
+      implementedIn: { repo: cs.repo, commit: cs.commit, path: inDmHtn ? 'case-dm-htn.js' : ckd.some((x) => x.id === id) ? 'case-ckd.js' : made.some((x) => x.id === id) ? 'case-profile-analytic.js' : 'case-catalog.js' },
       usedBy: pathways.filter((p) => p.steps.some((s) => s.analytic === id)).map((p) => p.id)
     };
   });

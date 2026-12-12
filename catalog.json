@@ -9,7 +9,7 @@
     "fhir": {
       "case": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89"
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
       },
       "cohort": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
@@ -18,9 +18,9 @@
     }
   },
   "counts": {
-    "entries": 79,
+    "entries": 81,
     "ccis": 26,
-    "fhir": 53
+    "fhir": 55
   },
   "sections": [
     {
@@ -792,7 +792,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89"
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
                   }
                 },
                 {
@@ -887,7 +887,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89"
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
                   }
                 },
                 {
@@ -1006,7 +1006,91 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89"
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
+                  }
+                },
+                {
+                  "key": "fhir/pathways/case/hf",
+                  "id": "hf",
+                  "title": "Heart failure review",
+                  "kind": "pathway",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "heart-failure"
+                  ],
+                  "status": "demo",
+                  "sourceStatus": "starter",
+                  "appliesWhen": [
+                    "heart failure",
+                    "hf",
+                    "congestive heart failure",
+                    "hfref",
+                    "hfpef"
+                  ],
+                  "files": [
+                    {
+                      "path": "fhir/case/pathways/hf.json",
+                      "role": "template",
+                      "sha256": "fbb0cf77c5f4b623b7b239721f27c8fb768d2936f4ad2deaf5aead0148750e15",
+                      "bytes": 2509
+                    },
+                    {
+                      "path": "fhir/case/profiles/hf.json",
+                      "role": "profile",
+                      "sha256": "f975aa5378157a7bc2f1cc882cb751942ad307a88e7dba5ee82481da51b7f35a",
+                      "bytes": 6467
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "analytic": "case-snapshot",
+                      "key": "fhir/analytics/case/case-snapshot",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "problem-list",
+                      "key": "fhir/analytics/case/problem-list",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "lab-trends",
+                      "key": "fhir/analytics/case/lab-trends",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-history",
+                      "key": "fhir/analytics/case/medication-history",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-safety",
+                      "key": "fhir/analytics/case/medication-safety",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "comorbidity-burden",
+                      "key": "fhir/analytics/case/comorbidity-burden",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "encounter-history",
+                      "key": "fhir/analytics/case/encounter-history",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "what-changed",
+                      "key": "fhir/analytics/case/what-changed",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "hf-review",
+                      "key": "fhir/analytics/case/hf-review",
+                      "optional": false
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
                   }
                 },
                 {
@@ -1095,7 +1179,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89"
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
                   }
                 }
               ]
@@ -1137,7 +1221,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1161,11 +1245,12 @@
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1190,7 +1275,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-ckd.js"
                   }
                 },
@@ -1211,11 +1296,12 @@
                     "V4"
                   ],
                   "usedBy": [
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1241,7 +1327,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1267,7 +1353,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1293,7 +1379,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1319,7 +1405,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1345,7 +1431,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1371,7 +1457,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1392,12 +1478,38 @@
                     "V4"
                   ],
                   "usedBy": [
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/case/hf-review",
+                  "id": "hf-review",
+                  "title": "Heart failure: review",
+                  "kind": "analytic",
+                  "delivery": "listing",
+                  "topics": [
+                    "heart-failure"
+                  ],
+                  "status": "demo",
+                  "version": "1",
+                  "modes": [
+                    "V1",
+                    "V3",
+                    "V4"
+                  ],
+                  "usedBy": [
+                    "fhir/pathways/case/hf"
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
+                    "path": "case-profile-analytic.js"
                   }
                 },
                 {
@@ -1422,7 +1534,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1448,7 +1560,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1474,7 +1586,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1500,7 +1612,7 @@
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-dm-htn.js"
                   }
                 },
@@ -1524,11 +1636,12 @@
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1552,11 +1665,12 @@
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1578,11 +1692,12 @@
                   ],
                   "usedBy": [
                     "fhir/pathways/case/htn-comprehensive",
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1606,11 +1721,12 @@
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 },
@@ -1632,11 +1748,12 @@
                     "fhir/pathways/case/dm2-comprehensive",
                     "fhir/pathways/case/htn-comprehensive",
                     "fhir/pathways/case/dm2-htn-cardiometabolic",
-                    "fhir/pathways/case/ckd"
+                    "fhir/pathways/case/ckd",
+                    "fhir/pathways/case/hf"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-                    "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+                    "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
                     "path": "case-catalog.js"
                   }
                 }
@@ -2679,13 +2796,15 @@
       "fhir/analytics/case/what-changed"
     ],
     "heart-failure": [
+      "fhir/analytics/case/hf-review",
       "fhir/analytics/cohort/hf_care_gaps",
       "fhir/analytics/cohort/hf_complications",
       "fhir/analytics/cohort/hf_control",
       "fhir/analytics/cohort/hf_monitoring",
       "fhir/analytics/cohort/hf_overview",
       "fhir/analytics/cohort/hf_safety",
-      "fhir/analytics/cohort/hf_treatment"
+      "fhir/analytics/cohort/hf_treatment",
+      "fhir/pathways/case/hf"
     ],
     "hypertension": [
       "ccis/building-blocks/shared/htn.core",

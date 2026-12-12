@@ -59,11 +59,12 @@ _None yet._ No CCIS analytics package is written for a cohort yet. Every publish
 
 ### Pathways
 
-**Case** (4)
+**Case** (5)
 
 - `ckd` CKD review (chronic-kidney-disease · demo)
 - `dm2-comprehensive` Type 2 diabetes comprehensive review (diabetes · demo)
 - `dm2-htn-cardiometabolic` Type 2 diabetes and hypertension: cardiometabolic review (diabetes, hypertension · demo)
+- `hf` Heart failure review (heart-failure · demo)
 - `htn-comprehensive` Hypertension comprehensive review (hypertension · demo)
 
 **Cohort** (0)
@@ -72,7 +73,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 
 ### Analytics
 
-**Case** (20)
+**Case** (21)
 
 - `care-gaps` Care gaps and screening (general · demo · rev 4 · modes V1 V3 V4) [listing: code lives in the app]
 - `case-snapshot` Case snapshot (general · demo · rev 5 · modes V1 V3 V4) [listing: code lives in the app]
@@ -85,6 +86,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `dm2-screening` Type 2 diabetes: monitoring and screening (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `dm2-treatment` Type 2 diabetes: treatment and inertia (diabetes · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `encounter-history` Encounter history (general · demo · rev 3 · modes V1 V3 V4) [listing: code lives in the app]
+- `hf-review` Heart failure: review (heart-failure · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-bp-control` Hypertension: blood pressure control (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-risk-followup` Hypertension: target organ, risk factors and follow-up (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `htn-safety` Hypertension: monitoring and medication safety (hypertension · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
@@ -132,6 +134,6 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - **chronic-kidney-disease**: 17 entries
 - **diabetes**: 25 entries
 - **general**: 17 entries
-- **heart-failure**: 7 entries
+- **heart-failure**: 9 entries
 - **hypertension**: 16 entries
 - **snake-envenomation**: 4 entries

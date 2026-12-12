@@ -3,7 +3,7 @@
   "sources": {
     "case": {
       "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-      "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89"
+      "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7"
     },
     "cohort": {
       "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
@@ -18,7 +18,7 @@
       "bytes": 1707,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "templates/ckd.json"
       }
     },
@@ -29,7 +29,7 @@
       "bytes": 2272,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "templates/dm2-comprehensive.json"
       }
     },
@@ -40,8 +40,19 @@
       "bytes": 3007,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "templates/dm2-htn-cardiometabolic.json"
+      }
+    },
+    {
+      "path": "fhir/case/pathways/hf.json",
+      "role": "template",
+      "sha256": "fbb0cf77c5f4b623b7b239721f27c8fb768d2936f4ad2deaf5aead0148750e15",
+      "bytes": 2509,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "19212787e6abe55c887ccade364c722be75a7969",
+        "path": "authored/case/pathways/hf.json"
       }
     },
     {
@@ -51,7 +62,7 @@
       "bytes": 2159,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "templates/htn-comprehensive.json"
       }
     },
@@ -62,7 +73,7 @@
       "bytes": 1387,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "profiles/ckd.json"
       }
     },
@@ -73,7 +84,7 @@
       "bytes": 4291,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "profiles/dm2-htn.json"
       }
     },
@@ -84,8 +95,19 @@
       "bytes": 1291,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "profiles/dm2.json"
+      }
+    },
+    {
+      "path": "fhir/case/profiles/hf.json",
+      "role": "profile",
+      "sha256": "f975aa5378157a7bc2f1cc882cb751942ad307a88e7dba5ee82481da51b7f35a",
+      "bytes": 6467,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "19212787e6abe55c887ccade364c722be75a7969",
+        "path": "authored/case/profiles/hf.json"
       }
     },
     {
@@ -95,7 +117,7 @@
       "bytes": 1923,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-        "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+        "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
         "path": "profiles/htn.json"
       }
     },
@@ -482,6 +504,76 @@
           "fhir/case/pathways/ckd.json",
           "fhir/case/profiles/ckd.json"
         ]
+      },
+      {
+        "id": "hf",
+        "title": "Heart failure review",
+        "status": "starter",
+        "topics": [
+          "heart-failure"
+        ],
+        "appliesWhen": {
+          "conditions": [
+            "heart failure",
+            "hf",
+            "congestive heart failure",
+            "hfref",
+            "hfpef"
+          ],
+          "minData": [
+            "problems"
+          ],
+          "codes": [
+            {
+              "system": "SNOMED",
+              "code": "84114007",
+              "display": "Heart failure",
+              "status": "draft"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "analytic": "case-snapshot",
+            "optional": false
+          },
+          {
+            "analytic": "problem-list",
+            "optional": false
+          },
+          {
+            "analytic": "lab-trends",
+            "optional": false
+          },
+          {
+            "analytic": "medication-history",
+            "optional": false
+          },
+          {
+            "analytic": "medication-safety",
+            "optional": false
+          },
+          {
+            "analytic": "comorbidity-burden",
+            "optional": true
+          },
+          {
+            "analytic": "encounter-history",
+            "optional": true
+          },
+          {
+            "analytic": "what-changed",
+            "optional": true
+          },
+          {
+            "analytic": "hf-review",
+            "optional": false
+          }
+        ],
+        "files": [
+          "fhir/case/pathways/hf.json",
+          "fhir/case/profiles/hf.json"
+        ]
       }
     ],
     "analytics": [
@@ -499,7 +591,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
@@ -520,14 +612,15 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
           "dm2-comprehensive",
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
-          "ckd"
+          "ckd",
+          "hf"
         ]
       },
       {
@@ -544,7 +637,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-ckd.js"
         },
         "usedBy": [
@@ -565,11 +658,12 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
-          "ckd"
+          "ckd",
+          "hf"
         ]
       },
       {
@@ -586,7 +680,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -608,7 +702,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -631,7 +725,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -652,7 +746,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -674,7 +768,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -696,7 +790,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -718,11 +812,33 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
-          "ckd"
+          "ckd",
+          "hf"
+        ]
+      },
+      {
+        "id": "hf-review",
+        "title": "Heart failure: review",
+        "version": "1",
+        "topics": [
+          "heart-failure"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
+          "path": "case-profile-analytic.js"
+        },
+        "usedBy": [
+          "hf"
         ]
       },
       {
@@ -739,7 +855,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -761,7 +877,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -783,7 +899,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -805,7 +921,7 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-dm-htn.js"
         },
         "usedBy": [
@@ -827,14 +943,15 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
           "dm2-comprehensive",
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
-          "ckd"
+          "ckd",
+          "hf"
         ]
       },
       {
@@ -851,14 +968,15 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
           "dm2-comprehensive",
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
-          "ckd"
+          "ckd",
+          "hf"
         ]
       },
       {
@@ -875,12 +993,13 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
           "htn-comprehensive",
-          "ckd"
+          "ckd",
+          "hf"
         ]
       },
       {
@@ -897,14 +1016,15 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
           "dm2-comprehensive",
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
-          "ckd"
+          "ckd",
+          "hf"
         ]
       },
       {
@@ -919,14 +1039,15 @@
         ],
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
-          "commit": "c13449f2e635329290be8ebdf437c6a6fc262c89",
+          "commit": "c5985b7276ca0a0af280e7e24e8dfb48daf366e7",
           "path": "case-catalog.js"
         },
         "usedBy": [
           "dm2-comprehensive",
           "htn-comprehensive",
           "dm2-htn-cardiometabolic",
-          "ckd"
+          "ckd",
+          "hf"
         ]
       }
     ]

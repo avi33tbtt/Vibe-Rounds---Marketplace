@@ -429,6 +429,21 @@
       ]
     },
     {
+      "id": "hf",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "Heart failure review",
+      "checksum": "sha256:fbb0cf77c5f4b623b7b239721f27c8fb768d2936f4ad2deaf5aead0148750e15",
+      "path": "fhir/case/pathways/hf.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
       "id": "htn-comprehensive",
       "kind": "pathway",
       "version": "unversioned",
@@ -489,6 +504,18 @@
       "status": "draft",
       "checksum": "sha256:e38ae9c36f77120e6f97ae878cb4abd7107f278aadac285d8882c0c2f256aae5",
       "path": "fhir/case/profiles/dm2-htn.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "hf",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:f975aa5378157a7bc2f1cc882cb751942ad307a88e7dba5ee82481da51b7f35a",
+      "path": "fhir/case/profiles/hf.json",
       "fits": [
         "case"
       ],
