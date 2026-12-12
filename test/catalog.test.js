@@ -117,11 +117,42 @@ test('A9 verify passes on consistent input and names each kind of fault', () => 
   assert.ok(ids(verify(dup, { index: m.index, fhir: m.fhir, read: reader(files) })).includes('CAT-DUP'));
 });
 
+// S7.07c: released VCF forms in the catalog. Made-up manifest, two forms and a package.
+const miniVcf = () => {
+  const form = (id) => JSON.stringify({ format: 'vcf/form/1', id, version: 1, status: 'released', title: `Form ${id}` });
+  const texts = { 'fhir/vcf/forms/f1/1.json': form('f1'), 'fhir/vcf/forms/f2/1.json': form('f2'), 'fhir/vcf/packages/p/1.json': JSON.stringify({ format: 'vcf/package/1', id: 'p', version: 1, status: 'released', forms: [{ id: 'f1', version: 1 }, { id: 'f2', version: 1 }] }) };
+  const role = (p) => (p.includes('/packages/') ? 'package' : 'form');
+  const files = Object.entries(texts).map(([path, t]) => ({ path, role: role(path), id: path.split('/')[3], version: 1, sha256: sha256(Buffer.from(t)), bytes: Buffer.byteLength(t) }));
+  return { vcf: { manifest: { format: 'vibe-market-vcf-forms/1', source: { repo: 'a/v', commit: 'v1' }, files }, texts }, texts };
+};
+const vconfig = { ...config, formTopics: { f1: ['diabetes'], f2: ['general'] } };
+
+test('A10 released VCF forms get their own group, with a package that names them, and every fault of the folder is named', () => {
+  const m = mini(), { vcf, texts } = miniVcf(), files = { 'fhir/x.json': '{}', 'fhir/m.json': '[]', ...texts };
+  const c = buildCatalog({ ...m, vcf }, vconfig), ids = (f) => f.map((x) => x.id).sort();
+  assert.deepEqual(slot(c, 'fhir', 'forms', 'vcf').entries.map((e) => [e.kind, e.id, e.title]), [['form', 'f1', 'Form f1'], ['form', 'f2', 'Form f2'], ['form-package', 'p', 'Released package p']]);
+  assert.deepEqual(slot(c, 'fhir', 'forms', 'vcf').entries[2].topics, ['diabetes', 'general'], 'a package has the topics of its forms');
+  assert.deepEqual(c.sources.vcf, { repo: 'a/v', commit: 'v1' });
+  assert.deepEqual(slot(buildCatalog(m, vconfig), 'fhir', 'forms', 'vcf').entries, [], 'no folder, an empty slot');
+  const check = (over = {}, v = vcf) => verify(c, { index: m.index, fhir: m.fhir, read: reader({ ...files, ...over }), vcf: v });
+  assert.deepEqual(check(), []);
+  assert.deepEqual(ids(check({ 'fhir/vcf/forms/f1/1.json': '{}' })), ['CAT-VCF-FILE-CHANGED']);
+  assert.deepEqual(ids(check({ 'fhir/vcf/forms/f2/1.json': undefined })), ['CAT-VCF-FILE-MISSING']);
+  assert.deepEqual(ids(check({}, { ...vcf, manifest: { ...vcf.manifest, files: [...vcf.manifest.files, { ...vcf.manifest.files[0], path: 'fhir/vcf/forms/f3/1.json', id: 'f3' }] } })), ['CAT-VCF-FILE-MISSING', 'CAT-VCF-FILE-UNLISTED']);
+  assert.deepEqual(ids(check({}, null)), ['CAT-VCF-NO-MANIFEST']);
+  const gone = JSON.parse(JSON.stringify(c)); slot(gone, 'fhir', 'forms', 'vcf').entries = slot(gone, 'fhir', 'forms', 'vcf').entries.filter((e) => e.id !== 'f2');
+  assert.deepEqual(ids(verify(gone, { index: m.index, fhir: m.fhir, read: reader(files), vcf })), ['CAT-VCF-FILE-UNLISTED', 'CAT-VCF-PACKAGE-FORM']);
+  assert.throws(() => buildCatalog({ ...m, vcf }, config), /CAT-TOPIC/, 'a form with no topic stops the build');
+});
+
 // ---------- Part B: the real files ----------
 const real = () => {
   const index = JSON.parse(readFileSync(R('index.json'), 'utf8')), fhir = JSON.parse(readFileSync(R('fhir/manifest.json'), 'utf8'));
   const artefacts = Object.fromEntries(index.entries.map((e) => [e.path, readFileSync(R(e.path), 'utf8')]));
-  return { index, fhir, artefacts, read: (p) => (existsSync(R(p)) ? readFileSync(R(p)) : null) };
+  const read = (p) => (existsSync(R(p)) ? readFileSync(R(p)) : null);
+  const vm = JSON.parse(readFileSync(R('fhir/vcf/manifest.json'), 'utf8'));   // S7.07c
+  const vcf = { manifest: vm, texts: Object.fromEntries(vm.files.map((x) => [x.path, read(x.path).toString('utf8')])) };
+  return { index, fhir, artefacts, read, vcf };
 };
 
 test('B1 catalog.json and CATALOG.md are what the market produces now, and verify finds nothing', () => {

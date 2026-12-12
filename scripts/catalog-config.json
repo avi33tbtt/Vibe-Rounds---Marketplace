@@ -1,5 +1,5 @@
 {
-  "_comment": "Settings for scripts/build-catalog.js. Topic of a CCIS artefact comes from the first dotted part of its id (or the whole id when it has no dot). An id family that is not listed stops the build, so nothing is filed by guess.",
+  "_comment": "Settings for scripts/build-catalog.js. formTopics: the topics of each released VCF form (S7.07c). Topic of a CCIS artefact comes from the first dotted part of its id (or the whole id when it has no dot). An id family that is not listed stops the build, so nothing is filed by guess.",
   "topicsByPrefix": {
     "basic-emr": ["general"],
     "core": ["general"],
@@ -8,6 +8,11 @@
     "dm-ckd": ["diabetes", "chronic-kidney-disease"],
     "htn": ["hypertension"],
     "snake": ["snake-envenomation"]
+  },
+  "formTopics": {
+    "blood-pressure": ["hypertension"],
+    "body-temperature": ["general"],
+    "hba1c": ["diabetes"]
   },
   "scopeOverrides": {},
   "emptyNotes": {

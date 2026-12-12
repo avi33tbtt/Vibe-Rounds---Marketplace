@@ -15,12 +15,16 @@
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
         "commit": "f3b7104727380f7b4372724f523f22bd797f7562"
       }
+    },
+    "vcf": {
+      "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+      "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
     }
   },
   "counts": {
-    "entries": 94,
+    "entries": 98,
     "ccis": 26,
-    "fhir": 68
+    "fhir": 72
   },
   "sections": [
     {
@@ -3279,6 +3283,121 @@
               ]
             }
           ]
+        },
+        {
+          "id": "forms",
+          "title": "Forms (VCF)",
+          "scopes": [
+            {
+              "id": "vcf",
+              "title": "VCF",
+              "entries": [
+                {
+                  "key": "fhir/forms/vcf/blood-pressure/1",
+                  "id": "blood-pressure",
+                  "title": "Blood pressure",
+                  "kind": "form",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "hypertension"
+                  ],
+                  "status": "released",
+                  "version": 1,
+                  "files": [
+                    {
+                      "path": "fhir/vcf/forms/blood-pressure/1.json",
+                      "role": "form",
+                      "sha256": "d16db4e18a11aa99ef6a00976218c9befd0904e9ed4fec3421869ffad3962d87",
+                      "bytes": 3070
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                  }
+                },
+                {
+                  "key": "fhir/forms/vcf/body-temperature/1",
+                  "id": "body-temperature",
+                  "title": "Body temperature",
+                  "kind": "form",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "general"
+                  ],
+                  "status": "released",
+                  "version": 1,
+                  "files": [
+                    {
+                      "path": "fhir/vcf/forms/body-temperature/1.json",
+                      "role": "form",
+                      "sha256": "3658bca05a5c6c8018b181336547ac8e192459790a36ae6cc235b953987a47a7",
+                      "bytes": 1720
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                  }
+                },
+                {
+                  "key": "fhir/forms/vcf/hba1c/1",
+                  "id": "hba1c",
+                  "title": "HbA1c",
+                  "kind": "form",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "diabetes"
+                  ],
+                  "status": "released",
+                  "version": 1,
+                  "files": [
+                    {
+                      "path": "fhir/vcf/forms/hba1c/1.json",
+                      "role": "form",
+                      "sha256": "167d5b62fb6abd052cf331325bd7aa0aa1249066d9eddc719006a3b469762e15",
+                      "bytes": 1664
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                  }
+                },
+                {
+                  "key": "fhir/forms/vcf/package-vcf-demo/1",
+                  "id": "vcf-demo",
+                  "title": "Released package vcf-demo",
+                  "kind": "form-package",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "diabetes",
+                    "general",
+                    "hypertension"
+                  ],
+                  "status": "released",
+                  "version": 1,
+                  "forms": [
+                    "fhir/forms/vcf/blood-pressure/1",
+                    "fhir/forms/vcf/body-temperature/1",
+                    "fhir/forms/vcf/hba1c/1"
+                  ],
+                  "files": [
+                    {
+                      "path": "fhir/vcf/packages/vcf-demo/1.json",
+                      "role": "package",
+                      "sha256": "8f83c8085a307e46b18e84d10ffa1f24c18eefed3ca5260c0a524ebd453cf34e",
+                      "bytes": 656
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -3336,6 +3455,8 @@
       "fhir/analytics/cohort/dm2_overview",
       "fhir/analytics/cohort/dm2_safety",
       "fhir/analytics/cohort/dm2_treatment",
+      "fhir/forms/vcf/hba1c/1",
+      "fhir/forms/vcf/package-vcf-demo/1",
       "fhir/pathways/case/dm2-comprehensive",
       "fhir/pathways/case/dm2-htn-cardiometabolic"
     ],
@@ -3359,6 +3480,8 @@
       "fhir/analytics/case/medication-safety",
       "fhir/analytics/case/problem-list",
       "fhir/analytics/case/what-changed",
+      "fhir/forms/vcf/body-temperature/1",
+      "fhir/forms/vcf/package-vcf-demo/1",
       "fhir/pathways/case/copd",
       "fhir/pathways/case/fever"
     ],
@@ -3388,6 +3511,8 @@
       "fhir/analytics/cohort/htn_overview",
       "fhir/analytics/cohort/htn_safety",
       "fhir/analytics/cohort/htn_treatment",
+      "fhir/forms/vcf/blood-pressure/1",
+      "fhir/forms/vcf/package-vcf-demo/1",
       "fhir/pathways/case/dm2-htn-cardiometabolic",
       "fhir/pathways/case/htn-comprehensive"
     ],
