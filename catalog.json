@@ -18,9 +18,9 @@
     }
   },
   "counts": {
-    "entries": 92,
+    "entries": 94,
     "ccis": 26,
-    "fhir": 66
+    "fhir": 68
   },
   "sections": [
     {
@@ -1337,6 +1337,78 @@
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
                     "commit": "03724c2799eacbf910cd6e17e34f27f7ac2ab171"
                   }
+                },
+                {
+                  "key": "fhir/pathways/case/snake-bite",
+                  "id": "snake-bite",
+                  "title": "Snake bite review",
+                  "kind": "pathway",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "snake-envenomation"
+                  ],
+                  "status": "demo",
+                  "sourceStatus": "starter",
+                  "appliesWhen": [
+                    "snake bite",
+                    "snakebite",
+                    "envenomation"
+                  ],
+                  "files": [
+                    {
+                      "path": "fhir/case/pathways/snake-bite.json",
+                      "role": "template",
+                      "sha256": "8eb1a0f7bea7d84471f5da4f199692463613230e451af95b4d0d3b1862d8cb03",
+                      "bytes": 2034
+                    },
+                    {
+                      "path": "fhir/case/profiles/snake-bite.json",
+                      "role": "profile",
+                      "sha256": "ea1189d1c4d2b56aa0bc8b5e11144f3dabd9f2de18146eec614cade5daff53eb",
+                      "bytes": 2311
+                    }
+                  ],
+                  "steps": [
+                    {
+                      "analytic": "case-snapshot",
+                      "key": "fhir/analytics/case/case-snapshot",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "problem-list",
+                      "key": "fhir/analytics/case/problem-list",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "lab-trends",
+                      "key": "fhir/analytics/case/lab-trends",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "medication-history",
+                      "key": "fhir/analytics/case/medication-history",
+                      "optional": false
+                    },
+                    {
+                      "analytic": "encounter-history",
+                      "key": "fhir/analytics/case/encounter-history",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "what-changed",
+                      "key": "fhir/analytics/case/what-changed",
+                      "optional": true
+                    },
+                    {
+                      "analytic": "snake-bite-review",
+                      "key": "fhir/analytics/case/snake-bite-review",
+                      "optional": false
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "03724c2799eacbf910cd6e17e34f27f7ac2ab171"
+                  }
                 }
               ]
             },
@@ -1404,7 +1476,8 @@
                     "fhir/pathways/case/ckd",
                     "fhir/pathways/case/hf",
                     "fhir/pathways/case/copd",
-                    "fhir/pathways/case/fever"
+                    "fhir/pathways/case/fever",
+                    "fhir/pathways/case/snake-bite"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1665,7 +1738,8 @@
                     "fhir/pathways/case/ckd",
                     "fhir/pathways/case/hf",
                     "fhir/pathways/case/copd",
-                    "fhir/pathways/case/fever"
+                    "fhir/pathways/case/fever",
+                    "fhir/pathways/case/snake-bite"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1850,7 +1924,8 @@
                     "fhir/pathways/case/ckd",
                     "fhir/pathways/case/hf",
                     "fhir/pathways/case/copd",
-                    "fhir/pathways/case/fever"
+                    "fhir/pathways/case/fever",
+                    "fhir/pathways/case/snake-bite"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1881,7 +1956,8 @@
                     "fhir/pathways/case/ckd",
                     "fhir/pathways/case/hf",
                     "fhir/pathways/case/copd",
-                    "fhir/pathways/case/fever"
+                    "fhir/pathways/case/fever",
+                    "fhir/pathways/case/snake-bite"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -1940,12 +2016,38 @@
                     "fhir/pathways/case/ckd",
                     "fhir/pathways/case/hf",
                     "fhir/pathways/case/copd",
-                    "fhir/pathways/case/fever"
+                    "fhir/pathways/case/fever",
+                    "fhir/pathways/case/snake-bite"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
                     "commit": "03724c2799eacbf910cd6e17e34f27f7ac2ab171",
                     "path": "case-catalog.js"
+                  }
+                },
+                {
+                  "key": "fhir/analytics/case/snake-bite-review",
+                  "id": "snake-bite-review",
+                  "title": "Snake bite: review",
+                  "kind": "analytic",
+                  "delivery": "listing",
+                  "topics": [
+                    "snake-envenomation"
+                  ],
+                  "status": "demo",
+                  "version": "1",
+                  "modes": [
+                    "V1",
+                    "V3",
+                    "V4"
+                  ],
+                  "usedBy": [
+                    "fhir/pathways/case/snake-bite"
+                  ],
+                  "implementedIn": {
+                    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+                    "commit": "03724c2799eacbf910cd6e17e34f27f7ac2ab171",
+                    "path": "case-profile-analytic.js"
                   }
                 },
                 {
@@ -1969,7 +2071,8 @@
                     "fhir/pathways/case/ckd",
                     "fhir/pathways/case/hf",
                     "fhir/pathways/case/copd",
-                    "fhir/pathways/case/fever"
+                    "fhir/pathways/case/fever",
+                    "fhir/pathways/case/snake-bite"
                   ],
                   "implementedIn": {
                     "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
@@ -3292,7 +3395,9 @@
       "ccis/analytics/case/snake.bite-to-antivenom-interval",
       "ccis/analytics/case/snake.clotting-documentation-completeness",
       "ccis/building-blocks/shared/snake.envenomation-timing",
-      "ccis/pathways/case/snake.documentation-path"
+      "ccis/pathways/case/snake.documentation-path",
+      "fhir/analytics/case/snake-bite-review",
+      "fhir/pathways/case/snake-bite"
     ]
   }
 }

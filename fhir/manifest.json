@@ -89,6 +89,17 @@
       }
     },
     {
+      "path": "fhir/case/pathways/snake-bite.json",
+      "role": "template",
+      "sha256": "8eb1a0f7bea7d84471f5da4f199692463613230e451af95b4d0d3b1862d8cb03",
+      "bytes": 2034,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "25da9928fc82b2f0ba5db2dde78c8b4c828d5103",
+        "path": "authored/case/pathways/snake-bite.json"
+      }
+    },
+    {
       "path": "fhir/case/profiles/ckd.json",
       "role": "profile",
       "sha256": "9e5bbf25c32ceaecc96fd102c27c7397d565b6babdd72cb7e3a08c4899609b2e",
@@ -163,6 +174,17 @@
         "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
         "commit": "03724c2799eacbf910cd6e17e34f27f7ac2ab171",
         "path": "profiles/htn.json"
+      }
+    },
+    {
+      "path": "fhir/case/profiles/snake-bite.json",
+      "role": "profile",
+      "sha256": "ea1189d1c4d2b56aa0bc8b5e11144f3dabd9f2de18146eec614cade5daff53eb",
+      "bytes": 2311,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "25da9928fc82b2f0ba5db2dde78c8b4c828d5103",
+        "path": "authored/case/profiles/snake-bite.json"
       }
     },
     {
@@ -759,6 +781,66 @@
           "fhir/case/pathways/fever.json",
           "fhir/case/profiles/fever.json"
         ]
+      },
+      {
+        "id": "snake-bite",
+        "title": "Snake bite review",
+        "status": "starter",
+        "topics": [
+          "snake-envenomation"
+        ],
+        "appliesWhen": {
+          "conditions": [
+            "snake bite",
+            "snakebite",
+            "envenomation"
+          ],
+          "minData": [
+            "problems"
+          ],
+          "codes": [
+            {
+              "system": "SNOMED",
+              "code": "75478009",
+              "display": "Snake bite",
+              "status": "draft"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "analytic": "case-snapshot",
+            "optional": false
+          },
+          {
+            "analytic": "problem-list",
+            "optional": false
+          },
+          {
+            "analytic": "lab-trends",
+            "optional": false
+          },
+          {
+            "analytic": "medication-history",
+            "optional": false
+          },
+          {
+            "analytic": "encounter-history",
+            "optional": true
+          },
+          {
+            "analytic": "what-changed",
+            "optional": true
+          },
+          {
+            "analytic": "snake-bite-review",
+            "optional": false
+          }
+        ],
+        "files": [
+          "fhir/case/pathways/snake-bite.json",
+          "fhir/case/profiles/snake-bite.json"
+        ]
       }
     ],
     "analytics": [
@@ -807,7 +889,8 @@
           "ckd",
           "hf",
           "copd",
-          "fever"
+          "fever",
+          "snake-bite"
         ]
       },
       {
@@ -1028,7 +1111,8 @@
           "ckd",
           "hf",
           "copd",
-          "fever"
+          "fever",
+          "snake-bite"
         ]
       },
       {
@@ -1185,7 +1269,8 @@
           "ckd",
           "hf",
           "copd",
-          "fever"
+          "fever",
+          "snake-bite"
         ]
       },
       {
@@ -1212,7 +1297,8 @@
           "ckd",
           "hf",
           "copd",
-          "fever"
+          "fever",
+          "snake-bite"
         ]
       },
       {
@@ -1263,7 +1349,29 @@
           "ckd",
           "hf",
           "copd",
-          "fever"
+          "fever",
+          "snake-bite"
+        ]
+      },
+      {
+        "id": "snake-bite-review",
+        "title": "Snake bite: review",
+        "version": "1",
+        "topics": [
+          "snake-envenomation"
+        ],
+        "modes": [
+          "V1",
+          "V3",
+          "V4"
+        ],
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "03724c2799eacbf910cd6e17e34f27f7ac2ab171",
+          "path": "case-profile-analytic.js"
+        },
+        "usedBy": [
+          "snake-bite"
         ]
       },
       {
@@ -1288,7 +1396,8 @@
           "ckd",
           "hf",
           "copd",
-          "fever"
+          "fever",
+          "snake-bite"
         ]
       }
     ]

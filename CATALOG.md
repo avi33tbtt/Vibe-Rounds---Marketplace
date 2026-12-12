@@ -59,7 +59,7 @@ _None yet._ No CCIS analytics package is written for a cohort yet. Every publish
 
 ### Pathways
 
-**Case** (7)
+**Case** (8)
 
 - `ckd` CKD review (chronic-kidney-disease · demo)
 - `copd` COPD review (general · demo)
@@ -68,6 +68,7 @@ _None yet._ No CCIS analytics package is written for a cohort yet. Every publish
 - `fever` Fever review (general · demo)
 - `hf` Heart failure review (heart-failure · demo)
 - `htn-comprehensive` Hypertension comprehensive review (hypertension · demo)
+- `snake-bite` Snake bite review (snake-envenomation · demo)
 
 **Cohort** (0)
 
@@ -75,7 +76,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 
 ### Analytics
 
-**Case** (23)
+**Case** (24)
 
 - `care-gaps` Care gaps and screening (general · demo · rev 4 · modes V1 V3 V4) [listing: code lives in the app]
 - `case-snapshot` Case snapshot (general · demo · rev 5 · modes V1 V3 V4) [listing: code lives in the app]
@@ -99,6 +100,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `medication-history` Medication history (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
 - `medication-safety` Medication safety (general · demo · rev 3 · modes V1 V3 V4) [listing: code lives in the app]
 - `problem-list` Problem list and chronology (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
+- `snake-bite-review` Snake bite: review (snake-envenomation · demo · rev 1 · modes V1 V3 V4) [listing: code lives in the app]
 - `what-changed` What changed since (general · demo · rev 2 · modes V4) [listing: code lives in the app]
 
 **Cohort** (36)
@@ -148,4 +150,4 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - **general**: 21 entries
 - **heart-failure**: 9 entries
 - **hypertension**: 16 entries
-- **snake-envenomation**: 4 entries
+- **snake-envenomation**: 6 entries

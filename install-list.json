@@ -601,6 +601,21 @@
       ]
     },
     {
+      "id": "snake-bite",
+      "kind": "pathway",
+      "version": "unversioned",
+      "status": "starter",
+      "title": "Snake bite review",
+      "checksum": "sha256:8eb1a0f7bea7d84471f5da4f199692463613230e451af95b4d0d3b1862d8cb03",
+      "path": "fhir/case/pathways/snake-bite.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": [
+        "problems"
+      ]
+    },
+    {
       "id": "snake.documentation-path",
       "kind": "pathway",
       "version": "0.1.0",
@@ -694,6 +709,18 @@
       "status": "draft",
       "checksum": "sha256:8f5be750b3f5be6a2ca3f6c83ab43459daede602c03111b4e661a1a2cc7de343",
       "path": "fhir/case/profiles/htn.json",
+      "fits": [
+        "case"
+      ],
+      "dataNeeds": []
+    },
+    {
+      "id": "snake-bite",
+      "kind": "profile",
+      "version": "unversioned",
+      "status": "draft",
+      "checksum": "sha256:ea1189d1c4d2b56aa0bc8b5e11144f3dabd9f2de18146eec614cade5daff53eb",
+      "path": "fhir/case/profiles/snake-bite.json",
       "fits": [
         "case"
       ],

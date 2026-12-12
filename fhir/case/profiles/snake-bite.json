@@ -1,0 +1,115 @@
+{
+  "key": "snake-bite",
+  "title": "Snake bite",
+  "template": "snake-bite",
+  "generator": {
+    "condition": {
+      "snomed": "75478009",
+      "name": "Snake bite"
+    },
+    "minAge": 18,
+    "maxAge": 80,
+    "labs": [
+      {
+        "name": "Whole blood clotting time",
+        "loinc": "3184-9",
+        "unit": "min",
+        "typical": 16,
+        "spread": 6
+      },
+      {
+        "name": "Heart rate",
+        "loinc": "8867-4",
+        "unit": "/min",
+        "typical": 96,
+        "spread": 14
+      }
+    ]
+  },
+  "analytic": {
+    "condition": {
+      "snomed": "75478009",
+      "icd10": "T63.0"
+    },
+    "labs": [
+      {
+        "name": "Whole blood clotting time",
+        "loinc": "3184-9",
+        "unit": "min"
+      },
+      {
+        "name": "Heart rate",
+        "loinc": "8867-4",
+        "unit": "/min"
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "Whole blood clotting time (min)",
+      "when": [
+        "snake-bite-review"
+      ],
+      "from": [
+        {
+          "analytic": "snake-bite-review",
+          "values": [
+            "Latest Whole blood clotting time (min)"
+          ],
+          "day": "Whole blood clotting time date"
+        }
+      ]
+    },
+    {
+      "name": "Heart rate (/min)",
+      "when": [
+        "snake-bite-review"
+      ],
+      "from": [
+        {
+          "analytic": "snake-bite-review",
+          "values": [
+            "Latest Heart rate (/min)"
+          ],
+          "day": "Heart rate date"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "detail-chart-1",
+      "analytic": "snake-bite-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Whole blood clotting time",
+      "unit": "min",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-2",
+      "analytic": "snake-bite-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Heart rate",
+      "unit": "/min",
+      "pairedWith": "detail"
+    }
+  ],
+  "drillCodes": [
+    {
+      "analytic": "snake-bite-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "3184-9",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "snake-bite-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "8867-4",
+      "source": "sql:labseries"
+    }
+  ]
+}
