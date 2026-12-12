@@ -1,0 +1,329 @@
+{
+  "key": "hf",
+  "title": "Heart failure",
+  "template": "hf",
+  "generator": {
+    "condition": {
+      "snomed": "84114007",
+      "name": "Heart failure"
+    },
+    "minAge": 50,
+    "maxAge": 85,
+    "labs": [
+      {
+        "name": "NT-proBNP",
+        "loinc": "33762-6",
+        "unit": "pg/mL",
+        "typical": 1800,
+        "spread": 900
+      },
+      {
+        "name": "LVEF",
+        "loinc": "10230-1",
+        "unit": "%",
+        "typical": 35,
+        "spread": 10
+      },
+      {
+        "name": "eGFR",
+        "loinc": "33914-3",
+        "unit": "mL/min/{1.73_m2}",
+        "typical": 62,
+        "spread": 20
+      },
+      {
+        "name": "Potassium",
+        "loinc": "2823-3",
+        "unit": "mmol/L",
+        "typical": 4.4,
+        "spread": 0.4
+      },
+      {
+        "name": "Sodium",
+        "loinc": "2951-2",
+        "unit": "mmol/L",
+        "typical": 138,
+        "spread": 3
+      }
+    ],
+    "drugs": [
+      {
+        "name": "Beta blocker",
+        "rxnorm": "866427",
+        "share": 0.75
+      },
+      {
+        "name": "ACE inhibitor",
+        "rxnorm": "314077",
+        "share": 0.45
+      },
+      {
+        "name": "ARB",
+        "rxnorm": "979492",
+        "share": 0.25
+      },
+      {
+        "name": "MRA",
+        "rxnorm": "313096",
+        "share": 0.3
+      },
+      {
+        "name": "SGLT2 inhibitor",
+        "rxnorm": "1545653",
+        "share": 0.35
+      },
+      {
+        "name": "Loop diuretic",
+        "rxnorm": "310429",
+        "share": 0.6
+      }
+    ],
+    "comorbidities": {
+      "diabetes": 0.4,
+      "hypertension": 0.7
+    }
+  },
+  "analytic": {
+    "condition": {
+      "snomed": "84114007",
+      "icd10": "I50"
+    },
+    "labs": [
+      {
+        "name": "NT-proBNP",
+        "loinc": "33762-6",
+        "unit": "pg/mL"
+      },
+      {
+        "name": "LVEF",
+        "loinc": "10230-1",
+        "unit": "%"
+      },
+      {
+        "name": "eGFR",
+        "loinc": "33914-3",
+        "unit": "mL/min/{1.73_m2}"
+      },
+      {
+        "name": "Potassium",
+        "loinc": "2823-3",
+        "unit": "mmol/L"
+      },
+      {
+        "name": "Sodium",
+        "loinc": "2951-2",
+        "unit": "mmol/L"
+      }
+    ],
+    "drugClasses": [
+      {
+        "name": "Beta blocker",
+        "rxnorm": [
+          "866427",
+          "6918"
+        ]
+      },
+      {
+        "name": "ACE inhibitor",
+        "rxnorm": [
+          "314077",
+          "29046"
+        ]
+      },
+      {
+        "name": "ARB",
+        "rxnorm": [
+          "979492",
+          "52175"
+        ]
+      },
+      {
+        "name": "MRA",
+        "rxnorm": [
+          "313096",
+          "9997"
+        ]
+      },
+      {
+        "name": "SGLT2 inhibitor",
+        "rxnorm": [
+          "1545653",
+          "1488564",
+          "1373458"
+        ]
+      },
+      {
+        "name": "Loop diuretic",
+        "rxnorm": [
+          "310429",
+          "4603"
+        ]
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "NT-proBNP (pg/mL)",
+      "when": [
+        "hf-review"
+      ],
+      "from": [
+        {
+          "analytic": "hf-review",
+          "values": [
+            "Latest NT-proBNP (pg/mL)"
+          ],
+          "day": "NT-proBNP date"
+        }
+      ]
+    },
+    {
+      "name": "LVEF (%)",
+      "when": [
+        "hf-review"
+      ],
+      "from": [
+        {
+          "analytic": "hf-review",
+          "values": [
+            "Latest LVEF (%)"
+          ],
+          "day": "LVEF date"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "detail-chart-1",
+      "analytic": "hf-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "NT-proBNP",
+      "unit": "pg/mL",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-2",
+      "analytic": "hf-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "LVEF",
+      "unit": "%",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-3",
+      "analytic": "hf-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "eGFR",
+      "unit": "mL/min/{1.73_m2}",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-4",
+      "analytic": "hf-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Potassium",
+      "unit": "mmol/L",
+      "pairedWith": "detail"
+    },
+    {
+      "id": "detail-chart-5",
+      "analytic": "hf-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "Sodium",
+      "unit": "mmol/L",
+      "pairedWith": "detail"
+    }
+  ],
+  "drillCodes": [
+    {
+      "analytic": "hf-review",
+      "resource": "Condition",
+      "system": "SNOMED CT",
+      "code": "84114007",
+      "source": "terminology:CONDITIONS.heart_failure"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "33762-6",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "10230-1",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "33914-3",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "2823-3",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "2951-2",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "866427",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "314077",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "979492",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "313096",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "1545653",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "hf-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "310429",
+      "source": "sql:rx4"
+    }
+  ]
+}
