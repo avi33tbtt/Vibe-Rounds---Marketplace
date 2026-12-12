@@ -450,7 +450,7 @@
       "kind": "profile",
       "version": "unversioned",
       "status": "draft",
-      "checksum": "sha256:b458d752f97cf009206448e262ded6dd5e9f65ff39ed27aa0ccc39078e169ec9",
+      "checksum": "sha256:9e5bbf25c32ceaecc96fd102c27c7397d565b6babdd72cb7e3a08c4899609b2e",
       "path": "fhir/case/profiles/ckd.json",
       "fits": [
         "case"
