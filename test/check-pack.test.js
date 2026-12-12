@@ -9,8 +9,14 @@ const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 const { checkPack } = require('../scripts/check-pack');
 const { sample } = require('../scripts/pack-schema');
+const { writeCases } = require('../scripts/pack-cases');
 
 const sha = s => 'sha256:' + crypto.createHash('sha256').update(s).digest('hex');
+// valid synthetic rules and generated cases for pack `id` inside `dir` (S13.06.3c); the date is fixed so the checker needs no clock
+const goodCases = (dir, id = 'ckd') => {
+  const rules = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'pack-cases', 'rules.dm2.json'), 'utf8')); rules.pack = id;
+  write(path.join(dir, 'cases', 'rules.json'), rules); writeCases(path.join(dir, 'cases', 'rules.json'), path.join(dir, 'cases', 'generated'), '2026-12-12');
+};
 const write = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof o === 'string' ? o : JSON.stringify(o, null, 2)); };
 
 // a small repo root: a Cohort module and a Case profile (both with a generator block), a pathway, an install list; plus pack `ckd`
@@ -33,7 +39,7 @@ function world(mod = (m) => m) {
   pack.parts = { relations: [], forms: [], pathways: [part(by('pathway'))], caseProfiles: [part(by('profile'))], caseModules: [], cohortModules: [part(by('disease-module'))], elements: [] };
   mod(pack, root);
   write(path.join(root, 'packs', 'ckd', 'pack.json'), pack);
-  write(path.join(root, 'packs', 'ckd', 'cases', 'rules.json'), { format: 'vibe-pack-case-rules/1' });
+  goodCases(path.join(root, 'packs', 'ckd'));
   return { root, dir: path.join(root, 'packs', 'ckd'), entries };
 }
 const msgs = r => r.faults.map(f => `${f.at}: ${f.message}`).join('\n');
@@ -114,8 +120,8 @@ test('the real released CKD files make a passing pack, and the command line says
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ckd-')), dir = path.join(tmp, 'ckd');
   const pack = sample();
   pack.parts = { relations: [], forms: [], pathways: [part(get('pathway', 'ckd', 'unversioned'))], caseProfiles: [part(get('profile', 'ckd', 'unversioned'))], caseModules: [], cohortModules: [part(get('disease-module', 'ckd', '0.1.0'))], elements: [] };
-  write(path.join(dir, 'pack.json'), pack); write(path.join(dir, 'cases', 'rules.json'), {});
-  const r = checkPack(dir); assert.deepStrictEqual(r.faults, []);
+  write(path.join(dir, 'pack.json'), pack); goodCases(dir);
+  const r = checkPack(dir, { emrDir: null }); assert.deepStrictEqual(r.faults, []);
   const cli = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), dir], { encoding: 'utf8' });
   assert.strictEqual(cli.status, 0, cli.stdout); assert.match(cli.stdout, /^ok /);
   const none = spawnSync(process.execPath, [path.join(repo, 'scripts', 'check-pack.js'), '--all', path.join(tmp, 'empty')], { encoding: 'utf8' });
@@ -288,4 +294,72 @@ test('codes: a code in a system with a release and no demo version is not unveri
   addPart(w, 'elements', 'core.derived', elBody('core.derived', { kind: 'derived' }));
   const r = checkPack(w.dir, { root: w.root });
   assert.deepStrictEqual(r.faults, []); assert.deepStrictEqual(r.unverified, []);
+});
+
+// ---- S13.06.3c: checks 8 and 9, synthetic cases ----
+const gen = w => path.join(w.dir, 'cases', 'generated');
+const rulesFile = w => path.join(w.dir, 'cases', 'rules.json');
+const run = (w, o = {}) => checkPack(w.dir, { root: w.root, emrDir: null, ...o });
+
+test('cases: a good pack passes and says the EMR import checker was not run', () => {
+  const w = world(); const r = run(w);
+  assert.deepStrictEqual(r.faults, []);
+  assert.strictEqual(r.skipped.length, 1); assert.match(r.skipped[0].message, /EMR import checker was not run.*EMR_DIR/);
+  const cli = spawnSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'check-pack.js'), w.dir], { encoding: 'utf8', env: { ...process.env, EMR_DIR: '' } });
+  assert.match(cli.stdout, /not run synthetic\.cases/);
+});
+
+test('cases: a rules file that is not valid, or is for another pack, is named', () => {
+  const w = world(); write(rulesFile(w), { format: 'vibe-pack-case-rules/1' });
+  assert.match(msgs(run(w)), /synthetic\.rules: the rules file is not valid/);
+  const v = world(); write(rulesFile(v), { ...JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'pack-cases', 'rules.dm2.json'), 'utf8')) });
+  assert.match(msgs(run(v)), /the rules are for pack "dm2", not "ckd"/);
+});
+
+test('cases: generated cases that are missing, changed, extra or from other rules are named (pack-cases --check)', () => {
+  const a = world(); fs.rmSync(gen(a), { recursive: true });
+  assert.match(msgs(run(a)), /there is no generated\/ folder/);
+  const b = world(); fs.unlinkSync(path.join(gen(b), 'synthetic-ckd-no-rule.json'));
+  assert.match(msgs(run(b)), /synthetic-ckd-no-rule\.json is missing/);
+  const c = world(); const f = path.join(gen(c), 'synthetic-ckd-signals-no-data.json'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('1960-11-15', '1961-01-01'));
+  assert.match(msgs(run(c)), /synthetic-ckd-signals-no-data\.json differs from what the rules produce/);
+  const d = world(); write(path.join(gen(d), 'stray.json'), {});
+  assert.match(msgs(run(d)), /stray\.json is not a generated case/);
+  const e = world(); fs.writeFileSync(rulesFile(e), fs.readFileSync(rulesFile(e), 'utf8').replace('"windowDays": 90', '"windowDays": 60'));
+  assert.match(msgs(run(e)), /rules\.json changed since the cases were generated/);
+});
+
+test('cases: all four outcomes must be shown, each with its expected result', () => {
+  const w = world(); const f = path.join(gen(w), 'index.json'); const idx = JSON.parse(fs.readFileSync(f, 'utf8'));
+  idx.cases = idx.cases.filter(c => c.outcome !== 'signals-old-data'); idx.cases.find(c => c.outcome === 'no-rule').expected = 'suggested'; write(f, idx);
+  const m = msgs(run(w));
+  assert.match(m, /the outcome "signals-old-data" is not shown/);
+  assert.match(m, /the outcome "no-rule" must expect "nothing", not "suggested"/);
+});
+
+test('cases: a file name, Bundle id, resource id or tag that is not synthetic is named', () => {
+  const a = world(); const f = path.join(gen(a), 'synthetic-ckd-no-rule.json'); const b = JSON.parse(fs.readFileSync(f, 'utf8'));
+  b.id = 'real-patient-1'; b.entry[0].resource.id = 'mrn-12345'; b.meta.tag = []; write(f, b);
+  const m = msgs(run(a));
+  assert.match(m, /synthetic-ckd-no-rule\.json: Bundle id "real-patient-1" does not carry synthetic-/);
+  assert.match(m, /Patient id "mrn-12345" does not carry synthetic-/);
+  assert.match(m, /has no synthetic tag in meta\.tag/);
+  const c = world(); fs.renameSync(path.join(gen(c), 'synthetic-ckd-no-rule.json'), path.join(gen(c), 'patient-7.json'));
+  assert.match(msgs(run(c)), /patient-7\.json: the case file name must start with synthetic-ckd-/);
+});
+
+test('cases: the EMR import checker runs on every case when an EMR clone is given, and its refusals are named', () => {
+  const stub = body => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'emr-')); write(path.join(d, 'src', 'import', 'check-bundle.js'), body); return d; };   // one folder each: node caches a loaded module
+  const emr = stub(`exports.checkBundle = b => ({ ok: true, problems: [] });`);
+  const w = world(); const ok = run(w, { emrDir: emr });
+  assert.deepStrictEqual(ok.faults, []); assert.deepStrictEqual(ok.skipped, []);
+  const refuse = stub(`exports.checkBundle = b => ({ ok: false, problems: [{ message: 'ICD is refused', resource: 'Condition/x' }] });`);
+  const m = msgs(run(w, { emrDir: refuse }));
+  assert.strictEqual((m.match(/the EMR import checker refuses it: ICD is refused \(Condition\/x\)/g) || []).length, 4);   // all four cases
+  assert.match(msgs(run(w, { emrDir: path.join(emr, 'nowhere') })), /the EMR import checker cannot be loaded/);
+});
+
+test('cases: with a real EMR clone (EMR_DIR) the generated cases pass the real import checker', { skip: process.env.EMR_DIR ? false : 'set EMR_DIR to an EMR clone to run this case' }, () => {
+  const w = world(); const r = run(w, { emrDir: process.env.EMR_DIR });
+  assert.deepStrictEqual(r.faults, []);
 });

@@ -13,13 +13,18 @@
 // S13.06.3b2: every code of every element of the pack (anchor codes and crosswalks) is in a code system the repo holds a terminology reference for; an anchor code
 // must be in a system whose role is `anchor` (ICD and other crosswalk-only systems are crosswalks only, D3); a code with no text is a fault. Codes that are demo
 // placeholders (a `demo` version, or a terminology reference with no release) are not faults: they come back in `result.unverified`, and the command line prints them.
-// Not here yet (S13.06.3c): synthetic cases.
+// S13.06.3c: checks 8 and 9. The pack's rules file is valid and names this pack (pack-cases.js); the committed cases/generated/ equals what the rules produce for the
+// recorded date (checkCases: no missing, extra, changed or mis-listed file); all four outcomes are there with their expected result; every case file name, Bundle id
+// and resource id carries `synthetic-` (an optional `fx-`, `pt-`, `cond-`... prefix is allowed, as the generator writes them) and every Bundle has the synthetic tag.
+// The EMR import checker lives in the EMR repo: it runs on every case only when a clone is given (option `emrDir` or the EMR_DIR variable, like CCIS_DIR for the CCIS
+// tests); without one the result lists it under `skipped` (printed on the command line, not a fault, not proven).
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { validatePack } = require('./pack-schema');
 const { validateRelationSet } = require('./relation-schema');
 const { validateForm, checkFormAgainstElements } = require('./form-schema');
+const { normalise, checkCases, OUTCOMES, EXPECTED } = require('./pack-cases');
 
 const REPO = path.join(__dirname, '..');
 // pack part list -> [{ source: 'install' | 'encyclopedia', kinds }]
@@ -35,6 +40,7 @@ const WHERE = {
 // relation end kind -> the pack part list that must hold it (rule and fhir-path ends are held outside the repo and are not checked)
 const END_PART = { element: 'elements', group: 'elements', pathway: 'pathways', 'analytics-spec': 'caseModules', module: 'cohortModules', form: 'forms' };
 const GENERATOR_CARRIERS = ['cohortModules', 'caseProfiles'];
+const SYNTHETIC_ID = /^(?:[a-z]+-)?synthetic-/;
 const REVIEWED = ['reviewed', 'published'];
 const sha = buf => 'sha256:' + crypto.createHash('sha256').update(buf).digest('hex');
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -71,8 +77,44 @@ function relationSets(pack, reg, root) {
   return res;
 }
 
-function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(packDir)), _stack = [] } = {}) {
-  const faults = [], bad = (at, message) => faults.push({ at, message });
+// S13.06.3c: checks 8 and 9 for one pack; `bad(at, message)` adds a fault, `skipped` collects what could not be run
+function checkSynthetic(pack, rulesFile, emrDir, bad, skipped) {
+  let rules, n;
+  try { rules = readJson(rulesFile); n = normalise(rules); } catch (e) { bad('synthetic.rules', `the rules file is not valid (${e.message})`); return; }
+  if (n.pack !== pack.id) bad('synthetic.rules', `the rules are for pack \"${n.pack}\", not \"${pack.id}\"`);
+  const dir = path.join(path.dirname(rulesFile), 'generated');
+  if (!fs.existsSync(dir)) { bad('synthetic.cases', `there is no generated/ folder beside the rules (run: node scripts/pack-cases.js ${path.relative(REPO, rulesFile) || rulesFile})`); return; }
+  for (const m of checkCases(rulesFile, dir)) bad('synthetic.cases', m);
+  let index = null; try { index = readJson(path.join(dir, 'index.json')); } catch (e) { /* checkCases already said so */ }
+  if (index && Array.isArray(index.cases)) {
+    for (const o of OUTCOMES) {
+      const c = index.cases.find(x => x && x.outcome === o);
+      if (!c) bad('synthetic.cases', `the outcome \"${o}\" is not shown (the four outcomes are ${OUTCOMES.join(', ')})`);
+      else if (c.expected !== EXPECTED[o]) bad('synthetic.cases', `the outcome \"${o}\" must expect \"${EXPECTED[o]}\", not \"${c.expected}\"`);
+    }
+  }
+  const bundles = [];
+  for (const f of fs.readdirSync(dir).filter(x => x !== 'index.json').sort()) {
+    const at = `synthetic.cases: ${f}`;
+    if (!f.startsWith(`synthetic-${pack.id}-`)) bad(at, `the case file name must start with synthetic-${pack.id}-`);
+    let b; try { b = readJson(path.join(dir, f)); } catch (e) { bad(at, `is not valid JSON (${e.message})`); continue; }
+    bundles.push([f, b]);
+    if (!b || typeof b !== 'object') { bad(at, 'is not a Bundle'); continue; }
+    if (!SYNTHETIC_ID.test(String(b.id))) bad(at, `Bundle id \"${b.id}\" does not carry synthetic-`);
+    for (const e of Array.isArray(b.entry) ? b.entry : []) {
+      const r = e && e.resource; if (!r) continue;
+      if (!SYNTHETIC_ID.test(String(r.id))) bad(at, `${r.resourceType} id \"${r.id}\" does not carry synthetic-`);
+    }
+    const tags = b.meta && Array.isArray(b.meta.tag) ? b.meta.tag : [];
+    if (!tags.some(t => t && t.code === 'synthetic')) bad(at, 'has no synthetic tag in meta.tag');
+  }
+  if (!emrDir) { skipped.push({ at: 'synthetic.cases', message: 'the EMR import checker was not run (give an EMR clone with the EMR_DIR variable); the cases are not proven importable' }); return; }
+  let checkBundle; try { ({ checkBundle } = require(path.join(path.resolve(emrDir), 'src', 'import', 'check-bundle.js'))); } catch (e) { bad('synthetic.cases', `the EMR import checker cannot be loaded from ${emrDir} (${e.message.split('\n')[0]})`); return; }
+  for (const [f, b] of bundles) for (const p of checkBundle(b).problems) bad(`synthetic.cases: ${f}`, `the EMR import checker refuses it: ${p.message}${p.resource ? ` (${p.resource})` : ''}`);
+}
+
+function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(packDir)), emrDir = process.env.EMR_DIR, _stack = [] } = {}) {
+  const faults = [], skipped = [], bad = (at, message) => faults.push({ at, message });
   const manifestFile = path.join(packDir, 'pack.json');
   if (!fs.existsSync(manifestFile)) { bad(manifestFile, 'there is no pack.json'); return { ok: false, faults }; }
   let pack;
@@ -114,7 +156,7 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
     if (!fs.existsSync(path.join(dir, 'pack.json'))) { bad(at, `there is no pack ${d.pack} in ${siblings}`); continue; }
     let other; try { other = readJson(path.join(dir, 'pack.json')); } catch (e) { bad(at, 'its pack.json is not valid JSON'); continue; }
     if (other.version !== d.version) bad(at, `the pack is at version ${other.version}`);
-    else for (const f of checkPack(dir, { root, siblings, _stack: [..._stack, pack.id] }).faults) if (/makes a cycle/.test(f.message)) bad(at, f.message);
+    else for (const f of checkPack(dir, { root, siblings, emrDir: null, _stack: [..._stack, pack.id] }).faults) if (/makes a cycle/.test(f.message)) bad(at, f.message);
   }
 
   // S13.06.3a: relation sets of this pack: schema, every end inside the pack or its dependsOn packs, every signal ends in a form or pathway
@@ -179,9 +221,12 @@ function checkPack(packDir, { root = REPO, siblings = path.dirname(path.resolve(
 
   // synthetic rules file named by the pack
   const rules = pack.synthetic && pack.synthetic.rules;
-  if (typeof rules === 'string' && !fs.existsSync(path.join(packDir, rules))) bad('synthetic.rules', `the file ${rules} is missing in the pack folder`);
+  if (typeof rules === 'string') {
+    if (!fs.existsSync(path.join(packDir, rules))) bad('synthetic.rules', `the file ${rules} is missing in the pack folder`);
+    else checkSynthetic(pack, path.join(packDir, rules), emrDir, bad, skipped);   // S13.06.3c: checks 8 and 9
+  }
 
-  return { ok: faults.length === 0, faults, unverified };
+  return { ok: faults.length === 0, faults, unverified, skipped };
 }
 
 function packDirs(base) {
@@ -200,6 +245,7 @@ if (require.main === module) {
     const r = checkPack(d);
     console.log(r.ok ? `ok   ${d}` : `FAIL ${d}\n${r.faults.map(f => `  ${f.at}: ${f.message}`).join('\n')}`);
     for (const u of r.unverified || []) console.log(`  unverified ${u.at}: ${u.message}`);
+    for (const u of r.skipped || []) console.log(`  not run ${u.at}: ${u.message}`);
     if (!r.ok) bad++;
   }
   process.exit(bad ? 1 : 0);
