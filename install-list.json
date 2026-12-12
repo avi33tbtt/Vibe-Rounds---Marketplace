@@ -232,6 +232,19 @@
       "dataNeeds": []
     },
     {
+      "id": "hf",
+      "kind": "disease-module",
+      "version": "0.1.0",
+      "status": "demo",
+      "title": "Heart failure",
+      "checksum": "sha256:4db5932dbfa4c203f33c8adf5f0f9f188d57cdeff6d7351fd239109846ea6a73",
+      "path": "fhir/cohort/modules/hf.json",
+      "fits": [
+        "cohort"
+      ],
+      "dataNeeds": []
+    },
+    {
       "id": "htn",
       "kind": "disease-module",
       "version": "0.1.0",

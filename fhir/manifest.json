@@ -7,7 +7,7 @@
     },
     "cohort": {
       "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-      "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72"
+      "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6"
     }
   },
   "files": [
@@ -106,7 +106,7 @@
       "bytes": 4546,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+        "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
         "path": "disease-modules/ckd.json"
       }
     },
@@ -117,7 +117,7 @@
       "bytes": 516,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+        "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
         "path": "disease-modules/dm2-htn.json"
       }
     },
@@ -128,8 +128,19 @@
       "bytes": 6502,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+        "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
         "path": "disease-modules/dm2.json"
+      }
+    },
+    {
+      "path": "fhir/cohort/modules/hf.json",
+      "role": "disease-module",
+      "sha256": "4db5932dbfa4c203f33c8adf5f0f9f188d57cdeff6d7351fd239109846ea6a73",
+      "bytes": 5035,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Marketplace",
+        "commit": "7690a5e0480c7ce7fba362ffb2e98bf48da6aeb8",
+        "path": "authored/cohort/modules/hf.json"
       }
     },
     {
@@ -139,7 +150,7 @@
       "bytes": 4972,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+        "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
         "path": "disease-modules/htn.json"
       }
     }
@@ -999,6 +1010,26 @@
           "care_gaps"
         ],
         "notBuilt": []
+      },
+      {
+        "key": "hf",
+        "title": "Heart failure",
+        "version": "0.1.0",
+        "status": "demo",
+        "topics": [
+          "heart-failure"
+        ],
+        "file": "fhir/cohort/modules/hf.json",
+        "declared": [
+          "overview",
+          "control",
+          "treatment",
+          "monitoring",
+          "safety",
+          "complications",
+          "care_gaps"
+        ],
+        "notBuilt": []
       }
     ],
     "analytics": [
@@ -1019,7 +1050,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1040,7 +1071,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1061,7 +1092,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1082,7 +1113,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1103,7 +1134,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1124,7 +1155,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1145,7 +1176,7 @@
         "file": "fhir/cohort/modules/dm2.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1166,7 +1197,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1187,7 +1218,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1208,7 +1239,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1229,7 +1260,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1250,7 +1281,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1271,7 +1302,7 @@
         "file": "fhir/cohort/modules/htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1293,7 +1324,7 @@
         "file": "fhir/cohort/modules/dm2-htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1315,7 +1346,7 @@
         "file": "fhir/cohort/modules/dm2-htn.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1336,7 +1367,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1357,7 +1388,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1378,7 +1409,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1399,7 +1430,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1420,7 +1451,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1441,7 +1472,7 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       },
@@ -1462,7 +1493,154 @@
         "file": "fhir/cohort/modules/ckd.json",
         "implementedIn": {
           "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-          "commit": "90fa3a9caface238955fdf4ef8edaf3017671c72",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_overview",
+        "title": "Heart failure: overview",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with Heart failure (coded diagnosis): how many, by age band and sex, and how many of the profile's listed complications each has. V2 counts any coded record. V4 counts only dated records up to the as-of date and adds new cases per year and years since diagnosis. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_control",
+        "title": "Heart failure: control",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "How well Heart failure is controlled, from the latest ntprobnp result of each patient: bands (by ntprobnp), the share at goal, and patients with no result. V2 uses the latest dated result with no date cut. V4 cuts at the as-of date and adds results in the last 12 months, control rate by year and days between tests. Goals and band edges come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_treatment",
+        "title": "Heart failure: treatment",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Drug treatment in Heart failure by the profile's drug classes: patients per class, number of classes per patient, and no drug / monotherapy / combination. A class counts when a coded prescription record exists (not that the patient is on it today), so combination means 2 or more classes ever recorded. V2 uses any record. V4 cuts at the as-of date and adds the first class started and days from diagnosis to the first drug. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_monitoring",
+        "title": "Heart failure: monitoring",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Share of Heart failure patients with each monitoring item of the profile (labs and procedures) recorded. V2 counts an item if it was ever recorded. V4 counts it only within the item's window (in days, from the profile) before the as-of date, and also shows how many had it recorded at any time up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_safety",
+        "title": "Heart failure: safety",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients in the Heart failure cohort flagged by each safety rule of the profile: a drug class record together with a latest lab result that passes the rule's comparator (some rules apply only to an age or eGFR risk group), or two drug classes recorded together. A patient with no result for the lab is never flagged. V2 uses the latest dated result with no date cut. V4 cuts drugs and labs at the as-of date. Rules and thresholds come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_complications",
+        "title": "Heart failure: complications",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "How common each complication listed in the Heart failure profile is among the cohort, overall and by age band (under 40, 40-59, 60-74, 75+, age at the as-of date). A complication counts when a coded diagnosis record exists. V2 counts any coded record. V4 counts only dated records up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
+          "path": "disease-module.js"
+        }
+      },
+      {
+        "id": "hf_care_gaps",
+        "title": "Heart failure: care gaps",
+        "topics": [
+          "heart-failure"
+        ],
+        "module": "hf",
+        "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+        ],
+        "description": "Patients with a care gap in Heart failure, with their patient ids in the drill-down. A patient is above goal when the latest ntprobnp result misses the profile goal (same rule as the control analytic). V2 (no dates) shows above goal and patients with no ntprobnp result. V4 cuts at the as-of date and adds no result in the last 12 months, above goal and not tested in that window, and therapy inertia: above goal on 2 or more dates, the latest still above goal, the second above-goal result at least the profile's inertiaMinDays before the as-of date, and no drug class of the profile first recorded on or after that second result. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+        "file": "fhir/cohort/modules/hf.json",
+        "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "88b73f720c4e3ba8a98982a7580b0ed7213a86e6",
           "path": "disease-module.js"
         }
       }

@@ -95,7 +95,7 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `problem-list` Problem list and chronology (general · demo · rev 2 · modes V1 V3 V4) [listing: code lives in the app]
 - `what-changed` What changed since (general · demo · rev 2 · modes V4) [listing: code lives in the app]
 
-**Cohort** (22)
+**Cohort** (29)
 
 - `ckd_care_gaps` Chronic kidney disease: care gaps (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `ckd_complications` Chronic kidney disease: complications (chronic-kidney-disease · demo · v0.1.0 · modes V2 V3 V4 V5)
@@ -113,6 +113,13 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - `dm2_overview` Type 2 diabetes: overview (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_safety` Type 2 diabetes: safety (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `dm2_treatment` Type 2 diabetes: treatment (diabetes · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_care_gaps` Heart failure: care gaps (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_complications` Heart failure: complications (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_control` Heart failure: control (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_monitoring` Heart failure: monitoring (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_overview` Heart failure: overview (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_safety` Heart failure: safety (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
+- `hf_treatment` Heart failure: treatment (heart-failure · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `htn_care_gaps` Hypertension: care gaps (hypertension · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `htn_control` Hypertension: control (hypertension · demo · v0.1.0 · modes V2 V3 V4 V5)
 - `htn_monitoring` Hypertension: monitoring (hypertension · demo · v0.1.0 · modes V2 V3 V4 V5)
@@ -125,5 +132,6 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 - **chronic-kidney-disease**: 17 entries
 - **diabetes**: 25 entries
 - **general**: 17 entries
+- **heart-failure**: 7 entries
 - **hypertension**: 16 entries
 - **snake-envenomation**: 4 entries

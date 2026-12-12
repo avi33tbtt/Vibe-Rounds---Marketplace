@@ -12,7 +12,7 @@ const codes = (pkg) => reportFor('x.json', pkg).findings.map((f) => f.code);
 
 test('the real fhir/ content has no package that matches only by ICD-10 or local codes', () => {
   const r = coverage(path.join(__dirname, '..', 'fhir'));
-  assert.strictEqual(r.packages.length, 12);
+  assert.strictEqual(r.packages.length, 13);
   assert.deepStrictEqual(r.violations, []);
   const dm2 = r.packages.find((p) => p.file === 'fhir/cohort/modules/dm2.json');
   assert.ok(dm2.systems.SNOMED > 0 && dm2.systems.LOINC > 0 && dm2.systems.RxNorm > 0 && dm2.systems.ICD10 > 0);   // all four read from the real file

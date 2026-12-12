@@ -11,6 +11,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 | Path | Job |
 |---|---|
 | `index.json`, `artefacts/` | released artefacts and checksums |
+| `authored/` | files written here that no app carries (heart failure Cohort module); `import-fhir` copies them into `fhir/` |
 | `fhir/`, `fhir/manifest.json` | FHIR-edition content for Case and Cohort |
 | `scripts/` | `build-catalog`, `check-market`, `merge-market`, `refresh-market`, `import-fhir`, `plain-findings`, `coding-coverage`, `resolve-inbound`, `resolve-outbound`, `mapping-coverage`, `field-mapping`, `analytics-spec-reader`, `form-schema`, `trajectory-schema`, `support-schema`, `cql-schema`, `analytics-spec-schema`, `check-dependencies`, `check-governance`, `build-native-package`, `build-fhir-package`, `check-fhir-structure` |
 | `test/` | one test per script / rule |
@@ -31,13 +32,13 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### Root
 - `.gitattributes` (1 lines)
-- `catalog.json` (2475 lines)
+- `catalog.json` (2715 lines)
 - `index.json` (1 lines)
-- `install-list.json` (568 lines)
+- `install-list.json` (581 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (378 lines): Marketplace architecture
-- `CATALOG.md` (129 lines): Marketplace catalog
+- `ARCHITECTURE.md` (380 lines): Marketplace architecture
+- `CATALOG.md` (137 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
@@ -45,7 +46,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `CHANGES.txt` (29 lines)
 
 ### `.github/workflows/`
-- `ci.yml` (95 lines)
+- `ci.yml` (106 lines)
 
 ### `artefacts/basic-emr/`
 - `0.1.0.json` (1 lines)
@@ -127,11 +128,14 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `artefacts/snake.envenomation-timing/`
 - `0.1.0.json` (1 lines)
 
+### `authored/cohort/modules/`
+- `hf.json` (75 lines)
+
 ### `docs/`
 - `CATALOG.md` (94 lines): The catalog: how the market is arranged
 - `CONVENTIONS.md` (66 lines): Conventions for the encyclopedia (chunk 0.2)
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)
-- `DISEASE_PACK.md` (121 lines): Disease pack (S12.04)
+- `DISEASE_PACK.md` (123 lines): Disease pack (S12.04)
 - `ENCYCLOPEDIA_AUDIT.md` (57 lines): Marketplace audit (encyclopedia chunk 0.1)
 - `GAPS.md` (37 lines): Slice demo and gap list (Encyclopedia 8.4, S7.10d)
 - `INSTALL_LIST.md` (58 lines): Install list (S7.12, S5.17)
@@ -288,7 +292,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (23 lines)
 
 ### `fhir/`
-- `manifest.json` (1471 lines)
+- `manifest.json` (1649 lines)
 
 ### `fhir/case/pathways/`
 - `ckd.json` (32 lines)
@@ -308,6 +312,20 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `dm2.json` (92 lines)
 - `htn.json` (75 lines)
 
+### `packs/ckd/`
+- `pack.json` (80 lines)
+
+### `packs/ckd/cases/`
+- `rules.json` (33 lines)
+- `README.md` (9 lines): CKD pack synthetic cases
+
+### `packs/ckd/cases/generated/`
+- `index.json` (32 lines)
+- `synthetic-ckd-no-rule.json` (61 lines)
+- `synthetic-ckd-signals-no-data.json` (61 lines)
+- `synthetic-ckd-signals-old-data.json` (98 lines)
+- `synthetic-ckd-signals-recent-data.json` (98 lines)
+
 ### `scripts/`
 - `analytics-spec-reader.js` (69 lines): Encyclopedia chunk 7.3 (S7.09d): the one reader the Case and Cohort apps can reuse for an analytics spec. No LLM, no network, no patient data.
 - `analytics-spec-schema.js` (136 lines): Encyclopedia chunk 4.4: analytics specs, what the case and cohort apps may compute on elements. Pure, no dependencies.
@@ -323,7 +341,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `check-fhir-structure.js` (63 lines): Encyclopedia chunk 5.3 (S7.06e): structural check of the generated FHIR package against the FHIR R4 model. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-governance.js` (64 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-market.js` (141 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
-- `check-pack.js` (111 lines): S13.06.2 (first part of S12.05): the disease pack checker. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `check-pack.js` (252 lines): S13.06.2 (first part of S12.05): the disease pack checker. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-relations.js` (113 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
 - `coding-coverage.js` (94 lines): S7.01 (integration EMR-1): coding coverage report for fhir/. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `cql-schema.js` (119 lines): Encyclopedia chunk 4.3, second half (S7.05c2): CQL library records. Pure, no dependencies, no network, no CQL translator.
@@ -331,7 +349,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `field-mapping.js` (61 lines): Encyclopedia chunk 7.4 (field-mapping tool, S7.09a): an EMR lists its own fields with the codes it already holds; the tool says which encyclopedia element
 - `form-schema.js` (116 lines): Encyclopedia chunk 4.1 (ENCYCLOPEDIA_PLAN.md section 6, docs/CONVENTIONS.md): internal forms built from elements. Pure, no dependencies.
 - `graph-queries.js` (110 lines): Encyclopedia chunk 3.4: graph queries over the relation sets. By code and id only, no LLM, no patient data kept. Prototype, synthetic data only.
-- `import-fhir.js` (134 lines): Import the DM2, HTN and CKD content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
+- `import-fhir.js` (154 lines): Import the DM2, HTN and CKD content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
 - `install-list-schema.js` (106 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `mapping-coverage.js` (73 lines): Encyclopedia chunk 2.5: mapping coverage report, mapped vs unmapped by element and by system.
 - `merge-market.js` (79 lines): Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.

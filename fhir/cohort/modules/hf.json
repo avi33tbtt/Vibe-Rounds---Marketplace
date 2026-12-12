@@ -1,0 +1,75 @@
+{
+  "schema": "vibe-rounds-disease-module/1",
+  "key": "hf",
+  "title": "Heart failure",
+  "version": "0.1.0",
+  "status": "demo",
+  "_comment": "S13.07b. Written in the Marketplace (no app carries it): the Cohort app has no heart failure until a user installs this. Codes are demo codes written from memory, not verified against SNOMED CT, LOINC or RxNorm releases. All numbers are DEMO values, clinician review needed. Control is the latest NT-proBNP below the demo goal.",
+  "condition": {
+    "codes": [
+      { "system": "SNOMED", "code": "84114007" },
+      { "system": "ICD10", "code": "I50" }
+    ],
+    "terms": ["heart failure", "hfref", "hfpef", "congestive heart failure"],
+    "icd10Pattern": "I50%"
+  },
+  "labs": [
+    { "name": "ntprobnp", "loinc": "33762-6", "unit": "pg/mL", "terms": ["nt-probnp", "nt probnp"] },
+    { "name": "lvef", "loinc": "10230-1", "unit": "%", "terms": ["ejection fraction", "lvef"] },
+    { "name": "egfr", "loinc": "33914-3", "unit": "mL/min/{1.73_m2}", "terms": ["egfr", "estimated gfr"] },
+    { "name": "potassium", "loinc": "2823-3", "unit": "mmol/L" },
+    { "name": "sodium", "loinc": "2951-2", "unit": "mmol/L" }
+  ],
+  "drugClasses": [
+    { "name": "acei", "rxnorm": ["314077", "29046"], "terms": ["lisinopril", "zestril"] },
+    { "name": "arb", "rxnorm": ["979492", "52175"], "terms": ["losartan", "cozaar"] },
+    { "name": "betablocker", "rxnorm": ["866427", "6918"], "terms": ["metoprolol", "toprol", "beta blocker"] },
+    { "name": "mra", "rxnorm": ["313096", "9997"], "terms": ["spironolactone", "aldactone"] },
+    { "name": "sglt2i", "rxnorm": ["1545653", "1488564", "1373458"], "terms": ["empagliflozin", "dapagliflozin", "canagliflozin", "sglt2"] },
+    { "name": "loop", "rxnorm": ["310429", "4603"], "terms": ["furosemide", "lasix"] }
+  ],
+  "control": {
+    "lab": "ntprobnp",
+    "goal": "below",
+    "goalThreshold": "ntprobnpHigh",
+    "bandThresholds": ["ntprobnpRaised", "ntprobnpHigh"],
+    "bands": ["under 300", "300 to under 1000", "1000 or more"]
+  },
+  "monitoring": [
+    { "item": "NT-proBNP", "kind": "lab", "code": "33762-6", "windowDays": 365 },
+    { "item": "Ejection fraction", "kind": "lab", "code": "10230-1", "windowDays": 730 },
+    { "item": "eGFR", "kind": "lab", "code": "33914-3", "windowDays": 365 },
+    { "item": "Potassium", "kind": "lab", "code": "2823-3", "windowDays": 365 },
+    { "item": "Sodium", "kind": "lab", "code": "2951-2", "windowDays": 365 }
+  ],
+  "safety": [
+    { "drugClass": "mra", "lab": "potassium", "comparator": ">", "threshold": "hyperK", "message": "Mineralocorticoid antagonist with latest potassium above the high line (review)" },
+    { "drugClass": "mra", "lab": "egfr", "comparator": "<", "threshold": "mraLowEgfr", "message": "Mineralocorticoid antagonist with latest eGFR below the low line (review)" },
+    { "drugClass": "acei", "lab": "potassium", "comparator": ">", "threshold": "hyperK", "message": "ACE inhibitor with latest potassium above the high line (review)" },
+    { "drugClass": "arb", "lab": "potassium", "comparator": ">", "threshold": "hyperK", "message": "ARB with latest potassium above the high line (review)" },
+    { "drugClass": "loop", "lab": "sodium", "comparator": "<", "threshold": "lowSodium", "message": "Loop diuretic with latest sodium below the low line (review)" },
+    { "drugClass": "acei", "withDrugClass": "arb", "message": "Dual RAAS blockade: ACE inhibitor and ARB together (review)" }
+  ],
+  "complications": [
+    { "name": "Chronic kidney disease", "codes": [{ "system": "SNOMED", "code": "709044004" }, { "system": "ICD10", "code": "N18" }] },
+    { "name": "Atrial fibrillation", "codes": [{ "system": "SNOMED", "code": "49436004" }, { "system": "ICD10", "code": "I48" }] },
+    { "name": "Coronary artery disease", "codes": [{ "system": "SNOMED", "code": "53741008" }, { "system": "ICD10", "code": "I25" }] }
+  ],
+  "thresholds": {
+    "ntprobnpRaised": { "value": 300, "unit": "pg/mL", "loinc": "33762-6", "demo": true },
+    "ntprobnpHigh": { "value": 1000, "unit": "pg/mL", "loinc": "33762-6", "demo": true },
+    "mraLowEgfr": { "value": 30, "unit": "mL/min/{1.73_m2}", "loinc": "33914-3", "demo": true },
+    "hyperK": { "value": 5.5, "unit": "mmol/L", "loinc": "2823-3", "demo": true },
+    "lowSodium": { "value": 135, "unit": "mmol/L", "loinc": "2951-2", "demo": true },
+    "inertiaMinDays": { "value": 90, "unit": "days", "demo": true },
+    "inertiaMaxDays": { "value": 180, "unit": "days", "demo": true }
+  },
+  "generator": {
+    "cohortShare": 0.3,
+    "minAge": 50,
+    "drug": { "acei": 0.4, "arb": 0.25, "betablocker": 0.7, "mra": 0.4, "sglt2i": 0.3, "loop": 0.6 },
+    "attend": { "NT-proBNP": 0.8, "Ejection fraction": 0.7, "eGFR": 0.8, "Potassium": 0.75, "Sodium": 0.75 },
+    "typical": { "ntprobnp": { "median": 900, "spread": 0.9 }, "lvef": { "median": 40, "spread": 0.35 }, "sodium": { "median": 137, "spread": 0.025 } }
+  },
+  "analytics": ["overview", "control", "treatment", "monitoring", "safety", "complications", "care_gaps"]
+}
