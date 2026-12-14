@@ -108,7 +108,7 @@ function fhirEntries(m) {
     const md = mod.get(a.module);
     out.push({
       key: `fhir/analytics/cohort/${a.id}`, id: a.id, title: a.title, kind: 'analytic', delivery: 'definition-file', topics: a.topics, status: md.status, version: md.version,
-      module: a.module, modes: a.modes, description: a.description, files: [fileRef(m, a.file)], implementedIn: a.implementedIn, _group: 'analytics', _scope: 'cohort'
+      module: a.module, modes: a.modes, description: a.description, files: [fileRef(m, a.file), ...(md.rules ? [fileRef(m, md.rules)] : [])], implementedIn: a.implementedIn, _group: 'analytics', _scope: 'cohort'
     });
   }
   return out;

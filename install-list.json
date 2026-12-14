@@ -224,7 +224,7 @@
       "version": "0.1.0",
       "status": "demo",
       "title": "Type 2 diabetes",
-      "checksum": "sha256:46cce33df581c02fd6003e303e1447fff8c56159e97d0a13ef04158ebb1d136b",
+      "checksum": "sha256:c9b5853b0e185209c692f97fc399ef489397a640a6844ceaac23f3084eb0118e",
       "path": "fhir/cohort/modules/dm2.json",
       "fits": [
         "cohort"
@@ -263,7 +263,7 @@
       "version": "0.1.0",
       "status": "demo",
       "title": "Hypertension",
-      "checksum": "sha256:320612679b9d70454c5b9fb91a7493562b319b927d8739f7a4780ef1d4f0cfa9",
+      "checksum": "sha256:b15d781c1d05d5ddf4fb4c1735a01eaa44cc1d54b0ff3c0038aaa4419795551f",
       "path": "fhir/cohort/modules/htn.json",
       "fits": [
         "cohort"
@@ -336,7 +336,7 @@
       "version": "0.1.0",
       "status": "draft",
       "title": "Type 2 diabetes",
-      "checksum": "sha256:f5a3a91f213a640175405d10580d9a553f90b9c7940fe1dcc19b781851201417",
+      "checksum": "sha256:77ddb817ccad03cf3072a9d1878b33a4f1eb9a71fca385b9ba375a8891086dc2",
       "path": "packs/dm2/pack.json",
       "fits": [
         "vcf"
@@ -362,7 +362,7 @@
       "version": "0.1.0",
       "status": "draft",
       "title": "Hypertension",
-      "checksum": "sha256:2147627dc9ad7a38fbb3fb535a808ae5488750994e9410a28f5d63e3748841da",
+      "checksum": "sha256:2fd8e45ee2c1635b1b4f7bd7022767b5864b232eecd480c1e1747828aac1ca7d",
       "path": "packs/htn/pack.json",
       "fits": [
         "vcf"

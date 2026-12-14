@@ -8,7 +8,8 @@ const path = require('path');
 const R = require('../scripts/cohort-rules-file');
 
 const root = path.join(__dirname, '..');
-const v1 = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'cohort', 'modules', 'dm2.json'), 'utf8'));
+const mods = path.join(root, 'fhir', 'cohort', 'modules');
+const v1 = R.join('dm2', JSON.parse(fs.readFileSync(path.join(mods, 'dm2.json'), 'utf8')), fs.readFileSync(path.join(mods, 'rules', 'dm2.rules.json')));   // the split module as the version 1 shape
 const copy = (o) => JSON.parse(JSON.stringify(o));
 
 // version 1 module -> { body, pack bytes } (test helper; same split as the Cohort test)
@@ -68,7 +69,11 @@ test('existing readers ignore the new role: the manifest files they pick are by 
   assert.ok(src.includes("f.role !== 'form'"), 'install list picks form files by role');
 });
 
-test('the committed manifest has no disease-rules file yet (no module is split until S34.08d)', () => {
+test('the committed manifest carries the rule packs of the split modules (dm2, htn), pinned by their bodies', () => {
   const m = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
-  assert.deepStrictEqual(m.files.filter((f) => f.role === R.ROLE), []);
+  assert.deepStrictEqual(m.files.filter((f) => f.role === R.ROLE).map((f) => f.path), [R.destRel('dm2'), R.destRel('htn')]);
+  for (const key of ['dm2', 'htn']) {
+    const body = JSON.parse(fs.readFileSync(path.join(mods, `${key}.json`), 'utf8'));
+    assert.deepStrictEqual(R.check(key, body, fs.readFileSync(path.join(root, R.destRel(key)))), []);
+  }
 });

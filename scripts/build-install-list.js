@@ -65,7 +65,15 @@ function buildInstallList(manifest, read, index = { entries: [] }, encyclopedia 
     if (pathwayFile) entry('pathway', p.id, UNVERSIONED, p.status, p.title, pathwayFile, ['case'], [...(p.appliesWhen?.minData ?? [])]);
     if (profileFile && !listed.has(profileFile)) entry('profile', path.basename(profileFile, '.json'), UNVERSIONED, 'draft', undefined, profileFile, ['case'], []);
   }
-  for (const m of manifest.cohort?.modules ?? []) entry('disease-module', m.key, m.version, m.status, m.title, m.file, ['cohort'], []);
+  for (const m of manifest.cohort?.modules ?? []) {
+    entry('disease-module', m.key, m.version, m.status, m.title, m.file, ['cohort'], []);
+    if (!m.rules) continue;   // S34.08d3: the rule pack travels with its module (no entry of its own); it is checked like any listed file
+    const f = files.get(m.rules), buf = read(m.rules);
+    if (!f) problems.push(`${m.rules}: not in the manifest`);
+    else if (!buf) problems.push(`${m.rules}: file is missing`);
+    else if (sha(buf) !== f.sha256) problems.push(`${m.rules}: checksum differs from the manifest`);
+    else listed.add(m.rules);
+  }
   for (const f of files.keys()) if (!listed.has(f)) problems.push(`${f}: in the manifest but not listed`);
   for (const a of index.entries ?? []) {
     if (CCIS_PARTS.includes(a.type)) continue;

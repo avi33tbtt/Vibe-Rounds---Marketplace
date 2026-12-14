@@ -1,7 +1,7 @@
 'use strict';
 // S34.08b: the Cohort rule pack (vibe-cohort-rules/1) travels as a SECOND file beside a version 2 disease-module body, role `disease-rules`.
 // PROTOTYPE. Synthetic data only. Not for clinical use. Shape: Cohort docs/PACKAGE_MAPPING.md section 3.
-// Readers that pick files by role (build-catalog, build-install-list) ask for `form`, `package` or `disease-module`, so they ignore this role (test/cohort-rules-file.test.js).
+// It has no catalog or install entry of its own: build-catalog and build-install-list take it from the module's `rules` field in the manifest.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');

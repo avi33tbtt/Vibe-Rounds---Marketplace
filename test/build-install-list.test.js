@@ -18,7 +18,7 @@ test('the committed install-list.json is current and lists every manifest file o
   const r = run(root, true);
   assert.deepStrictEqual(r.problems, []);
   const m = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
-  assert.deepStrictEqual(r.list.entries.filter(e => e.path.startsWith('fhir/') && !e.path.startsWith('fhir/vcf/')).map(e => e.path).sort(), m.files.map(f => f.path).sort());
+  assert.deepStrictEqual(r.list.entries.filter(e => e.path.startsWith('fhir/') && !e.path.startsWith('fhir/vcf/')).map(e => e.path).sort(), m.files.filter(f => f.role !== 'disease-rules').map(f => f.path).sort());   // a rule pack travels with its module, no entry of its own
 });
 test('every released pathway and analytics package of index.json is listed once, and no part', () => {
   const index = JSON.parse(fs.readFileSync(path.join(root, 'index.json'), 'utf8'));
@@ -181,4 +181,9 @@ test('a changed pack manifest makes --check say the list is not current and the 
   const r = run(d, true);
   assert.ok(r.problems.some(p => /not current/.test(p)));
   assert.ok(r.problems.some(p => /ckd: wrong checksum: packs\/ckd\/pack\.json/.test(p)), r.problems.join('\n'));
+});
+test('a changed rule pack is reported (S34.08d3)', () => {
+  const d = copy();
+  fs.appendFileSync(path.join(d, 'fhir', 'cohort', 'modules', 'rules', 'dm2.rules.json'), ' ');
+  assert.ok(run(d, false).problems.some(p => /dm2\.rules\.json: checksum differs/.test(p)));
 });

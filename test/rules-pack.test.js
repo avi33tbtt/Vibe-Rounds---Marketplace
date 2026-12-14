@@ -7,7 +7,11 @@ const path = require('path');
 const { build, OUT_JSON, OUT_MD } = require('../scripts/build-rules-pack');
 
 const root = path.join(__dirname, '..');
-const mod = k => JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'cohort', 'modules', `${k}.json`), 'utf8'));
+const RULES = require('../scripts/cohort-rules-file');
+const mod = k => {   // the joined module: a split one takes its numbers from its rule pack (S34.08d3)
+  const body = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'cohort', 'modules', `${k}.json`), 'utf8'));
+  return RULES.join(k, body, RULES.needsPack(body) ? fs.readFileSync(path.join(root, RULES.destRel(k))) : undefined);
+};
 
 test('the committed pack and review sheet are current and repeatable', () => {
   const a = build(), b = build();

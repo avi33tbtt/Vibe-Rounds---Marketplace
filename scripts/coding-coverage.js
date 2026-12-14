@@ -47,6 +47,7 @@ function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
     if (e.isDirectory() && e.name === 'vcf' && path.basename(dir) === 'fhir') return [];   // S7.07b: released VCF forms are Questionnaires, not profile, pathway or module packages
+    if (e.isDirectory() && e.name === 'rules' && path.basename(dir) === 'modules') return [];   // S34.08d3: Cohort rule packs hold numbers for their module; they are not packages
     return e.isDirectory() ? walk(p) : e.name.endsWith('.json') && e.name !== 'manifest.json' ? [p] : [];
   }).sort();
 }
