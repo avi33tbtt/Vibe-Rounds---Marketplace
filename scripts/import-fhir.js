@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(import.meta.url);
 const sha = (b) => createHash('sha256').update(b).digest('hex');
+const RULES = require('./cohort-rules-file.js');   // S34.08b: the Cohort rule pack as a second file (role disease-rules)
 
 export const REPOS = {
   case: 'avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App',
@@ -145,11 +146,17 @@ export function importFhir({ caseDir, cohortDir }) {
     if (!prof) throw new Error(`disease module ${key} did not load in the cohort app`);
     const f = copyFile(source.src, source.path, `fhir/cohort/modules/${key}.json`, 'disease-module');
     files.push(f);
+    // S34.08b: a version 2 module comes with its rule pack: carried as a second file, refused when missing, changed or not the pinned one. Version 1 modules have none.
+    let rulesFile = null;
+    if (!AUTHORED_COHORT_MODULES.includes(key)) {
+      const r = RULES.readFromCheckout(co.dir, key, JSON.parse(readFileSync(join(ROOT, f.path), 'utf8')));
+      if (r) { rulesFile = copyFile(co, r.path, RULES.destRel(key), RULES.ROLE); files.push(rulesFile); }
+    }
     const out = [];
     dm.register({ S: (id, title) => ({ id, title }), def: (d) => out.push(d) }, new Map([[key, prof]]));
     const prefix = key.replace(/-/g, '_') + '_';   // the app names its analytics <key with underscores>_<name>
     const built = out.map((d) => d.id.slice(prefix.length));
-    modules.push({ key, title: prof.title, version: prof.version, status: prof.status, topics: TOPICS[key], file: f.path, declared: prof.analytics, notBuilt: prof.analytics.filter((n) => !built.includes(n)) });
+    modules.push({ key, title: prof.title, version: prof.version, status: prof.status, topics: TOPICS[key], file: f.path, ...(rulesFile ? { rules: rulesFile.path } : {}), declared: prof.analytics, notBuilt: prof.analytics.filter((n) => !built.includes(n)) });
     for (const d of out) {
       cohortAnalytics.push({
         id: d.id, title: d.title, topics: TOPICS[key], module: key, modes: (d.only || []).map((m) => m.toUpperCase()),

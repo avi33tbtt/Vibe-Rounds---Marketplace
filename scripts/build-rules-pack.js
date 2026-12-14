@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const RULES = require('./cohort-rules-file');   // S34.08b: a version 2 module keeps its numbers in a rule pack file
 
 const ROOT = path.join(__dirname, '..');
 const OUT_JSON = path.join(ROOT, 'shared', 'dm2-htn.rules.json');
@@ -47,7 +48,14 @@ function pick(m) {
 function build(readFn = read) {
   const files = MODULES.map(k => `fhir/cohort/modules/${k}.json`);
   const bytes = files.map(readFn);
-  const mods = bytes.map(b => JSON.parse(b.toString('utf8')));
+  // a version 2 module is joined with its pack (fhir/cohort/modules/rules/<key>.rules.json) so the numbers below are the same as before the split
+  const mods = bytes.map((b, i) => {
+    const body = JSON.parse(b.toString('utf8'));
+    if (!RULES.needsPack(body)) return body;
+    const rel = RULES.destRel(MODULES[i]);
+    let pb; try { pb = readFn(rel); } catch (e) { pb = undefined; }
+    return RULES.join(MODULES[i], body, pb);
+  });
   const pack = {
     format: FORMAT,
     id: 'dm2-htn',
