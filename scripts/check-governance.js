@@ -5,6 +5,7 @@
 //   error  governance   no governance block, or provenance or license is missing or empty text (license may be an object with a `note`, as terminology records)
 //   error  status       status is not draft, reviewed, published or deprecated
 //   error  reviewer     reviewed or published without a named reviewer; or a draft with a reviewer
+//   error  v2           S25.02: an optional v2 field is malformed, or an ai-draft is above draft (D-25d); error endorsed: endorsed without endorsedBy
 //   error  index        the index entry's status, id, type or version differs from the file
 //   error  file         the file is missing or is not JSON
 //   error  review-state governance.reviewStatus (types that have it) says reviewed while status is draft, or the other way round
@@ -13,12 +14,13 @@
 //   node scripts/check-governance.js [--json] [--strict]     exit 1 on an error (with --strict, on a warning too)
 const fs = require('fs');
 const path = require('path');
+const { validateReviewer, validateEndorsedBy, validateV2Fields } = require('./package-v2-schema');   // S25.02: one schema, reviewer may be text or { name, role }
 
-const STATUS = ['draft', 'reviewed', 'published', 'deprecated'];
+const STATUS = ['draft', 'reviewed', 'endorsed', 'published', 'deprecated'];
 const isText = v => typeof v === 'string' && v.trim().length > 0;
 // the license sits in governance.license, or (terminology records) in the top-level license.note
 const licenseOf = d => (d.governance && d.governance.license !== undefined ? d.governance.license : d.license && d.license.note);
-const reviewedLike = s => s === 'reviewed' || s === 'published';
+const reviewedLike = s => s === 'reviewed' || s === 'published' || s === 'endorsed';
 
 function checkGovernance(entries, readFile) {
   const errors = [], warnings = [], summary = {};
@@ -34,9 +36,12 @@ function checkGovernance(entries, readFile) {
     if (!g || typeof g !== 'object') { err('governance', 'no governance block'); continue; }
     if (!isText(g.provenance)) err('governance', 'provenance is missing or empty');
     if (!isText(licenseOf(doc))) err('governance', 'license is missing or empty');
-    if (reviewedLike(doc.status) && !isText(g.reviewer)) err('reviewer', `is ${doc.status} but names no reviewer`);
+    if (reviewedLike(doc.status) && (g.reviewer === undefined || validateReviewer(g.reviewer).length)) err('reviewer', `is ${doc.status} but names no reviewer (text, or name and role)`);
+    if (doc.status === 'endorsed') for (const m of (g.endorsedBy === undefined ? ['endorsedBy: is required for endorsed'] : validateEndorsedBy(g.endorsedBy))) err('endorsed', m);
+    // a terminology record's own `publisher` names the code-system owner, not the package publisher (released files cannot change), so it is left out
+    for (const m of validateV2Fields(doc.type === 'terminology-reference' ? { ...doc, publisher: undefined } : doc)) err('v2', m);
     if (doc.status === 'draft' && g.reviewer !== undefined) err('reviewer', 'is a draft but has a reviewer');
-    if (g.reviewStatus !== undefined && (g.reviewStatus === 'reviewed') !== (doc.status === 'reviewed' || doc.status === 'published')) err('review-state', `governance.reviewStatus is ${g.reviewStatus} but status is ${doc.status}`);
+    if (g.reviewStatus !== undefined && (g.reviewStatus === 'reviewed') !== reviewedLike(doc.status)) err('review-state', `governance.reviewStatus is ${g.reviewStatus} but status is ${doc.status}`);
     if (reviewedLike(doc.status)) {
       const inner = [...(doc.relations || []), ...(doc.crosswalks || [])].filter(x => x.reviewStatus === 'draft').length;
       if (inner) warnings.push({ rule: 'unreviewed', at, message: `${inner} relation(s) or crosswalk(s) inside are still draft` });

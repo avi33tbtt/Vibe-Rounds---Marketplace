@@ -1,0 +1,20 @@
+# Package format v2 (S25.02 / W73)
+
+> **PROTOTYPE. Synthetic data only. Not for clinical use.**
+
+Design and evidence: `docs/PACKAGE_V2_DESIGN.md` in the EMR repo (P1 to P4, answers recorded in its section 7).
+
+**One schema, additive.** No `format` string changed (changing one makes every old reader refuse the whole Marketplace). A list may carry `schemaRev: 2`. Every new field is optional; an entry without them reads as before (publisher `unknown`, origin `human`, level `draft`, unsigned).
+
+| Where | What |
+|---|---|
+| `scripts/package-v2-schema.js` | the one place for the new fields, types, blocks, permission classes and capabilities |
+| `scripts/install-list-schema.js` | accepts `schemaRev` and the optional fields on an entry |
+| `scripts/check-governance.js` | reviewer may be text (today) or `{ name, role, body? }`; level `endorsed` needs `endorsedBy`; an `ai-draft` above draft is an error |
+| `scripts/build-encyclopedia-index.js` | accepts the three new types; copies `publisher` and `origin` to the index entry when a file has them |
+
+Optional fields: `publisher`, `origin` (`human`, `ai-draft`, `imported`), `companions`, `technicalCheck`, `runtime { requires }`, `compatibleApps`. New types: `clinical-rule`, `agentic-workflow`, `hybrid`, with blocks `runtime`, `safety` (permission class), `testCases`, and optionally `interop`, `humanReview`.
+
+Permission ladder (lowest first): `read`, `evaluate`, `alert`, `task`, `patient-message`, `record-write`, `order`. Default deny above `alert`; refusing at install is the EMR's job (S25.06, S28.02), not this checker's. Capabilities: a closed list (`rule-eval`, `agent-exec`). A technical check never raises a clinical level.
+
+**Not done here** (later rows): the live lists do not yet carry `schemaRev` or any publisher; no signature (`release.json`, W76); the install key with a publisher (W74); the EMR's trust policy (W77). A terminology record's own `publisher` (the code-system owner) is not read as the package publisher.

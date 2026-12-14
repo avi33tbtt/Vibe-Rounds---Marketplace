@@ -16,12 +16,13 @@ const { validateTrajectory, checkTrajectoryAgainst } = require('./trajectory-sch
 const { validateSupport, checkSupportAgainstElements } = require('./support-schema');
 const { validateCqlLibrary, checkCqlAgainstElements } = require('./cql-schema');
 const { validateAnalyticsSpec, checkSpecAgainstElements } = require('./analytics-spec-schema');
+const { validatePackageV2, NEW_TYPES } = require('./package-v2-schema');   // S25.02
 
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'encyclopedia');
 const INDEX = path.join(DIR, 'index.json');
 const FORMAT = 'vibe-encyclopedia/1';
-const VALIDATORS = { 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology, form: validateForm, 'trajectory-definition': validateTrajectory, 'decision-support-package': validateSupport, 'cql-library': validateCqlLibrary, 'analytics-spec': validateAnalyticsSpec };
+const VALIDATORS = { ...Object.fromEntries(NEW_TYPES.map(t => [t, validatePackageV2])), 'encyclopedia-element': validateElement, 'relation-set': validateRelationSet, 'terminology-reference': validateTerminology, form: validateForm, 'trajectory-definition': validateTrajectory, 'decision-support-package': validateSupport, 'cql-library': validateCqlLibrary, 'analytics-spec': validateAnalyticsSpec };
 const SKIP = new Set(['index.json', 'projections']);
 
 function build() {
@@ -44,7 +45,7 @@ function build() {
         else for (const e of validate(obj).errors) problems.push(`${rel}: ${e}`);
         parsed.push(obj);
         const deps = (obj.dependencies || []).filter(d => d && (d.kind === 'element' || d.kind === 'form')).map(d => ({ id: d.id, version: d.version }));
-        entries.push({ id, type, version, checksum: 'sha256:' + crypto.createHash('sha256').update(bytes).digest('hex'), path: rel, dependencies: deps, status: obj.status });
+        entries.push({ id, type, version, checksum: 'sha256:' + crypto.createHash('sha256').update(bytes).digest('hex'), path: rel, dependencies: deps, status: obj.status, ...Object.fromEntries(['publisher', 'origin'].filter(k => obj[k] !== undefined && obj.type !== 'terminology-reference').map(k => [k, obj[k]])) });
       }
     }
   }

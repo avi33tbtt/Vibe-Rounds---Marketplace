@@ -5,6 +5,7 @@
 // Apps read this one file and never parse folders. Pure, no dependencies, no network.
 // Run:  node scripts/install-list-schema.js <file.json> [...]   |   node scripts/install-list-schema.js --selftest
 const fs = require('fs');
+const { validateV2Fields, validateSchemaRev } = require('./package-v2-schema');   // S25.02: optional v2 fields, one schema
 
 const FORMAT = 'vibe-market-install-list/1';
 const KINDS = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link', 'analytics-spec', 'pack'];
@@ -30,13 +31,14 @@ function validateInstallList(l) {
     for (const k of Object.keys(o)) if (!required.includes(k) && !optional.includes(k)) bad(`${at}.${k}`, 'is not a field of this schema');
     return true;
   };
-  if (!fields(l, 'list', ['format', 'entries'])) return { ok: false, errors };
+  if (!fields(l, 'list', ['format', 'entries'], ['schemaRev'])) return { ok: false, errors };
+  for (const m of validateSchemaRev(l.schemaRev)) bad('list', m);
   if (l.format !== FORMAT) bad('list.format', `must be "${FORMAT}"`);
   if (!Array.isArray(l.entries)) { bad('list.entries', 'must be an array'); return { ok: false, errors }; }
   const seen = new Set();
   l.entries.forEach((e, i) => {
     const at = `entries[${i}]`;
-    if (!fields(e, at, ['id', 'kind', 'version', 'status', 'checksum', 'path', 'fits', 'dataNeeds'], ['title', 'slicePath', 'sliceChecksum'])) return;
+    if (!fields(e, at, ['id', 'kind', 'version', 'status', 'checksum', 'path', 'fits', 'dataNeeds'], ['title', 'slicePath', 'sliceChecksum', 'publisher', 'origin', 'companions', 'technicalCheck', 'runtime', 'compatibleApps'])) return;
     if (typeof e.id !== 'string' || !ID.test(e.id)) bad(`${at}.id`, 'must be a plain id (letters, digits, . _ -)');
     if (!KINDS.includes(e.kind)) bad(`${at}.kind`, `must be one of ${KINDS.join(', ')}`);
     if (typeof e.version !== 'string' || !VERSION.test(e.version)) bad(`${at}.version`, 'must be a plain version text');
@@ -52,6 +54,7 @@ function validateInstallList(l) {
       if (e.fits.includes('vcf') && !VCF_KINDS.includes(e.kind)) bad(`${at}.fits`, `vcf installs only ${VCF_KINDS.join(', ')}`);
       if (VCF_ONLY_NEEDS.includes(e.kind) && !e.fits.includes('vcf')) bad(`${at}.fits`, `a ${e.kind} entry must fit vcf`);
     }
+    for (const m of validateV2Fields(e)) bad(at, m);
     const key = `${e.kind}|${e.id}|${e.version}`;
     if (seen.has(key)) bad(`${at}`, `duplicate kind, id and version: ${key}`);
     seen.add(key);
@@ -88,6 +91,11 @@ function selftest() {
   for (const kind of VCF_KINDS) { const x = example(); Object.assign(x.entries[0], { kind, fits: ['vcf'] }); assert.deepStrictEqual(validateInstallList(x), { ok: true, errors: [] }); }
   for (const kind of VCF_ONLY_NEEDS) assert.match(errs(x => { x.entries[0].kind = kind; }), /must fit vcf/);
   for (const kind of ['profile', 'analytic', 'disease-module']) assert.match(errs(x => { Object.assign(x.entries[0], { kind, fits: ['vcf'] }); }), /vcf installs only/);
+  // S25.02: v2 is additive: schemaRev and the optional fields pass, a wrong value fails, today's list is unchanged
+  { const x = example(); x.schemaRev = 2; Object.assign(x.entries[0], { publisher: 'vibe-rounds', origin: 'human', runtime: { requires: ['rule-eval'] } }); assert.deepStrictEqual(validateInstallList(x), { ok: true, errors: [] }); }
+  assert.match(errs(x => { x.schemaRev = 3; }), /schemaRev/);
+  assert.match(errs(x => { x.entries[0].publisher = 'A/B'; }), /publisher/);
+  assert.match(errs(x => { x.entries[0].runtime = { requires: ['teleport'] }; }), /not defined/);
   console.log('scripts/install-list-schema.js selftest: ok');
 }
 

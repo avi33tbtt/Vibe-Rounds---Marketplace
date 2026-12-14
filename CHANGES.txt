@@ -1,3 +1,4 @@
+S25.02 (W73): package format v2 as one additive schema (scripts/package-v2-schema.js, docs/PACKAGE_V2.md); format strings unchanged; schemaRev 2 and optional publisher/origin/companions/technicalCheck/runtime/compatibleApps accepted; types clinical-rule, agentic-workflow, hybrid with blocks; governance accepts a {name, role} reviewer and level endorsed; test/package-v2.test.js; live lists unchanged
 Marketplace changes for the catalog arrangement (CCIS and FHIR, pathways and analytics, case and cohort), 2026-12-06
 Paths are relative to the Marketplace repo root. No released file changed. No index entry changed. index.json, refresh.json and trusted-keys.json are untouched.
 
