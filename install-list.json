@@ -198,7 +198,7 @@
       "version": "0.1.0",
       "status": "demo",
       "title": "Chronic kidney disease",
-      "checksum": "sha256:5273a6a4e70f8b81eb4af8aa0bb555132454645e83dda27492bb6e6ec647bbb1",
+      "checksum": "sha256:a9032e353fa15acac585955311a420b9cdd38e60c07359e75185678045c00665",
       "path": "fhir/cohort/modules/ckd.json",
       "fits": [
         "cohort"
@@ -237,7 +237,7 @@
       "version": "0.1.0",
       "status": "demo",
       "title": "DM2 + HTN",
-      "checksum": "sha256:d26be99b886b6808093b4785b8020f4a15886c1497815b5cff0aafc6f71faab7",
+      "checksum": "sha256:7054d71e8afcd5481f7b9b5f31f71e2c19871ae395568a170005baa1b868d491",
       "path": "fhir/cohort/modules/dm2-htn.json",
       "fits": [
         "cohort"
@@ -323,7 +323,7 @@
       "version": "0.1.0",
       "status": "draft",
       "title": "Chronic kidney disease",
-      "checksum": "sha256:730a3cc231fd17a13c70005f6ec5fefab5a9008b5a9bd752b4001922d103b370",
+      "checksum": "sha256:7929b21c4e4d18ef122dc2998f5c3ba48f1008424cba25c63e8243abbc056aae",
       "path": "packs/ckd/pack.json",
       "fits": [
         "vcf"

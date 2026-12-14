@@ -69,10 +69,10 @@ test('existing readers ignore the new role: the manifest files they pick are by 
   assert.ok(src.includes("f.role !== 'form'"), 'install list picks form files by role');
 });
 
-test('the committed manifest carries the rule packs of the split modules (dm2, htn), pinned by their bodies', () => {
+test('the committed manifest carries the rule packs of the split modules (ckd, dm2, htn), pinned by their bodies', () => {
   const m = JSON.parse(fs.readFileSync(path.join(root, 'fhir', 'manifest.json'), 'utf8'));
-  assert.deepStrictEqual(m.files.filter((f) => f.role === R.ROLE).map((f) => f.path), [R.destRel('dm2'), R.destRel('htn')]);
-  for (const key of ['dm2', 'htn']) {
+  assert.deepStrictEqual(m.files.filter((f) => f.role === R.ROLE).map((f) => f.path), [R.destRel('ckd'), R.destRel('dm2'), R.destRel('htn')]);
+  for (const key of ['ckd', 'dm2', 'htn']) {
     const body = JSON.parse(fs.readFileSync(path.join(mods, `${key}.json`), 'utf8'));
     assert.deepStrictEqual(R.check(key, body, fs.readFileSync(path.join(root, R.destRel(key)))), []);
   }
