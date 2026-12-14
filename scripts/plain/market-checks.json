@@ -182,6 +182,12 @@
       "what": "The merged shared library did not load, so nothing was written.",
       "why": "The merge refuses to leave a library that fails its own checks.",
       "next": "Run the check on both sides and fix what it reports, then merge again."
-    }
+    },
+    {"code": "C2-REL-UNSIGNED", "what": "The release list or its signature is missing.", "why": "A release must be signed so people can tell who published these files.", "next": "Sign the release on your own machine and commit release.json and release.sig.json before tagging."},
+    {"code": "C2-REL-SIG-INVALID", "what": "The release signature does not match release.json, or cannot be read.", "why": "A signature never shows that the content is safe.", "next": "Sign the release again with a key in the trusted list."},
+    {"code": "C2-REL-KEY-NOT-TRUSTED", "what": "The release was signed with a key that is not active in the trusted list.", "why": "Nobody can rely on that signature.", "next": "Sign with an active key. Only the owner changes trusted-keys.json."},
+    {"code": "C2-REL-INVALID", "what": "The release list is signed but is not in the expected form.", "why": "The files cannot be checked against it.", "next": "Build and sign the release again with release-sign.js."},
+    {"code": "C2-REL-LIST-TAMPERED", "what": "A list file differs from the one that was signed.", "why": "The content may have changed after signing.", "next": "If the change is wanted, sign the release again after the last change."},
+    {"code": "C2-REL-FILE-TAMPERED", "what": "A file named in a list is missing or differs from what the list records.", "why": "The content may have been changed.", "next": "Restore the file, or rebuild the lists and sign again."}
   ]
 }

@@ -2,7 +2,7 @@
 //   node scripts/check-market.js --ccis <ccis-checkout> [--base <git-ref>] [--signature off|check|require]
 // Reads this repo's index.json and artefacts/, runs the CCIS loader and the eight-layer validator, and with --base
 // refuses any change to a released file. No network. Never prints artefact text: only a rule id and a path.
-// --signature (G4c, ED-207): off ignores index.sig.json (default); check verifies it when present; require demands it (release tags).
+// --signature (G4c, ED-207; S25.05b): off ignores signatures (default); check verifies index.sig.json and release.sig.json when present; require demands both (release tags).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -10,6 +10,7 @@ import { join, relative, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { formatFindings } from './plain-findings.js';
+import { checkRelease } from './release-sign.js';
 
 const { listFindings } = createRequire(import.meta.url)('./build-install-list.js');
 
@@ -112,6 +113,23 @@ export async function checkSignature({ ccis, root = ROOT, mode = 'off' }) {
   return r.refusal.code === 'CCIS-S-009' ? [{ id: 'C2-SIG-TRUSTED-LIST', path: 'trusted-keys.json' }] : [{ id: 'C2-SIG-INVALID', path: `index.sig.json ${r.refusal.code}` }];
 }
 
+const REL_CODES = {
+  'REL-UNSIGNED': { id: 'C2-REL-UNSIGNED' },
+  'REL-SIG-INVALID': { id: 'C2-REL-SIG-INVALID' },
+  'REL-KEY-NOT-TRUSTED': { id: 'C2-REL-KEY-NOT-TRUSTED' },
+  'REL-INVALID': { id: 'C2-REL-INVALID' },
+  'REL-LIST-TAMPERED': { id: 'C2-REL-LIST-TAMPERED' },
+  'REL-FILE-TAMPERED': { id: 'C2-REL-FILE-TAMPERED' },
+};
+
+// S25.05b: the release signature (release.json over the list files). require: always, so a release without it fails. check: only when one is there.
+// release.json is made only when a release is signed, so an ordinary push (mode off) never compares it with newer content.
+export function checkReleaseSignature({ root = ROOT, mode = 'off' } = {}) {
+  if (mode === 'off') return [];
+  if (mode === 'check' && !existsSync(join(root, 'release.json')) && !existsSync(join(root, 'release.sig.json'))) return [];
+  return checkRelease({ root }).map((f) => ({ ...REL_CODES[f.id], path: f.path }));
+}
+
 function baseOf(ref, root = ROOT) {
   const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 });
   let indexText = '';
@@ -129,6 +147,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const findings = await checkMarket({ ccis });
   findings.push(...checkInstallList());
   findings.push(...await checkSignature({ ccis, mode }));
+  findings.push(...checkReleaseSignature({ mode }));
   const ref = arg('--base');
   if (ref) {
     const rp = join(ROOT, 'refresh.json');

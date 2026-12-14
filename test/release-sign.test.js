@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { generateKeyPairSync } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { signRelease, checkRelease, LISTS } from '../scripts/release-sign.js';
+import { checkReleaseSignature } from '../scripts/check-market.js';
 
 const REPO = fileURLToPath(new URL('../', import.meta.url));
 const dirs = [];
@@ -45,4 +46,15 @@ test('a changed release.json, a revoked key and a broken signature file are refu
   const a = setup(); appendFileSync(join(a, 'release.json'), ' '); assert.deepEqual(ids(a), ['REL-SIG-INVALID']);
   assert.deepEqual(ids(setup({ status: 'revoked' })), ['REL-KEY-NOT-TRUSTED']);
   const b = setup(); writeFileSync(join(b, 'release.sig.json'), 'not json'); assert.deepEqual(ids(b), ['REL-SIG-INVALID']);
+});
+
+test('market check: require fails without a good release signature; check looks only when one is there; off never looks', () => {
+  const good = setup();
+  assert.deepEqual(checkReleaseSignature({ root: good, mode: 'require' }), []);
+  appendFileSync(join(good, 'index.json'), ' ');
+  for (const mode of ['check', 'require']) assert.deepEqual(checkReleaseSignature({ root: good, mode }), [{ id: 'C2-REL-LIST-TAMPERED', path: 'index.json' }]);
+  assert.deepEqual(checkReleaseSignature({ root: good, mode: 'off' }), []);
+  rmSync(join(good, 'release.json')); rmSync(join(good, 'release.sig.json'));
+  assert.deepEqual(checkReleaseSignature({ root: good, mode: 'check' }), []);
+  assert.deepEqual(checkReleaseSignature({ root: good, mode: 'require' }), [{ id: 'C2-REL-UNSIGNED', path: 'release.json' }]);
 });
