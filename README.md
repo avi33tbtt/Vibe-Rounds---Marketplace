@@ -4,7 +4,9 @@
 A checksum proves the same bytes, not who published them or that they are safe. Nothing here has been clinically reviewed.
 
 ## What this is
-The shared store of published CCIS artefacts (elements, analytics packages, pathways) for the Vibe Rounds apps: the [Clinical Intelligence Studio](https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio) publishes here, the [EMR Enhancer](https://github.com/avi33tbtt/Vibe-Rounds---EMR-Enhancer-App) and [CCIS](https://github.com/avi33tbtt/Vibe-Rounds---CCIS) read from here.
+The shared store of published, reviewed-or-draft knowledge content (elements, relation sets, analytics specs, pathways, forms) for the Vibe Rounds apps. The publisher is VCF (authoring today in VCF, a FHIR Studio inside VCF is planned). The [EMR](https://github.com/avi33tbtt/Vibe-Rounds---EMR), [VCC](https://github.com/avi33tbtt/VibeRounds-Clinical-Connectome-VCC-FHIR), [Case](https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App) and [Cohort](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App) read from here.
+
+The [Clinical Intelligence Studio](https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio), [CCIS](https://github.com/avi33tbtt/Vibe-Rounds---CCIS) and the [EMR Enhancer](https://github.com/avi33tbtt/Vibe-Rounds---EMR-Enhancer-App) are **legacy or upstream and read only** (programme decision D-26a). The `ccis-market/1` content below was published by them and is kept as it is. The repo map and plan are in the programme hub: [`MASTER_PLAN.md`](https://github.com/avi33tbtt/Vibe-Rounds---EMR/blob/main/program/MASTER_PLAN.md).
 
 **No patient data, ever.** Only definitions, code, docs and synthetic fixtures belong in this repo.
 
