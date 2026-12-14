@@ -30,3 +30,11 @@ test('a pack entry must fit vcf, and only vcf', () => {
   const y = ok(); y.entries[0].fits = ['vcf', 'case'];
   assert.deepStrictEqual(validateInstallList(y), { ok: true, errors: [] });
 });
+
+// S28.01 (W99): compatibility metadata on a list entry
+test('an install-list entry may name its runtime and apps; an undefined capability or app is refused', () => {
+  const entry = (extra) => ({ format: FORMAT, entries: [{ id: 'a', kind: 'form', version: '1', status: 'draft', checksum: `sha256:${'a'.repeat(64)}`, path: 'fhir/a.json', fits: ['vcf'], dataNeeds: [], ...extra }] });
+  assert.deepStrictEqual(validateInstallList(entry({ runtime: { requires: ['rule-eval'] }, compatibleApps: [{ app: 'emr' }] })), { ok: true, errors: [] });
+  assert.match(validateInstallList(entry({ runtime: { requires: ['teleport'] } })).errors.join('\n'), /"teleport" is not defined/);
+  assert.match(validateInstallList(entry({ compatibleApps: [{ app: 'toaster' }] })).errors.join('\n'), /app: must be one of/);
+});

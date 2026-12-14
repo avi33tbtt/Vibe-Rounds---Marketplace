@@ -87,3 +87,11 @@ test('the date rule uses the date given, so a past review stays valid', () => {
   assert.deepStrictEqual(checkGovernance([{ ...entry, status: 'reviewed' }], () => JSON.stringify(d), { now: new Date('2026-05-31T00:00:00Z') }).errors.map(x => x.rule), ['review-record']);
   assert.deepStrictEqual(checkGovernance([{ ...entry, status: 'reviewed' }], () => JSON.stringify(d), { now: new Date('2026-06-01T00:00:00Z') }).errors, []);
 });
+
+// S28.01 (W99): the same planted fault on an item file
+test('an item file with an undefined runtime capability fails the check', () => {
+  assert.deepStrictEqual(rules(run(doc({ runtime: { requires: ['rule-eval'] } }))), []);
+  const r = run(doc({ runtime: { requires: ['teleport'] } }));
+  assert.deepStrictEqual(rules(r), ['v2']);
+  assert.match(r.errors[0].message, /"teleport" is not defined/);
+});
