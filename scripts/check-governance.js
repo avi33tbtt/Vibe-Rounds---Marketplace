@@ -5,6 +5,7 @@
 //   error  governance   no governance block, or provenance or license is missing or empty text (license may be an object with a `note`, as terminology records)
 //   error  status       status is not draft, reviewed, published or deprecated
 //   error  reviewer     reviewed or published without a named reviewer; or a draft with a reviewer
+//   error  review-record S25.04: reviewed, published or endorsed needs governance.reviewer { name, role } (plain text is no longer enough), governance.reviewedOn (a date, not in the future) and governance.scope; a draft carries none of reviewedOn, scope, endorsedBy
 //   error  v2           S25.02: an optional v2 field is malformed, or an ai-draft is above draft (D-25d); error endorsed: endorsed without endorsedBy
 //   error  index        the index entry's status, id, type or version differs from the file
 //   error  file         the file is missing or is not JSON
@@ -22,7 +23,8 @@ const isText = v => typeof v === 'string' && v.trim().length > 0;
 const licenseOf = d => (d.governance && d.governance.license !== undefined ? d.governance.license : d.license && d.license.note);
 const reviewedLike = s => s === 'reviewed' || s === 'published' || s === 'endorsed';
 
-function checkGovernance(entries, readFile) {
+function checkGovernance(entries, readFile, { now = new Date() } = {}) {
+  const today = now.toISOString().slice(0, 10);
   const errors = [], warnings = [], summary = {};
   for (const e of Array.isArray(entries) ? entries : []) {
     const at = `${e.id}@${e.version}`;
@@ -37,6 +39,14 @@ function checkGovernance(entries, readFile) {
     if (!isText(g.provenance)) err('governance', 'provenance is missing or empty');
     if (!isText(licenseOf(doc))) err('governance', 'license is missing or empty');
     if (reviewedLike(doc.status) && (g.reviewer === undefined || validateReviewer(g.reviewer).length)) err('reviewer', `is ${doc.status} but names no reviewer (text, or name and role)`);
+    if (reviewedLike(doc.status)) {
+      const r = g.reviewer;
+      if (r !== undefined && (typeof r !== 'object' || r === null || Array.isArray(r) || validateReviewer(r).length)) err('review-record', 'the reviewer must be { name, role } (name and role, not plain text)');
+      if (!(typeof g.reviewedOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.reviewedOn) && !Number.isNaN(Date.parse(g.reviewedOn)))) err('review-record', 'reviewedOn is missing or not a date YYYY-MM-DD');
+      else if (g.reviewedOn > today) err('review-record', 'reviewedOn is in the future');
+      if (!isText(g.scope)) err('review-record', 'scope (what was reviewed) is missing or empty');
+    }
+    if (doc.status === 'draft') for (const k of ['reviewedOn', 'scope', 'endorsedBy']) if (g[k] !== undefined) err('review-record', `is a draft but has ${k}`);
     if (doc.status === 'endorsed') for (const m of (g.endorsedBy === undefined ? ['endorsedBy: is required for endorsed'] : validateEndorsedBy(g.endorsedBy))) err('endorsed', m);
     // a terminology record's own `publisher` names the code-system owner, not the package publisher (released files cannot change), so it is left out
     for (const m of validateV2Fields(doc.type === 'terminology-reference' ? { ...doc, publisher: undefined } : doc)) err('v2', m);

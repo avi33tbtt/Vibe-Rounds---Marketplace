@@ -57,17 +57,18 @@ test('the permission ladder: default deny above alert', () => {
   for (const c of ['task', 'patient-message', 'record-write', 'order', 'nonsense']) assert.ok(!v2.classAtMost(c));
 });
 
-test('governance: a plain-text reviewer still passes; a { name, role } reviewer passes; endorsed needs endorsedBy; ai-draft cannot be reviewed', () => {
+test('governance: a { name, role } reviewer with date and scope passes; plain text no longer does (S25.04); endorsed needs endorsedBy; ai-draft cannot be reviewed', () => {
   const e = (status) => ({ id: 'a.x', type: 'form', version: '0.1.0', status, path: 'p.json' });
+  const REC = { reviewer: { name: 'Dr A', role: 'nephrologist' }, reviewedOn: '2026-01-01', scope: 'whole item' };
   const d = (status, g, extra = {}) => ({ id: 'a.x', type: 'form', version: '0.1.0', status, governance: { provenance: 'x', license: 'y', ...g }, ...extra });
   const run = (doc, status) => checkGovernance([e(status)], () => JSON.stringify(doc));
   const rules = r => r.errors.map(x => x.rule).sort();
-  assert.deepStrictEqual(rules(run(d('reviewed', { reviewer: 'Dr A' }), 'reviewed')), []);
-  assert.deepStrictEqual(rules(run(d('reviewed', { reviewer: { name: 'Dr A', role: 'nephrologist' } }), 'reviewed')), []);
-  assert.deepStrictEqual(rules(run(d('reviewed', { reviewer: { name: 'Dr A' } }), 'reviewed')), ['reviewer']);
-  assert.deepStrictEqual(rules(run(d('endorsed', { reviewer: 'Dr A' }), 'endorsed')), ['endorsed']);
-  assert.deepStrictEqual(rules(run(d('endorsed', { reviewer: 'Dr A', endorsedBy: [{ name: 'B', body: 'Society' }] }), 'endorsed')), []);
-  assert.deepStrictEqual(rules(run(d('reviewed', { reviewer: 'Dr A' }, { origin: 'ai-draft' }), 'reviewed')), ['v2']);
+  assert.deepStrictEqual(rules(run(d('reviewed', REC), 'reviewed')), []);
+  assert.deepStrictEqual(rules(run(d('reviewed', { ...REC, reviewer: 'Dr A' }), 'reviewed')), ['review-record']);
+  assert.deepStrictEqual(rules(run(d('reviewed', { ...REC, reviewer: { name: 'Dr A' } }), 'reviewed')), ['review-record', 'reviewer']);
+  assert.deepStrictEqual(rules(run(d('endorsed', REC), 'endorsed')), ['endorsed']);
+  assert.deepStrictEqual(rules(run(d('endorsed', { ...REC, endorsedBy: [{ name: 'B', body: 'Society' }] }), 'endorsed')), []);
+  assert.deepStrictEqual(rules(run(d('reviewed', REC, { origin: 'ai-draft' }), 'reviewed')), ['v2']);
   assert.deepStrictEqual(rules(run(d('draft', {}, { origin: 'ai-draft', publisher: 'vibe-rounds' }), 'draft')), []);
 });
 
