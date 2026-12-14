@@ -100,3 +100,53 @@ test('S25.03: two publishers may offer the same kind, id and version; a clash in
   const none = { ...l, entries: [{ ...base }, { ...base }] };
   assert.strictEqual(validateInstallList(none).ok, false);   // two without a publisher are one publisher (unknown)
 });
+
+// D-25d with a governance policy: 0 = unclear, an ai-draft stays draft until governance is planned.
+const POL1 = { clinicalReviewersRequired: 1, clinicianRoles: ['nephrologist', 'physician'] };
+const POL2 = { clinicalReviewersRequired: 2, clinicianRoles: ['nephrologist', 'physician'] };
+const aiDoc = (g, status = 'reviewed') => ({ id: 'a.x', type: 'form', version: '0.1.0', status, origin: 'ai-draft', governance: { provenance: 'x', license: 'y', ...g } });
+const REC1 = { reviewer: { name: 'Dr A', role: 'Nephrologist' }, reviewedOn: '2026-01-01', scope: 'whole item' };
+const govRules = (doc, policy) => checkGovernance([{ id: 'a.x', type: 'form', version: '0.1.0', status: doc.status, path: 'p.json' }], () => JSON.stringify(doc), { policy }).errors.map(x => x.rule).sort();
+
+test('the real governance policy is 0 (unclear) and valid; a missing or broken file also means 0', () => {
+  const real = readJson('governance-policy.json');
+  assert.deepStrictEqual(v2.validatePolicy(real), []);
+  assert.strictEqual(real.clinicalReviewersRequired, 0);
+  assert.strictEqual(v2.policyActive(real), false);
+  assert.deepStrictEqual(v2.loadPolicy(path.join(root, 'no-such-file.json')), v2.ZERO_POLICY);
+  assert.strictEqual(v2.policyActive(v2.loadPolicy(path.join(root, 'governance-policy.json'))), false);
+});
+
+test('a policy needs a number and the roles that count: 1 or more with no roles is invalid and counts as 0', () => {
+  const p = (x) => v2.validatePolicy({ format: 'vibe-market-governance/1', ...x });
+  assert.deepStrictEqual(p(POL1), []);
+  assert.match(p({ clinicalReviewersRequired: 1, clinicianRoles: [] }).join(' | '), /roles/);
+  assert.match(p({ clinicalReviewersRequired: -1, clinicianRoles: [] }).join(' | '), /whole number/);
+  assert.match(p({ clinicalReviewersRequired: 1.5, clinicianRoles: ['a'] }).join(' | '), /whole number/);
+  assert.match(p({ clinicalReviewersRequired: 1, clinicianRoles: ['a', 'A'] }).join(' | '), /distinct/);
+  assert.strictEqual(v2.policyActive({ clinicalReviewersRequired: 1, clinicianRoles: [] }), false);
+  assert.strictEqual(v2.policyActive(POL1), true);
+});
+
+test('policy 0: an ai-draft above draft is refused even with a full review record; at draft it is fine', () => {
+  assert.deepStrictEqual(govRules(aiDoc(REC1), v2.ZERO_POLICY), ['v2']);
+  assert.deepStrictEqual(govRules(aiDoc({}, 'draft'), v2.ZERO_POLICY), []);
+});
+
+test('active policy: enough named reviewers in a clinician role let an ai-draft go above draft; too few, a non-clinician role or the same person twice do not', () => {
+  assert.deepStrictEqual(govRules(aiDoc(REC1), POL1), []);
+  assert.deepStrictEqual(govRules(aiDoc({ ...REC1, reviewer: { name: 'Mr B', role: 'administrator' } }), POL1), ['review-record']);
+  assert.deepStrictEqual(govRules(aiDoc(REC1), POL2), ['review-record']);                                                    // one of two
+  assert.deepStrictEqual(govRules(aiDoc({ ...REC1, coReviewers: [{ name: 'dr a', role: 'Physician' }] }), POL2), ['review-record']);   // the same person twice
+  assert.deepStrictEqual(govRules(aiDoc({ ...REC1, coReviewers: [{ name: 'Dr C', role: 'Physician' }] }), POL2), []);
+  assert.deepStrictEqual(govRules(aiDoc({ ...REC1, coReviewers: [{ name: 'Dr C' }] }), POL2), ['review-record', 'review-record']);   // malformed (no role), and so it does not count either
+  assert.deepStrictEqual(govRules(aiDoc({ ...REC1, reviewer: undefined }), POL1), ['review-record', 'reviewer']);               // no reviewer at all: no named reviewer, and none counts
+});
+
+test('an install-list entry with origin ai-draft above draft follows the same policy', () => {
+  const l = readJson('install-list.json');
+  const e = { ...l.entries[0], origin: 'ai-draft', status: 'reviewed' };
+  assert.strictEqual(validateInstallList({ ...l, entries: [e] }).ok, false);   // the real policy is 0
+  assert.deepStrictEqual(v2.validateV2Fields(e, { policy: POL1 }), []);
+  assert.strictEqual(v2.validateV2Fields(e, { policy: v2.ZERO_POLICY }).length, 1);
+});

@@ -15,7 +15,7 @@
 //   node scripts/check-governance.js [--json] [--strict]     exit 1 on an error (with --strict, on a warning too)
 const fs = require('fs');
 const path = require('path');
-const { validateReviewer, validateEndorsedBy, validateV2Fields } = require('./package-v2-schema');   // S25.02: one schema, reviewer may be text or { name, role }
+const { validateReviewer, validateEndorsedBy, validateCoReviewers, validateV2Fields, loadPolicy, policyActive, clinicianCount } = require('./package-v2-schema');   // S25.02: one schema, reviewer may be text or { name, role }
 
 const STATUS = ['draft', 'reviewed', 'endorsed', 'published', 'deprecated'];
 const isText = v => typeof v === 'string' && v.trim().length > 0;
@@ -23,7 +23,7 @@ const isText = v => typeof v === 'string' && v.trim().length > 0;
 const licenseOf = d => (d.governance && d.governance.license !== undefined ? d.governance.license : d.license && d.license.note);
 const reviewedLike = s => s === 'reviewed' || s === 'published' || s === 'endorsed';
 
-function checkGovernance(entries, readFile, { now = new Date() } = {}) {
+function checkGovernance(entries, readFile, { now = new Date(), policy = loadPolicy() } = {}) {
   const today = now.toISOString().slice(0, 10);
   const errors = [], warnings = [], summary = {};
   for (const e of Array.isArray(entries) ? entries : []) {
@@ -49,7 +49,10 @@ function checkGovernance(entries, readFile, { now = new Date() } = {}) {
     if (doc.status === 'draft') for (const k of ['reviewedOn', 'scope', 'endorsedBy']) if (g[k] !== undefined) err('review-record', `is a draft but has ${k}`);
     if (doc.status === 'endorsed') for (const m of (g.endorsedBy === undefined ? ['endorsedBy: is required for endorsed'] : validateEndorsedBy(g.endorsedBy))) err('endorsed', m);
     // a terminology record's own `publisher` names the code-system owner, not the package publisher (released files cannot change), so it is left out
-    for (const m of validateV2Fields(doc.type === 'terminology-reference' ? { ...doc, publisher: undefined } : doc)) err('v2', m);
+    for (const m of validateV2Fields(doc.type === 'terminology-reference' ? { ...doc, publisher: undefined } : doc, { policy })) err('v2', m);
+    if (g.coReviewers !== undefined) for (const m of validateCoReviewers(g.coReviewers)) err('review-record', m);
+    // D-25d: with an active policy, an ai-draft above draft needs enough distinct named reviewers in a clinician role
+    if (doc.origin === 'ai-draft' && reviewedLike(doc.status) && policyActive(policy) && clinicianCount(g, policy) < policy.clinicalReviewersRequired) err('review-record', `an ai-draft above draft needs ${policy.clinicalReviewersRequired} named reviewer(s) in a clinician role (${policy.clinicianRoles.join(', ')}); has ${clinicianCount(g, policy)}`);
     if (doc.status === 'draft' && g.reviewer !== undefined) err('reviewer', 'is a draft but has a reviewer');
     if (g.reviewStatus !== undefined && (g.reviewStatus === 'reviewed') !== reviewedLike(doc.status)) err('review-state', `governance.reviewStatus is ${g.reviewStatus} but status is ${doc.status}`);
     if (reviewedLike(doc.status)) {
@@ -73,6 +76,7 @@ if (require.main === module) {
   else {
     for (const [lvl, list] of [['ERROR', r.errors], ['WARNING', r.warnings]]) for (const x of list) console.log(`${lvl} ${x.rule} ${x.at}: ${x.message}`);
     for (const [t, c] of Object.entries(r.summary)) console.log(`  ${t}: ${Object.entries(c).map(([k, v]) => `${v} ${k}`).join(', ')}`);
+    { const pol = loadPolicy(); console.log(policyActive(pol) ? `governance policy: ${pol.clinicalReviewersRequired} clinician reviewer(s) required (${pol.clinicianRoles.join(', ')})` : 'governance policy: 0 = unclear; an ai-draft stays draft until governance is planned'); }
     console.log(`governance: ${idx.entries.length} artifacts, ${r.errors.length} errors, ${r.warnings.length} warnings`);
   }
   if (r.errors.length || (args.includes('--strict') && r.warnings.length)) process.exit(1);

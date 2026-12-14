@@ -9,6 +9,8 @@
 //   validateReviewer(value)   -> string[]   governance.reviewer: old plain text, or { name, role, body? }
 //   levelOf(status)           -> 'draft' | 'reviewed' | 'endorsed' | 'deprecated'
 // Pure, no dependencies, no network.  node scripts/package-v2-schema.js --selftest
+const fs = require('fs');
+const path = require('path');
 const SCHEMA_REV = 2;
 const NEW_TYPES = ['clinical-rule', 'agentic-workflow', 'hybrid'];
 const ORIGINS = ['human', 'ai-draft', 'imported'];
@@ -27,6 +29,38 @@ const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = v => typeof v === 'string' && v.trim() !== '' && v.length <= 200;
 const COMPANION_TYPES = ['pathway', 'profile', 'analytic', 'disease-module', 'form', 'relation', 'module-link', 'analytics-spec', 'pack', 'encyclopedia-element', 'relation-set', 'terminology-reference', 'trajectory-definition', 'decision-support-package', 'cql-library', ...NEW_TYPES];
 
+// Governance policy (governance-policy.json at the repo root). clinicalReviewersRequired 0 = UNCLEAR: governance is not planned, so an
+// item with origin ai-draft stays draft. It is active only with a number of 1 or more AND a non-empty list of clinician roles.
+const POLICY_FORMAT = 'vibe-market-governance/1';
+const ZERO_POLICY = Object.freeze({ clinicalReviewersRequired: 0, clinicianRoles: [] });
+function validatePolicy(p) {
+  const out = [];
+  if (!isObj(p)) return ['policy: must be an object'];
+  only(p, 'policy', ['format', 'clinicalReviewersRequired', 'clinicianRoles', 'note'], out);
+  if (p.format !== POLICY_FORMAT) out.push(`policy.format: must be ${POLICY_FORMAT}`);
+  if (!Number.isInteger(p.clinicalReviewersRequired) || p.clinicalReviewersRequired < 0 || p.clinicalReviewersRequired > 20) out.push('policy.clinicalReviewersRequired: must be a whole number from 0 (unclear) to 20');
+  if (!Array.isArray(p.clinicianRoles) || p.clinicianRoles.some(r => !isText(r)) || new Set(p.clinicianRoles.map(r => String(r).toLowerCase())).size !== p.clinicianRoles.length) out.push('policy.clinicianRoles: must be a list of distinct non-empty texts');
+  if (out.length === 0 && p.clinicalReviewersRequired >= 1 && p.clinicianRoles.length === 0) out.push('policy: a number of reviewers of 1 or more needs the roles that count as clinician');
+  if ('note' in p && typeof p.note !== 'string') out.push('policy.note: must be text');
+  return out;
+}
+const policyActive = p => !!p && validatePolicy({ format: POLICY_FORMAT, ...p }).length === 0 && p.clinicalReviewersRequired >= 1 && p.clinicianRoles.length > 0;
+let cachedPolicy;
+function loadPolicy(file = path.join(__dirname, '..', 'governance-policy.json')) {
+  if (file === undefined || cachedPolicy === undefined || file !== cachedPolicy.file) {
+    let p = ZERO_POLICY;
+    try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); if (validatePolicy(j).length === 0) p = j; } catch { /* missing or unreadable: unclear, i.e. 0 */ }
+    cachedPolicy = { file, p };
+  }
+  return cachedPolicy.p;
+}
+// How many distinct named reviewers hold a role the policy calls clinician. reviewer and coReviewers are { name, role }.
+function clinicianCount(governance, policy) {
+  const roles = new Set((policy.clinicianRoles || []).map(r => String(r).toLowerCase()));
+  const all = [governance && governance.reviewer, ...((governance && Array.isArray(governance.coReviewers)) ? governance.coReviewers : [])];
+  return new Set(all.filter(r => isObj(r) && isText(r.name) && isText(r.role) && roles.has(r.role.toLowerCase())).map(r => r.name.trim().toLowerCase())).size;
+}
+
 const only = (o, at, allowed, out) => { for (const k of Object.keys(o)) if (!allowed.includes(k)) out.push(`${at}.${k}: is not a field of this schema`); };
 
 function validateSchemaRev(v) {
@@ -42,6 +76,11 @@ function validateReviewer(r, at = 'reviewer') {
   if (!isText(r.role)) out.push(`${at}.role: is required, non-empty text`);
   if ('body' in r && !isText(r.body)) out.push(`${at}.body: must be non-empty text`);
   return out;
+}
+
+function validateCoReviewers(list, at = 'coReviewers') {
+  if (!Array.isArray(list) || list.length === 0) return [`${at}: must be a non-empty list of { name, role }`];
+  return list.flatMap((r, i) => (isObj(r) ? validateReviewer(r, `${at}[${i}]`) : [`${at}[${i}]: must be an object { name, role }`]));
 }
 
 function validateEndorsedBy(list, at = 'endorsedBy') {
@@ -103,7 +142,7 @@ function validateCompatibleApps(list, at = 'compatibleApps') {
 }
 
 // The optional fields every entry (index, install-list, encyclopedia) may carry. Absent = today's meaning.
-function validateV2Fields(e) {
+function validateV2Fields(e, { policy = loadPolicy() } = {}) {
   const out = [];
   if (!isObj(e)) return ['entry: must be an object'];
   if (e.publisher !== undefined && !(typeof e.publisher === 'string' && PUBLISHER.test(e.publisher))) out.push('publisher: must be lower-case letters, digits and - (2 to 32 characters); it is a field, never part of the id');
@@ -112,8 +151,9 @@ function validateV2Fields(e) {
   if ('technicalCheck' in e) out.push(...validateTechnicalCheck(e.technicalCheck));
   if ('runtime' in e) out.push(...validateRuntime(e.runtime));
   if ('compatibleApps' in e) out.push(...validateCompatibleApps(e.compatibleApps));
-  // D-25d: an AI draft is never above draft until a named clinician reviews it
-  if (e.origin === 'ai-draft' && ['reviewed', 'published', 'endorsed'].includes(e.status)) out.push('origin: an ai-draft stays draft until a named clinician reviews it (D-25d)');
+  // D-25d: an AI draft goes above draft only when named clinicians review it under a governance policy. Policy 0 = unclear: it stays draft.
+  // Here only the policy is known; that the review record has enough clinicians is checked on the file (check-governance.js).
+  if (e.origin === 'ai-draft' && ['reviewed', 'published', 'endorsed'].includes(e.status) && !policyActive(policy)) out.push('origin: an ai-draft stays draft until governance is planned (governance-policy.json says 0 = unclear) and a named clinician has reviewed it (D-25d)');
   return out;
 }
 
@@ -188,4 +228,4 @@ function selftest() {
   console.log('scripts/package-v2-schema.js selftest: ok');
 }
 if (require.main === module && process.argv[2] === '--selftest') selftest();
-module.exports = { SCHEMA_REV, NEW_TYPES, ORIGINS, PERMISSION_CLASSES, MAX_GRANTED_CLASS, CAPABILITIES, BLOCKS, validateSchemaRev, validateV2Fields, validatePackageV2, validateReviewer, validateEndorsedBy, validateCompanions, levelOf, classAtMost };
+module.exports = { POLICY_FORMAT, ZERO_POLICY, validatePolicy, policyActive, loadPolicy, clinicianCount, SCHEMA_REV, NEW_TYPES, ORIGINS, PERMISSION_CLASSES, MAX_GRANTED_CLASS, CAPABILITIES, BLOCKS, validateSchemaRev, validateV2Fields, validatePackageV2, validateReviewer, validateEndorsedBy, validateCoReviewers, validateCompanions, levelOf, classAtMost };
