@@ -55,9 +55,11 @@ function validateInstallList(l) {
       if (VCF_ONLY_NEEDS.includes(e.kind) && !e.fits.includes('vcf')) bad(`${at}.fits`, `a ${e.kind} entry must fit vcf`);
     }
     for (const m of validateV2Fields(e)) bad(at, m);
+    // S25.03 (W74): the same topic from two publishers coexists; a clash inside one publisher (no publisher = unknown) is refused
     const key = `${e.kind}|${e.id}|${e.version}`;
-    if (seen.has(key)) bad(`${at}`, `duplicate kind, id and version: ${key}`);
-    seen.add(key);
+    const owned = `${key}|${e.publisher || 'unknown'}`;
+    if (seen.has(owned)) bad(`${at}`, `duplicate kind, id and version${e.publisher ? ` for publisher ${e.publisher}` : ''}: ${key}`);
+    seen.add(owned);
   });
   return { ok: errors.length === 0, errors };
 }
@@ -96,6 +98,9 @@ function selftest() {
   assert.match(errs(x => { x.schemaRev = 3; }), /schemaRev/);
   assert.match(errs(x => { x.entries[0].publisher = 'A/B'; }), /publisher/);
   assert.match(errs(x => { x.entries[0].runtime = { requires: ['teleport'] }; }), /not defined/);
+  // S25.03: two publishers may offer the same kind, id and version; one publisher may not
+  { const x = example(); x.entries.push({ ...x.entries[0], publisher: 'lab-a' }, { ...x.entries[0], publisher: 'lab-b', path: 'fhir/case/pathways/other.json' }); assert.deepStrictEqual(validateInstallList(x), { ok: true, errors: [] }); }
+  assert.match(errs(x => { x.entries.push({ ...x.entries[0], publisher: 'lab-a' }, { ...x.entries[0], publisher: 'lab-a' }); }), /duplicate.*lab-a/);
   console.log('scripts/install-list-schema.js selftest: ok');
 }
 

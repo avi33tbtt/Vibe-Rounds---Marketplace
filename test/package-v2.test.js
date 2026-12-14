@@ -86,3 +86,16 @@ test('a terminology record keeps its own `publisher` (the code-system owner) and
   const r = checkGovernance([{ id: t.id, type: t.type, version: t.version, status: t.status, path: 'x' }], () => JSON.stringify(t));
   assert.deepStrictEqual(r.errors, []);
 });
+
+test('S25.03: two publishers may offer the same kind, id and version; a clash inside one publisher is refused', () => {
+  const l = readJson('install-list.json');
+  const base = l.entries[0];
+  const two = { ...l, entries: [{ ...base, publisher: 'lab-a' }, { ...base, publisher: 'lab-b' }, { ...base }] };
+  assert.deepStrictEqual(validateInstallList(two), { ok: true, errors: [] });
+  const same = { ...l, entries: [{ ...base, publisher: 'lab-a' }, { ...base, publisher: 'lab-a' }] };
+  const r = validateInstallList(same);
+  assert.strictEqual(r.ok, false);
+  assert.match(r.errors.join(' | '), /duplicate.*lab-a/);
+  const none = { ...l, entries: [{ ...base }, { ...base }] };
+  assert.strictEqual(validateInstallList(none).ok, false);   // two without a publisher are one publisher (unknown)
+});

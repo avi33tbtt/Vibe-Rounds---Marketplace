@@ -18,3 +18,5 @@ Optional fields: `publisher`, `origin` (`human`, `ai-draft`, `imported`), `compa
 Permission ladder (lowest first): `read`, `evaluate`, `alert`, `task`, `patient-message`, `record-write`, `order`. Default deny above `alert`; refusing at install is the EMR's job (S25.06, S28.02), not this checker's. Capabilities: a closed list (`rule-eval`, `agent-exec`). A technical check never raises a clinical level.
 
 **Not done here** (later rows): the live lists do not yet carry `schemaRev` or any publisher; no signature (`release.json`, W76); the install key with a publisher (W74); the EMR's trust policy (W77). A terminology record's own `publisher` (the code-system owner) is not read as the package publisher.
+
+**S25.03 (W74).** Identity is (publisher, kind, id, version). The install-list checker refuses a duplicate inside one publisher (no publisher counts as `unknown`); two publishers may offer the same kind, id and version. The EMR key is `type|id|version` without a publisher and `type|id|version|publisher` with one.
