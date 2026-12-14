@@ -34,7 +34,13 @@ jobs:
         with:
           node-version: 22
       - name: Tests
-        run: node --test test/*.test.js
+        # S0.13: on a failure, the failing tests and their messages are also written as one annotation (the run log is not always readable).
+        run: |
+          set -o pipefail
+          node --test test/*.test.js 2>&1 | tee "$RUNNER_TEMP/tests.log" || {
+            grep -nE "^\s*not ok|error:|code:|expected:|actual:|Error" "$RUNNER_TEMP/tests.log" | head -40 | cut -c1-240 | sed ':a;N;$!ba;s/\n/%0A/g' | sed 's/^/::error title=Failing tests::/'
+            exit 1
+          }
         env:
           CCIS_DIR: _ccis
       - name: Check the disease packs (incl. the EMR import checker on every synthetic case)
