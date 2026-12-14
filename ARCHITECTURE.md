@@ -33,20 +33,21 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### Root
 - `.gitattributes` (1 lines)
 - `catalog.json` (3528 lines)
+- `governance-policy.json` (6 lines)
 - `index.json` (1 lines)
 - `install-list.json` (830 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (504 lines): Marketplace architecture
+- `ARCHITECTURE.md` (505 lines): Marketplace architecture
 - `CATALOG.md` (162 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
-- `README.md` (42 lines): Vibe Rounds Marketplace
-- `CHANGES.txt` (29 lines)
+- `README.md` (44 lines): Vibe Rounds Marketplace
+- `CHANGES.txt` (33 lines)
 
 ### `.github/workflows/`
-- `ci.yml` (108 lines)
+- `ci.yml` (114 lines)
 
 ### `artefacts/basic-emr/`
 - `0.1.0.json` (1 lines)
@@ -145,6 +146,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `hf.json` (75 lines)
 
 ### `docs/`
+- `AUTHORING.md` (91 lines): Authoring an element and a relation (S17.02)
 - `AUTHORING_AUDIT.md` (51 lines): Authoring audit (S17.01)
 - `CATALOG.md` (94 lines): The catalog: how the market is arranged
 - `CONVENTIONS.md` (66 lines): Conventions for the encyclopedia (chunk 0.2)
@@ -154,6 +156,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `GAPS.md` (37 lines): Slice demo and gap list (Encyclopedia 8.4, S7.10d)
 - `INSTALL_LIST.md` (58 lines): Install list (S7.12, S5.17)
 - `KNOWN-LIMITS.md` (20 lines): Known limits (Marketplace, v0.1.0-demo candidate)
+- `PACKAGE_V2.md` (26 lines): Package format v2 (S25.02 / W73)
 - `PUBLISHING.md` (77 lines): Publishing to the Marketplace
 - `SLICES.md` (15 lines): Connectome slices (S7.11a)
 
@@ -438,7 +441,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `analytics-spec-schema.js` (136 lines): Encyclopedia chunk 4.4: analytics specs, what the case and cohort apps may compute on elements. Pure, no dependencies.
 - `author-suggestions.js` (84 lines): Encyclopedia chunk 6.1: suggestions to authors (Channel A). Rules over the authored files only: no LLM, no network,
 - `build-catalog.js` (291 lines): Build the browsable arrangement of the market (row CAT-3). Prototype. Synthetic data only. Not for clinical use.
-- `build-encyclopedia-index.js` (74 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
+- `build-encyclopedia-index.js` (75 lines): Encyclopedia chunk 1.5 (docs/CONVENTIONS.md section 1). Prototype, synthetic data only.
 - `build-fhir-package.js` (163 lines): Encyclopedia chunk 5.2 (parts 1 to 3: elements, trajectories, libraries and measures): FHIR package projection. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-install-list.js` (226 lines): S7.12b: builds install-list.json from fhir/manifest.json and index.json (S7.12c). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-native-package.js` (61 lines): Encyclopedia chunk 5.1: native package (everything, for internal apps). PROTOTYPE. Synthetic data only. Not for clinical use.
@@ -446,7 +449,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `build-slices.js` (73 lines): S7.11d: one connectome slice per trajectory definition, at slices/<package id>/<version>.json. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-dependencies.js` (74 lines): Encyclopedia chunk 4.5: dependency and compatibility check across every artifact type. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-fhir-structure.js` (63 lines): Encyclopedia chunk 5.3 (S7.06e): structural check of the generated FHIR package against the FHIR R4 model. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `check-governance.js` (64 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
+- `check-governance.js` (83 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-market.js` (141 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `check-pack.js` (254 lines): S13.06.2 (first part of S12.05): the disease pack checker. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-relations.js` (113 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
@@ -458,11 +461,12 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `graph-queries.js` (110 lines): Encyclopedia chunk 3.4: graph queries over the relation sets. By code and id only, no LLM, no patient data kept. Prototype, synthetic data only.
 - `import-fhir.js` (178 lines): Import the DM2, HTN and CKD content of the two FHIR apps into fhir/ (row CAT-2). Prototype. Synthetic data only. Not for clinical use.
 - `import-vcf-forms.js` (106 lines): S7.07b: publish RELEASED VCF forms (and the released package that lists them) under fhir/vcf/. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `install-list-schema.js` (107 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `install-list-schema.js` (120 lines): S7.12a: shape of the install list (install-list.json). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `mapping-coverage.js` (73 lines): Encyclopedia chunk 2.5: mapping coverage report, mapped vs unmapped by element and by system.
 - `merge-market.js` (79 lines): Marketplace merge (row C16). Prototype. Synthetic data only. Not for clinical use.
 - `pack-cases.js` (154 lines): S12.07: synthetic case generator for a disease pack (docs/DISEASE_PACK.md section 5). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `pack-schema.js` (131 lines): S13.06.1: shape of a disease pack manifest, format vibe-disease-pack/1 (docs/DISEASE_PACK.md section 3). PROTOTYPE. Synthetic data only. Not for clinical use.
+- `package-v2-schema.js` (231 lines): S25.02 (W73): package format v2, ONE schema. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.
 - `refresh-market.js` (52 lines): Marketplace refresh (row G0b, ED-192). Prototype. Synthetic data only. Not for clinical use.
 - `relation-schema.js` (146 lines): Encyclopedia chunk 3.1 (ENCYCLOPEDIA_PLAN.md section 5, decision D6, docs/CONNECTOME_SLICES.md in the EMR repo). Pure, no dependencies.
@@ -495,7 +499,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (113 lines)
 
 ### `test/`
-- 52 `.js` files (tests, one per module or route): `analytics-spec-reader.test.js`, `analytics-spec-schema.test.js`, `author-suggestions.test.js`, `build-fhir-package.test.js`, `build-install-list.test.js`, `build-native-package.test.js`, `build-slices.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-install-list.test.js`, `check-market.test.js`, `check-pack.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `fever-chart.test.js`, `field-mapping.test.js`, `form-schema.test.js`, `gaps.test.js`, `graph-queries.test.js`, `import-vcf-forms.test.js`, `install-list-schema.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `pack-cases.test.js`, `pack-schema.test.js`, `pathway-relations-authored.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js`, `relation-schema.test.js` ...
+- 53 `.js` files (tests, one per module or route): `analytics-spec-reader.test.js`, `analytics-spec-schema.test.js`, `author-suggestions.test.js`, `build-fhir-package.test.js`, `build-install-list.test.js`, `build-native-package.test.js`, `build-slices.test.js`, `catalog.test.js`, `check-dependencies.test.js`, `check-fhir-structure.test.js`, `check-governance.test.js`, `check-install-list.test.js`, `check-market.test.js`, `check-pack.test.js`, `check-relations.test.js`, `check-signature.test.js`, `ci-pin.test.js`, `coding-coverage.test.js`, `conventions.test.js`, `cql-schema.test.js`, `crosswalks.test.js`, `element-schema.test.js`, `encyclopedia-elements.test.js`, `encyclopedia-index.test.js`, `fever-chart.test.js`, `field-mapping.test.js`, `form-schema.test.js`, `gaps.test.js`, `graph-queries.test.js`, `import-vcf-forms.test.js`, `install-list-schema.test.js`, `mapping-coverage.test.js`, `merge-market.test.js`, `pack-cases.test.js`, `pack-schema.test.js`, `package-v2.test.js`, `pathway-relations-authored.test.js`, `plain-findings.test.js`, `refresh-allow.test.js`, `refresh-market.test.js` ...
 
 ### `test/fixtures/pack-cases/`
 - `rules.dm2.json` (21 lines)
