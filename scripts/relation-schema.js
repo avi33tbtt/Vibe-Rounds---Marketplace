@@ -27,9 +27,11 @@ const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = v => typeof v === 'string' && v.trim() !== '' && v.length <= 1000;
 
 // S5.09b: an optional `when` on a `signals` relation: the extra conditions under which the signal applies (VCF's closed `when` grammar, restated here and
-// pinned by test/relation-when.test.js; no cross-repo import). DATA, never code: combinators all, any, not; leaves recency and form-completed only.
+// pinned by test/relation-when.test.js; no cross-repo import). DATA, never code: combinators all, any, not; leaves recency, form-completed and value
+// (S20.04b: a LOINC result compared with a limit in a stated unit; the unit is also checked against the element's unit by check-relations.js).
 // The condition that makes the signal start (the trigger code) is the anchor code of the `from` element, so it is not repeated here.
 const WHEN_SYSTEMS = ['http://snomed.info/sct', 'http://loinc.org', 'http://www.nlm.nih.gov/research/umls/rxnorm'];
+const WHEN_CMP = ['lt', 'lte', 'gt', 'gte', 'eq', 'ne'];
 const WHEN_LIMITS = { depth: 4, nodes: 20, children: 10, days: 3650 };
 function checkWhen(x, at, bad, depth = 1, counter = { n: 0 }) {
   if (++counter.n === WHEN_LIMITS.nodes + 1) bad(at, `a condition may have at most ${WHEN_LIMITS.nodes} parts`);
@@ -49,11 +51,18 @@ function checkWhen(x, at, bad, depth = 1, counter = { n: 0 }) {
       only(['op', 'formId', 'withinDays']);
       if (typeof x.formId !== 'string' || !/^[a-z][a-z0-9-]{0,63}$/.test(x.formId)) bad(`${at}.formId`, 'must be a form id (lower-case words and hyphens)');
       days(x.withinDays, 'withinDays');
-    } else bad(`${at}.op`, 'must be recency or form-completed');
+    } else if (x.op === 'value') {
+      only(['op', 'concept', 'cmp', 'value', 'unit']);
+      const m = typeof x.concept === 'string' && x.concept.split('|');
+      if (!m || m.length !== 2 || m[0] !== 'http://loinc.org' || !/^[^\s|]{1,64}$/.test(m[1])) bad(`${at}.concept`, 'must be "http://loinc.org|<code>"');
+      if (!WHEN_CMP.includes(x.cmp)) bad(`${at}.cmp`, `must be one of: ${WHEN_CMP.join(', ')}`);
+      if (!Number.isFinite(x.value) || Math.abs(x.value) > 1e9) bad(`${at}.value`, 'must be a number from -1000000000 to 1000000000');
+      if (typeof x.unit !== 'string' || !x.unit.trim() || x.unit.length > 40) bad(`${at}.unit`, 'must be a unit of 1 to 40 characters');
+    } else bad(`${at}.op`, 'must be recency, form-completed or value');
     return;
   }
   const comb = ['all', 'any', 'not'].filter(k => k in x);
-  if (keys.length !== 1 || comb.length !== 1) return bad(at, 'a condition has either "op" (recency, form-completed) or exactly one of: all, any, not');
+  if (keys.length !== 1 || comb.length !== 1) return bad(at, 'a condition has either "op" (recency, form-completed, value) or exactly one of: all, any, not');
   if (comb[0] === 'not') return checkWhen(x.not, `${at}.not`, bad, depth + 1, counter);
   const list = x[comb[0]];
   if (!Array.isArray(list) || !list.length || list.length > WHEN_LIMITS.children) return bad(`${at}.${comb[0]}`, `must be a list of 1 to ${WHEN_LIMITS.children} conditions`);

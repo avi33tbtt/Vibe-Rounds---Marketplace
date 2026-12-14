@@ -33,10 +33,10 @@ const ccisNeeds = a => [...new Set([
   ...(a.elements ?? []).map(e => typeof e === 'string' ? e : e.element ?? e.id),
 ].filter(Boolean))].sort();
 
-// What a relation set's conditions read (the closed `when` grammar of relation-schema.js): recency concepts and completed forms.
+// What a relation set's conditions read (the closed `when` grammar of relation-schema.js): recency and value concepts, and completed forms.
 const whenNeeds = (x, out = new Set()) => {
   if (x === null || typeof x !== 'object') return out;
-  if (x.op === 'recency' && typeof x.concept === 'string') out.add(x.concept);
+  if ((x.op === 'recency' || x.op === 'value') && typeof x.concept === 'string') out.add(x.concept);
   else if (x.op === 'form-completed' && typeof x.formId === 'string') out.add(`form:${x.formId}`);
   else for (const k of ['all', 'any']) if (Array.isArray(x[k])) x[k].forEach(c => whenNeeds(c, out));
   if (x.not !== undefined) whenNeeds(x.not, out);

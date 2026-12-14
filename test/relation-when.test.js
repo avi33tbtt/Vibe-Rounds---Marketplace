@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { validateRelationSet } = require('../scripts/relation-schema');
+const { checkRelations, load: load_all } = require('../scripts/check-relations');
 
 const dir = path.join(__dirname, '..', 'encyclopedia', 'relation-set');
 const load = id => JSON.parse(fs.readFileSync(path.join(dir, id, '0.1.0.json'), 'utf8'));
@@ -32,7 +33,7 @@ test('planted faults are refused: text, code keys, unknown leaf, bad system, bad
   const bad = (when, re, type) => assert.match(errs(withWhen(when, type)), re, JSON.stringify(when));
   bad('recency(8310-5) > 7', /must be an object/);
   bad({ op: 'recency', concept: LOINC, state: 'within', days: 7, script: 'alert(1)' }, /script: is not allowed/);
-  bad({ op: 'present', concept: LOINC }, /op: must be recency or form-completed/);
+  bad({ op: 'present', concept: LOINC }, /op: must be recency, form-completed or value/);
   bad({ op: 'recency', concept: 'http://example.org|1', state: 'within', days: 7 }, /concept: must be/);
   bad({ op: 'recency', concept: '8310-5', state: 'within', days: 7 }, /concept: must be/);
   bad({ op: 'recency', concept: LOINC, state: 'recent', days: 7 }, /state: must be within or older-than/);
@@ -47,4 +48,35 @@ test('planted faults are refused: text, code keys, unknown leaf, bad system, bad
   bad(deep, /nest at most 4/);
   bad({ all: Array.from({ length: 10 }, () => ({ all: Array.from({ length: 3 }, () => ({ op: 'form-completed', formId: 'x', withinDays: 1 })) })) }, /at most 20 parts/);
   bad({ op: 'form-completed', formId: 'x', withinDays: 1 }, /only a signals relation has a when/, 'measuredBy');
+});
+
+// S20.04b: a value against a limit with a unit. The cases are VCF's leaf shape; the unit must be the element's.
+const limit = (over = {}) => ({ op: 'value', concept: 'http://loinc.org|4548-4', cmp: 'gt', value: 9, unit: '%', ...over });
+
+test('value condition: every comparison is accepted, also inside combinators', () => {
+  for (const cmp of ['lt', 'lte', 'gt', 'gte', 'eq', 'ne']) assert.deepStrictEqual(validateRelationSet(withWhen(limit({ cmp }))).errors, [], cmp);
+  assert.deepStrictEqual(validateRelationSet(withWhen({ all: [limit({ value: 6.5 }), { not: limit({ cmp: 'gte', value: 14 }) }] })).errors, []);
+});
+
+test('value condition: bad system, comparison, limit, unit and missing or extra fields are refused', () => {
+  const bad = (when, re) => assert.match(errs(withWhen(when)), re, JSON.stringify(when));
+  bad(limit({ concept: 'http://snomed.info/sct|44054006' }), /concept: must be "http:\/\/loinc.org/);
+  bad(limit({ cmp: '>' }), /cmp: must be one of/);
+  bad(limit({ value: '9' }), /value: must be a number/);
+  bad(limit({ value: 2e9 }), /value: must be a number/);
+  bad(limit({ unit: '' }), /unit: must be a unit/);
+  const { unit, ...noUnit } = limit();
+  bad(noUnit, /unit: is required/);
+  bad(limit({ script: 'x' }), /script: is not allowed/);
+});
+
+test('value condition: check-relations refuses a unit that is not the element unit', () => {
+  const data = load_all();
+  const run = when => checkRelations({ ...data, sets: [{ file: 'a.json', set: withWhen(when) }] });
+  assert.deepStrictEqual(run(limit()).errors, []);
+  assert.match(run(limit({ unit: 'mmol/mol' })).errors.join(' | '), /wrong unit "mmol\/mol".*element uses "%"/);
+  assert.match(run({ not: limit({ unit: 'mg/dL' }) }).errors.join(' | '), /wrong unit/);
+  const none = run(limit({ concept: 'http://loinc.org|0000-0' }));
+  assert.deepStrictEqual(none.errors, []);
+  assert.match(none.warnings.join(' | '), /cannot be checked/);
 });

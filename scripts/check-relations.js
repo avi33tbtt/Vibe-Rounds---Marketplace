@@ -5,7 +5,8 @@
 // Errors: a set that fails its own schema, a cycle in requires / memberOf / involves, the same relation written twice, a relation in a
 // reviewed or published set that points at something that does not exist. Warnings: the same dangling end in a draft set (drafts may point
 // at elements not written yet). Notes: ends that live outside this repo and cannot be checked here (forms are in VCF, rules and fhir-path
-// are not held here). Where each kind is looked up: element -> encyclopedia-element files (exact version when given);
+// are not held here). S20.04b: the unit of a `value` condition must be the unit of the element that holds that code
+// (error in any set; no such element is a dangling end). Where each kind is looked up: element -> encyclopedia-element files (exact version when given);
 // pathway, group, analytics-spec -> index.json entries of type pathway, element-group, analytics-package (or an encyclopedia element for a group).
 // S5.12c: an analytics-spec end is also looked up in encyclopedia/analytics-spec files (exact version when given).
 // S5.12d1: a `module` end (a Cohort disease module) is looked up in install-list.json, entries of kind disease-module (exact version when given); the disease modules are not in index.json.
@@ -20,7 +21,16 @@ const ACYCLIC = ['requires', 'memberOf', 'involves'];
 const UNCHECKED = ['form', 'rule', 'fhir-path'];
 const INDEX_TYPE = { pathway: 'pathway', group: 'element-group', 'analytics-spec': 'analytics-package' };
 
-// sets: [{ file, set }], elements: [{id, version}], market: [{id, type}]
+// every `value` leaf of a `when` condition that passed the schema
+const valueLeaves = (x, out = []) => {
+  if (!x) return out;
+  if (x.op === 'value') out.push(x);
+  for (const k of ['all', 'any']) if (x[k]) x[k].forEach(c => valueLeaves(c, out));
+  if (x.not) valueLeaves(x.not, out);
+  return out;
+};
+
+// sets: [{ file, set }], elements: [{id, version, value?, anchor?}], market: [{id, type}]
 function checkRelations({ sets, elements, market, trajectories = [], specs = [], modules = [] }) {
   const errors = [], warnings = [], notes = [];
   const elementKey = new Set(elements.map(e => `${e.id}@${e.version}`)), elementId = new Set(elements.map(e => e.id));
@@ -29,6 +39,15 @@ function checkRelations({ sets, elements, market, trajectories = [], specs = [],
   const specKey = new Set(specs.map(t => `${t.id}@${t.version}`)), specId = new Set(specs.map(t => t.id));   // S5.12c: encyclopedia analytics-spec files
   const moduleKey = new Set(modules.map(t => `${t.id}@${t.version}`)), moduleId = new Set(modules.map(t => t.id));   // S5.12d1: install-list disease-module entries
   const edges = {}, seenRel = new Map();
+  const units = new Map();   // "<system>|<code>" -> units of the quantity elements that hold the code
+  for (const e of elements) {
+    if (!e.value || e.value.valueType !== 'quantity') continue;
+    for (const c of (e.anchor && e.anchor.codes) || []) {
+      const k = `${c.system}|${c.code}`;
+      if (!units.has(k)) units.set(k, new Set());
+      units.get(k).add(e.value.unit);
+    }
+  }
 
   for (const { file, set } of sets) {
     const v = validateRelationSet(set);
@@ -47,6 +66,11 @@ function checkRelations({ sets, elements, market, trajectories = [], specs = [],
         else if (e.kind === 'module') found = e.version ? moduleKey.has(`${e.id}@${e.version}`) : moduleId.has(e.id);
         else found = marketKey.has(`${INDEX_TYPE[e.kind]}|${e.id}`);
         if (!found) (strict ? errors : warnings).push(`${where}: ${side} ${e.kind} "${e.id}${e.version ? ' ' + e.version : ''}" does not exist`);
+      }
+      for (const leaf of valueLeaves(r.when)) {
+        const known = units.get(leaf.concept);
+        if (!known) (strict ? errors : warnings).push(`${where}: no quantity element holds ${leaf.concept}, so the unit "${leaf.unit}" cannot be checked`);
+        else if (!known.has(leaf.unit)) errors.push(`${where}: wrong unit "${leaf.unit}" for ${leaf.concept}; the element uses "${[...known].sort().join('", "')}" (no conversion)`);
       }
       const key = `${r.relationType}|${r.from.kind}:${r.from.id}|${r.to.kind}:${r.to.id}`;
       if (seenRel.has(key)) errors.push(`${where}: the same relation is already written in ${seenRel.get(key)}`);
@@ -91,7 +115,7 @@ function load(root = ROOT) {
   try { const il = JSON.parse(fs.readFileSync(path.join(root, 'install-list.json'), 'utf8')); modules = (Array.isArray(il.entries) ? il.entries : []).filter(e => e && e.kind === 'disease-module').map(e => ({ id: e.id, version: e.version })); } catch (e) { /* no install list */ }
   return {
     sets: rs.map(x => ({ file: x.file, set: x.obj === null ? { format: 'unreadable', error: x.bad } : x.obj })),
-    elements: readAll('encyclopedia-element').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
+    elements: readAll('encyclopedia-element').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version, value: x.obj.value, anchor: x.obj.anchor })),
     market,
     trajectories: readAll('trajectory-definition').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
     specs: readAll('analytics-spec').filter(x => x.obj).map(x => ({ id: x.obj.id, version: x.obj.version })),
