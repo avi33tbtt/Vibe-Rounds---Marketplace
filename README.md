@@ -6,7 +6,7 @@ Shared content for the Case and Cohort analytics apps.
 
 - `fhir/case/`: pathways and profiles that the Case app installs. Case analytics are built into the app.
 - `fhir/cohort/modules/`: disease modules and rule packs that the Cohort app installs.
-- `fhir/forms/<package>/`: draft forms and alert rules from VCEI Studio. Neither app installs forms yet.
+- `fhir/forms/<package>/`: draft forms and alert rules from VCEI Studio. An admin can install, view and download them in both apps; neither app fills them in or runs the rules yet.
 - `fhir/manifest.json`: checksum and size of every file above. Check with `node scripts/check.js`.
 - `catalog.json`: browsable listing of the Case and Cohort analytics. Its `diseases` list groups them by disease; rebuild it with `node scripts/catalog-diseases.js`.
 - `index.json`: intentionally empty. The apps' loader requires it.
