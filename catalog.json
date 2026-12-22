@@ -2848,5 +2848,203 @@
    "fhir/analytics/case/snake-bite-review",
    "fhir/pathways/case/snake-bite"
   ]
- }
+ },
+ "diseases": [
+  {
+   "id": "ckd",
+   "title": "Chronic kidney disease",
+   "case": {
+    "pathway": "ckd",
+    "profile": "ckd",
+    "entries": [
+     "fhir/pathways/case/ckd",
+     "fhir/analytics/case/ckd-staging"
+    ]
+   },
+   "cohort": {
+    "module": "ckd",
+    "files": [
+     "fhir/cohort/modules/ckd.json",
+     "fhir/cohort/modules/rules/ckd.rules.json"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/ckd_care_gaps",
+     "fhir/analytics/cohort/ckd_complications",
+     "fhir/analytics/cohort/ckd_control",
+     "fhir/analytics/cohort/ckd_monitoring",
+     "fhir/analytics/cohort/ckd_overview",
+     "fhir/analytics/cohort/ckd_safety",
+     "fhir/analytics/cohort/ckd_treatment"
+    ]
+   }
+  },
+  {
+   "id": "copd",
+   "title": "COPD",
+   "case": {
+    "pathway": "copd",
+    "profile": "copd",
+    "entries": [
+     "fhir/pathways/case/copd",
+     "fhir/analytics/case/copd-review"
+    ]
+   },
+   "cohort": {
+    "module": "copd",
+    "files": [
+     "fhir/cohort/modules/copd.json"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/copd_care_gaps",
+     "fhir/analytics/cohort/copd_complications",
+     "fhir/analytics/cohort/copd_control",
+     "fhir/analytics/cohort/copd_monitoring",
+     "fhir/analytics/cohort/copd_overview",
+     "fhir/analytics/cohort/copd_safety",
+     "fhir/analytics/cohort/copd_treatment"
+    ]
+   }
+  },
+  {
+   "id": "dm2",
+   "title": "Type 2 diabetes",
+   "case": {
+    "pathway": "dm2-comprehensive",
+    "profile": "dm2",
+    "entries": [
+     "fhir/pathways/case/dm2-comprehensive",
+     "fhir/analytics/case/dm2-complications",
+     "fhir/analytics/case/dm2-hba1c-control",
+     "fhir/analytics/case/dm2-safety",
+     "fhir/analytics/case/dm2-screening",
+     "fhir/analytics/case/dm2-treatment"
+    ]
+   },
+   "cohort": {
+    "module": "dm2",
+    "files": [
+     "fhir/cohort/modules/dm2.json",
+     "fhir/cohort/modules/rules/dm2.rules.json"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/dm2_care_gaps",
+     "fhir/analytics/cohort/dm2_complications",
+     "fhir/analytics/cohort/dm2_control",
+     "fhir/analytics/cohort/dm2_monitoring",
+     "fhir/analytics/cohort/dm2_overview",
+     "fhir/analytics/cohort/dm2_safety",
+     "fhir/analytics/cohort/dm2_treatment"
+    ]
+   }
+  },
+  {
+   "id": "dm2-htn",
+   "title": "DM2 + HTN",
+   "case": {
+    "pathway": "dm2-htn-cardiometabolic",
+    "profile": "dm2-htn",
+    "entries": [
+     "fhir/pathways/case/dm2-htn-cardiometabolic",
+     "fhir/analytics/case/dm2-htn-bundle"
+    ]
+   },
+   "cohort": {
+    "module": "dm2-htn",
+    "files": [
+     "fhir/cohort/modules/dm2-htn.json"
+    ],
+    "includes": [
+     "dm2",
+     "htn"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/dm2_htn_overlap",
+     "fhir/analytics/cohort/dm2_htn_overview"
+    ]
+   }
+  },
+  {
+   "id": "fever",
+   "title": "Fever",
+   "case": {
+    "pathway": "fever",
+    "profile": "fever",
+    "entries": [
+     "fhir/pathways/case/fever",
+     "fhir/analytics/case/fever-review"
+    ]
+   },
+   "cohort": null
+  },
+  {
+   "id": "hf",
+   "title": "Heart failure",
+   "case": {
+    "pathway": "hf",
+    "profile": "hf",
+    "entries": [
+     "fhir/pathways/case/hf",
+     "fhir/analytics/case/hf-review"
+    ]
+   },
+   "cohort": {
+    "module": "hf",
+    "files": [
+     "fhir/cohort/modules/hf.json"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/hf_care_gaps",
+     "fhir/analytics/cohort/hf_complications",
+     "fhir/analytics/cohort/hf_control",
+     "fhir/analytics/cohort/hf_monitoring",
+     "fhir/analytics/cohort/hf_overview",
+     "fhir/analytics/cohort/hf_safety",
+     "fhir/analytics/cohort/hf_treatment"
+    ]
+   }
+  },
+  {
+   "id": "htn",
+   "title": "Hypertension",
+   "case": {
+    "pathway": "htn-comprehensive",
+    "profile": "htn",
+    "entries": [
+     "fhir/pathways/case/htn-comprehensive",
+     "fhir/analytics/case/htn-bp-control",
+     "fhir/analytics/case/htn-risk-followup",
+     "fhir/analytics/case/htn-safety",
+     "fhir/analytics/case/htn-treatment"
+    ]
+   },
+   "cohort": {
+    "module": "htn",
+    "files": [
+     "fhir/cohort/modules/htn.json",
+     "fhir/cohort/modules/rules/htn.rules.json"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/htn_care_gaps",
+     "fhir/analytics/cohort/htn_control",
+     "fhir/analytics/cohort/htn_monitoring",
+     "fhir/analytics/cohort/htn_overview",
+     "fhir/analytics/cohort/htn_safety",
+     "fhir/analytics/cohort/htn_treatment"
+    ]
+   }
+  },
+  {
+   "id": "snake-bite",
+   "title": "Snake bite",
+   "case": {
+    "pathway": "snake-bite",
+    "profile": "snake-bite",
+    "entries": [
+     "fhir/pathways/case/snake-bite",
+     "fhir/analytics/case/snake-bite-review"
+    ]
+   },
+   "cohort": null
+  }
+ ]
 }

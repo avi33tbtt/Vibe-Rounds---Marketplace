@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: D1
+## Next: D2
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 | [x] | L2 | Cohort | Generator list follows the same reload | Off disease is refused by the generator at once |
 | [x] | L3 | Case | Check whether Case needs a restart; fix if it does | Same checks as L1 and L2 |
 | [x] | F1 | Case, Cohort | Fix the tests that already failed before the slimming (see Log, B1 and B2) | Both test commands pass |
-| [ ] | D1 | Marketplace | Group catalog entries by disease (Case part, Cohort part) | `catalog.json` updated; apps still load it |
+| [x] | D1 | Marketplace | Group catalog entries by disease (Case part, Cohort part) | `catalog.json` updated; apps still load it |
 | [ ] | D2 | Case | Show one entry per disease with its switch | Switch turns the disease's pathway and profile on and off together |
 | [ ] | D3 | Cohort | Same for Cohort | Switch turns the module and rule pack on and off together |
 | [ ] | U1 | Case, Cohort | Each entry lists its analytics and the synthetic data it generates | Text matches what actually appears |
@@ -39,3 +39,4 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - 2026-12-22 L2: Cohort refuses the generator for an off disease at once, dm2 and htn included, and the page list updates without reload. Checked in `market-reload.test.js` and in a headless browser on a running server.
 - 2026-12-22 L3: Case already re-read pathways, profiles and generators; fixed the profile-made `<disease>-review` analytics (built only at start) and the page lists. Checked on a running server with PostgreSQL in a headless browser.
 - 2026-12-22 F1: Both `npm test` commands pass (Case with PostgreSQL: 1740 pass, 4 skipped for want of the EMR repo or a cohort checkout). The failures were out-of-date tests and pin, not app faults. Page tests now allow one stored flag, the AI on/off switch.
+- 2026-12-22 D1: `catalog.json` has a `diseases` list (8 diseases, each with a Case part and a Cohort part; fever and snake bite are Case only), built by `scripts/catalog-diseases.js`. Existing sections unchanged. Both apps' loaders read it.
