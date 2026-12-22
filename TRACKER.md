@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: D3
+## Next: U1
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 | [x] | F1 | Case, Cohort | Fix the tests that already failed before the slimming (see Log, B1 and B2) | Both test commands pass |
 | [x] | D1 | Marketplace | Group catalog entries by disease (Case part, Cohort part) | `catalog.json` updated; apps still load it |
 | [x] | D2 | Case | Show one entry per disease with its switch | Switch turns the disease's pathway and profile on and off together |
-| [ ] | D3 | Cohort | Same for Cohort | Switch turns the module and rule pack on and off together |
+| [x] | D3 | Cohort | Same for Cohort | Switch turns the module and rule pack on and off together |
 | [ ] | U1 | Case, Cohort | Each entry lists its analytics and the synthetic data it generates | Text matches what actually appears |
 | [ ] | E1 | Case | For each disease: on, generate, run analytics, off | No empty result without a stated reason |
 | [ ] | E2 | Cohort | Same, including `dm2-htn` with `dm2` and `htn` | Same |
@@ -41,3 +41,4 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - 2026-12-22 F1: Both `npm test` commands pass (Case with PostgreSQL: 1740 pass, 4 skipped for want of the EMR repo or a cohort checkout). The failures were out-of-date tests and pin, not app faults. Page tests now allow one stored flag, the AI on/off switch.
 - 2026-12-22 D1: `catalog.json` has a `diseases` list (8 diseases, each with a Case part and a Cohort part; fever and snake bite are Case only), built by `scripts/catalog-diseases.js`. Existing sections unchanged. Both apps' loaders read it.
 - 2026-12-22 D2: Case's Marketplace card shows one entry per disease; install, on, off and remove change its pathway and profile in one saved step. Checked in tests and in a headless browser on a running server.
+- 2026-12-22 D3: Cohort's card shows one entry per disease. The rule pack was already part of the installed item; added a test for it, the `dm2-htn` dependency text, and removed the outdated restart note. `market-use.check.py` still expected a restart and was updated (56/56).
