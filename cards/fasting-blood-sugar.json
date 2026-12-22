@@ -1,0 +1,16 @@
+{
+  "format": "vibe-form-card/1",
+  "formId": "fasting-blood-sugar",
+  "formVersion": 1,
+  "status": "draft",
+  "contexts": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "44054006",
+      "display": "Type 2 diabetes mellitus",
+      "rule": "Suggest when no fasting glucose result and no completed fasting blood sugar form in the last 90 days. Demo rule, not reviewed."
+    }
+  ],
+  "caseAnalytics": [],
+  "cohortAnalytics": []
+}

@@ -1,0 +1,63 @@
+{
+  "format": "vcf/form/1",
+  "id": "fasting-blood-sugar",
+  "version": 1,
+  "status": "released",
+  "title": "Fasting blood sugar",
+  "contextConcepts": [
+    "http://loinc.org|1558-6"
+  ],
+  "questionnaire": {
+    "resourceType": "Questionnaire",
+    "meta": {
+      "profile": [
+        "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extr-obsn"
+      ]
+    },
+    "url": "urn:vcf:questionnaire:fasting-blood-sugar",
+    "version": "1",
+    "name": "fasting-blood-sugar",
+    "title": "Fasting blood sugar",
+    "status": "active",
+    "item": [
+      {
+        "linkId": "fasting-blood-sugar",
+        "text": "Fasting blood sugar (serum or plasma glucose)",
+        "type": "decimal",
+        "required": true,
+        "extension": [
+          {
+            "url": "urn:vcf:extension:item-kind",
+            "valueCode": "lab"
+          },
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+            "valueCoding": {
+              "system": "http://unitsofmeasure.org",
+              "code": "mg/dL",
+              "display": "mg/dL"
+            }
+          },
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+            "valueBoolean": true
+          }
+        ],
+        "code": [
+          {
+            "system": "http://loinc.org",
+            "code": "1558-6",
+            "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+          }
+        ]
+      }
+    ]
+  },
+  "origin": "human",
+  "provenance": {
+    "source": "VCF starter form (draft, synthetic, concept codes unverified)"
+  },
+  "createdBy": "vcf-starter-forms",
+  "checksum": "sha256:9594a27a41bbdc1455ddabbb9864a794838ff38df069f971cac7b528da949a8b",
+  "reviewedBy": "avinash"
+}

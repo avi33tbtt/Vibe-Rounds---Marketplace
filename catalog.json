@@ -18,13 +18,13 @@
     },
     "vcf": {
       "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-      "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+      "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
     }
   },
   "counts": {
-    "entries": 98,
+    "entries": 101,
     "ccis": 26,
-    "fhir": 72
+    "fhir": 75
   },
   "sections": [
     {
@@ -3433,7 +3433,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
                   }
                 },
                 {
@@ -3457,7 +3457,31 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
+                  }
+                },
+                {
+                  "key": "fhir/forms/vcf/fasting-blood-sugar/1",
+                  "id": "fasting-blood-sugar",
+                  "title": "Fasting blood sugar",
+                  "kind": "form",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "diabetes"
+                  ],
+                  "status": "released",
+                  "version": 1,
+                  "files": [
+                    {
+                      "path": "fhir/vcf/forms/fasting-blood-sugar/1.json",
+                      "role": "form",
+                      "sha256": "ed81bcdcf82a097bda09f04e1bdbdeb1582643762938ef1b7945d34dabd0ff70",
+                      "bytes": 1795
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
                   }
                 },
                 {
@@ -3481,7 +3505,7 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
                   }
                 },
                 {
@@ -3512,7 +3536,64 @@
                   ],
                   "source": {
                     "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-                    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
+                  }
+                },
+                {
+                  "key": "fhir/forms/vcf/package-vcf-demo/2",
+                  "id": "vcf-demo",
+                  "title": "Released package vcf-demo",
+                  "kind": "form-package",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "diabetes",
+                    "general",
+                    "hypertension"
+                  ],
+                  "status": "released",
+                  "version": 2,
+                  "forms": [
+                    "fhir/forms/vcf/blood-pressure/1",
+                    "fhir/forms/vcf/body-temperature/1",
+                    "fhir/forms/vcf/fasting-blood-sugar/1",
+                    "fhir/forms/vcf/hba1c/1",
+                    "fhir/forms/vcf/random-blood-sugar/1"
+                  ],
+                  "files": [
+                    {
+                      "path": "fhir/vcf/packages/vcf-demo/2.json",
+                      "role": "package",
+                      "sha256": "c057fe5427b7784cf23f6950cd05786204cdfeae7ea0c369cdaf9837a8ab2976",
+                      "bytes": 975
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
+                  }
+                },
+                {
+                  "key": "fhir/forms/vcf/random-blood-sugar/1",
+                  "id": "random-blood-sugar",
+                  "title": "Random blood sugar",
+                  "kind": "form",
+                  "delivery": "definition-file",
+                  "topics": [
+                    "diabetes"
+                  ],
+                  "status": "released",
+                  "version": 1,
+                  "files": [
+                    {
+                      "path": "fhir/vcf/forms/random-blood-sugar/1.json",
+                      "role": "form",
+                      "sha256": "c7f76f89c2aff0a4ea8ad008b1071c9f2472c5a5dcf7f95bc9758dfbbc33beb6",
+                      "bytes": 1780
+                    }
+                  ],
+                  "source": {
+                    "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+                    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
                   }
                 }
               ]
@@ -3575,8 +3656,11 @@
       "fhir/analytics/cohort/dm2_overview",
       "fhir/analytics/cohort/dm2_safety",
       "fhir/analytics/cohort/dm2_treatment",
+      "fhir/forms/vcf/fasting-blood-sugar/1",
       "fhir/forms/vcf/hba1c/1",
       "fhir/forms/vcf/package-vcf-demo/1",
+      "fhir/forms/vcf/package-vcf-demo/2",
+      "fhir/forms/vcf/random-blood-sugar/1",
       "fhir/pathways/case/dm2-comprehensive",
       "fhir/pathways/case/dm2-htn-cardiometabolic"
     ],
@@ -3602,6 +3686,7 @@
       "fhir/analytics/case/what-changed",
       "fhir/forms/vcf/body-temperature/1",
       "fhir/forms/vcf/package-vcf-demo/1",
+      "fhir/forms/vcf/package-vcf-demo/2",
       "fhir/pathways/case/copd",
       "fhir/pathways/case/fever"
     ],
@@ -3633,6 +3718,7 @@
       "fhir/analytics/cohort/htn_treatment",
       "fhir/forms/vcf/blood-pressure/1",
       "fhir/forms/vcf/package-vcf-demo/1",
+      "fhir/forms/vcf/package-vcf-demo/2",
       "fhir/pathways/case/dm2-htn-cardiometabolic",
       "fhir/pathways/case/htn-comprehensive"
     ],

@@ -12,6 +12,8 @@
   "formTopics": {
     "blood-pressure": ["hypertension"],
     "body-temperature": ["general"],
+    "fasting-blood-sugar": ["diabetes"],
+    "random-blood-sugar": ["diabetes"],
     "hba1c": ["diabetes"]
   },
   "scopeOverrides": {},

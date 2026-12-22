@@ -3,7 +3,14 @@
   "formId": "blood-pressure",
   "formVersion": 1,
   "status": "draft",
-  "contexts": [],
+  "contexts": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "38341003",
+      "display": "Hypertensive disorder",
+      "rule": "Suggest when no blood pressure reading and no completed blood pressure form in the last 30 days. Demo rule, not reviewed."
+    }
+  ],
   "caseAnalytics": [
     "htn-bp-control"
   ],

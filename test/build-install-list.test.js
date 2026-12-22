@@ -117,7 +117,7 @@ test('S5.17c, S7.11b: no form or module link is listed for VCF; its only pathway
   const released = fs.existsSync(path.join(root, 'fhir', 'vcf'));
   // S7.07c: fhir/vcf/ holds the released VCF forms; each is listed once as kind `form`, fits vcf, status reviewed.
   assert.strictEqual(released, true);
-  assert.deepStrictEqual(entries.filter(e => e.kind === 'form').map(e => e.id), ['blood-pressure', 'body-temperature', 'hba1c']);
+  assert.deepStrictEqual(entries.filter(e => e.kind === 'form').map(e => e.id), ['blood-pressure', 'body-temperature', 'fasting-blood-sugar', 'hba1c', 'random-blood-sugar']);
   assert.ok(entries.filter(e => e.kind === 'form').every(e => e.fits.length === 1 && e.fits[0] === 'vcf' && e.status === 'reviewed' && e.path.startsWith('fhir/vcf/forms/')));
   assert.ok(entries.filter(e => e.kind === 'pathway' && e.fits.includes('vcf')).every(e => e.path.startsWith('encyclopedia/trajectory-definition/')));
   assert.deepStrictEqual(entries.filter(e => e.kind === 'module-link'), []);

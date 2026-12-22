@@ -32,14 +32,14 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### Root
 - `.gitattributes` (1 lines)
-- `catalog.json` (3648 lines)
+- `catalog.json` (3734 lines)
 - `governance-policy.json` (6 lines)
 - `index.json` (1 lines)
-- `install-list.json` (830 lines)
+- `install-list.json` (860 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (516 lines): Marketplace architecture
-- `CATALOG.md` (162 lines): Marketplace catalog
+- `ARCHITECTURE.md` (523 lines): Marketplace architecture
+- `CATALOG.md` (165 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
 - `ENCYCLOPEDIA_PLAN.md` (269 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 - `FHIR_EMR_INTEGRATION.md` (20 lines): FHIR EMR integration: what it means for this repo
@@ -144,6 +144,11 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `authored/cohort/modules/`
 - `copd.json` (329 lines)
 - `hf.json` (75 lines)
+
+### `cards/`
+- `blood-pressure.json` (20 lines)
+- `body-temperature.json` (18 lines)
+- `hba1c.json` (21 lines)
 
 ### `docs/`
 - `AUTHORING.md` (91 lines): Authoring an element and a relation (S17.02)
@@ -358,7 +363,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `htn.rules.json` (32 lines)
 
 ### `fhir/vcf/`
-- `manifest.json` (62 lines)
+- `manifest.json` (101 lines)
 
 ### `fhir/vcf/forms/blood-pressure/`
 - `1.json` (103 lines)
@@ -486,7 +491,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `support-schema.js` (124 lines): Encyclopedia chunk 4.3, first half (S7.05c1): decision-support packages, as DATA. Pure, no dependencies.
 - `terminology-schema.js` (70 lines): Encyclopedia chunk 2.1 (ENCYCLOPEDIA_PLAN.md section 9, docs/CONVENTIONS.md): terminology reference records. Pure, no dependencies.
 - `trajectory-schema.js` (140 lines): Encyclopedia chunk 4.2 (ENCYCLOPEDIA_PLAN.md sections 4 and 6, docs/CONVENTIONS.md): trajectory definitions, a pathway as ordered steps
-- `catalog-config.json` (23 lines)
+- `catalog-config.json` (25 lines)
 
 ### `scripts/fhir-roundtrip/`
 - `RoundTrip.java` (24 lines)

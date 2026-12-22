@@ -3,7 +3,7 @@
   "notice": "Synthetic demo content. Released VCF forms only, copied byte for byte. Not for clinical use.",
   "source": {
     "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-    "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547"
+    "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4"
   },
   "files": [
     {
@@ -15,7 +15,7 @@
       "bytes": 3070,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-        "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
         "path": "released/forms/blood-pressure/1.json"
       }
     },
@@ -28,8 +28,21 @@
       "bytes": 1720,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-        "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
         "path": "released/forms/body-temperature/1.json"
+      }
+    },
+    {
+      "path": "fhir/vcf/forms/fasting-blood-sugar/1.json",
+      "role": "form",
+      "id": "fasting-blood-sugar",
+      "version": 1,
+      "sha256": "ed81bcdcf82a097bda09f04e1bdbdeb1582643762938ef1b7945d34dabd0ff70",
+      "bytes": 1795,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
+        "path": "released/forms/fasting-blood-sugar/1.json"
       }
     },
     {
@@ -41,8 +54,21 @@
       "bytes": 1664,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-        "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
         "path": "released/forms/hba1c/1.json"
+      }
+    },
+    {
+      "path": "fhir/vcf/forms/random-blood-sugar/1.json",
+      "role": "form",
+      "id": "random-blood-sugar",
+      "version": 1,
+      "sha256": "c7f76f89c2aff0a4ea8ad008b1071c9f2472c5a5dcf7f95bc9758dfbbc33beb6",
+      "bytes": 1780,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
+        "path": "released/forms/random-blood-sugar/1.json"
       }
     },
     {
@@ -54,8 +80,21 @@
       "bytes": 656,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
-        "commit": "75e64b8266e0432a9122ad7e1252ec2ec5a79547",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
         "path": "released/packages/vcf-demo/1.json"
+      }
+    },
+    {
+      "path": "fhir/vcf/packages/vcf-demo/2.json",
+      "role": "package",
+      "id": "vcf-demo",
+      "version": 2,
+      "sha256": "c057fe5427b7784cf23f6950cd05786204cdfeae7ea0c369cdaf9837a8ab2976",
+      "bytes": 975,
+      "source": {
+        "repo": "avi33tbtt/VibeRounds-Context-Forms---VCF",
+        "commit": "b47de1152baa6dbb3777866451a1a5d9b0c636e4",
+        "path": "released/packages/vcf-demo/2.json"
       }
     }
   ]

@@ -303,6 +303,21 @@
       ]
     },
     {
+      "id": "fasting-blood-sugar",
+      "kind": "form",
+      "version": "1",
+      "status": "reviewed",
+      "title": "Fasting blood sugar",
+      "checksum": "sha256:ed81bcdcf82a097bda09f04e1bdbdeb1582643762938ef1b7945d34dabd0ff70",
+      "path": "fhir/vcf/forms/fasting-blood-sugar/1.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "http://loinc.org|1558-6"
+      ]
+    },
+    {
       "id": "hba1c",
       "kind": "form",
       "version": "1",
@@ -315,6 +330,21 @@
       ],
       "dataNeeds": [
         "http://loinc.org|4548-4"
+      ]
+    },
+    {
+      "id": "random-blood-sugar",
+      "kind": "form",
+      "version": "1",
+      "status": "reviewed",
+      "title": "Random blood sugar",
+      "checksum": "sha256:c7f76f89c2aff0a4ea8ad008b1071c9f2472c5a5dcf7f95bc9758dfbbc33beb6",
+      "path": "fhir/vcf/forms/random-blood-sugar/1.json",
+      "fits": [
+        "vcf"
+      ],
+      "dataNeeds": [
+        "http://loinc.org|2345-7"
       ]
     },
     {

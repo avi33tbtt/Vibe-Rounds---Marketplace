@@ -144,19 +144,22 @@ _None yet._ The cohort app has no DM2 or HTN pathway package. Its Care pathways 
 
 ### Forms (VCF)
 
-**VCF** (4)
+**VCF** (7)
 
 - `blood-pressure` Blood pressure (hypertension · released · rev 1)
 - `body-temperature` Body temperature (general · released · rev 1)
+- `fasting-blood-sugar` Fasting blood sugar (diabetes · released · rev 1)
 - `hba1c` HbA1c (diabetes · released · rev 1)
 - `vcf-demo` Released package vcf-demo (diabetes, general, hypertension · released · rev 1)
+- `vcf-demo` Released package vcf-demo (diabetes, general, hypertension · released · rev 2)
+- `random-blood-sugar` Random blood sugar (diabetes · released · rev 1)
 
 ## Browse by topic
 
 - **chronic-kidney-disease**: 17 entries
 - **copd**: 7 entries
-- **diabetes**: 27 entries
-- **general**: 23 entries
+- **diabetes**: 30 entries
+- **general**: 24 entries
 - **heart-failure**: 9 entries
-- **hypertension**: 18 entries
+- **hypertension**: 19 entries
 - **snake-envenomation**: 6 entries
