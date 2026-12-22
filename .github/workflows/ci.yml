@@ -59,6 +59,9 @@ jobs:
         run: node scripts/check-dependencies.js
       - name: Check the encyclopedia governance (review status, provenance, license)
         run: node scripts/check-governance.js
+
+      - name: Form cards
+        run: node scripts/check-cards.js
       - name: Check the native package is current
         run: node scripts/build-native-package.js --check
       - name: Check the FHIR package is current

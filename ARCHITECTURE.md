@@ -32,22 +32,22 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 
 ### Root
 - `.gitattributes` (1 lines)
-- `catalog.json` (3606 lines)
+- `catalog.json` (3648 lines)
 - `governance-policy.json` (6 lines)
 - `index.json` (1 lines)
 - `install-list.json` (830 lines)
 - `refresh.json` (28 lines)
 - `trusted-keys.json` (9 lines)
-- `ARCHITECTURE.md` (510 lines): Marketplace architecture
+- `ARCHITECTURE.md` (516 lines): Marketplace architecture
 - `CATALOG.md` (162 lines): Marketplace catalog
 - `CONTRIBUTING.md` (30 lines): Contributing to the Marketplace
-- `ENCYCLOPEDIA_PLAN.md` (267 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
-- `FHIR_EMR_INTEGRATION.md` (18 lines): FHIR EMR integration: what it means for this repo
+- `ENCYCLOPEDIA_PLAN.md` (269 lines): VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
+- `FHIR_EMR_INTEGRATION.md` (20 lines): FHIR EMR integration: what it means for this repo
 - `README.md` (44 lines): Vibe Rounds Marketplace
 - `CHANGES.txt` (33 lines)
 
 ### `.github/workflows/`
-- `ci.yml` (114 lines)
+- `ci.yml` (117 lines)
 
 ### `artefacts/basic-emr/`
 - `0.1.0.json` (1 lines)
@@ -321,7 +321,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `0.1.0.json` (23 lines)
 
 ### `fhir/`
-- `manifest.json` (2311 lines)
+- `manifest.json` (2323 lines)
 
 ### `fhir/case/pathways/`
 - `ckd.json` (32 lines)
@@ -344,12 +344,17 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `snake-bite.json` (115 lines)
 
 ### `fhir/cohort/modules/`
-- `ckd.json` (71 lines)
+- `ckd.json` (62 lines)
 - `copd.json` (329 lines)
 - `dm2-htn.json` (16 lines)
 - `dm2.json` (74 lines)
 - `hf.json` (75 lines)
 - `htn.json` (58 lines)
+
+### `fhir/cohort/modules/rules/`
+- `ckd.rules.json` (23 lines)
+- `dm2.rules.json` (36 lines)
+- `htn.rules.json` (32 lines)
 
 ### `fhir/vcf/`
 - `manifest.json` (62 lines)
@@ -452,7 +457,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `check-governance.js` (83 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-market.js` (160 lines): Marketplace check (row C2). Prototype. Synthetic data only. Not for clinical use.
 - `check-pack.js` (254 lines): S13.06.2 (first part of S12.05): the disease pack checker. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `check-relations.js` (113 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
+- `check-relations.js` (137 lines): Encyclopedia chunk 3.3: relation checks across all relation sets. Prototype, synthetic data only.
 - `coding-coverage.js` (96 lines): S7.01 (integration EMR-1): coding coverage report for fhir/. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `cohort-rules-file.js` (65 lines): S34.08b: the Cohort rule pack (vibe-cohort-rules/1) travels as a SECOND file beside a version 2 disease-module body, role `disease-rules`.
 - `cql-schema.js` (119 lines): Encyclopedia chunk 4.3, second half (S7.05c2): CQL library records. Pure, no dependencies, no network, no CQL translator.
@@ -470,7 +475,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `package-v2-schema.js` (231 lines): S25.02 (W73): package format v2, ONE schema. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `plain-findings.js` (33 lines): Plain-language text for the codes the Marketplace scripts print (plan row U2.5f). Prototype. Synthetic data only. Not for clinical use.
 - `refresh-market.js` (52 lines): Marketplace refresh (row G0b, ED-192). Prototype. Synthetic data only. Not for clinical use.
-- `relation-schema.js` (146 lines): Encyclopedia chunk 3.1 (ENCYCLOPEDIA_PLAN.md section 5, decision D6, docs/CONNECTOME_SLICES.md in the EMR repo). Pure, no dependencies.
+- `relation-schema.js` (155 lines): Encyclopedia chunk 3.1 (ENCYCLOPEDIA_PLAN.md section 5, decision D6, docs/CONNECTOME_SLICES.md in the EMR repo). Pure, no dependencies.
 - `release-sign.js` (88 lines): Row S25.05a: release.json over the list files, its Ed25519 signature, and the check of both. Prototype. Synthetic data only. Not for clinical use.
 - `resolve-inbound.js` (69 lines): Encyclopedia chunk 2.3: inbound resolver, a code from any system -> element. By code only, no LLM, no network, no patient data.
 - `resolve-outbound.js` (68 lines): Encyclopedia chunk 2.4: outbound resolver, an element -> its codes and its FHIR representation for a consumer.
