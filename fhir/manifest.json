@@ -285,6 +285,24 @@
         "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
         "path": "disease-modules/rules/htn.rules.json"
       }
+    },
+    {
+      "path": "fhir/forms/dm2-monitoring/manifest.json",
+      "role": "form-package",
+      "sha256": "ffeb3b626ce89e3b916c382ba69a1327ddc349f1295c55c63f2a2efbb5f555e8",
+      "bytes": 433
+    },
+    {
+      "path": "fhir/forms/dm2-monitoring/questionnaire.json",
+      "role": "form",
+      "sha256": "3bb9475cbc91c2a75ffaac86ec1cb2550285fabfcf054baf712344c6f26dcca8",
+      "bytes": 7132
+    },
+    {
+      "path": "fhir/forms/dm2-monitoring/rules.json",
+      "role": "form-rules",
+      "sha256": "8eae9d2206cb2fa4e7cdbbe2bc69e981401d3aa29c90dbcb0ec214761abf2756",
+      "bytes": 5594
     }
   ],
   "case": {

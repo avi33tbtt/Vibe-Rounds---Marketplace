@@ -1,0 +1,20 @@
+{
+ "format": "vcei-package/1",
+ "id": "dm2-monitoring",
+ "version": "0.1.0",
+ "status": "draft",
+ "files": [
+  {
+   "path": "questionnaire.json",
+   "role": "questionnaire",
+   "sha256": "3bb9475cbc91c2a75ffaac86ec1cb2550285fabfcf054baf712344c6f26dcca8",
+   "bytes": 7132
+  },
+  {
+   "path": "rules.json",
+   "role": "rules",
+   "sha256": "8eae9d2206cb2fa4e7cdbbe2bc69e981401d3aa29c90dbcb0ec214761abf2756",
+   "bytes": 5594
+  }
+ ]
+}
