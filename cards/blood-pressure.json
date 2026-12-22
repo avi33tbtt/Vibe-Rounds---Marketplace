@@ -1,0 +1,13 @@
+{
+  "format": "vibe-form-card/1",
+  "formId": "blood-pressure",
+  "formVersion": 1,
+  "status": "draft",
+  "contexts": [],
+  "caseAnalytics": [
+    "htn-bp-control"
+  ],
+  "cohortAnalytics": [
+    "htn_control"
+  ]
+}
