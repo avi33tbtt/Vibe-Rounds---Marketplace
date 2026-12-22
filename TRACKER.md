@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: F1
+## Next: D1
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 | [x] | L1 | Cohort | Reload disease modules when one is installed, switched or removed | Analytics list changes with no restart; test added |
 | [x] | L2 | Cohort | Generator list follows the same reload | Off disease is refused by the generator at once |
 | [x] | L3 | Case | Check whether Case needs a restart; fix if it does | Same checks as L1 and L2 |
-| [ ] | F1 | Case, Cohort | Fix the tests that already failed before the slimming (see Log, B1 and B2) | Both test commands pass |
+| [x] | F1 | Case, Cohort | Fix the tests that already failed before the slimming (see Log, B1 and B2) | Both test commands pass |
 | [ ] | D1 | Marketplace | Group catalog entries by disease (Case part, Cohort part) | `catalog.json` updated; apps still load it |
 | [ ] | D2 | Case | Show one entry per disease with its switch | Switch turns the disease's pathway and profile on and off together |
 | [ ] | D3 | Cohort | Same for Cohort | Switch turns the module and rule pack on and off together |
@@ -38,3 +38,4 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - 2026-12-22 L1: Cohort applies install, off, on and remove without a restart. Checked on a running server and in `market-reload.test.js`. Not checked in a browser.
 - 2026-12-22 L2: Cohort refuses the generator for an off disease at once, dm2 and htn included, and the page list updates without reload. Checked in `market-reload.test.js` and in a headless browser on a running server.
 - 2026-12-22 L3: Case already re-read pathways, profiles and generators; fixed the profile-made `<disease>-review` analytics (built only at start) and the page lists. Checked on a running server with PostgreSQL in a headless browser.
+- 2026-12-22 F1: Both `npm test` commands pass (Case with PostgreSQL: 1740 pass, 4 skipped for want of the EMR repo or a cohort checkout). The failures were out-of-date tests and pin, not app faults. Page tests now allow one stored flag, the AI on/off switch.
