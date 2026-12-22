@@ -11,3 +11,5 @@ Shared content for the Case and Cohort analytics apps.
 - `index.json`: intentionally empty. The apps' loader requires it.
 
 Content removed on 2026-12-22 (CCIS, VCF forms, encyclopedia, packs, build scripts) is kept under the tag `pre-slim-2026-12-22` (commit 51778b8).
+
+Plan: [PLAN.md](PLAN.md). Progress: [TRACKER.md](TRACKER.md).
