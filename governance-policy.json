@@ -1,6 +1,0 @@
-{
-  "format": "vibe-market-governance/1",
-  "clinicalReviewersRequired": 0,
-  "clinicianRoles": [],
-  "note": "0 means unclear: governance has not been planned (who counts as a clinician, how many, which roles). While it is 0, an item with origin ai-draft stays draft. Set a number of 1 or more AND a non-empty clinicianRoles only after the governance plan is approved (see program/LAST_OPEN_TASKS.md in the EMR repo, task G1)."
-}

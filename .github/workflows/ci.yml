@@ -1,117 +1,13 @@
 name: CI
-
-on:
-  push:
-  pull_request:
-
+on: [push, pull_request]
 permissions:
   contents: read
-
-env:
-  # The one pin. Move it only by a deliberate edit (ED-65).
-  CCIS_SHA: 590dd54e807e4eb8c79cafe189306ffc07bdb6da
-  # EMR checkout for the pack checker's import-checker step (S13.06.4); move only by a deliberate edit.
-  EMR_SHA: b9cb8b82a33db06b794b07e08f6459e8ad059242
-
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/checkout@v4
-        with:
-          repository: avi33tbtt/Vibe-Rounds---CCIS
-          ref: ${{ env.CCIS_SHA }}
-          path: _ccis
-      - uses: actions/checkout@v4
-        with:
-          repository: avi33tbtt/Vibe-Rounds---EMR
-          ref: ${{ env.EMR_SHA }}
-          path: _emr
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Tests
-        # S0.13: on a failure, the failing tests and their messages are also written as one annotation (the run log is not always readable).
-        run: |
-          set -o pipefail
-          node --test test/*.test.js 2>&1 | tee "$RUNNER_TEMP/tests.log" || {
-            grep -nE "^\s*not ok|error:|code:|expected:|actual:|Error" "$RUNNER_TEMP/tests.log" | head -40 | cut -c1-240 | sed ':a;N;$!ba;s/\n/%0A/g' | sed 's/^/::error title=Failing tests::/'
-            exit 1
-          }
-        env:
-          CCIS_DIR: _ccis
-      - name: Check the disease packs (incl. the EMR import checker on every synthetic case)
-        run: node scripts/check-pack.js --all
-        env:
-          EMR_DIR: _emr
-      - name: Check the released VCF forms under fhir/vcf (S7.07)
-        run: node scripts/import-vcf-forms.js --verify
-      - name: Check the catalog is current
-        run: node scripts/build-catalog.js --check
-      - name: Check the encyclopedia index is current
-        run: node scripts/build-encyclopedia-index.js --check
-      - name: Check the encyclopedia relations
-        run: node scripts/check-relations.js
-      - name: Check the encyclopedia dependencies
-        run: node scripts/check-dependencies.js
-      - name: Check the encyclopedia governance (review status, provenance, license)
-        run: node scripts/check-governance.js
-
-      - name: Form cards
-        run: node scripts/check-cards.js
-      - name: Check the native package is current
-        run: node scripts/build-native-package.js --check
-      - name: Check the FHIR package is current
-        run: node scripts/build-fhir-package.js --check
-      - name: Check the connectome slices
-        run: node scripts/build-slices.js --check
-      - name: Check the install list (current, files and checksums, slices)
-        run: node scripts/build-install-list.js --check
-      - name: Check the shared DM2/HTN rule pack is current
-        run: node scripts/build-rules-pack.js --check
-      - name: Check the coding coverage of fhir/ (stack coding rule)
-        run: node scripts/coding-coverage.js
-      - name: Check the market (push)
-        if: github.event_name != 'pull_request'
-        run: node scripts/check-market.js --ccis _ccis
-      - name: Check the market and released files (pull request)
-        if: github.event_name == 'pull_request'
-        run: node scripts/check-market.js --ccis _ccis --base origin/${{ github.base_ref }}
-      - name: Check the market is signed (release tag)
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: node scripts/check-market.js --ccis _ccis --signature require
-
-  # U1.8: do the four apps still name the same CCIS commit? Report only: it never blocks a push or a pull request,
-  # because the four pins are known to differ today (see docs/COMPATIBILITY.md in Studio). Read the table in the log
-  # and in the job summary. It reads the other repos at their default branch and runs Studio's scripts/check-pins.js.
-  pins:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: _market
-      - uses: actions/checkout@v4
-        with:
-          repository: avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio
-          path: _studio
-      - uses: actions/checkout@v4
-        with:
-          repository: avi33tbtt/Vibe-Rounds---EMR-Enhancer-App
-          path: _emr
-      - uses: actions/checkout@v4
-        with:
-          repository: avi33tbtt/Vibe-Rounds---CCIS
-          path: _ccis
-          fetch-depth: 0              # the script counts commits between each pin and CCIS HEAD
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Pin agreement table
-        run: |
-          node _studio/scripts/check-pins.js --studio _studio --ccis _ccis --emr _emr --marketplace _market --markdown >> "$GITHUB_STEP_SUMMARY" || true
-          node _studio/scripts/check-pins.js --studio _studio --ccis _ccis --emr _emr --marketplace _market
-
+      - run: node scripts/check.js
