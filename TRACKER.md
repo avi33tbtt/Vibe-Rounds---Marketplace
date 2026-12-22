@@ -8,17 +8,18 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: B1
+## Next: L2
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
-| [ ] | B1 | Case | Run tests and the app against this repo; list failures | Test results recorded; a pathway installs, switches on and off |
-| [ ] | B2 | Cohort | Same for Cohort | Test results recorded; a module installs, switches on and off |
-| [ ] | B3 | Case, Cohort | Fix or retire `market-copy-sync --check` (its source files were removed here) | No test or command expects the removed files |
-| [ ] | B4 | Cohort | Remove the parked note pointing to M19 in the deleted EMR repo; drop other dead links to deleted repos in all apps | Search for the deleted repo names; only history notes remain |
-| [ ] | L1 | Cohort | Reload disease modules when one is installed, switched or removed | Analytics list changes with no restart; test added |
+| [x] | B1 | Case | Run tests and the app against this repo; list failures | Test results recorded; a pathway installs, switches on and off |
+| [x] | B2 | Cohort | Same for Cohort | Test results recorded; a module installs, switches on and off |
+| [x] | B3 | Case, Cohort | Fix or retire `market-copy-sync --check` (its source files were removed here) | No test or command expects the removed files |
+| [x] | B4 | Cohort | Remove the parked note pointing to M19 in the deleted EMR repo; drop other dead links to deleted repos in all apps | Search for the deleted repo names; only history notes remain |
+| [x] | L1 | Cohort | Reload disease modules when one is installed, switched or removed | Analytics list changes with no restart; test added |
 | [ ] | L2 | Cohort | Generator list follows the same reload | Off disease is refused by the generator at once |
 | [ ] | L3 | Case | Check whether Case needs a restart; fix if it does | Same checks as L1 and L2 |
+| [ ] | F1 | Case, Cohort | Fix the tests that already failed before the slimming (see Log, B1 and B2) | Both test commands pass |
 | [ ] | D1 | Marketplace | Group catalog entries by disease (Case part, Cohort part) | `catalog.json` updated; apps still load it |
 | [ ] | D2 | Case | Show one entry per disease with its switch | Switch turns the disease's pathway and profile on and off together |
 | [ ] | D3 | Cohort | Same for Cohort | Switch turns the module and rule pack on and off together |
@@ -30,3 +31,8 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 
 ## Log
 - 2026-12-22: Repo slimmed to Case and Cohort content; plan and tracker added. Old state: tag `pre-slim-2026-12-22`.
+- 2026-12-22 B1: Case, with PostgreSQL: 13 tests fail (12 without a database), none caused by the slimming; 4 skipped. Pathway install, off and on work on the running app.
+- 2026-12-22 B2: Cohort: all test commands pass except `node synthetic.js --selftest` ("default-only options do not change the ABDM format yet"), which also fails with the old Marketplace. Module install, off and on work on the running app.
+- 2026-12-22 B3: `market-copy-sync.js --check` now verifies each app's own copy; the copy-from-Marketplace commands and their tests are removed.
+- 2026-12-22 B4: Notes pointing to the deleted EMR repo now point here. Older history documents and provenance records still name deleted repos.
+- 2026-12-22 L1: Cohort applies install, off, on and remove without a restart. Checked on a running server and in `market-reload.test.js`. Not checked in a browser.

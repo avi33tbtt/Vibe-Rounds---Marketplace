@@ -12,7 +12,7 @@ Improve this repo; do not start a new one. It already has `fhir/case/` and `fhir
 - Both apps sync from this repo, verify checksums, and install items.
 - Only items that are on are used. A disease that is off or removed has no generator.
 - All profiles and modules carry a generator except `dm2-htn`, which combines two diseases.
-- Cohort applies an on/off change only after a server restart.
+- Cohort applies an on/off change at once (since task L1).
 
 ## Where things live
 | What | Where |
