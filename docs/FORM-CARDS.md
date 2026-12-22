@@ -13,3 +13,6 @@
 - The form and version must be in `fhir/vcf/manifest.json`; analytics ids must be in `fhir/manifest.json` (`case.analytics`, `cohort.analytics`).
 - Empty lists are valid. Created an analytic for a form? Add its id to the card and run the check.
 - VCF owns the suggestion rules; `rule` is only a readable copy.
+
+## Checksums
+`cards.json` lists every card with its sha256. After changing a card run `node scripts/check-cards.js --write`; CI fails when it is stale.

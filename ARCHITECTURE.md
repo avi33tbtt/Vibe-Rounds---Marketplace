@@ -148,7 +148,9 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `cards/`
 - `blood-pressure.json` (20 lines)
 - `body-temperature.json` (18 lines)
+- `fasting-blood-sugar.json` (16 lines)
 - `hba1c.json` (21 lines)
+- `random-blood-sugar.json` (16 lines)
 
 ### `docs/`
 - `AUTHORING.md` (91 lines): Authoring an element and a relation (S17.02)
@@ -158,7 +160,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `DECISIONS_D5_D7.md` (41 lines): Decision sheet: D5, D6, D7 (chunk 0.3)
 - `DISEASE_PACK.md` (123 lines): Disease pack (S12.04)
 - `ENCYCLOPEDIA_AUDIT.md` (57 lines): Marketplace audit (encyclopedia chunk 0.1)
-- `FORM-CARDS.md` (15 lines): Form cards
+- `FORM-CARDS.md` (18 lines): Form cards
 - `GAPS.md` (37 lines): Slice demo and gap list (Encyclopedia 8.4, S7.10d)
 - `INSTALL_LIST.md` (58 lines): Install list (S7.12, S5.17)
 - `KNOWN-LIMITS.md` (20 lines): Known limits (Marketplace, v0.1.0-demo candidate)
@@ -371,11 +373,18 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 ### `fhir/vcf/forms/body-temperature/`
 - `1.json` (63 lines)
 
+### `fhir/vcf/forms/fasting-blood-sugar/`
+- `1.json` (63 lines)
+
 ### `fhir/vcf/forms/hba1c/`
+- `1.json` (63 lines)
+
+### `fhir/vcf/forms/random-blood-sugar/`
 - `1.json` (63 lines)
 
 ### `fhir/vcf/packages/vcf-demo/`
 - `1.json` (24 lines)
+- `2.json` (34 lines)
 
 ### `packs/ckd/`
 - `pack.json` (80 lines)
@@ -458,7 +467,7 @@ Content store, not an app. Checksum-pinned published artefacts (elements, analyt
 - `build-native-package.js` (61 lines): Encyclopedia chunk 5.1: native package (everything, for internal apps). PROTOTYPE. Synthetic data only. Not for clinical use.
 - `build-rules-pack.js` (125 lines): Shared rule pack for the DM2 and HTN apps. PROTOTYPE. Synthetic data only. Not for clinical use. Every number is a DEMO value: no clinician has reviewed it.
 - `build-slices.js` (73 lines): S7.11d: one connectome slice per trajectory definition, at slices/<package id>/<version>.json. PROTOTYPE. Synthetic data only. Not for clinical use.
-- `check-cards.js` (74 lines): M19.02 (F02): form cards, cards/<formId>.json: one form, the contexts that suggest it, and its Case and Cohort analytics.
+- `check-cards.js` (91 lines): M19.02 (F02): form cards, cards/<formId>.json: one form, the contexts that suggest it, and its Case and Cohort analytics.
 - `check-dependencies.js` (74 lines): Encyclopedia chunk 4.5: dependency and compatibility check across every artifact type. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-fhir-structure.js` (63 lines): Encyclopedia chunk 5.3 (S7.06e): structural check of the generated FHIR package against the FHIR R4 model. PROTOTYPE. Synthetic data only. Not for clinical use.
 - `check-governance.js` (83 lines): Encyclopedia chunk 4.6: review status, provenance and license across ALL artifact types. PROTOTYPE. Synthetic data only. Not for clinical use.

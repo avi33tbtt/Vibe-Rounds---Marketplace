@@ -5,7 +5,9 @@
 //   { format: "vibe-form-card/1", formId, formVersion, status: "draft", contexts: [{ system, code, display, rule }], caseAnalytics: [id], cohortAnalytics: [id] }
 // formId and formVersion must be a form in fhir/vcf/manifest.json; analytics ids must be in fhir/manifest.json. An empty list is valid.
 // contexts and rule (plain words) are copied from VCF's relations; VCF stays the source. status is draft only (nothing here is reviewed).
+// F15: cards.json lists every card with its sha256, so an app can check the bytes it reads (VCC, EMR). A matching sum proves the same bytes, not who wrote them.
 //   checkCards(root) -> { cards, errors }        node scripts/check-cards.js [root]     exit 1 on an error
+//   node scripts/check-cards.js --write [root]   writes cards.json from cards/ (only when every card passes)
 const fs = require('fs');
 const path = require('path');
 
@@ -14,6 +16,13 @@ const KEYS = ['format', 'formId', 'formVersion', 'status', 'contexts', 'caseAnal
 const CONTEXT_KEYS = ['system', 'code', 'display', 'rule'];
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = v => typeof v === 'string' && v.trim().length > 0;
+const INDEX = 'cards.json', INDEX_FORMAT = 'vibe-form-card-index/1';
+const sha = buf => require('crypto').createHash('sha256').update(buf).digest('hex');
+const indexText = root => {
+  const dir = path.join(root, 'cards');
+  const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter(n => n.endsWith('.json')).sort() : [];
+  return JSON.stringify({ format: INDEX_FORMAT, cards: names.map(n => ({ formId: n.slice(0, -5), path: `cards/${n}`, sha256: sha(fs.readFileSync(path.join(dir, n))) })) }, null, 2) + '\n';
+};
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
 function published(root) {
@@ -53,7 +62,7 @@ function checkCard(card, name, known) {
   return out;
 }
 
-function checkCards(root = path.join(__dirname, '..')) {
+function checkCards(root = path.join(__dirname, '..'), { index = true } = {}) {
   const dir = path.join(root, 'cards');
   const names = fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [];
   const known = published(root), errors = [];
@@ -62,13 +71,21 @@ function checkCards(root = path.join(__dirname, '..')) {
     try { card = readJson(path.join(dir, name)); } catch { errors.push(`cards/${name}: not readable JSON`); continue; }
     errors.push(...checkCard(card, name, known).map(e => `cards/${name}: ${e}`));
   }
+  if (index) {
+    let have = null;
+    try { have = fs.readFileSync(path.join(root, INDEX), 'utf8'); } catch { /* missing */ }
+    if (have !== indexText(root)) errors.push(`${INDEX}: ${have === null ? 'missing' : 'not current'}; run node scripts/check-cards.js --write`);
+  }
   return { cards: names.length, errors };
 }
 
-module.exports = { checkCards, checkCard, published, FORMAT };
+module.exports = { checkCards, checkCard, published, indexText, FORMAT, INDEX_FORMAT };
 
 if (require.main === module) {
-  const r = checkCards(process.argv[2] && path.resolve(process.argv[2]));
+  const args = process.argv.slice(2), write = args.includes('--write'), dir = args.find(a => a !== '--write');
+  const root = dir ? path.resolve(dir) : path.join(__dirname, '..');
+  const r = checkCards(root, { index: !write });
+  if (write && !r.errors.length) fs.writeFileSync(path.join(root, INDEX), indexText(root));
   if (r.errors.length) { console.error(r.errors.join('\n')); process.exit(1); }
   console.log(`form cards: ${r.cards} checked, no errors`);
 }

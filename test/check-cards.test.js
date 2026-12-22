@@ -36,3 +36,14 @@ test('wrong file name, status, context shape and repeats are refused', () => {
 test('the cards in this repo pass', () => {
   assert.deepStrictEqual(checkCards().errors, []);
 });
+
+test('F15: cards.json must list every card with its current checksum', () => {
+  const fs = require('fs'), os = require('os');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-'));
+  for (const p of ['cards', 'fhir/manifest.json', 'fhir/vcf/manifest.json', 'cards.json']) fs.cpSync(path.join(__dirname, '..', p), path.join(root, p), { recursive: true });
+  assert.deepStrictEqual(checkCards(root).errors, []);
+  fs.appendFileSync(path.join(root, 'cards', 'hba1c.json'), ' ');
+  assert.match(checkCards(root).errors.join(), /cards\.json: not current/);
+  fs.rmSync(path.join(root, 'cards.json'));
+  assert.match(checkCards(root).errors.join(), /cards\.json: missing/);
+});

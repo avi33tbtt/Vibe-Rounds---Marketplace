@@ -1,0 +1,30 @@
+{
+  "format": "vibe-form-card-index/1",
+  "cards": [
+    {
+      "formId": "blood-pressure",
+      "path": "cards/blood-pressure.json",
+      "sha256": "18076f8357b6a6967c1a5d804486c70f92cc1bd581bfa05f58d99243ebc692f8"
+    },
+    {
+      "formId": "body-temperature",
+      "path": "cards/body-temperature.json",
+      "sha256": "5f93c6f4a369e806802aa6e5b1ac9f248a7b7c5f54eacb5bec088b7db350e3d1"
+    },
+    {
+      "formId": "fasting-blood-sugar",
+      "path": "cards/fasting-blood-sugar.json",
+      "sha256": "a9c1d9867f782de7c6227ec3f0f589f91e02caaffb5f3b26d38fe81b26e484ee"
+    },
+    {
+      "formId": "hba1c",
+      "path": "cards/hba1c.json",
+      "sha256": "ffd272f78c34fe40edfdee7d2423c7d64eac00cffea25da020a54fdc5c615c05"
+    },
+    {
+      "formId": "random-blood-sugar",
+      "path": "cards/random-blood-sugar.json",
+      "sha256": "0144bb4d36abce521f029e18f96a6b73ac8d53ab394fada33773d5c415738760"
+    }
+  ]
+}
