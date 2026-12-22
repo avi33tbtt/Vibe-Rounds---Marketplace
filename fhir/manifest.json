@@ -285,6 +285,18 @@
         "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
         "path": "disease-modules/rules/htn.rules.json"
       }
+    },
+    {
+      "path": "fhir/forms/vcei-publish-test/manifest.json",
+      "role": "form-package",
+      "sha256": "af42a3c42d9a06d32432a9999b7dd3df13bd88166f7ddd915e2824979df59aa9",
+      "bytes": 305
+    },
+    {
+      "path": "fhir/forms/vcei-publish-test/questionnaire.json",
+      "role": "form",
+      "sha256": "56da7b79753194499e4d7fa9de86ddee0b313b26ba656cf1be147eb8235f99bf",
+      "bytes": 190
     }
   ],
   "case": {

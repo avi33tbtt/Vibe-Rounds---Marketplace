@@ -1,0 +1,14 @@
+{
+  "format": "vcei-package/1",
+  "id": "vcei-publish-test",
+  "version": "0.1.0",
+  "status": "draft",
+  "files": [
+    {
+      "path": "questionnaire.json",
+      "role": "questionnaire",
+      "sha256": "56da7b79753194499e4d7fa9de86ddee0b313b26ba656cf1be147eb8235f99bf",
+      "bytes": 190
+    }
+  ]
+}
