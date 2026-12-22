@@ -1,5 +1,7 @@
 # VibeRounds Clinical Intelligence Encyclopedia: Plan and Tracker
 
+> **PARKED (owner 2026-12-22): do not pick tasks from this file.** All work is tracked in the EMR repo: [M19](https://github.com/avi33tbtt/Vibe-Rounds---EMR/blob/main/program/plan/M19.md). Kept as history.
+
 The encyclopedia is the **Marketplace repo, expanded** (`avi33tbtt/Vibe-Rounds---Marketplace`). It is not a separate application. This file defines the process, the model and the build chunks. Work one chunk per chat and tick it off in section 11.
 
 ---
