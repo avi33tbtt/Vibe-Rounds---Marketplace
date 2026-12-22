@@ -11,3 +11,5 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check.js
+      - run: node scripts/check-forms.js
+      - run: node --test scripts/check-forms.test.js
