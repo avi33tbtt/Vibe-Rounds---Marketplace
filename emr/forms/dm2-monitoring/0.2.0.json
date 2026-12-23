@@ -1,0 +1,234 @@
+{
+  "format": "vcei-form/1",
+  "id": "dm2-monitoring",
+  "version": "0.2.0",
+  "status": "draft",
+  "title": "Type 2 diabetes monitoring (demo draft)",
+  "contexts": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "44054006"
+    }
+  ],
+  "sections": [
+    {
+      "id": "glycaemia",
+      "title": "Glycaemia",
+      "fields": [
+        {
+          "id": "hba1c",
+          "label": "HbA1c",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "4548-4"
+          },
+          "unit": "%",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 9,
+              "level": "warning",
+              "message": "High HbA1c. HbA1c above the demo warning limit.",
+              "source": null,
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "fpg",
+          "label": "Fasting glucose",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "1558-6"
+          },
+          "unit": "mg/dL",
+          "rules": [
+            {
+              "op": "<",
+              "value": 54,
+              "level": "critical",
+              "message": "Very low fasting glucose. Fasting glucose below the demo critical limit.",
+              "source": null,
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 250,
+              "level": "warning",
+              "message": "High fasting glucose. Fasting glucose above the demo warning limit.",
+              "source": null,
+              "reviewedBy": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bp",
+      "title": "Blood pressure",
+      "fields": [
+        {
+          "id": "sbp",
+          "label": "Systolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 180,
+              "level": "critical",
+              "message": "Very high systolic pressure. Systolic pressure above the demo critical limit.",
+              "source": null,
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dbp",
+          "label": "Diastolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]"
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Body measures",
+      "fields": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          },
+          "unit": "kg"
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8302-2"
+          },
+          "unit": "cm"
+        },
+        {
+          "id": "bmi",
+          "label": "Body mass index",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "39156-5"
+          },
+          "unit": "kg/m2",
+          "calculate": {
+            "fn": "bmi",
+            "inputs": {
+              "weight": "weight",
+              "height": "height"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "kidney",
+      "title": "Kidney and lipids",
+      "fields": [
+        {
+          "id": "egfr",
+          "label": "eGFR",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          },
+          "unit": "mL/min/{1.73_m2}",
+          "rules": [
+            {
+              "op": "<",
+              "value": 60,
+              "level": "info",
+              "message": "Low eGFR. eGFR below the demo information limit.",
+              "source": null,
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "uacr",
+          "label": "Urine albumin/creatinine ratio",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          },
+          "unit": "mg/g"
+        },
+        {
+          "id": "ldl",
+          "label": "LDL cholesterol",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "18262-6"
+          },
+          "unit": "mg/dL"
+        }
+      ]
+    }
+  ]
+}
