@@ -1,0 +1,12 @@
+{
+  "format": "vcei-emr-manifest/1",
+  "files": [
+    {
+      "path": "emr/forms/dm2-monitoring/0.2.0.json",
+      "id": "dm2-monitoring",
+      "version": "0.2.0",
+      "sha256": "148de192bba3b59c925b85ed6bce013defbf1bb6bf2826da50e2de0da92f4505",
+      "bytes": 5577
+    }
+  ]
+}
