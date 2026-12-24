@@ -287,12 +287,6 @@
       }
     },
     {
-      "path": "fhir/forms/dm2-monitoring/manifest.json",
-      "role": "form-package",
-      "sha256": "ffeb3b626ce89e3b916c382ba69a1327ddc349f1295c55c63f2a2efbb5f555e8",
-      "bytes": 433
-    },
-    {
       "path": "fhir/forms/dm2-monitoring/questionnaire.json",
       "role": "form",
       "sha256": "3bb9475cbc91c2a75ffaac86ec1cb2550285fabfcf054baf712344c6f26dcca8",
@@ -303,6 +297,36 @@
       "role": "form-rules",
       "sha256": "8eae9d2206cb2fa4e7cdbbe2bc69e981401d3aa29c90dbcb0ec214761abf2756",
       "bytes": 5594
+    },
+    {
+      "path": "fhir/forms/dm2-monitoring/manifest.json",
+      "role": "form-package",
+      "sha256": "aee6608f09ac35b478988d3366c8ab8f946ce4ee069c634e1deea17a23e6d45c",
+      "bytes": 616
+    },
+    {
+      "path": "fhir/case/pathways/vcei-dm2.json",
+      "role": "template",
+      "sha256": "e23f036e642510f6df28dec7bf39e4bedbea43784f924a898780a325c5e35389",
+      "bytes": 1599
+    },
+    {
+      "path": "fhir/case/profiles/vcei-dm2.json",
+      "role": "profile",
+      "sha256": "df477e5a68f2c06f2bca12eef0ea2898abee19fe9db6df99b0d1e0c7527a4687",
+      "bytes": 6443
+    },
+    {
+      "path": "fhir/cohort/modules/vcei-dm2.json",
+      "role": "disease-module",
+      "sha256": "630f5789e8d7d8979dfca1e1e66c50857d0545724d5fd4331a3a5b665ed67930",
+      "bytes": 1214
+    },
+    {
+      "path": "fhir/cohort/modules/rules/vcei-dm2.rules.json",
+      "role": "disease-rules",
+      "sha256": "2a806687495b110a0aec79da6b42d6d1d19c1c18435a485391aeb4ed467e7247",
+      "bytes": 370
     }
   ],
   "case": {
