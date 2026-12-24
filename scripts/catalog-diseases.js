@@ -30,5 +30,10 @@ catalog.diseases = ids.map(id => {
   }
   return { id, title, case: casePart, cohort: cohortPart };
 });
+// Forms and the analytics each is connected to.
+catalog.forms = (has('fhir/forms') ? fs.readdirSync(path.join(root, 'fhir/forms')).sort() : []).map(id => {
+  const m = read(`fhir/forms/${id}/manifest.json`), q = read(`fhir/forms/${id}/questionnaire.json`);
+  return { id, version: m.version, status: m.status, title: q.title || id, links: m.links || null };
+});
 fs.writeFileSync(path.join(root, 'catalog.json'), JSON.stringify(catalog, null, 1) + '\n');
 console.log(`${catalog.diseases.length} diseases written`);

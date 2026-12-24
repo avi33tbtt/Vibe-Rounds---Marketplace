@@ -26,3 +26,9 @@ test('broken fixtures fail', () => {
   assert.match(broken('questionnaire.json', q => { delete q.item; }).join(), /no items/);
   assert.match(broken('rules.json', r => { delete r.action[0].textEquivalent; }).join(), /review label/);
 });
+test('links must point to published analytics', () => {
+  assert.match(broken('manifest.json', m => { m.links = { case: { pathway: 'none', profile: 'none' } }; }).join(), /not listed with role/);
+  assert.match(broken('manifest.json', m => { m.links = { case: { pathway: 'ckd', profile: 'dm2' } }; }).join(), /another pathway/);
+  assert.match(broken('manifest.json', m => { m.links = {}; }).join(), /name case, cohort/);
+  assert.deepStrictEqual(broken('manifest.json', m => { m.links = { case: { pathway: 'ckd', profile: 'ckd' }, cohort: { module: 'ckd' } }; }), []);
+});

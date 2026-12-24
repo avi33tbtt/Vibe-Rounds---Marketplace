@@ -3046,5 +3046,14 @@
    },
    "cohort": null
   }
+ ],
+ "forms": [
+  {
+   "id": "dm2-monitoring",
+   "version": "0.1.0",
+   "status": "draft",
+   "title": "Type 2 diabetes monitoring (demo draft)",
+   "links": null
+  }
  ]
 }

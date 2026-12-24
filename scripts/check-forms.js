@@ -24,6 +24,33 @@ function codings(node, out = []) {
   return out;
 }
 
+// The analytics a form is connected to must be published files, listed with the role each app installs.
+function checkLinks(root, main, links) {
+  const out = [], key = /^[a-z0-9][a-z0-9-]{0,39}$/;
+  const get = (p, role) => {
+    if (main.get(p)?.role !== role || !fs.existsSync(path.join(root, p))) { out.push(`links: ${p} is not listed with role ${role}`); return null; }
+    return JSON.parse(fs.readFileSync(path.join(root, p)));
+  };
+  if (!links || !(links.case || links.cohort) || Object.keys(links).some(k => k !== 'case' && k !== 'cohort')) return ['links: name case, cohort or both'];
+  const { case: c, cohort: h } = links;
+  if (c) {
+    if (!key.test(c.pathway) || !key.test(c.profile)) out.push('links: bad case key');
+    else {
+      get(`fhir/case/pathways/${c.pathway}.json`, 'template');
+      const profile = get(`fhir/case/profiles/${c.profile}.json`, 'profile');
+      if (profile && profile.template !== c.pathway) out.push('links: the profile runs another pathway');
+    }
+  }
+  if (h) {
+    if (!key.test(h.module)) out.push('links: bad cohort key');
+    else {
+      const module = get(`fhir/cohort/modules/${h.module}.json`, 'disease-module');
+      if (module?.rules) get(`fhir/cohort/modules/rules/${h.module}.rules.json`, 'disease-rules');
+    }
+  }
+  return out;
+}
+
 function check(root = path.join(__dirname, '..')) {
   const problems = [], forms = path.join(root, 'fhir/forms');
   if (!fs.existsSync(forms)) return problems;
@@ -50,6 +77,7 @@ function check(root = path.join(__dirname, '..')) {
         for (const a of type === 'PlanDefinition' ? r.action ?? [] : []) if (!a.textEquivalent || !a.condition?.[0]?.expression?.expression) bad(`${f.path}: rule ${a.id} needs a review label and a condition`);
         for (const c of codings(r)) if (!CODES[c.system]?.(String(c.code))) bad(`${f.path}: bad or uncheckable code ${c.system}|${c.code}`);
       }
+      if (m.links !== undefined) for (const why of checkLinks(root, main, m.links)) bad(why);
       for (const file of fs.readdirSync(dir)) {
         if (!listed.has(file)) bad(`${file} is not in the package manifest`);
         const entry = main.get(`fhir/forms/${name}/${file}`), bytes = fs.readFileSync(path.join(dir, file));
