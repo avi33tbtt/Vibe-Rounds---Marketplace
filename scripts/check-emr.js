@@ -24,6 +24,22 @@ function shape(form) {
   return errors;
 }
 
+// emr/links.json: each entry names a published form version and analytics that fhir/manifest.json checksums.
+function checkLinks(root, manifest) {
+  const problems = [], bad = why => problems.push(`emr/links.json: ${why}`);
+  try {
+    const links = JSON.parse(fs.readFileSync(path.join(root, 'emr/links.json')));
+    if (links.format !== 'vcei-emr-links/1' || !Array.isArray(links.forms)) return ['emr/links.json: wrong format'];
+    const analytics = new Set(JSON.parse(fs.readFileSync(path.join(root, 'fhir/manifest.json'))).files.filter(f => f.role === 'analytic').map(f => f.path));
+    for (const e of links.forms) {
+      if (!manifest.files.some(f => f.id === e.id && f.version === e.version)) bad(`no form ${e.id} ${e.version}`);
+      if (!Array.isArray(e.analytics) || !e.analytics.length) bad(`${e.id}: no analytics`);
+      else for (const p of e.analytics) if (!analytics.has(p)) bad(`${e.id}: ${p} is not a listed analytic`);
+    }
+  } catch (e) { bad(e.message); }
+  return problems;
+}
+
 function check(root = path.join(__dirname, '..')) {
   if (!fs.existsSync(path.join(root, 'emr'))) return [];
   const problems = [];
@@ -41,7 +57,8 @@ function check(root = path.join(__dirname, '..')) {
       shape(form).forEach(bad);
     } catch (e) { bad(e.message); }
   }
-  const listed = new Set(['emr/manifest.json', ...manifest.files.map(f => f.path)]);
+  if (fs.existsSync(path.join(root, 'emr/links.json'))) problems.push(...checkLinks(root, manifest));
+  const listed = new Set(['emr/manifest.json', 'emr/links.json', ...manifest.files.map(f => f.path)]);
   const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
   for (const p of walk('emr')) if (!listed.has(p)) problems.push(`${p}: not in emr/manifest.json`);
   return problems;

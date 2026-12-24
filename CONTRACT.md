@@ -35,4 +35,5 @@ Nothing installs or runs by itself: a user chooses. Show drafts as drafts.
 - No `links`: the form has no pathway or module of its own.
 
 ## Not covered
-Forms under `emr/` have their own list, `emr/manifest.json`, and carry no analytics links.
+Forms under `emr/` have their own list, `emr/manifest.json`. Their analytics links are in `emr/links.json` (`vcei-emr-links/1`, present only once something is linked):
+`forms: [{ id, version, analytics: [path] }]`. A link holds for that form version only. Take each analytic from the verified files in `fhir/manifest.json` and run it as in way A. `links.json` itself is not checksummed. A link does not move data: results need records with the LOINC codes and units the analytic expects.
