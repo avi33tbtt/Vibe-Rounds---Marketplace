@@ -15,3 +15,5 @@ jobs:
       - run: node --test scripts/check-forms.test.js
       - run: node scripts/check-emr.js
       - run: node --test scripts/check-emr.test.js
+      - run: node scripts/check-analytics.js
+      - run: node --test scripts/check-analytics.test.js

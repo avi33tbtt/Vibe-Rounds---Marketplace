@@ -35,5 +35,11 @@ catalog.forms = (has('fhir/forms') ? fs.readdirSync(path.join(root, 'fhir/forms'
   const m = read(`fhir/forms/${id}/manifest.json`), q = read(`fhir/forms/${id}/questionnaire.json`);
   return { id, version: m.version, status: m.status, title: q.title || id, links: m.links || null };
 });
+// Analytics published without or beside a form.
+const analytics = has('fhir/analytics') ? list('fhir/analytics').map(n => {
+  const file = `fhir/analytics/${n}.json`, r = read(file);
+  return { path: file, id: r.id, scope: r.scope, title: r.title, disease: r.disease, runsAs: r.runsAs, ...(r.requires ? { requires: r.requires } : {}), ...(r.form ? { form: r.form } : {}) };
+}) : [];
+if (analytics.length) catalog.analytics = analytics; else delete catalog.analytics;
 fs.writeFileSync(path.join(root, 'catalog.json'), JSON.stringify(catalog, null, 1) + '\n');
 console.log(`${catalog.diseases.length} diseases written`);
