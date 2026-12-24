@@ -1,0 +1,13 @@
+{
+  "format": "vcei-emr-links/1",
+  "forms": [
+    {
+      "id": "vcei-hypertension-bp",
+      "version": "0.1.0",
+      "analytics": [
+        "fhir/analytics/case-vcei-hypertension-bp-tre-6eba28.json",
+        "fhir/analytics/cohort-vcei-hypertension-bp-con-5d7f2b.json"
+      ]
+    }
+  ]
+}

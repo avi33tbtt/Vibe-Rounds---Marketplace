@@ -303,6 +303,18 @@
       "role": "form-rules",
       "sha256": "8eae9d2206cb2fa4e7cdbbe2bc69e981401d3aa29c90dbcb0ec214761abf2756",
       "bytes": 5594
+    },
+    {
+      "path": "fhir/analytics/case-vcei-hypertension-bp-tre-6eba28.json",
+      "role": "analytic",
+      "sha256": "829aa992edfc1bb93d16cda000139be8ad8ac893ea9a69a871071944ed605ad7",
+      "bytes": 296
+    },
+    {
+      "path": "fhir/analytics/cohort-vcei-hypertension-bp-con-5d7f2b.json",
+      "role": "analytic",
+      "sha256": "ec7092f31f35af09c95b3ef38a14d16ae14efd2260f27e58d47755e2d4d595ec",
+      "bytes": 271
     }
   ],
   "case": {

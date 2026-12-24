@@ -1,0 +1,14 @@
+{
+  "format": "vcei-analytic/1",
+  "id": "vcei-hypertension-bp-con-5d7f2b",
+  "scope": "cohort",
+  "title": "BP Control Rate",
+  "intent": "",
+  "disease": "Hypertension",
+  "status": "draft",
+  "coverage": "ready",
+  "runsAs": [
+    "control"
+  ],
+  "requires": "htn"
+}

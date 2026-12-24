@@ -3055,5 +3055,30 @@
    "title": "Type 2 diabetes monitoring (demo draft)",
    "links": null
   }
+ ],
+ "analytics": [
+  {
+   "path": "fhir/analytics/case-vcei-hypertension-bp-tre-6eba28.json",
+   "id": "vcei-hypertension-bp-tre-6eba28",
+   "scope": "case",
+   "title": "BP Trend Analysis",
+   "disease": "Hypertension",
+   "runsAs": [
+    "lab-trends",
+    "htn-bp-control"
+   ],
+   "requires": "htn"
+  },
+  {
+   "path": "fhir/analytics/cohort-vcei-hypertension-bp-con-5d7f2b.json",
+   "id": "vcei-hypertension-bp-con-5d7f2b",
+   "scope": "cohort",
+   "title": "BP Control Rate",
+   "disease": "Hypertension",
+   "runsAs": [
+    "control"
+   ],
+   "requires": "htn"
+  }
  ]
 }

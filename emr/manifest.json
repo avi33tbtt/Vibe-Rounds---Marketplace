@@ -7,6 +7,13 @@
       "version": "0.2.0",
       "sha256": "148de192bba3b59c925b85ed6bce013defbf1bb6bf2826da50e2de0da92f4505",
       "bytes": 5577
+    },
+    {
+      "path": "emr/forms/vcei-hypertension-bp/0.1.0.json",
+      "id": "vcei-hypertension-bp",
+      "version": "0.1.0",
+      "sha256": "3379e03e30cc6c899b827a5b9ab965d6d0fc7d301cb9f944cdce1fdcec87d284",
+      "bytes": 1037
     }
   ]
 }
