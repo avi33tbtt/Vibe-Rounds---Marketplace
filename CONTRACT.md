@@ -1,0 +1,38 @@
+# Reading the Marketplace (for any app)
+
+**Prototype. Synthetic data only. Not for clinical use.** Nothing here is clinically reviewed. A checksum proves the same bytes, not who published them or that they are safe.
+
+## 1. Fetch
+Base: `https://avi33tbtt.github.io/Vibe-Rounds---Marketplace/`, or `https://raw.githubusercontent.com/avi33tbtt/Vibe-Rounds---Marketplace/main/`. Or a clone.
+Read `fhir/manifest.json` (format `vibe-market-fhir/1`): `files: [{ path, role, sha256, bytes }]`.
+
+## 2. Verify
+Fetch each file you use and compare its length and SHA-256 with the manifest. On any difference, use nothing from that read. Refuse paths that are absolute or contain `..`. Ignore roles you do not know.
+
+`catalog.json` is for browsing only and is not checksummed. Take content from the verified files.
+
+## 3. List
+| Role | Path | What it is |
+|---|---|---|
+| `template`, `profile` | `fhir/case/...` | Case pathway and profile |
+| `disease-module`, `disease-rules` | `fhir/cohort/modules/...` | Cohort module and rule pack |
+| `analytic` | `fhir/analytics/<scope>-<id>.json` | One analytic to run (way A) |
+| `form-package`, `form`, `form-rules` | `fhir/forms/<id>/` | Form, its alert rules and links (way B) |
+
+## 4. Run
+Nothing installs or runs by itself: a user chooses. Show drafts as drafts.
+
+**Way A, one analytic** (`vcei-analytic/1`): `{ id, scope, title, intent, disease, status, coverage, runsAs, requires?, missing?, form? }`
+- `scope: case`: run the analytics named in `runsAs` for one patient. If `requires` is set, that disease's profile and pathway must be installed and on.
+- `scope: cohort`: install the module `requires` (and its rule pack), then run the `runsAs` analytics of that module on the cohort.
+- `coverage: partial`: show `missing` next to the result.
+- If you lack any analytic in `runsAs`, or the required content, say so and do not run.
+
+**Way B, from a form**: read `fhir/forms/<id>/manifest.json` (`vcei-package/1`). Verify its `files` against its own checksums too.
+- `links.case = { pathway, profile }`: install both, then run the pathway.
+- `links.cohort = { module }`: install the module and rules, then run its analytics.
+- Analytic records with `form: <id>` also belong to this form.
+- No `links`: the form has no pathway or module of its own.
+
+## Not covered
+Forms under `emr/` have their own list, `emr/manifest.json`, and carry no analytics links.
