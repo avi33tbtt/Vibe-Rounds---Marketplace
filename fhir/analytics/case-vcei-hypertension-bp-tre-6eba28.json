@@ -1,0 +1,15 @@
+{
+  "format": "vcei-analytic/1",
+  "id": "vcei-hypertension-bp-tre-6eba28",
+  "scope": "case",
+  "title": "BP Trend Analysis",
+  "intent": "",
+  "disease": "Hypertension",
+  "status": "draft",
+  "coverage": "ready",
+  "runsAs": [
+    "lab-trends",
+    "htn-bp-control"
+  ],
+  "requires": "htn"
+}

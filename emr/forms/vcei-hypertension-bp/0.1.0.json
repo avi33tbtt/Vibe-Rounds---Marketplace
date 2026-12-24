@@ -1,0 +1,49 @@
+{
+  "format": "vcei-form/1",
+  "id": "vcei-hypertension-bp",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Hypertension blood pressure",
+  "contexts": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "38341003"
+    }
+  ],
+  "sections": [
+    {
+      "id": "bp",
+      "title": "Blood pressure",
+      "fields": [
+        {
+          "id": "sys",
+          "label": "Systolic blood pressure",
+          "record": "Observation",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "audience": [
+            "emr"
+          ]
+        },
+        {
+          "id": "dia",
+          "label": "Diastolic blood pressure",
+          "record": "Observation",
+          "type": "decimal",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]",
+          "audience": [
+            "emr"
+          ]
+        }
+      ]
+    }
+  ]
+}
