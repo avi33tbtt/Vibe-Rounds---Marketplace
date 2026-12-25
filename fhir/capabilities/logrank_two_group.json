@@ -1,0 +1,80 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "logrank_two_group",
+  "name": "Two-group log-rank test",
+  "category": "statistical_methods",
+  "source": {
+    "app": "viberounds_patterns",
+    "repo": "avi33tbtt/Vibe-Rounds---Patterns",
+    "commit": "1a58247ec45c1de49c4e3e7762bdc9c01cbb06e3"
+  },
+  "version": "1.0.0",
+  "integration": "package",
+  "binding": {
+    "connector": "package",
+    "operation": "compareCurves",
+    "entry": "capabilities/logrank/index.js",
+    "files": [
+      "capabilities/logrank/index.js",
+      "capabilities/logrank/fixtures.json",
+      "vendor/Vibe-Rounds---Patterns@1a58247/packages/core/ml/logrank.js",
+      "vendor/Vibe-Rounds---Patterns@1a58247/packages/core/elements/survival.js"
+    ]
+  },
+  "inputs": {
+    "first": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "second": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "outputs": {
+    "groups": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "test": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "c7876ec5e08f5f20a9bef06aeac789524b670a54ff844328a0517e821edb2589"
+  },
+  "permissions": {
+    "data": "none",
+    "network": [],
+    "patient_level_output": false
+  },
+  "execution_mode": "deterministic"
+}

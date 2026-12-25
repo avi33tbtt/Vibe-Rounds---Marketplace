@@ -1,0 +1,61 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "mask_small_cells",
+  "name": "Small-cell masking",
+  "category": "statistical_methods",
+  "source": {
+    "app": "viberounds_patterns",
+    "repo": "avi33tbtt/Vibe-Rounds---Patterns",
+    "commit": "1a58247ec45c1de49c4e3e7762bdc9c01cbb06e3"
+  },
+  "version": "1.0.0",
+  "integration": "package",
+  "binding": {
+    "connector": "package",
+    "operation": "maskSmall",
+    "entry": "capabilities/small-cells/index.js",
+    "files": [
+      "capabilities/small-cells/index.js",
+      "capabilities/small-cells/fixtures.json",
+      "vendor/Vibe-Rounds---Patterns@1a58247/packages/core/elements/small-cells.js"
+    ]
+  },
+  "inputs": {
+    "groups": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "patients": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "patients"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "groups": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "938150dae72bd0b9798843d806fe94e9f9cf475c506d333dfba007c79a58fa47"
+  },
+  "permissions": {
+    "data": "none",
+    "network": [],
+    "patient_level_output": false
+  },
+  "execution_mode": "deterministic"
+}

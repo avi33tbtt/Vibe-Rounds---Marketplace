@@ -315,6 +315,72 @@
       "role": "analytic",
       "sha256": "ec7092f31f35af09c95b3ef38a14d16ae14efd2260f27e58d47755e2d4d595ec",
       "bytes": 271
+    },
+    {
+      "path": "fhir/capabilities/case_temporal_patterns.json",
+      "role": "capability",
+      "sha256": "51ddd8c9e2eadd0bb38cba6e162735cc858737cfbe8070be10ec1d9d4b1a8bb1",
+      "bytes": 2031,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+        "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
+        "path": "capabilities/case-patterns/manifest.json"
+      }
+    },
+    {
+      "path": "fhir/capabilities/cox_regression.json",
+      "role": "capability",
+      "sha256": "73fb110dfb0c54baba78e39b36a3992488b216610f1de0d0a9aa47bcd5784fa7",
+      "bytes": 1804,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+        "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
+        "path": "capabilities/cox/manifest.json"
+      }
+    },
+    {
+      "path": "fhir/capabilities/logistic_regression.json",
+      "role": "capability",
+      "sha256": "cb52cbb2e0e4a64f6a20782a0a70070346c3203a1435ead28730077e4119b912",
+      "bytes": 1679,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+        "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
+        "path": "capabilities/logistic/manifest.json"
+      }
+    },
+    {
+      "path": "fhir/capabilities/logrank_two_group.json",
+      "role": "capability",
+      "sha256": "7a480939410cecde916246817952fd2992705b29cf453b61d3e4d9e2882c7e23",
+      "bytes": 1783,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+        "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
+        "path": "capabilities/logrank/manifest.json"
+      }
+    },
+    {
+      "path": "fhir/capabilities/mask_small_cells.json",
+      "role": "capability",
+      "sha256": "cfd1282bc94bdd9e6e74ac1519f78c265083c0ee562c814dd952b8bb9ed58332",
+      "bytes": 1401,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+        "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
+        "path": "capabilities/small-cells/manifest.json"
+      }
+    },
+    {
+      "path": "fhir/capabilities/kaplan_meier_curve.json",
+      "role": "capability",
+      "sha256": "a72a73818b018e0cb975d3e3f7bd595f7838d9da5728712a3afcd0b3c322d5f0",
+      "bytes": 1423,
+      "source": {
+        "repo": "avi33tbtt/Vibe-Rounds---Research-Agent",
+        "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
+        "path": "capabilities/survival/manifest.json"
+      }
     }
   ],
   "case": {

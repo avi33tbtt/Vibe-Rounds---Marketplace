@@ -1,0 +1,86 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "case_temporal_patterns",
+  "name": "Case temporal patterns",
+  "category": "case_analytics",
+  "source": {
+    "app": "viberounds_case",
+    "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+    "commit": "97083aa1fb67eaf8857e5ece1f7a9de114c31174"
+  },
+  "version": "1.0.0",
+  "integration": "package",
+  "binding": {
+    "connector": "package",
+    "operation": "analyze",
+    "entry": "capabilities/case-patterns/index.js",
+    "files": [
+      "capabilities/case-patterns/index.js",
+      "capabilities/case-patterns/fixtures.json",
+      "vendor/VibeRounds-Case-Based-Clinical-Analytics-App@97083aa/case-patterns.js",
+      "vendor/VibeRounds-Case-Based-Clinical-Analytics-App@97083aa/terminology.js",
+      "vendor/VibeRounds-Case-Based-Clinical-Analytics-App@97083aa/case-expected.js",
+      "vendor/VibeRounds-Case-Based-Clinical-Analytics-App@97083aa/case-scope.js",
+      "vendor/VibeRounds-Case-Based-Clinical-Analytics-App@97083aa/cases.js"
+    ]
+  },
+  "inputs": {
+    "record": {
+      "type": "object"
+    },
+    "windowDays": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "minRepeats": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10
+    }
+  },
+  "outputs": {
+    "found": {
+      "type": "boolean"
+    },
+    "patient": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "counts": {
+      "type": "object"
+    },
+    "span": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "patterns": {
+      "type": "array"
+    },
+    "notes": {
+      "type": "array"
+    },
+    "timeline": {
+      "type": "array"
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "bc77158322be876c9b9cb939d4193a5d89c63e0122e044b7f85a50f300addff8"
+  },
+  "permissions": {
+    "data": "read",
+    "network": [],
+    "patient_level_output": true
+  },
+  "execution_mode": "deterministic"
+}

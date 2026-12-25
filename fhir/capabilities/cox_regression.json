@@ -1,0 +1,84 @@
+{
+  "format": "vrr-capability/1",
+  "capability_id": "cox_regression",
+  "name": "Cox proportional hazards",
+  "category": "statistical_methods",
+  "source": {
+    "app": "viberounds_patterns",
+    "repo": "avi33tbtt/Vibe-Rounds---Patterns",
+    "commit": "1a58247ec45c1de49c4e3e7762bdc9c01cbb06e3"
+  },
+  "version": "1.0.0",
+  "integration": "package",
+  "binding": {
+    "connector": "package",
+    "operation": "cox",
+    "entry": "capabilities/cox/index.js",
+    "files": [
+      "capabilities/cox/index.js",
+      "capabilities/cox/fixtures.json",
+      "vendor/Vibe-Rounds---Patterns@1a58247/packages/core/ml/cox.js"
+    ]
+  },
+  "inputs": {
+    "rows": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "number",
+            "minimum": 0
+          },
+          "event": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "x": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "days",
+          "event",
+          "x"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "outputs": {
+    "fit": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "proportionalHazardsChecked": {
+      "const": false
+    }
+  },
+  "requires": {
+    "data": [],
+    "content": [],
+    "runtime": "node>=22"
+  },
+  "dependencies": [],
+  "integrity": {
+    "sha256": "173f1c10e06584bf9829d39653e72c6b53ee8b0b8b0656bbf3fa540ffe0f486c"
+  },
+  "permissions": {
+    "data": "none",
+    "network": [],
+    "patient_level_output": false
+  },
+  "execution_mode": "deterministic"
+}

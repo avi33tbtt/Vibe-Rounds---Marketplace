@@ -10,6 +10,7 @@ Shared content for the Case and Cohort analytics apps. To read it from another a
 - `fhir/analytics/<scope>-<id>.json`: draft analytics from VCEI Studio. Each names app analytics to run. Check with `node scripts/check-analytics.js`.
 - `emr/forms/<id>/<version>.json`: draft forms for the Contextual EMR, listed in `emr/manifest.json`. The Case and Cohort apps do not read them. Check with `node scripts/check-emr.js`.
 - `fhir/manifest.json`: checksum and size of every file above. Check with `node scripts/check.js`.
+- `fhir/capabilities/<id>.json`: capability manifests for the Research Intelligence Engine (role `capability`). Check with `node scripts/check-capabilities.js`.
 - `catalog.json`: browsable listing of the Case and Cohort analytics. Its `diseases` list groups them by disease; rebuild it with `node scripts/catalog-diseases.js`.
 - `index.json`: intentionally empty. The apps' loader requires it.
 
