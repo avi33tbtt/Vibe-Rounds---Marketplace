@@ -8,14 +8,14 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H02
+## Next: H03
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
 | [x] | H01 | Cohort | Concept-set resolver over the loaded hierarchy | Fixture tree, two parents, cycle all correct |
-| [ ] | H02 | Cohort | Roll subtypes up inside the dx and pr views (off by default) | Off: same SQL; on: planted subtypes counted |
+| [x] | H02 | Cohort | Roll subtypes up inside the dx and pr views (off by default) | Off: same SQL; on: planted subtypes counted |
 | [ ] | H03 | Cohort | "Include subtypes" checkbox and "Codes used" panel | Browser check, on and off |
 | [ ] | H04 | Cohort | Compare exact and subtypes | Difference equals planted patients |
 | [ ] | H05 | Cohort | Switch in disease modules, pathways, custom query, cohorts | One test per screen |
@@ -69,3 +69,4 @@ Earlier tasks:
 - 2026-12-27 H00: Added the hierarchy, relations and ECL plan (Cohort `docs/HIERARCHY_PLAN.md`) and tasks H01 to H12.
 - 2026-12-27 H01: `concept-sets.js` in Cohort returns the codes under searched codes; not used by any screen yet. `npm run check:concepts` and `npm test` pass. Found: with PGlite installed, `pattern-builder-check.js` (skipped otherwise) fails on a missing `fhir_resource_id` column; also fails without H01.
 - 2026-12-27 H00b: Checked Case, Patterns, Research Agent and VCEI for the same problem. Added HC1 to HC4 and HM1 here; Patterns P32, Research G1 to G4 and VCEI P11 in their own trackers.
+- 2026-12-27 H02: `resolveScope({ match: 'subtypes' })` in Cohort rolls subtypes up in `dx` and `pr`; off by default with unchanged SQL. Record counts use one row per source record. `npm test` (without PGlite) and `npm run check:rollup` pass. No screen uses it yet. V1 and disease modules (H05) stay exact and say so. For H03: a rolled-up row keeps the subtype's display name under the parent code.
