@@ -10,7 +10,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 
 ## Next: H02
 
-Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; after H12, continue with U1.
+Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1.
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -19,6 +19,11 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [ ] | H03 | Cohort | "Include subtypes" checkbox and "Codes used" panel | Browser check, on and off |
 | [ ] | H04 | Cohort | Compare exact and subtypes | Difference equals planted patients |
 | [ ] | H05 | Cohort | Switch in disease modules, pathways, custom query, cohorts | One test per screen |
+| [ ] | HC1 | Case | Hierarchy store and concept-set resolver | Copied check passes |
+| [ ] | HC2 | Case | Roll subtypes up in the case views (off by default) | Off: same SQL; planted subtype found |
+| [ ] | HC3 | Case | "Include subtypes" checkbox and "Codes used" | Browser check |
+| [ ] | HC4 | Case | Matching that bypasses the views | One test each |
+| [ ] | HM1 | All three | "Include subtypes" field in modules and profiles | Trial module counts a planted subtype |
 | [ ] | H06 | Cohort | RxNorm ingredient and brand relations | Ingredient finds its products only |
 | [ ] | H07 | Cohort | ICD-10 category and block roll-up | E11 finds E11.9 |
 | [ ] | H08 | Cohort | LOINC groups with unit guard | Same test groups; other units not compared |
@@ -63,3 +68,4 @@ Earlier tasks:
 - 2026-12-22 D3: Cohort's card shows one entry per disease. The rule pack was already part of the installed item; added a test for it, the `dm2-htn` dependency text, and removed the outdated restart note. `market-use.check.py` still expected a restart and was updated (56/56).
 - 2026-12-27 H00: Added the hierarchy, relations and ECL plan (Cohort `docs/HIERARCHY_PLAN.md`) and tasks H01 to H12.
 - 2026-12-27 H01: `concept-sets.js` in Cohort returns the codes under searched codes; not used by any screen yet. `npm run check:concepts` and `npm test` pass. Found: with PGlite installed, `pattern-builder-check.js` (skipped otherwise) fails on a missing `fhir_resource_id` column; also fails without H01.
+- 2026-12-27 H00b: Checked Case, Patterns, Research Agent and VCEI for the same problem. Added HC1 to HC4 and HM1 here; Patterns P32, Research G1 to G4 and VCEI P11 in their own trackers.
