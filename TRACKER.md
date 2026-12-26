@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H04
+## Next: H05
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
@@ -17,7 +17,7 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [x] | H01 | Cohort | Concept-set resolver over the loaded hierarchy | Fixture tree, two parents, cycle all correct |
 | [x] | H02 | Cohort | Roll subtypes up inside the dx and pr views (off by default) | Off: same SQL; on: planted subtypes counted |
 | [x] | H03 | Cohort | "Include subtypes" checkbox and "Codes used" panel | Browser check, on and off |
-| [ ] | H04 | Cohort | Compare exact and subtypes | Difference equals planted patients |
+| [x] | H04 | Cohort | Compare exact and subtypes | Difference equals planted patients |
 | [ ] | H05 | Cohort | Switch in disease modules, pathways, custom query, cohorts | One test per screen |
 | [ ] | HC1 | Case | Hierarchy store and concept-set resolver | Copied check passes |
 | [ ] | HC2 | Case | Roll subtypes up in the case views (off by default) | Off: same SQL; planted subtype found |
@@ -71,3 +71,4 @@ Earlier tasks:
 - 2026-12-27 H00b: Checked Case, Patterns, Research Agent and VCEI for the same problem. Added HC1 to HC4 and HM1 here; Patterns P32, Research G1 to G4 and VCEI P11 in their own trackers.
 - 2026-12-27 H02: `resolveScope({ match: 'subtypes' })` in Cohort rolls subtypes up in `dx` and `pr`; off by default with unchanged SQL. Record counts use one row per source record. `npm test` (without PGlite) and `npm run check:rollup` pass. No screen uses it yet. V1 and disease modules (H05) stay exact and say so. For H03: a rolled-up row keeps the subtype's display name under the parent code.
 - 2026-12-27 H03: Cohort has an "Include subtypes" box for V2 to V5 (Run and Run all), a "Codes used" panel, saved in sessions; drill-down shows the recorded codes, and rolled-up rows now carry the parent's name. `subtypes-ui.check.py` (real PostgreSQL, demo hierarchy plus one made-up link) 20/20; `npm test` without PGlite, `check:rollup` and `check:concepts` pass. Comparisons, custom questions, disease modules and dashboards stay exact (H05).
+- 2026-12-27 H04: "Compare exact / subtypes" button (V2 to V5) shows both results side by side and lists the extra patients with the recorded codes. `subtypes-ui.check.py` 37/37: difference is the planted patient in all four modes. `npm test`, `check:rollup` and `check:concepts` pass. The extra-patient list is counted over all records in scope, before an analytic's own date filters, and is saved with sessions.
