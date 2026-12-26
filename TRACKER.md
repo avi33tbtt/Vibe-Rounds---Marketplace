@@ -8,33 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: MAP01
-
-## Code mapping (current priority)
-Task detail and rules: [SEMANTIC_MAPPING_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/SEMANTIC_MAPPING_PLAN.md). Read that section before starting. After MAP18, resume U1 in the table below.
-
-| Done | ID | Repo | Task | Check |
-|---|---|---|---|---|
-| [ ] | MAP01 | Cohort | Keep every coding and unit on import | Local and LOINC codings both kept; old batches migrate |
-| [ ] | MAP02 | Cohort | Source code profiler | Counts match planted data |
-| [ ] | MAP03 | Cohort | Mapping registry with versions and history | History per change; approval needs target and reviewer |
-| [ ] | MAP04 | Cohort | Load OMOP (Athena) vocabulary files | ICD-10 code resolves to a standard concept |
-| [ ] | MAP05 | Cohort | Candidate mappings without AI; Usagi CSV | Each candidate says why |
-| [ ] | MAP06 | Cohort | Clinical validation of candidates | Vague glucose code is flagged, not made specific |
-| [ ] | MAP07 | Cohort | Mapping review screen | Browser check of each action |
-| [ ] | MAP08 | Cohort | AI-assisted candidates (proposals only) | Invented code is rejected |
-| [ ] | MAP09 | Cohort | Analytics use approved mappings (switch) | Switch off: numbers unchanged |
-| [ ] | MAP10 | Cohort | Mapping quality dashboard | Code and event coverage match a planted registry |
-| [ ] | MAP11 | Cohort | FHIR to OMOP structural export | Row counts and required columns on fixtures |
-| [ ] | MAP12 | Cohort | OMOP concepts and domain routing | Concept domain picks the table; unmapped is 0 |
-| [ ] | MAP13 | Cohort | Context preservation check | Refuted and family history not exported as conditions |
-| [ ] | MAP14 | Cohort | Mapping change impact on cohorts and care gaps | Predicted difference reproduced |
-| [ ] | MAP15 | Cohort | Anomaly flags for suspicious mappings | Planted bad mappings flagged |
-| [ ] | MAP16 | Cohort | Claims procedure and diagnosis check | Planted mismatches found; amounts add up |
-| [ ] | MAP17 | Cohort | Measured accuracy against a gold set | Matches hand calculation |
-| [ ] | MAP18 | Cohort | Own concept registry (owner decides first) | Decision recorded |
-
-## Earlier tasks (resume after MAP18)
+## Next: U1
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -68,4 +42,3 @@ Task detail and rules: [SEMANTIC_MAPPING_PLAN.md](https://github.com/avi33tbtt/V
 - 2026-12-22 D1: `catalog.json` has a `diseases` list (8 diseases, each with a Case part and a Cohort part; fever and snake bite are Case only), built by `scripts/catalog-diseases.js`. Existing sections unchanged. Both apps' loaders read it.
 - 2026-12-22 D2: Case's Marketplace card shows one entry per disease; install, on, off and remove change its pathway and profile in one saved step. Checked in tests and in a headless browser on a running server.
 - 2026-12-22 D3: Cohort's card shows one entry per disease. The rule pack was already part of the installed item; added a test for it, the `dm2-htn` dependency text, and removed the outdated restart note. `market-use.check.py` still expected a restart and was updated (56/56).
-- 2026-12-26: Added MAP01 to MAP18 (code mapping and FHIR to OMOP) ahead of U1. No code changed.

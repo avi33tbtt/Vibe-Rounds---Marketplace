@@ -36,8 +36,3 @@ A new disease that uses existing analytic types should be content only. A new ki
 
 ## Out of scope unless decided later
 Renaming the repo to "Analytics" (the GitHub Pages address does not redirect, so both apps would need the new address). New analytic types. Real patient data.
-
-## Code mapping and FHIR to OMOP (added 2026-12-26, current priority)
-`clinical data -> semantic validation -> intelligence`. Local codes are kept; standard concepts are added beside them after review. Then OMOP export, mapping quality and impact, and a claims procedure-diagnosis check.
-
-This is app work in the Cohort app, so it widens the earlier scope ("new analytic types" above). Full plan and task detail: [SEMANTIC_MAPPING_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/SEMANTIC_MAPPING_PLAN.md).
