@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H06
+## Next: H07
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
@@ -27,7 +27,7 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [x] | HC3 | Case | "Include subtypes" checkbox and "Codes used" | Browser check |
 | [x] | HC4 | Case | Matching that bypasses the views | One test each |
 | [x] | HM1 | All three | "Include subtypes" field in modules and profiles | Trial module counts a planted subtype |
-| [ ] | H06 | Cohort | RxNorm ingredient and brand relations | Ingredient finds its products only |
+| [x] | H06 | Cohort | RxNorm ingredient and brand relations | Ingredient finds its products only |
 | [ ] | H07 | Cohort | ICD-10 category and block roll-up | E11 finds E11.9 |
 | [ ] | H08 | Cohort | LOINC groups with unit guard | Same test groups; other units not compared |
 | [ ] | H09 | Cohort | Load SNOMED attribute relationships | Counts match fixture |
@@ -84,3 +84,4 @@ Earlier tasks:
 - 2026-12-27 HC3: Case Templates panel has an "Include subtypes" box (Run template, Run everything that fits); results carry a "Codes used" table and notes, saved with outputs. Built-in catalog analytics roll up; V1, DM2/HTN, CKD and profile analytics stay exact and say so (HC4), as do other panels and reports. Fixed an HC2 fault: a searched code under another searched code was counted only under the broader one. `case-subtypes.check.py` (real PostgreSQL, browser) 99/99, including 85 catalog runs with subtypes; `npm test` with a database 1725 pass, 4 skipped. No upload routes were added (no owner decision), so the app still cannot load a hierarchy itself.
 - 2026-12-27 HC4: Case matching outside the views. Built-in catalog analytics roll up; DM2/HTN, CKD and profile analytics, Expected versus done, Patterns and the criteria check (pattern blocks; other matches are refused) stay exact, the first five saying so in their results. `case-subtypes.check.py` 107/107 has a check for each; `npm test` with PostgreSQL 1725 pass, 4 skipped. Similar patients was not in the task and was not changed. The app still cannot load a hierarchy itself (see HC3).
 - 2026-12-27 HM1: Cohort modules take `condition.match` and Case profiles `analytic.condition.match` (`subtypes` rolls up that condition with the box off; V1 stays exact and says so). A trial module and a trial profile count a planted subtype (`check:rollup`; Case `case-subtypes.check.py` 108/108). Cohort `npm test` (without PGlite), `check:concepts`, `check:disease` and parity pass; Case `npm test` with PostgreSQL 1725 pass, 4 skipped. The trials load the files directly, not through a Marketplace install. No published content uses the field yet, and the Marketplace check needed no change because it does not restrict these fields.
+- 2026-12-27 H06: Cohort reads RxNorm links by relationship name and rolls up `rx` with "Include subtypes": an ingredient finds its generic, brand and combination products; brand names are kept from linking one ingredient to another. Analytics that count records or distinct drugs use the records as recorded; pathways keep medicines exact. `check:rollup` (made-up fixture), `check:concepts`, `check:disease`, parity and `npm test` (without PGlite) pass. Not tried on a real RXNREL.RRF or in a browser. Existing links must be loaded again with replace, then Initialize Schema. The Case app still reads RxNorm links the old way.
