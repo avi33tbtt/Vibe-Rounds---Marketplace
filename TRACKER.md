@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H05d
+## Next: HC1
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
@@ -21,7 +21,7 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [x] | H05a | Cohort | Include subtypes in disease modules | Module counts a planted subtype |
 | [x] | H05b | Cohort | Same in pathways, or say on screen it stays exact | One test |
 | [x] | H05c | Cohort | Same in the custom plain-English query | One test |
-| [ ] | H05d | Cohort | Same for cohort criteria (design first: raw SQL on tables) | One test |
+| [x] | H05d | Cohort | Same for cohort criteria (design first: raw SQL on tables) | One test |
 | [ ] | HC1 | Case | Hierarchy store and concept-set resolver | Copied check passes |
 | [ ] | HC2 | Case | Roll subtypes up in the case views (off by default) | Off: same SQL; planted subtype found |
 | [ ] | HC3 | Case | "Include subtypes" checkbox and "Codes used" | Browser check |
@@ -78,3 +78,4 @@ Earlier tasks:
 - 2026-12-27 H05a: H05 split into H05a to H05d (four different matching paths). Disease modules now take "Include subtypes" with their own codes as anchors; ICD-10 prefixes still match. `npm test` (without PGlite), `check:rollup`, `check:disease`, `check:disease:parity` and `subtypes-ui.check.py` 41/41 pass. Module dashboards stay exact.
 - 2026-12-27 H05b: Care pathways has its own "Include subtypes" box (diagram, patient drill-down, Output snapshot, "Codes used"). A record under the start code is not counted again as a later diagnosis. Patient trajectory and Care stages stay exact and say so. `npm test` (without PGlite), `check:rollup` and `subtypes-ui.check.py` 46/46 pass.
 - 2026-12-27 H05c: Custom plain-English queries follow the "Include subtypes" box. They roll up under the condition and procedure codes the query names (built-in codes if it names none), keep recorded names when the query searches text, and warn with a number when records repeat under two codes. `npm test` (without PGlite), `check:rollup` and `subtypes-ui.check.py` 48/48 pass. Not tried with a live AI model.
+- 2026-12-27 H05d: Cohort criteria stay exact (design note in `HIERARCHY_PLAN.md`): they are the user's own SQL and several screens read them. With the box on and a cohort with criteria, the result says so and points to "Include descendants" in the query builder. `npm test` (without PGlite), `check:rollup`, `check:concepts` and `subtypes-ui.check.py` 51/51 pass.
