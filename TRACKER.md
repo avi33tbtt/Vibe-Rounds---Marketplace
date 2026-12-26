@@ -8,13 +8,13 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H01
+## Next: H02
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; after H12, continue with U1.
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
-| [ ] | H01 | Cohort | Concept-set resolver over the loaded hierarchy | Fixture tree, two parents, cycle all correct |
+| [x] | H01 | Cohort | Concept-set resolver over the loaded hierarchy | Fixture tree, two parents, cycle all correct |
 | [ ] | H02 | Cohort | Roll subtypes up inside the dx and pr views (off by default) | Off: same SQL; on: planted subtypes counted |
 | [ ] | H03 | Cohort | "Include subtypes" checkbox and "Codes used" panel | Browser check, on and off |
 | [ ] | H04 | Cohort | Compare exact and subtypes | Difference equals planted patients |
@@ -62,3 +62,4 @@ Earlier tasks:
 - 2026-12-22 D2: Case's Marketplace card shows one entry per disease; install, on, off and remove change its pathway and profile in one saved step. Checked in tests and in a headless browser on a running server.
 - 2026-12-22 D3: Cohort's card shows one entry per disease. The rule pack was already part of the installed item; added a test for it, the `dm2-htn` dependency text, and removed the outdated restart note. `market-use.check.py` still expected a restart and was updated (56/56).
 - 2026-12-27 H00: Added the hierarchy, relations and ECL plan (Cohort `docs/HIERARCHY_PLAN.md`) and tasks H01 to H12.
+- 2026-12-27 H01: `concept-sets.js` in Cohort returns the codes under searched codes; not used by any screen yet. `npm run check:concepts` and `npm test` pass. Found: with PGlite installed, `pattern-builder-check.js` (skipped otherwise) fails on a missing `fhir_resource_id` column; also fails without H01.
