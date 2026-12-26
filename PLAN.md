@@ -36,3 +36,5 @@ A new disease that uses existing analytic types should be content only. A new ki
 
 ## Out of scope unless decided later
 Renaming the repo to "Analytics" (the GitHub Pages address does not redirect, so both apps would need the new address). New analytic types. Real patient data.
+
+Hierarchy, relations and ECL in the Cohort app: see [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md), tasks `H01` to `H12` in the tracker.

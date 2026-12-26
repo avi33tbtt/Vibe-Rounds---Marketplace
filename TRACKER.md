@@ -8,7 +8,26 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: U1
+## Next: H01
+
+Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; after H12, continue with U1.
+
+| Done | ID | Repo | Task | Check |
+|---|---|---|---|---|
+| [ ] | H01 | Cohort | Concept-set resolver over the loaded hierarchy | Fixture tree, two parents, cycle all correct |
+| [ ] | H02 | Cohort | Roll subtypes up inside the dx and pr views (off by default) | Off: same SQL; on: planted subtypes counted |
+| [ ] | H03 | Cohort | "Include subtypes" checkbox and "Codes used" panel | Browser check, on and off |
+| [ ] | H04 | Cohort | Compare exact and subtypes | Difference equals planted patients |
+| [ ] | H05 | Cohort | Switch in disease modules, pathways, custom query, cohorts | One test per screen |
+| [ ] | H06 | Cohort | RxNorm ingredient and brand relations | Ingredient finds its products only |
+| [ ] | H07 | Cohort | ICD-10 category and block roll-up | E11 finds E11.9 |
+| [ ] | H08 | Cohort | LOINC groups with unit guard | Same test groups; other units not compared |
+| [ ] | H09 | Cohort | Load SNOMED attribute relationships | Counts match fixture |
+| [ ] | H10 | Cohort | ECL subset engine | Hand-computed answers; unsupported syntax refused |
+| [ ] | H11 | Cohort | ECL box and saved concept sets | Browser check; same numbers after reload |
+| [ ] | H12 | Cohort | Keep every coding at import (decide first) | Local plus SNOMED coding found either way |
+
+Earlier tasks:
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -42,3 +61,4 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - 2026-12-22 D1: `catalog.json` has a `diseases` list (8 diseases, each with a Case part and a Cohort part; fever and snake bite are Case only), built by `scripts/catalog-diseases.js`. Existing sections unchanged. Both apps' loaders read it.
 - 2026-12-22 D2: Case's Marketplace card shows one entry per disease; install, on, off and remove change its pathway and profile in one saved step. Checked in tests and in a headless browser on a running server.
 - 2026-12-22 D3: Cohort's card shows one entry per disease. The rule pack was already part of the installed item; added a test for it, the `dm2-htn` dependency text, and removed the outdated restart note. `market-use.check.py` still expected a restart and was updated (56/56).
+- 2026-12-27 H00: Added the hierarchy, relations and ECL plan (Cohort `docs/HIERARCHY_PLAN.md`) and tasks H01 to H12.
