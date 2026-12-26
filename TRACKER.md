@@ -10,7 +10,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 
 ## Next: H02
 
-Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1.
+Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
