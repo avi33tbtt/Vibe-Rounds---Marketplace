@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: HC3
+## Next: HC4
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
@@ -24,7 +24,7 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [x] | H05d | Cohort | Same for cohort criteria (design first: raw SQL on tables) | One test |
 | [x] | HC1 | Case | Hierarchy store and concept-set resolver | Copied check passes |
 | [x] | HC2 | Case | Roll subtypes up in the case views (off by default) | Off: same SQL; planted subtype found |
-| [ ] | HC3 | Case | "Include subtypes" checkbox and "Codes used" | Browser check |
+| [x] | HC3 | Case | "Include subtypes" checkbox and "Codes used" | Browser check |
 | [ ] | HC4 | Case | Matching that bypasses the views | One test each |
 | [ ] | HM1 | All three | "Include subtypes" field in modules and profiles | Trial module counts a planted subtype |
 | [ ] | H06 | Cohort | RxNorm ingredient and brand relations | Ingredient finds its products only |
@@ -81,3 +81,4 @@ Earlier tasks:
 - 2026-12-27 H05d: Cohort criteria stay exact (design note in `HIERARCHY_PLAN.md`): they are the user's own SQL and several screens read them. With the box on and a cohort with criteria, the result says so and points to "Include descendants" in the query builder. `npm test` (without PGlite), `check:rollup`, `check:concepts` and `subtypes-ui.check.py` 51/51 pass.
 - 2026-12-27 HC1: Case `knowledge.js` has the `code_dict` tables, `code_edges` view, dictionary loader and helpers from Cohort `80afd2f`; `concept-sets.js` and its check are pinned byte copies. Copied check passes; load and resolve also tried on real PostgreSQL; `npm test` with a database 1722 pass, 4 skipped. Not used by any screen yet. Found: Case's server does not mount the `/api/snomed` or `/api/codedict` routes, so the app cannot load a hierarchy; decide this in HC2, before HC3's browser check. The new dictionary loader takes text only; the older hierarchy loader still reads any server path, so limit that before mounting.
 - 2026-12-27 HC2: Case `buildScopedViews` takes `match` (from the new `case-match.js`) and rolls subtypes up in `dx` and `pr`; off by default with unchanged SQL. Rows carry `source_code` and `rid` (count records by `rid`). `npm test` with a database 1724 pass, 4 skipped. No screen uses it yet. Still open for HC3: mount the `/api/snomed/hierarchy` and `/api/codedict` routes with access and audit rules (owner to decide), and limit the server-path loader first.
+- 2026-12-27 HC3: Case Templates panel has an "Include subtypes" box (Run template, Run everything that fits); results carry a "Codes used" table and notes, saved with outputs. Built-in catalog analytics roll up; V1, DM2/HTN, CKD and profile analytics stay exact and say so (HC4), as do other panels and reports. Fixed an HC2 fault: a searched code under another searched code was counted only under the broader one. `case-subtypes.check.py` (real PostgreSQL, browser) 99/99, including 85 catalog runs with subtypes; `npm test` with a database 1725 pass, 4 skipped. No upload routes were added (no owner decision), so the app still cannot load a hierarchy itself.
