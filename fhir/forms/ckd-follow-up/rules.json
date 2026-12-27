@@ -1,0 +1,620 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "ckd-follow-up-rules",
+ "status": "draft",
+ "experimental": true,
+ "title": "ckd-follow-up alerts (demo draft)",
+ "description": "Prototype alert rules. Synthetic data only. Not for clinical use.",
+ "action": [
+  {
+   "id": "sbp-target",
+   "title": "Systolic above the kidney disease target",
+   "description": "Systolic above the kidney disease target: >= 130 mm[Hg]. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 130"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dbp-target",
+   "title": "Diastolic above the kidney disease target",
+   "description": "Diastolic above the kidney disease target: >= 80 mm[Hg]. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 80"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sbp-severe",
+   "title": "Severe systolic pressure",
+   "description": "Severe systolic pressure: >= 180 mm[Hg]. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "stat",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 180"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dbp-severe",
+   "title": "Severe diastolic pressure",
+   "description": "Severe diastolic pressure: >= 110 mm[Hg]. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "stat",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 110"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "egfr-60",
+   "title": "eGFR below 60",
+   "description": "eGFR below 60: < 60 mL/min/{1.73_m2}. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "routine",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "KDIGO 2024 CKD guideline, GFR and albuminuria categories"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value < 60"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "33914-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "egfr-30",
+   "title": "eGFR below 30",
+   "description": "eGFR below 30: < 30 mL/min/{1.73_m2}. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "KDIGO 2024 CKD guideline, GFR and albuminuria categories"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value < 30"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "33914-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uacr-30",
+   "title": "Raised urine albumin",
+   "description": "Raised urine albumin: >= 30 mg/g. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "KDIGO 2024 CKD guideline, GFR and albuminuria categories"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9318-7"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 30"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "9318-7"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/g"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-low",
+   "title": "Low potassium",
+   "description": "Low potassium: < 3.5 mmol/L. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value < 3.5"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "2823-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-high",
+   "title": "High potassium",
+   "description": "High potassium: >= 5.5 mmol/L. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 5.5"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "2823-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k-severe",
+   "title": "Severe high potassium",
+   "description": "Severe high potassium: >= 6.5 mmol/L. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "stat",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 6.5"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "2823-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

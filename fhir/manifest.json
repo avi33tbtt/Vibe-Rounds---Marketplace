@@ -385,62 +385,92 @@
     {
       "path": "fhir/forms/chronic-first-visit/questionnaire.json",
       "role": "form",
-      "sha256": "683fa3b84e956dbe61b30b8dffb5b2a40b5f5c7b911b71015b1d416400d2ed6d",
+      "sha256": "7db8d6fb8cf41d9716e2bdf638725bc9bc4cb9eb9ba65f6854d011d16bb5070f",
       "bytes": 13819
+    },
+    {
+      "path": "fhir/forms/chronic-first-visit/rules.json",
+      "role": "form-rules",
+      "sha256": "bccc6979878a1d5909cfe433adb1eeac337b21aea13e14ab626f822f54f5fb64",
+      "bytes": 12729
     },
     {
       "path": "fhir/forms/chronic-first-visit/manifest.json",
       "role": "form-package",
-      "sha256": "b1534636089a8de4a085e196e81e1e67e47ba305a106c5bf4beadfed868d00e7",
-      "bytes": 287
+      "sha256": "d0e07ea6e095c1031202628ce88a752399e33d2be6af5e7bda9bd0601dc8d6cf",
+      "bytes": 478
     },
     {
       "path": "fhir/forms/diabetes-follow-up/questionnaire.json",
       "role": "form",
-      "sha256": "26a78b9d936d9f63d6afdad9f0689c8e9eea4c547c5fea7844cd3b6891647ea5",
+      "sha256": "1d05922f66202abb03de333360fca770f564ecc3cda29c803bbe649b4cfca747",
       "bytes": 6768
+    },
+    {
+      "path": "fhir/forms/diabetes-follow-up/rules.json",
+      "role": "form-rules",
+      "sha256": "bd87da44ee59e0d6fa48586d3a9fd0b012a3fb2b33798088b0c4c32c900ec63b",
+      "bytes": 8962
     },
     {
       "path": "fhir/forms/diabetes-follow-up/manifest.json",
       "role": "form-package",
-      "sha256": "f066d729fa7b6aad11ad3da3c15307f4d8bb548a594f69bc453dc05151e3b475",
-      "bytes": 285
+      "sha256": "3e873fdf66c4c37f3d8bf9899bc65d82152643cb47c25e31b1bbd3772981906e",
+      "bytes": 475
     },
     {
       "path": "fhir/forms/hypertension-follow-up/questionnaire.json",
       "role": "form",
-      "sha256": "793d850621f9fa865f4004106bb816d9ffae3d29136b4cb6829b73076e718086",
+      "sha256": "a0f546521582582eb498caeeaf3c5c08608d0025c493f2d6257a6055738172f4",
       "bytes": 8742
+    },
+    {
+      "path": "fhir/forms/hypertension-follow-up/rules.json",
+      "role": "form-rules",
+      "sha256": "45cb0e975f2002338dd70397236b0fcdf3312cb4262c41a857d23d338e2cbb43",
+      "bytes": 9057
     },
     {
       "path": "fhir/forms/hypertension-follow-up/manifest.json",
       "role": "form-package",
-      "sha256": "ab2c77c1a39053fb8c40d1d64fd1da9688b82dab1367b0a8b7276abc03e48039",
-      "bytes": 289
+      "sha256": "e8f6de6d8e731a2e11e55d3bb4379d676630bdb0f1802194711fc08f54337f02",
+      "bytes": 479
     },
     {
       "path": "fhir/forms/yearly-review/questionnaire.json",
       "role": "form",
-      "sha256": "53152fa18d2bc7c41870ed9be8ba247abd15124e85c3b12f313f5540f9b33f67",
+      "sha256": "9288ad51eb5aea0298009314251728aca41bac486c1731f4f4e79ac55c653e97",
       "bytes": 5164
+    },
+    {
+      "path": "fhir/forms/yearly-review/rules.json",
+      "role": "form-rules",
+      "sha256": "9845213b7459eec7dcbc3b85b247a7cb9c297c68f78931fda696de1c43ffff59",
+      "bytes": 3937
     },
     {
       "path": "fhir/forms/yearly-review/manifest.json",
       "role": "form-package",
-      "sha256": "4cfa17cd6116a6241d31c19d0a694e79c4b62a08d453d7c4690437b65c9f6c2c",
-      "bytes": 280
+      "sha256": "084694035ba6a66b9b28d07e7749b2c192d4c6bfe5f1ead1dc1475da6475883f",
+      "bytes": 470
     },
     {
       "path": "fhir/forms/ckd-follow-up/questionnaire.json",
       "role": "form",
-      "sha256": "a9c6c15521ea640501e97b9a45e7561bb9006f1d2d8308c26300481345018f19",
+      "sha256": "44fe4b8fd9f17f9bb25f43cd784361abbc4b4249637fb516a33e769aa5f0e7aa",
       "bytes": 9938
+    },
+    {
+      "path": "fhir/forms/ckd-follow-up/rules.json",
+      "role": "form-rules",
+      "sha256": "ce5bcebd11eb9c2c5cdd699cc0c0d4747b7ac716306535836c457b71f85d2ab6",
+      "bytes": 12745
     },
     {
       "path": "fhir/forms/ckd-follow-up/manifest.json",
       "role": "form-package",
-      "sha256": "51c02d4b5733ff76d756e711277832aaba309db1691c690f0f100b570de65848",
-      "bytes": 280
+      "sha256": "f6862e9f402949fba4b2902dfcbdd9cb625b9942351affd5e80acfc88841f828",
+      "bytes": 471
     }
   ],
   "case": {

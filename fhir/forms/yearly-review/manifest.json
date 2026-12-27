@@ -1,14 +1,20 @@
 {
- "format": "vcei-package/1",
- "id": "yearly-review",
- "version": "0.1.0",
- "status": "draft",
- "files": [
-  {
-   "path": "questionnaire.json",
-   "role": "questionnaire",
-   "sha256": "53152fa18d2bc7c41870ed9be8ba247abd15124e85c3b12f313f5540f9b33f67",
-   "bytes": 5164
-  }
- ]
+  "format": "vcei-package/1",
+  "id": "yearly-review",
+  "version": "0.2.0",
+  "status": "draft",
+  "files": [
+    {
+      "path": "questionnaire.json",
+      "role": "questionnaire",
+      "sha256": "9288ad51eb5aea0298009314251728aca41bac486c1731f4f4e79ac55c653e97",
+      "bytes": 5164
+    },
+    {
+      "path": "rules.json",
+      "role": "rules",
+      "sha256": "9845213b7459eec7dcbc3b85b247a7cb9c297c68f78931fda696de1c43ffff59",
+      "bytes": 3937
+    }
+  ]
 }
