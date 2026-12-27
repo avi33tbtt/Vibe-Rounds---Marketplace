@@ -1,0 +1,14 @@
+{
+ "format": "vcei-package/1",
+ "id": "hypertension-follow-up",
+ "version": "0.1.0",
+ "status": "draft",
+ "files": [
+  {
+   "path": "questionnaire.json",
+   "role": "questionnaire",
+   "sha256": "793d850621f9fa865f4004106bb816d9ffae3d29136b4cb6829b73076e718086",
+   "bytes": 8742
+  }
+ ]
+}

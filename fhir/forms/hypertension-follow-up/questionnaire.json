@@ -1,0 +1,386 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "hypertension-follow-up",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/hypertension-follow-up",
+ "version": "0.1.0",
+ "name": "HypertensionFollowUp",
+ "title": "Hypertension: follow-up visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed.",
+ "item": [
+  {
+   "linkId": "bp",
+   "text": "Blood pressure and pulse",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "sbp",
+     "text": "Systolic, first reading",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "dbp",
+     "text": "Diastolic, first reading",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "sbp2",
+     "text": "Systolic, second reading",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "dbp2",
+     "text": "Diastolic, second reading",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "pulse",
+     "text": "Pulse",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "/min",
+        "display": "/min"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "treatment",
+   "text": "Taking the treatment",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "adherence",
+     "text": "Blood pressure medicine doses taken in the last 7 days",
+     "type": "choice",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "418633004"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "All"
+      },
+      {
+       "valueString": "Most"
+      },
+      {
+       "valueString": "Half or fewer"
+      },
+      {
+       "valueString": "No medicine prescribed"
+      }
+     ]
+    },
+    {
+     "linkId": "side-effects",
+     "text": "Side effects from blood pressure medicines",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "401207004"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "warning",
+   "text": "Warning symptoms",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "chest-pain",
+     "text": "Chest pain",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "29857009"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "breathless",
+     "text": "Breathlessness",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "267036007"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "headache",
+     "text": "Severe headache",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "25064002"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "vision",
+     "text": "Blurred vision",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "111516008"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "weakness",
+     "text": "New weakness of the face, arm or leg",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "26544005"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "speech",
+     "text": "New difficulty speaking",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "29164008"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "dizzy",
+     "text": "Dizziness",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "404640003"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "labs",
+   "text": "Tests",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "potassium",
+     "text": "Potassium",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L",
+        "display": "mmol/L"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "creatinine",
+     "text": "Creatinine",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

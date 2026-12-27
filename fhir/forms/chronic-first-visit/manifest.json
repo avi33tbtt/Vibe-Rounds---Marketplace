@@ -1,0 +1,14 @@
+{
+ "format": "vcei-package/1",
+ "id": "chronic-first-visit",
+ "version": "0.1.0",
+ "status": "draft",
+ "files": [
+  {
+   "path": "questionnaire.json",
+   "role": "questionnaire",
+   "sha256": "683fa3b84e956dbe61b30b8dffb5b2a40b5f5c7b911b71015b1d416400d2ed6d",
+   "bytes": 13819
+  }
+ ]
+}

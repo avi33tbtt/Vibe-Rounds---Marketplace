@@ -1,0 +1,14 @@
+{
+ "format": "vcei-package/1",
+ "id": "diabetes-follow-up",
+ "version": "0.2.0",
+ "status": "draft",
+ "files": [
+  {
+   "path": "questionnaire.json",
+   "role": "questionnaire",
+   "sha256": "26a78b9d936d9f63d6afdad9f0689c8e9eea4c547c5fea7844cd3b6891647ea5",
+   "bytes": 6768
+  }
+ ]
+}

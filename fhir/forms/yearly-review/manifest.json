@@ -1,0 +1,14 @@
+{
+ "format": "vcei-package/1",
+ "id": "yearly-review",
+ "version": "0.1.0",
+ "status": "draft",
+ "files": [
+  {
+   "path": "questionnaire.json",
+   "role": "questionnaire",
+   "sha256": "53152fa18d2bc7c41870ed9be8ba247abd15124e85c3b12f313f5540f9b33f67",
+   "bytes": 5164
+  }
+ ]
+}
