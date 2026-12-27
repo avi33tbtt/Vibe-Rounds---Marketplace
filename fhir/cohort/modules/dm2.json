@@ -32,7 +32,6 @@
     "lab": "hba1c",
     "goal": "below",
     "goalThreshold": "hba1cGoal",
-    "goalInclusive": true,
     "bandThresholds": ["hba1cBand1", "hba1cBand2", "hba1cBand3"],
     "inclusiveEdges": ["hba1cBand3"],
     "individualGoal": {

@@ -223,11 +223,11 @@
     {
       "path": "fhir/cohort/modules/dm2.json",
       "role": "disease-module",
-      "sha256": "cb59d900d630a16f0995ceaaa8d9de6f0e25b97b5e6156da95eea335f3698d44",
-      "bytes": 6419,
+      "sha256": "2a14468ee6a8728d0b9c30a8cdf24a7702075609292ec92879aaefcc1b7318ab",
+      "bytes": 6392,
       "source": {
         "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
-        "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+        "commit": "7aca5cab386a1b1db839f50e299d083e0a25b58e",
         "path": "disease-modules/dm2.json"
       }
     },
