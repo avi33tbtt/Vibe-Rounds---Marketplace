@@ -1,0 +1,14 @@
+{
+ "format": "vcei-package/1",
+ "id": "ckd-follow-up",
+ "version": "0.1.0",
+ "status": "draft",
+ "files": [
+  {
+   "path": "questionnaire.json",
+   "role": "questionnaire",
+   "sha256": "a9c6c15521ea640501e97b9a45e7561bb9006f1d2d8308c26300481345018f19",
+   "bytes": 9938
+  }
+ ]
+}

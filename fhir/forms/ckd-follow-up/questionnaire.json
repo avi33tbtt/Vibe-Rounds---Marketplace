@@ -1,0 +1,450 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "ckd-follow-up",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/ckd-follow-up",
+ "version": "0.1.0",
+ "name": "CkdFollowUp",
+ "title": "Chronic kidney disease: follow-up visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed.",
+ "item": [
+  {
+   "linkId": "disease",
+   "text": "Cause and stage",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "cause",
+     "text": "Main cause of kidney disease",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Diabetes"
+      },
+      {
+       "valueString": "Hypertension"
+      },
+      {
+       "valueString": "Glomerular disease"
+      },
+      {
+       "valueString": "Other"
+      },
+      {
+       "valueString": "Unknown"
+      }
+     ]
+    },
+    {
+     "linkId": "stage",
+     "text": "Stage of kidney disease",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueCoding": {
+        "system": "http://snomed.info/sct",
+        "code": "431855005",
+        "display": "Stage 1"
+       }
+      },
+      {
+       "valueCoding": {
+        "system": "http://snomed.info/sct",
+        "code": "431856006",
+        "display": "Stage 2"
+       }
+      },
+      {
+       "valueCoding": {
+        "system": "http://snomed.info/sct",
+        "code": "433144002",
+        "display": "Stage 3"
+       }
+      },
+      {
+       "valueCoding": {
+        "system": "http://snomed.info/sct",
+        "code": "431857002",
+        "display": "Stage 4"
+       }
+      },
+      {
+       "valueCoding": {
+        "system": "http://snomed.info/sct",
+        "code": "433146000",
+        "display": "Stage 5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "symptoms",
+   "text": "Symptoms",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "swelling",
+     "text": "Swelling",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "267038008"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fatigue",
+     "text": "Tiredness",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "84229001"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "appetite",
+     "text": "Loss of appetite",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "79890006"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "nausea",
+     "text": "Nausea",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "422587007"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "itching",
+     "text": "Itching",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "418363000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "breathless",
+     "text": "Breathlessness",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "267036007"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "low-urine",
+     "text": "Passing much less urine",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "83128009"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "safety",
+   "text": "Medicines that can harm the kidneys",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "nsaid",
+     "text": "Anti-inflammatory painkillers taken since the last visit",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "16403005"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "bp",
+   "text": "Blood pressure",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "sbp",
+     "text": "Systolic",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "dbp",
+     "text": "Diastolic",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "labs",
+   "text": "Tests",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "egfr",
+     "text": "eGFR",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mL/min/{1.73_m2}",
+        "display": "mL/min/{1.73_m2}"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "uacr",
+     "text": "Urine albumin/creatinine ratio",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "9318-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/g",
+        "display": "mg/g"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "potassium",
+     "text": "Potassium",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L",
+        "display": "mmol/L"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "creatinine",
+     "text": "Creatinine",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "hb",
+     "text": "Haemoglobin",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "718-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "g/dL",
+        "display": "g/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
