@@ -2,7 +2,7 @@
   "schema": "vibe-rounds-disease-module/2",
   "key": "htn",
   "title": "Hypertension",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "demo",
   "rules": { "id": "htn.rules", "version": "0.1.0", "checksum": "sha256:efb4acb4965908b1004d6b923d96123fe8d47c3fb0796cbb8590b804dc0c7539" },
   "_comment": "Codes copied from the case app (case-dm-htn.js, terminology.js). ICD10 codes are prefixes (case app uses I10 to I16). All numbers are DEMO values, clinician review needed. At goal = systolic AND diastolic below goal. Bands use sbpElevated, sbpStage1, sbpStage2 and dbpStage1, dbpStage2 in order.",
@@ -23,10 +23,10 @@
     { "name": "egfr", "loinc": "33914-3", "unit": "mL/min/{1.73_m2}" }
   ],
   "drugClasses": [
-    { "name": "acei", "rxnorm": ["314077", "29046"], "terms": ["lisinopril", "zestril"] },
-    { "name": "arb", "rxnorm": ["979492", "52175", "73494", "282755", "205304", "205305"], "terms": ["losartan", "cozaar", "telmisartan"] },
-    { "name": "ccb", "rxnorm": ["197361", "17767"], "terms": ["amlodipine", "norvasc"] },
-    { "name": "thiazide", "rxnorm": ["310798", "5487"], "terms": ["hydrochlorothiazide", "hctz", "thiazide"] },
+    { "name": "acei", "rxnorm": ["314077", "29046", "214618", "197885", "197886", "197887"], "terms": ["lisinopril", "zestril"] },
+    { "name": "arb", "rxnorm": ["979492", "52175", "73494", "282755", "205304", "205305", "901212", "876514", "876519", "876524", "876529", "214619", "284636", "979464", "979468", "283316", "283317", "979471", "477130"], "terms": ["losartan", "cozaar", "telmisartan"] },
+    { "name": "ccb", "rxnorm": ["197361", "17767", "404773", "901212", "597987", "597967", "597990", "404013", "876514", "876519", "597971", "597974", "597993", "597977", "597980", "597984", "404011", "876524", "876529"], "terms": ["amlodipine", "norvasc"] },
+    { "name": "thiazide", "rxnorm": ["310798", "5487", "2409", "428539", "197498", "197499", "197500", "214618", "214619", "284636", "197885", "197886", "979464", "979468", "283316", "283317", "197887", "979471", "477130"], "terms": ["hydrochlorothiazide", "hctz", "thiazide", "chlorthalidone"] },
     { "name": "betablocker", "rxnorm": ["866427", "6918"], "terms": ["metoprolol", "toprol", "beta blocker"] },
     { "name": "mra", "rxnorm": ["313096", "9997", "298869"], "terms": ["spironolactone", "aldactone", "eplerenone"] }
   ],

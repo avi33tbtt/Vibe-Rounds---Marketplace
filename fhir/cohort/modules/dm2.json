@@ -2,7 +2,7 @@
   "schema": "vibe-rounds-disease-module/2",
   "key": "dm2",
   "title": "Type 2 diabetes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "demo",
   "rules": { "id": "dm2.rules", "version": "0.1.0", "checksum": "sha256:21ebfb2fa788ca81adc6ed69afe015b76069244232f885057f01ee4be319d0ad" },
   "_comment": "Codes copied from the case app (case-dm-htn.js, terminology.js) so both apps agree. ICD10 codes are prefixes. All numbers are DEMO values, clinician review needed. Band cut-offs hba1cBand1..3 are used in order for control.bands.",
@@ -18,15 +18,15 @@
     { "name": "ldl", "loinc": "18262-6", "unit": "mg/dL" }
   ],
   "drugClasses": [
-    { "name": "metformin", "rxnorm": ["861007", "6809"], "terms": ["metformin", "glucophage"] },
-    { "name": "sulfonylurea", "rxnorm": ["310488", "4821"], "terms": ["glipizide", "glucotrol", "sulfonylurea"] },
-    { "name": "dpp4", "rxnorm": ["665033", "593411"], "terms": ["sitagliptin", "januvia"] },
-    { "name": "sglt2i", "rxnorm": ["1545653"], "terms": ["empagliflozin", "jardiance", "sglt2 inhibitor"] },
+    { "name": "metformin", "rxnorm": ["861007", "6809", "1810997", "1811002", "1811006", "1811010", "1593058", "1593068", "1940496", "1593070", "1593072", "1862685", "1862691", "1862695", "1862700", "1243827", "1243842", "2709470", "2709477", "1243846", "2709482", "1545149", "1545150", "1545157", "1545161", "1545164", "1486436", "1664314", "1665367", "1664323", "1664326", "1664315", "352381", "861731", "861736", "861740", "729717", "861769", "2709488", "861819", "2709491"], "terms": ["metformin", "glucophage"] },
+    { "name": "sulfonylurea", "rxnorm": ["310488", "4821", "25789", "199245", "199246", "153842", "199247", "1361493", "1361495", "352381", "861731", "861736", "861740"], "terms": ["glipizide", "glucotrol", "sulfonylurea", "glimepiride"] },
+    { "name": "dpp4", "rxnorm": ["665033", "593411", "1243827", "1243842", "2709470", "2709477", "1243846", "2709482", "729717", "861769", "2709488", "861819", "2709491"], "terms": ["sitagliptin", "januvia", "teneligliptin"] },
+    { "name": "sglt2i", "rxnorm": ["1545653", "1810997", "1811002", "1811006", "1811010", "1593058", "1593068", "1940496", "1593070", "1593072", "1862685", "1862691", "1862695", "1862700", "1545149", "1545150", "1545157", "1545161", "1545164", "1486436", "1664314", "1665367", "1664323", "1664326", "1664315"], "terms": ["empagliflozin", "jardiance", "sglt2 inhibitor"] },
     { "name": "glp1ra", "rxnorm": ["1551291"], "terms": ["dulaglutide", "trulicity", "glp-1 agonist"] },
     { "name": "insulin", "rxnorm": ["311041", "274783"], "terms": ["insulin", "glargine", "lantus"] },
-    { "name": "statin", "rxnorm": ["617310", "83367"], "terms": ["atorvastatin", "lipitor"] },
-    { "name": "acei", "rxnorm": ["314077", "29046"], "terms": ["lisinopril", "zestril"] },
-    { "name": "arb", "rxnorm": ["979492", "52175", "73494", "282755", "205304", "205305"], "terms": ["losartan", "cozaar", "telmisartan"] }
+    { "name": "statin", "rxnorm": ["617310", "83367", "404773", "597987", "597967", "597990", "404013", "597971", "597974", "597993", "597977", "597980", "597984", "404011"], "terms": ["atorvastatin", "lipitor"] },
+    { "name": "acei", "rxnorm": ["314077", "29046", "214618", "197885", "197886", "197887"], "terms": ["lisinopril", "zestril"] },
+    { "name": "arb", "rxnorm": ["979492", "52175", "73494", "282755", "205304", "205305", "901212", "876514", "876519", "876524", "876529", "214619", "284636", "979464", "979468", "283316", "283317", "979471", "477130"], "terms": ["losartan", "cozaar", "telmisartan"] }
   ],
   "control": {
     "lab": "hba1c",

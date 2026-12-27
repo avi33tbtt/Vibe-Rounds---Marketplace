@@ -2,7 +2,7 @@
   "schema": "vibe-rounds-disease-module/2",
   "key": "ckd",
   "title": "Chronic kidney disease",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "demo",
   "rules": { "id": "ckd.rules", "version": "0.1.0", "checksum": "sha256:522ad1a5a3947d944dfbaabee3c9cafa82e3e852519be139770bfc863d8ba12d" },
   "_comment": "Task F4: proof that a disease is added with data only. Codes follow the case app (terminology.js: SNOMED 709044004) and the CKD complication already in dm2.json (ICD10 N18 prefix). Control is the latest UACR below the albuminuria line (an albuminuria measure, not a kidney-function goal). All numbers are DEMO values, clinician review needed.",
@@ -21,10 +21,10 @@
     { "name": "creatinine", "loinc": "38483-4", "unit": "mg/dL" }
   ],
   "drugClasses": [
-    { "name": "acei", "rxnorm": ["314077", "29046"], "terms": ["lisinopril", "zestril"] },
-    { "name": "arb", "rxnorm": ["979492", "52175"], "terms": ["losartan", "cozaar"] },
-    { "name": "sglt2i", "rxnorm": ["1545653", "1488564", "1373458"], "terms": ["empagliflozin", "dapagliflozin", "canagliflozin", "sglt2"] },
-    { "name": "metformin", "rxnorm": ["861007", "6809"], "terms": ["metformin", "glucophage"] }
+    { "name": "acei", "rxnorm": ["314077", "29046", "214618", "197885", "197886", "197887"], "terms": ["lisinopril", "zestril"] },
+    { "name": "arb", "rxnorm": ["979492", "52175", "73494", "282755", "205304", "205305", "901212", "876514", "876519", "876524", "876529", "214619", "284636", "979464", "979468", "283316", "283317", "979471", "477130"], "terms": ["losartan", "cozaar", "telmisartan"] },
+    { "name": "sglt2i", "rxnorm": ["1545653", "1488564", "1373458", "1810997", "1811002", "1811006", "1811010", "1593058", "1593068", "1940496", "1593070", "1593072", "1862685", "1862691", "1862695", "1862700", "1545149", "1545150", "1545157", "1545161", "1545164", "1486436", "1664314", "1665367", "1664323", "1664326", "1664315"], "terms": ["empagliflozin", "dapagliflozin", "canagliflozin", "sglt2"] },
+    { "name": "metformin", "rxnorm": ["861007", "6809", "1810997", "1811002", "1811006", "1811010", "1593058", "1593068", "1940496", "1593070", "1593072", "1862685", "1862691", "1862695", "1862700", "1243827", "1243842", "2709470", "2709477", "1243846", "2709482", "1545149", "1545150", "1545157", "1545161", "1545164", "1486436", "1664314", "1665367", "1664323", "1664326", "1664315", "352381", "861731", "861736", "861740", "729717", "861769", "2709488", "861819", "2709491"], "terms": ["metformin", "glucophage"] }
   ],
   "control": {
     "lab": "uacr",
