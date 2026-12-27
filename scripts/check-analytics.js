@@ -14,7 +14,8 @@ function check(root = path.join(__dirname, '..')) {
     try {
       const r = read(file);
       if (r.format !== 'vcei-analytic/1' || !['case', 'cohort'].includes(r.scope) || name !== `${r.scope}-${r.id}.json` || !/^[a-z0-9-]+\.json$/.test(name)) bad('wrong format, scope, id or file name');
-      if (r.status !== 'draft') bad('status must be draft');
+      if (!['draft', 'reviewed'].includes(r.status)) bad('status must be draft or reviewed');
+      if (r.status === 'reviewed' && !(r.review?.by?.trim?.() && /^\d{4}-\d{2}-\d{2}$/.test(r.review?.date))) bad('only a draft may lack review.by and review.date');
       if (!r.title || !Array.isArray(r.runsAs) || !r.runsAs.length) { bad('title and runsAs are required'); continue; }
       if (roles.get(file) !== 'analytic') bad('not listed in fhir/manifest.json with role analytic');
       if (r.scope === 'case') {

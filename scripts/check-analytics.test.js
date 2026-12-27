@@ -20,3 +20,8 @@ test('unknown analytic, unlisted record and unknown case id fail', () => {
   assert.match(check(repo(good, false)).join(), /catalog\.json/);
   assert.match(check(repo({ ...good, scope: 'case', requires: undefined, runsAs: ['nope'] })).join(), /Case app has no analytic/);
 });
+test('a reviewed record needs review.by and review.date', () => {
+  const reviewed = { ...good, status: 'reviewed' };
+  assert.match(check(repo(reviewed)).join(), /review\.by/);
+  assert.deepEqual(check(repo({ ...reviewed, review: { by: 'A', date: '2026-12-27' } })), []);
+});

@@ -40,6 +40,22 @@ function checkLinks(root, manifest) {
   return problems;
 }
 
+// emr/reviews.json: who says they reviewed a published form version, and when. The name is not verified.
+function checkReviews(root, manifest) {
+  const problems = [], bad = why => problems.push(`emr/reviews.json: ${why}`), seen = new Set();
+  try {
+    const file = JSON.parse(fs.readFileSync(path.join(root, 'emr/reviews.json')));
+    if (file.format !== 'vcei-emr-reviews/1' || !Array.isArray(file.reviews)) return ['emr/reviews.json: wrong format'];
+    for (const r of file.reviews) {
+      if (!manifest.files.some(f => f.id === r.id && f.version === r.version)) bad(`no form ${r.id} ${r.version}`);
+      if (!(typeof r.by === 'string' && r.by.trim() && /^\d{4}-\d{2}-\d{2}$/.test(r.date))) bad(`${r.id} ${r.version}: by and date are required`);
+      if (seen.has(`${r.id} ${r.version}`)) bad(`${r.id} ${r.version} is listed twice`);
+      seen.add(`${r.id} ${r.version}`);
+    }
+  } catch (e) { bad(e.message); }
+  return problems;
+}
+
 function check(root = path.join(__dirname, '..')) {
   if (!fs.existsSync(path.join(root, 'emr'))) return [];
   const problems = [];
@@ -58,7 +74,8 @@ function check(root = path.join(__dirname, '..')) {
     } catch (e) { bad(e.message); }
   }
   if (fs.existsSync(path.join(root, 'emr/links.json'))) problems.push(...checkLinks(root, manifest));
-  const listed = new Set(['emr/manifest.json', 'emr/links.json', ...manifest.files.map(f => f.path)]);
+  if (fs.existsSync(path.join(root, 'emr/reviews.json'))) problems.push(...checkReviews(root, manifest));
+  const listed = new Set(['emr/manifest.json', 'emr/links.json', 'emr/reviews.json', ...manifest.files.map(f => f.path)]);
   const walk = d => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
   for (const p of walk('emr')) if (!listed.has(p)) problems.push(`${p}: not in emr/manifest.json`);
   return problems;

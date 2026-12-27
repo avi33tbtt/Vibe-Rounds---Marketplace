@@ -29,6 +29,8 @@ Nothing installs or runs by itself: a user chooses. Show drafts as drafts.
 - `coverage: partial`: show `missing` next to the result.
 - If you lack any analytic in `runsAs`, or the required content, say so and do not run.
 
+**Review.** A form package or analytic with `status: reviewed` carries `review: { by, date }` (`date` as YYYY-MM-DD). The name is typed by the publisher and not verified: show it as a claim. A review holds for that version or file content only; an edit goes back to `draft`.
+
 **Way B, from a form**: read `fhir/forms/<id>/manifest.json` (`vcei-package/1`). Verify its `files` against its own checksums too.
 - `links.case = { pathway, profile }`: install both, then run the pathway.
 - `links.cohort = { module }`: install the module and rules, then run its analytics.
@@ -38,3 +40,5 @@ Nothing installs or runs by itself: a user chooses. Show drafts as drafts.
 ## Not covered
 Forms under `emr/` have their own list, `emr/manifest.json`. Their analytics links are in `emr/links.json` (`vcei-emr-links/1`, present only once something is linked):
 `forms: [{ id, version, analytics: [path] }]`. A link holds for that form version only. Take each analytic from the verified files in `fhir/manifest.json` and run it as in way A. `links.json` itself is not checksummed. A link does not move data: results need records with the LOINC codes and units the analytic expects.
+
+Reviews of these forms are in `emr/reviews.json` (`vcei-emr-reviews/1`, present only once something is reviewed): `reviews: [{ id, version, by, date }]`. A review holds for that form version only, and the form file itself does not change. The same claim warning applies. `reviews.json` is not checksummed.
