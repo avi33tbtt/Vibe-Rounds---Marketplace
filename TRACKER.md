@@ -8,7 +8,7 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H09
+## Next: H10
 
 Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
 
@@ -30,7 +30,7 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [x] | H06 | Cohort | RxNorm ingredient and brand relations | Ingredient finds its products only |
 | [x] | H07 | Cohort | ICD-10 category and block roll-up | E11 finds E11.9 |
 | [x] | H08 | Cohort | LOINC groups with unit guard | Same test groups; other units not compared |
-| [ ] | H09 | Cohort | Load SNOMED attribute relationships | Counts match fixture |
+| [x] | H09 | Cohort | Load SNOMED attribute relationships | Counts match fixture |
 | [ ] | H10 | Cohort | ECL subset engine | Hand-computed answers; unsupported syntax refused |
 | [ ] | H11 | Cohort | ECL box and saved concept sets | Browser check; same numbers after reload |
 | [ ] | H12 | Cohort | Keep every coding at import (decide first) | Local plus SNOMED coding found either way |
@@ -87,3 +87,4 @@ Earlier tasks:
 - 2026-12-27 H06: Cohort reads RxNorm links by relationship name and rolls up `rx` with "Include subtypes": an ingredient finds its generic, brand and combination products; brand names are kept from linking one ingredient to another. Analytics that count records or distinct drugs use the records as recorded; pathways keep medicines exact. `check:rollup` (made-up fixture), `check:concepts`, `check:disease`, parity and `npm test` (without PGlite) pass. Not tried on a real RXNREL.RRF or in a browser. Existing links must be loaded again with replace, then Initialize Schema. The Case app still reads RxNorm links the old way.
 - 2026-12-27 H07: Cohort ICD-10 category, subcategory and block roll-up confirmed through the real loader (E11 finds E11.9; block E10-E14 finds E10 and E11). Fixed a loader loop that put a block under E10; custom queries can name a block. `check:rollup`, `check:concepts` and `npm test` (without PGlite) pass. Reload ICD-10 files with replace if blocks were loaded before. Not tried on a real release or in a browser; undotted codes do not roll up.
 - 2026-12-27 H08: Cohort query builder and pattern blocks group LOINC codes with the same component, property, system and scale under "include descendants"; method and units shown; a value rule still compares one unit and lists the others. Analytics "Include subtypes" unchanged; Component Hierarchy file (optional) not done. `npm test`, `test:blocks`, `check:rollup` pass. `check:pbuilder` passes with its `pattern-compile-check` section skipped: that section already fails on a missing column (seen before H06). Loinc.csv must be loaded again. Not tried with a real release or in a browser. Open: the Case app still has the ICD-10 block parent bug fixed in Cohort at H07.
+- 2026-12-27 H09: the Cohort RF2 relationships loader keeps active non "is a" relationships in `snomed_attr`; reload with replace replaces them, clearing the hierarchy clears them, and the status route reports the count (not shown on screen). `check:rollup` (made-up rows) and `npm test` pass. Not tried on a real release. The relationships file must be loaded again.
