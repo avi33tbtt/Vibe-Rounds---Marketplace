@@ -19,3 +19,5 @@ jobs:
       - run: node --test scripts/check-analytics.test.js
       - run: node scripts/check-capabilities.js
       - run: node --test scripts/check-capabilities.test.js
+      - run: node scripts/check-pathways.mjs
+      - run: node --test scripts/check-pathways.test.mjs
