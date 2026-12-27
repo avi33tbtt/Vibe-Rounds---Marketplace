@@ -8,9 +8,9 @@ Plan: [PLAN.md](PLAN.md). Prototype, synthetic data only.
 - Commit messages start with the task id.
 - If a task turns out bigger than one session, split it here first.
 
-## Next: H12
+## Next: H12b
 
-Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12, continue with U1. Order across all apps: "Order across apps" in that plan.
+Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App/blob/main/docs/HIERARCHY_PLAN.md). They come before U1; `HC` rows are the Case app, `HM1` is content; details are in the same plan. After H12c, continue with U1. Order across all apps: "Order across apps" in that plan.
 
 | Done | ID | Repo | Task | Check |
 |---|---|---|---|---|
@@ -33,7 +33,9 @@ Code meaning tasks. Plan: [HIERARCHY_PLAN.md](https://github.com/avi33tbtt/VibeR
 | [x] | H09 | Cohort | Load SNOMED attribute relationships | Counts match fixture |
 | [x] | H10 | Cohort | ECL subset engine | Hand-computed answers; unsupported syntax refused |
 | [x] | H11 | Cohort | ECL box and saved concept sets | Browser check; same numbers after reload |
-| [ ] | H12 | Cohort | Keep every coding at import (decide first) | Local plus SNOMED coding found either way |
+| [x] | H12a | Cohort | Match every coding: conditions and procedures in Run analytics | Local plus SNOMED coding found either way |
+| [ ] | H12b | Cohort | Same for labs, medicines, allergies and immunizations | As H12a; a lab value counted once |
+| [ ] | H12c | Cohort | Other readers of the code columns: find any coding, or say on screen | One test each |
 
 Earlier tasks:
 
@@ -90,3 +92,4 @@ Earlier tasks:
 - 2026-12-27 H09: the Cohort RF2 relationships loader keeps active non "is a" relationships in `snomed_attr`; reload with replace replaces them, clearing the hierarchy clears them, and the status route reports the count (not shown on screen). `check:rollup` (made-up rows) and `npm test` pass. Not tried on a real release. The relationships file must be loaded again.
 - 2026-12-27 H10: Cohort `ecl.js` turns the ECL subset into one parameterised query over `snomed_isa` and `snomed_attr`; other features are refused by name. `ecl.test.js` (in `npm test`, which passes) and `check:ecl` (made-up fixture on PGlite) pass. Not wired to a screen (H11, which should add a statement timeout) and not tried on a real release.
 - 2026-12-27 H11: ECL box in the Cohort code picker: preview with patient counts, save by name, use the codes. `ecl-ui.check.py` 7/7 (saved set gives the same numbers after reload), `code-picker-modal.check.py`, `npm test` and `test:blocks` pass. The browser check drove the query builder, not a pattern block, with sign-in off; made-up data. Deleting a saved set has a route but no button. H12 is marked "decide first" in the plan.
+- 2026-12-27 H12a: H12 split into H12a to H12c; owner chose to match every coding. Cohort catalog analytics and disease modules (V2 to V5) find a condition or procedure by any of its codes, preferred SNOMED CT then ICD-10 for listing; read from the stored JSON, so batches already imported are covered and numbers change there only for records with several codes. `check:codings` (166 runs: same results with a local code before or after SNOMED as without it), import and search through a running server on PostgreSQL, `check:rollup`, `check:concepts`, `check:disease`, parity, `check:ecl` and `npm test` (without PGlite) pass. Also fixed: a tie at the last place in condition incidence now breaks by code. `check:disease:e2e` fails in text mode, with identical output without this change. Not tried in a browser beyond the note's text, or on real data. The Case app still reads the first coding only; no task added.
