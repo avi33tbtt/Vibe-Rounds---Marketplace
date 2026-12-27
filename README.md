@@ -16,4 +16,8 @@ Shared content for the Case and Cohort analytics apps. To read it from another a
 
 Content removed on 2026-12-22 (CCIS, VCF forms, encyclopedia, packs, build scripts) is kept under the tag `pre-slim-2026-12-22` (commit 51778b8).
 
-Plan: [PLAN.md](PLAN.md). Progress: [TRACKER.md](TRACKER.md).
+Plan: [PLAN.md](https://github.com/avi33tbtt/temp/blob/main/records/marketplace/PLAN.md). Progress: [TRACKER.md](https://github.com/avi33tbtt/temp/blob/main/records/marketplace/TRACKER.md).
+
+---
+
+Plans, trackers and logs for this project are kept in [avi33tbtt/temp](https://github.com/avi33tbtt/temp/tree/main/records/marketplace).
