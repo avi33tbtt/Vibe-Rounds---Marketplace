@@ -1,14 +1,20 @@
 {
- "format": "vcei-package/1",
- "id": "ckd-follow-up",
- "version": "0.1.0",
- "status": "draft",
- "files": [
-  {
-   "path": "questionnaire.json",
-   "role": "questionnaire",
-   "sha256": "a9c6c15521ea640501e97b9a45e7561bb9006f1d2d8308c26300481345018f19",
-   "bytes": 9938
-  }
- ]
+  "format": "vcei-package/1",
+  "id": "ckd-follow-up",
+  "version": "0.2.0",
+  "status": "draft",
+  "files": [
+    {
+      "path": "questionnaire.json",
+      "role": "questionnaire",
+      "sha256": "44fe4b8fd9f17f9bb25f43cd784361abbc4b4249637fb516a33e769aa5f0e7aa",
+      "bytes": 9938
+    },
+    {
+      "path": "rules.json",
+      "role": "rules",
+      "sha256": "ce5bcebd11eb9c2c5cdd699cc0c0d4747b7ac716306535836c457b71f85d2ab6",
+      "bytes": 12745
+    }
+  ]
 }

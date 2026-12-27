@@ -1,0 +1,193 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "yearly-review-rules",
+ "status": "draft",
+ "experimental": true,
+ "title": "yearly-review alerts (demo draft)",
+ "description": "Prototype alert rules. Synthetic data only. Not for clinical use.",
+ "action": [
+  {
+   "id": "egfr-60",
+   "title": "eGFR below 60",
+   "description": "eGFR below 60: < 60 mL/min/{1.73_m2}. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "routine",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "KDIGO 2024 CKD guideline, GFR and albuminuria categories"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value < 60"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "33914-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "egfr-30",
+   "title": "eGFR below 30",
+   "description": "eGFR below 30: < 30 mL/min/{1.73_m2}. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "KDIGO 2024 CKD guideline, GFR and albuminuria categories"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value < 30"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "33914-3"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mL/min/{1.73_m2}"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uacr-30",
+   "title": "Raised urine albumin",
+   "description": "Raised urine albumin: >= 30 mg/g. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "KDIGO 2024 CKD guideline, GFR and albuminuria categories"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9318-7"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 30"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "9318-7"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/g"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

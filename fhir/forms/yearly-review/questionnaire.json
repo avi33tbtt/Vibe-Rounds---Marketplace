@@ -2,7 +2,7 @@
  "resourceType": "Questionnaire",
  "id": "yearly-review",
  "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/yearly-review",
- "version": "0.1.0",
+ "version": "0.2.0",
  "name": "YearlyReview",
  "title": "Diabetes and hypertension: yearly review (demo draft)",
  "status": "draft",

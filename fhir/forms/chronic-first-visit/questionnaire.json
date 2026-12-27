@@ -2,7 +2,7 @@
  "resourceType": "Questionnaire",
  "id": "chronic-first-visit",
  "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/chronic-first-visit",
- "version": "0.1.0",
+ "version": "0.2.0",
  "name": "ChronicFirstVisit",
  "title": "Diabetes and hypertension: first visit (demo draft)",
  "status": "draft",

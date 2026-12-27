@@ -2,7 +2,7 @@
  "resourceType": "Questionnaire",
  "id": "diabetes-follow-up",
  "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/diabetes-follow-up",
- "version": "0.2.0",
+ "version": "0.3.0",
  "name": "DiabetesFollowUp",
  "title": "Diabetes: follow-up visit (demo draft)",
  "status": "draft",
