@@ -1,0 +1,70 @@
+{
+  "resourceType": "Questionnaire",
+  "status": "draft",
+  "experimental": true,
+  "title": "U5 code check (synthetic test)",
+  "subjectType": [
+    "Patient"
+  ],
+  "description": "LLM draft. Synthetic data only. Not clinically reviewed. Codes not verified.",
+  "item": [
+    {
+      "linkId": "g1",
+      "text": "Codes",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "q1",
+          "text": "HbA1c",
+          "type": "decimal",
+          "code": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4"
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+              "valueCoding": {
+                "system": "http://unitsofmeasure.org",
+                "code": "%",
+                "display": "%"
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            },
+            {
+              "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/StructureDefinition/chart",
+              "valueCode": "trend"
+            }
+          ]
+        },
+        {
+          "linkId": "q2",
+          "text": "Type 2 diabetes mellitus",
+          "type": "boolean",
+          "code": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006"
+            }
+          ]
+        },
+        {
+          "linkId": "q3",
+          "text": "Taking metformin",
+          "type": "boolean",
+          "code": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "6809"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
