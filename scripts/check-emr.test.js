@@ -20,3 +20,16 @@ test('a listed form passes; a changed checksum or unknown key fails', () => {
   assert.match(check(repo(form, e => ({ ...e, sha256: '0' }))).join(), /differs/);
   assert.match(check(repo({ ...form, script: 'x' })).join(), /unknown key script/);
 });
+
+test('a review names a published form version, a person and a date', () => {
+  const run = review => {
+    const root = repo(form);
+    fs.writeFileSync(path.join(root, 'emr/reviews.json'), JSON.stringify({ format: 'vcei-emr-reviews/1', reviews: [review] }));
+    return check(root).join();
+  };
+  const good = { id: 'x', version: '0.1.0', by: 'A', date: '2026-12-27' };
+  assert.equal(run(good), '');
+  assert.match(run({ ...good, version: '0.2.0' }), /no form/);
+  assert.match(run({ ...good, by: ' ' }), /required/);
+  assert.match(run({ ...good, date: 'today' }), /required/);
+});
