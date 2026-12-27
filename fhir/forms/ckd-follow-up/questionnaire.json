@@ -2,7 +2,7 @@
  "resourceType": "Questionnaire",
  "id": "ckd-follow-up",
  "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/ckd-follow-up",
- "version": "0.2.0",
+ "version": "0.3.0",
  "name": "CkdFollowUp",
  "title": "Chronic kidney disease: follow-up visit (demo draft)",
  "status": "draft",
@@ -109,7 +109,7 @@
   },
   {
    "linkId": "symptoms",
-   "text": "Symptoms",
+   "text": "Symptoms (check answers yourself: not every app raises alerts)",
    "type": "group",
    "item": [
     {

@@ -2,7 +2,7 @@
  "resourceType": "Questionnaire",
  "id": "hypertension-follow-up",
  "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/hypertension-follow-up",
- "version": "0.2.0",
+ "version": "0.3.0",
  "name": "HypertensionFollowUp",
  "title": "Hypertension: follow-up visit (demo draft)",
  "status": "draft",
@@ -201,7 +201,7 @@
   },
   {
    "linkId": "warning",
-   "text": "Warning symptoms",
+   "text": "Warning symptoms (check answers yourself: not every app raises alerts)",
    "type": "group",
    "item": [
     {

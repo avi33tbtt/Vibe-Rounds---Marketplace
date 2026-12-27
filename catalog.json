@@ -3057,7 +3057,7 @@
   },
   {
    "id": "ckd-follow-up",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "status": "draft",
    "title": "Chronic kidney disease: follow-up visit (demo draft)",
    "links": null
@@ -3078,7 +3078,7 @@
   },
   {
    "id": "hypertension-follow-up",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "status": "draft",
    "title": "Hypertension: follow-up visit (demo draft)",
    "links": null

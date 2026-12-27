@@ -1,0 +1,425 @@
+{
+  "format": "vcei-form/1",
+  "id": "hypertension-follow-up",
+  "version": "0.3.0",
+  "status": "draft",
+  "title": "Hypertension: follow-up visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "bp",
+      "title": "Blood pressure and pulse",
+      "fields": [
+        {
+          "id": "sbp",
+          "label": "Systolic, first reading",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 140,
+              "level": "warning",
+              "message": "Systolic above the general target. Systolic above the general target: >= 140 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 180,
+              "level": "critical",
+              "message": "Severe systolic pressure. Severe systolic pressure: >= 180 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dbp",
+          "label": "Diastolic, first reading",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 90,
+              "level": "warning",
+              "message": "Diastolic above the general target. Diastolic above the general target: >= 90 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 110,
+              "level": "critical",
+              "message": "Severe diastolic pressure. Severe diastolic pressure: >= 110 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "sbp2",
+          "label": "Systolic, second reading",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 140,
+              "level": "warning",
+              "message": "Systolic above the general target. Systolic above the general target: >= 140 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 180,
+              "level": "critical",
+              "message": "Severe systolic pressure. Severe systolic pressure: >= 180 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dbp2",
+          "label": "Diastolic, second reading",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 90,
+              "level": "warning",
+              "message": "Diastolic above the general target. Diastolic above the general target: >= 90 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 110,
+              "level": "critical",
+              "message": "Severe diastolic pressure. Severe diastolic pressure: >= 110 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "pulse",
+          "label": "Pulse",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8867-4"
+          },
+          "unit": "/min"
+        }
+      ]
+    },
+    {
+      "id": "treatment",
+      "title": "Taking the treatment",
+      "fields": [
+        {
+          "id": "adherence",
+          "label": "Blood pressure medicine doses taken in the last 7 days",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418633004"
+          },
+          "options": [
+            {
+              "value": "All",
+              "label": "All"
+            },
+            {
+              "value": "Most",
+              "label": "Most"
+            },
+            {
+              "value": "Half or fewer",
+              "label": "Half or fewer"
+            },
+            {
+              "value": "No medicine prescribed",
+              "label": "No medicine prescribed"
+            }
+          ]
+        },
+        {
+          "id": "side-effects",
+          "label": "Side effects from blood pressure medicines",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "401207004"
+          }
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "Warning symptoms",
+      "fields": [
+        {
+          "id": "chest-pain",
+          "label": "Chest pain",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "29857009"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "critical",
+              "message": "Chest pain. Chest pain reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "breathless",
+          "label": "Breathlessness",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267036007"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "warning",
+              "message": "Breathlessness. Breathlessness reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "headache",
+          "label": "Severe headache",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "25064002"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "warning",
+              "message": "Severe headache. Severe headache reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "vision",
+          "label": "Blurred vision",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "111516008"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "warning",
+              "message": "Blurred vision. Blurred vision reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "weakness",
+          "label": "New weakness of the face, arm or leg",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "26544005"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "critical",
+              "message": "New weakness of the face, arm or leg. New weakness of the face, arm or leg reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "speech",
+          "label": "New difficulty speaking",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "29164008"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "critical",
+              "message": "New difficulty speaking. New difficulty speaking reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dizzy",
+          "label": "Dizziness",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "404640003"
+          }
+        }
+      ]
+    },
+    {
+      "id": "labs",
+      "title": "Tests",
+      "fields": [
+        {
+          "id": "potassium",
+          "label": "Potassium",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          },
+          "unit": "mmol/L",
+          "rules": [
+            {
+              "op": "<",
+              "value": 3.5,
+              "level": "warning",
+              "message": "Low potassium. Low potassium: < 3.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 5.5,
+              "level": "warning",
+              "message": "High potassium. High potassium: >= 5.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 6.5,
+              "level": "critical",
+              "message": "Severe high potassium. Severe high potassium: >= 6.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "creatinine",
+          "label": "Creatinine",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          },
+          "unit": "mg/dL"
+        }
+      ]
+    }
+  ]
+}
