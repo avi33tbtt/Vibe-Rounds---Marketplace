@@ -1,0 +1,605 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "chronic-first-visit",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/chronic-first-visit",
+ "version": "0.1.0",
+ "name": "ChronicFirstVisit",
+ "title": "Diabetes and hypertension: first visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed. Code 000000 means no checked code yet.",
+ "item": [
+  {
+   "linkId": "history",
+   "text": "Diagnosis and history",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "dm-years",
+     "text": "Years since diabetes was diagnosed",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "htn-years",
+     "text": "Years since hypertension was diagnosed",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "heart",
+     "text": "Past heart disease",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "stroke",
+     "text": "Past stroke",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "kidney",
+     "text": "Past kidney disease",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fh-dm",
+     "text": "Family history of diabetes",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "160303001"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fh-htn",
+     "text": "Family history of hypertension",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "160357008"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "lifestyle",
+   "text": "Lifestyle",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "tobacco",
+     "text": "Tobacco smoking",
+     "type": "choice",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "72166-2"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Never"
+      },
+      {
+       "valueString": "Former"
+      },
+      {
+       "valueString": "Current"
+      }
+     ]
+    },
+    {
+     "linkId": "alcohol",
+     "text": "Alcohol use",
+     "type": "choice",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "11331-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "None"
+      },
+      {
+       "valueString": "Past"
+      },
+      {
+       "valueString": "Current"
+      }
+     ]
+    },
+    {
+     "linkId": "activity",
+     "text": "Days a week with moderate or hard activity",
+     "type": "integer",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "89555-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "d/wk",
+        "display": "d/wk"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "salt",
+     "text": "Salt intake",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Low"
+      },
+      {
+       "valueString": "Usual"
+      },
+      {
+       "valueString": "High"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "body",
+   "text": "Body measures and blood pressure",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "height",
+     "text": "Height",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8302-2"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "cm",
+        "display": "cm"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "weight",
+     "text": "Weight",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "kg",
+        "display": "kg"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "bmi",
+     "text": "Body mass index",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "39156-5"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "kg/m2",
+        "display": "kg/m2"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+       "valueExpression": {
+        "language": "text/fhirpath",
+        "expression": "(%resource.repeat(item).where(linkId='weight').answer.value / (%resource.repeat(item).where(linkId='height').answer.value / 100).power(2)).round(1)"
+       }
+      }
+     ],
+     "readOnly": true
+    },
+    {
+     "linkId": "waist",
+     "text": "Waist circumference",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8280-0"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "cm",
+        "display": "cm"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "sbp",
+     "text": "Systolic",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "dbp",
+     "text": "Diastolic",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "labs",
+   "text": "Baseline tests",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "hba1c",
+     "text": "HbA1c",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "%",
+        "display": "%"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fpg",
+     "text": "Fasting glucose",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "1558-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "creatinine",
+     "text": "Creatinine",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "egfr",
+     "text": "eGFR",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mL/min/{1.73_m2}",
+        "display": "mL/min/{1.73_m2}"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "potassium",
+     "text": "Potassium",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mmol/L",
+        "display": "mmol/L"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "uacr",
+     "text": "Urine albumin/creatinine ratio",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "9318-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/g",
+        "display": "mg/g"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "ldl",
+     "text": "LDL cholesterol",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "18262-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

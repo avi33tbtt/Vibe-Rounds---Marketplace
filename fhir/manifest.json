@@ -381,6 +381,54 @@
         "commit": "76862b14d1e488eca4ef47b5b6f13563c444ec82",
         "path": "capabilities/survival/manifest.json"
       }
+    },
+    {
+      "path": "fhir/forms/chronic-first-visit/questionnaire.json",
+      "role": "form",
+      "sha256": "683fa3b84e956dbe61b30b8dffb5b2a40b5f5c7b911b71015b1d416400d2ed6d",
+      "bytes": 13819
+    },
+    {
+      "path": "fhir/forms/chronic-first-visit/manifest.json",
+      "role": "form-package",
+      "sha256": "b1534636089a8de4a085e196e81e1e67e47ba305a106c5bf4beadfed868d00e7",
+      "bytes": 287
+    },
+    {
+      "path": "fhir/forms/diabetes-follow-up/questionnaire.json",
+      "role": "form",
+      "sha256": "26a78b9d936d9f63d6afdad9f0689c8e9eea4c547c5fea7844cd3b6891647ea5",
+      "bytes": 6768
+    },
+    {
+      "path": "fhir/forms/diabetes-follow-up/manifest.json",
+      "role": "form-package",
+      "sha256": "f066d729fa7b6aad11ad3da3c15307f4d8bb548a594f69bc453dc05151e3b475",
+      "bytes": 285
+    },
+    {
+      "path": "fhir/forms/hypertension-follow-up/questionnaire.json",
+      "role": "form",
+      "sha256": "793d850621f9fa865f4004106bb816d9ffae3d29136b4cb6829b73076e718086",
+      "bytes": 8742
+    },
+    {
+      "path": "fhir/forms/hypertension-follow-up/manifest.json",
+      "role": "form-package",
+      "sha256": "ab2c77c1a39053fb8c40d1d64fd1da9688b82dab1367b0a8b7276abc03e48039",
+      "bytes": 289
+    },
+    {
+      "path": "fhir/forms/yearly-review/questionnaire.json",
+      "role": "form",
+      "sha256": "53152fa18d2bc7c41870ed9be8ba247abd15124e85c3b12f313f5540f9b33f67",
+      "bytes": 5164
+    },
+    {
+      "path": "fhir/forms/yearly-review/manifest.json",
+      "role": "form-package",
+      "sha256": "4cfa17cd6116a6241d31c19d0a694e79c4b62a08d453d7c4690437b65c9f6c2c",
+      "bytes": 280
     }
   ],
   "case": {

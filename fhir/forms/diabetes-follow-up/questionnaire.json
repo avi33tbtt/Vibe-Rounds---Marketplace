@@ -1,0 +1,302 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "diabetes-follow-up",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/diabetes-follow-up",
+ "version": "0.2.0",
+ "name": "DiabetesFollowUp",
+ "title": "Diabetes: follow-up visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed.",
+ "item": [
+  {
+   "linkId": "glucose",
+   "text": "Sugar control",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "hba1c",
+     "text": "HbA1c",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "%",
+        "display": "%"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fpg",
+     "text": "Fasting glucose",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "1558-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "low-sugar",
+     "text": "Low-sugar episodes since the last visit",
+     "type": "integer",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "302866003"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "treatment",
+   "text": "Taking the treatment",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "adherence",
+     "text": "Medicine doses taken in the last 7 days",
+     "type": "choice",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "418633004"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "All"
+      },
+      {
+       "valueString": "Most"
+      },
+      {
+       "valueString": "Half or fewer"
+      },
+      {
+       "valueString": "No medicine prescribed"
+      }
+     ]
+    },
+    {
+     "linkId": "side-effects",
+     "text": "Side effects from diabetes medicines",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "401207004"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "feet",
+   "text": "Foot symptoms",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "foot-numb",
+     "text": "Numbness in the feet",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "309537005"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "foot-tingling",
+     "text": "Tingling or pins and needles in the feet",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "62507009"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "foot-burning",
+     "text": "Burning feeling in the feet",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "90673000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "foot-ulcer",
+     "text": "Foot ulcer",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "95345008"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "body",
+   "text": "Weight and blood pressure",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "weight",
+     "text": "Weight",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "kg",
+        "display": "kg"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "sbp",
+     "text": "Systolic",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "dbp",
+     "text": "Diastolic",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "8462-4"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mm[Hg]"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

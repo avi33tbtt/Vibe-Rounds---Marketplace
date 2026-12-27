@@ -1,0 +1,228 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "yearly-review",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/yearly-review",
+ "version": "0.1.0",
+ "name": "YearlyReview",
+ "title": "Diabetes and hypertension: yearly review (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed.",
+ "item": [
+  {
+   "linkId": "labs",
+   "text": "Yearly tests",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "egfr",
+     "text": "eGFR",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mL/min/{1.73_m2}",
+        "display": "mL/min/{1.73_m2}"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "uacr",
+     "text": "Urine albumin/creatinine ratio",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "9318-7"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/g",
+        "display": "mg/g"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "ldl",
+     "text": "LDL cholesterol",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "18262-6"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mg/dL",
+        "display": "mg/dL"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "exams",
+   "text": "Examinations and risk",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "eye-exam",
+     "text": "Eye examination done this year",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "36228007"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "foot-exam",
+     "text": "Foot examination done this year",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "401191002"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "heart-risk",
+     "text": "Heart disease risk from assessment",
+     "type": "choice",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "441829007"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Low"
+      },
+      {
+       "valueString": "Moderate"
+      },
+      {
+       "valueString": "High"
+      },
+      {
+       "valueString": "Not assessed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "prevention",
+   "text": "Vaccines and self-care",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "flu",
+     "text": "Influenza vaccine in the last 12 months",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "86198006"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "pneumococcal",
+     "text": "Pneumococcal vaccine ever given",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "12866006"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "education",
+     "text": "Diabetes self-care education given this year",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "385805005"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
