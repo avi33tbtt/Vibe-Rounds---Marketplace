@@ -1,20 +1,20 @@
 {
   "format": "vcei-package/1",
   "id": "ckd-follow-up",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "files": [
     {
       "path": "questionnaire.json",
       "role": "questionnaire",
-      "sha256": "44fe4b8fd9f17f9bb25f43cd784361abbc4b4249637fb516a33e769aa5f0e7aa",
-      "bytes": 9938
+      "sha256": "870d0befc13ee5eacb37a28dd060644c32078e7d4871ec913de71e3e1792d712",
+      "bytes": 9992
     },
     {
       "path": "rules.json",
       "role": "rules",
-      "sha256": "ce5bcebd11eb9c2c5cdd699cc0c0d4747b7ac716306535836c457b71f85d2ab6",
-      "bytes": 12745
+      "sha256": "19a4aaeffbbade16ef3973fec846edb40153580d722916b301a7b491d2ef7816",
+      "bytes": 13678
     }
   ]
 }

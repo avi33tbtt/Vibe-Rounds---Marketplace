@@ -432,6 +432,294 @@
      ]
     }
    ]
+  },
+  {
+   "id": "sym-chest-pain",
+   "title": "Chest pain",
+   "description": "Chest pain reported. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "stat",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "No guideline source yet: project default awaiting clinician review"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "29857009"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(boolean) = true"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "29857009"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sym-weakness",
+   "title": "New weakness of the face, arm or leg",
+   "description": "New weakness of the face, arm or leg reported. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "stat",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "No guideline source yet: project default awaiting clinician review"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "26544005"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(boolean) = true"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "26544005"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sym-speech",
+   "title": "New difficulty speaking",
+   "description": "New difficulty speaking reported. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "stat",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "No guideline source yet: project default awaiting clinician review"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "29164008"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(boolean) = true"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "29164008"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sym-breathless",
+   "title": "Breathlessness",
+   "description": "Breathlessness reported. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "No guideline source yet: project default awaiting clinician review"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "267036007"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(boolean) = true"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "267036007"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sym-headache",
+   "title": "Severe headache",
+   "description": "Severe headache reported. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "No guideline source yet: project default awaiting clinician review"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "25064002"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(boolean) = true"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "25064002"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sym-vision",
+   "title": "Blurred vision",
+   "description": "Blurred vision reported. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "No guideline source yet: project default awaiting clinician review"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "111516008"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(boolean) = true"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://snomed.info/sct",
+         "code": "111516008"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,432 @@
+{
+  "format": "vcei-form/1",
+  "id": "ckd-follow-up",
+  "version": "0.3.0",
+  "status": "draft",
+  "title": "Chronic kidney disease: follow-up visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "disease",
+      "title": "Cause and stage",
+      "fields": [
+        {
+          "id": "cause",
+          "label": "Main cause of kidney disease",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Diabetes",
+              "label": "Diabetes"
+            },
+            {
+              "value": "Hypertension",
+              "label": "Hypertension"
+            },
+            {
+              "value": "Glomerular disease",
+              "label": "Glomerular disease"
+            },
+            {
+              "value": "Other",
+              "label": "Other"
+            },
+            {
+              "value": "Unknown",
+              "label": "Unknown"
+            }
+          ]
+        },
+        {
+          "id": "stage",
+          "label": "Stage of kidney disease",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "431855005",
+              "label": "Stage 1",
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "431855005"
+              }
+            },
+            {
+              "value": "431856006",
+              "label": "Stage 2",
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "431856006"
+              }
+            },
+            {
+              "value": "433144002",
+              "label": "Stage 3",
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "433144002"
+              }
+            },
+            {
+              "value": "431857002",
+              "label": "Stage 4",
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "431857002"
+              }
+            },
+            {
+              "value": "433146000",
+              "label": "Stage 5",
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "433146000"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "title": "Symptoms",
+      "fields": [
+        {
+          "id": "swelling",
+          "label": "Swelling",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267038008"
+          }
+        },
+        {
+          "id": "fatigue",
+          "label": "Tiredness",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "84229001"
+          }
+        },
+        {
+          "id": "appetite",
+          "label": "Loss of appetite",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "79890006"
+          }
+        },
+        {
+          "id": "nausea",
+          "label": "Nausea",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "422587007"
+          }
+        },
+        {
+          "id": "itching",
+          "label": "Itching",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418363000"
+          }
+        },
+        {
+          "id": "breathless",
+          "label": "Breathlessness",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267036007"
+          },
+          "rules": [
+            {
+              "op": "=",
+              "value": true,
+              "level": "warning",
+              "message": "Breathlessness. Breathlessness reported. Draft, not reviewed.",
+              "source": "No guideline source yet: project default awaiting clinician review",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "low-urine",
+          "label": "Passing much less urine",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "83128009"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Medicines that can harm the kidneys",
+      "fields": [
+        {
+          "id": "nsaid",
+          "label": "Anti-inflammatory painkillers taken since the last visit",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "16403005"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bp",
+      "title": "Blood pressure",
+      "fields": [
+        {
+          "id": "sbp",
+          "label": "Systolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 130,
+              "level": "warning",
+              "message": "Systolic above the kidney disease target. Systolic above the kidney disease target: >= 130 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 180,
+              "level": "critical",
+              "message": "Severe systolic pressure. Severe systolic pressure: >= 180 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dbp",
+          "label": "Diastolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 80,
+              "level": "warning",
+              "message": "Diastolic above the kidney disease target. Diastolic above the kidney disease target: >= 80 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 110,
+              "level": "critical",
+              "message": "Severe diastolic pressure. Severe diastolic pressure: >= 110 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "labs",
+      "title": "Tests",
+      "fields": [
+        {
+          "id": "egfr",
+          "label": "eGFR",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          },
+          "unit": "mL/min/{1.73_m2}",
+          "rules": [
+            {
+              "op": "<",
+              "value": 60,
+              "level": "info",
+              "message": "eGFR below 60. eGFR below 60: < 60 mL/min/{1.73_m2}. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            },
+            {
+              "op": "<",
+              "value": 30,
+              "level": "warning",
+              "message": "eGFR below 30. eGFR below 30: < 30 mL/min/{1.73_m2}. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "uacr",
+          "label": "Urine albumin/creatinine ratio",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          },
+          "unit": "mg/g",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 30,
+              "level": "warning",
+              "message": "Raised urine albumin. Raised urine albumin: >= 30 mg/g. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "potassium",
+          "label": "Potassium",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          },
+          "unit": "mmol/L",
+          "rules": [
+            {
+              "op": "<",
+              "value": 3.5,
+              "level": "warning",
+              "message": "Low potassium. Low potassium: < 3.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 5.5,
+              "level": "warning",
+              "message": "High potassium. High potassium: >= 5.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 6.5,
+              "level": "critical",
+              "message": "Severe high potassium. Severe high potassium: >= 6.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "creatinine",
+          "label": "Creatinine",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          },
+          "unit": "mg/dL"
+        },
+        {
+          "id": "hb",
+          "label": "Haemoglobin",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "718-7"
+          },
+          "unit": "g/dL"
+        }
+      ]
+    }
+  ]
+}

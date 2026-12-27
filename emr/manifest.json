@@ -2,11 +2,25 @@
   "format": "vcei-emr-manifest/1",
   "files": [
     {
+      "path": "emr/forms/ckd-follow-up/0.3.0.json",
+      "id": "ckd-follow-up",
+      "version": "0.3.0",
+      "sha256": "66b7d5a4b2a5fcc2fcaf2492b5ec1693c6c6cf7d923b6472851aada49f198615",
+      "bytes": 12054
+    },
+    {
       "path": "emr/forms/dm2-monitoring/0.2.0.json",
       "id": "dm2-monitoring",
       "version": "0.2.0",
       "sha256": "148de192bba3b59c925b85ed6bce013defbf1bb6bf2826da50e2de0da92f4505",
       "bytes": 5577
+    },
+    {
+      "path": "emr/forms/hypertension-follow-up/0.3.0.json",
+      "id": "hypertension-follow-up",
+      "version": "0.3.0",
+      "sha256": "851065c47ed16dad20f4c336677a6c022f29ee8b361e48037a08ae869ed4ad69",
+      "bytes": 12827
     },
     {
       "path": "emr/forms/vcei-hypertension-bp/0.1.0.json",
