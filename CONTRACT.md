@@ -18,6 +18,7 @@ Fetch each file you use and compare its length and SHA-256 with the manifest. On
 | `disease-module`, `disease-rules` | `fhir/cohort/modules/...` | Cohort module and rule pack |
 | `analytic` | `fhir/analytics/<scope>-<id>.json` | One analytic to run (way A) |
 | `form-package`, `form`, `form-rules` | `fhir/forms/<id>/` | Form, its alert rules and links (way B) |
+| `care-pathway` | `fhir/pathways/<id>.json` | Care pathway (`vie-pathway/1`) for V-VIE: care elements, evidence, needs. Not the same as a Case `template`. The Case and Cohort apps ignore it |
 | `capability` | `fhir/capabilities/<id>.json` | Manifest of a research-engine capability. The Case and Cohort apps ignore it. Listing it grants nothing |
 
 ## 4. Run
