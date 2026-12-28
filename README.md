@@ -13,6 +13,7 @@ Shared content for the Case and Cohort analytics apps. To read it from another a
 - `fhir/capabilities/<id>.json`: capability manifests for the Research Intelligence Engine (role `capability`). Check with `node scripts/check-capabilities.js`.
 - `catalog.json`: browsable listing of the Case and Cohort analytics. Its `diseases` list groups them by disease; rebuild it with `node scripts/catalog-diseases.js`.
 - `index.json`: intentionally empty. The apps' loader requires it.
+- To add a disease, follow [ADDING-A-DISEASE.md](ADDING-A-DISEASE.md).
 
 Content removed on 2026-12-22 (CCIS, VCF forms, encyclopedia, packs, build scripts) is kept under the tag `pre-slim-2026-12-22` (commit 51778b8).
 
