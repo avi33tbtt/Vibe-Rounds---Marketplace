@@ -1,7 +1,7 @@
 {
   "schema": "vibe-cohort-rules/1",
   "id": "ckd.rules",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "demo",
   "_comment": "Rule pack of the ckd profile: every number is a DEMO value, no clinician has reviewed it.",
   "publisher": "vibe-rounds",
@@ -10,6 +10,13 @@
   "compatibleApps": [{ "app": "cohort" }],
   "dataEgress": "none",
   "thresholds": {
+    "sbpGoal": { "value": 130, "unit": "mmHg", "loinc": "8480-6", "demo": true },
+    "dbpGoal": { "value": 80, "unit": "mmHg", "loinc": "8462-4", "demo": true },
+    "sbpElevated": { "value": 120, "unit": "mmHg", "loinc": "8480-6", "demo": true },
+    "sbpStage1": { "value": 130, "unit": "mmHg", "loinc": "8480-6", "demo": true },
+    "sbpStage2": { "value": 140, "unit": "mmHg", "loinc": "8480-6", "demo": true },
+    "dbpStage1": { "value": 80, "unit": "mmHg", "loinc": "8462-4", "demo": true },
+    "dbpStage2": { "value": 90, "unit": "mmHg", "loinc": "8462-4", "demo": true },
     "albuminuriaA2": { "value": 30, "unit": "mg/g", "loinc": "9318-7", "demo": true },
     "albuminuriaA3": { "value": 300, "unit": "mg/g", "loinc": "9318-7", "demo": true },
     "metforminStopEgfr": { "value": 30, "unit": "mL/min/{1.73_m2}", "loinc": "33914-3", "demo": true },

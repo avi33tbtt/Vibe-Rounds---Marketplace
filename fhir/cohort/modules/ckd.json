@@ -2,9 +2,9 @@
   "schema": "vibe-rounds-disease-module/2",
   "key": "ckd",
   "title": "Chronic kidney disease",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "demo",
-  "rules": { "id": "ckd.rules", "version": "0.1.0", "checksum": "sha256:522ad1a5a3947d944dfbaabee3c9cafa82e3e852519be139770bfc863d8ba12d" },
+  "rules": { "id": "ckd.rules", "version": "0.2.0", "checksum": "sha256:93bc5825c2d1ac11fd4a753b176ba25f243508114ce04ecc5efae18b7ff43974" },
   "_comment": "Task F4: proof that a disease is added with data only. Codes follow the case app (terminology.js: SNOMED 709044004) and the CKD complication already in dm2.json (ICD10 N18 prefix). Control is the latest UACR below the albuminuria line (an albuminuria measure, not a kidney-function goal). All numbers are DEMO values, clinician review needed.",
   "condition": {
     "codes": [
@@ -17,6 +17,8 @@
   "labs": [
     { "name": "egfr", "loinc": "33914-3", "unit": "mL/min/{1.73_m2}", "terms": ["egfr", "estimated gfr", "glomerular filtration rate"] },
     { "name": "uacr", "loinc": "9318-7", "unit": "mg/g", "terms": ["uacr", "urine albumin creatinine ratio", "albumin creatinine ratio"] },
+    { "name": "sbp", "loinc": "8480-6", "unit": "mm[Hg]", "terms": ["systolic blood pressure", "systolic bp", "sbp"] },
+    { "name": "dbp", "loinc": "8462-4", "unit": "mm[Hg]", "terms": ["diastolic blood pressure", "diastolic bp", "dbp"] },
     { "name": "potassium", "loinc": "2823-3", "unit": "mmol/L" },
     { "name": "creatinine", "loinc": "38483-4", "unit": "mg/dL" }
   ],
@@ -31,6 +33,11 @@
     "goal": "below",
     "goalThreshold": "albuminuriaA2",
     "bandThresholds": ["albuminuriaA2", "albuminuriaA3"]
+  },
+  "bpControl": {
+    "lab": "sbp", "goal": "below", "goalThreshold": "sbpGoal", "lab2": "dbp", "goalThreshold2": "dbpGoal",
+    "bands": ["normal", "elevated", "stage 1", "stage 2"],
+    "bandThresholds": ["sbpElevated", "sbpStage1", "sbpStage2"], "bandThresholds2": [null, "dbpStage1", "dbpStage2"]
   },
   "monitoring": [
     { "item": "eGFR", "kind": "lab", "code": "33914-3", "window": "d365" },
@@ -58,5 +65,5 @@
     "attend": { "eGFR": 0.8, "UACR": 0.75, "Potassium": 0.7 },
     "typical": { "uacr": { "median": 110, "spread": 1.6 } }
   },
-  "analytics": ["overview", "control", "treatment", "monitoring", "safety", "complications", "care_gaps"]
+  "analytics": ["overview", "control", "bp_control", "treatment", "monitoring", "safety", "complications", "followup", "care_gaps"]
 }
