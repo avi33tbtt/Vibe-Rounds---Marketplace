@@ -22,3 +22,5 @@ jobs:
       - run: node scripts/check-pathways.mjs
       - run: node --test scripts/check-pathways.test.mjs
       - run: node --test scripts/update-checksums.test.js
+      - run: node scripts/check-content.js
+      - run: node --test scripts/check-content.test.js
