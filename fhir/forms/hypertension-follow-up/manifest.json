@@ -3,6 +3,7 @@
   "id": "hypertension-follow-up",
   "version": "0.3.0",
   "status": "draft",
+  "links": { "case": { "pathway": "htn-comprehensive", "profile": "htn" }, "cohort": { "module": "htn" } },
   "files": [
     {
       "path": "questionnaire.json",
