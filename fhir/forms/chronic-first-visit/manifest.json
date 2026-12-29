@@ -1,20 +1,20 @@
 {
   "format": "vcei-package/1",
   "id": "chronic-first-visit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "files": [
     {
       "path": "questionnaire.json",
       "role": "questionnaire",
-      "sha256": "7db8d6fb8cf41d9716e2bdf638725bc9bc4cb9eb9ba65f6854d011d16bb5070f",
+      "sha256": "b66984199f7d7fbd946b434f4746c34c2f17063e5a9c823bbb8a3255c9aa4c00",
       "bytes": 13819
     },
     {
       "path": "rules.json",
       "role": "rules",
-      "sha256": "bccc6979878a1d5909cfe433adb1eeac337b21aea13e14ab626f822f54f5fb64",
-      "bytes": 12729
+      "sha256": "129113deb43037f8483ff5168da0bde1abd5acfda2f3281cabeea7f964bdd40a",
+      "bytes": 14085
     }
   ]
 }

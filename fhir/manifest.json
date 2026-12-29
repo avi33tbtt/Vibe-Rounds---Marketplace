@@ -385,19 +385,19 @@
     {
       "path": "fhir/forms/chronic-first-visit/questionnaire.json",
       "role": "form",
-      "sha256": "7db8d6fb8cf41d9716e2bdf638725bc9bc4cb9eb9ba65f6854d011d16bb5070f",
+      "sha256": "b66984199f7d7fbd946b434f4746c34c2f17063e5a9c823bbb8a3255c9aa4c00",
       "bytes": 13819
     },
     {
       "path": "fhir/forms/chronic-first-visit/rules.json",
       "role": "form-rules",
-      "sha256": "bccc6979878a1d5909cfe433adb1eeac337b21aea13e14ab626f822f54f5fb64",
-      "bytes": 12729
+      "sha256": "129113deb43037f8483ff5168da0bde1abd5acfda2f3281cabeea7f964bdd40a",
+      "bytes": 14085
     },
     {
       "path": "fhir/forms/chronic-first-visit/manifest.json",
       "role": "form-package",
-      "sha256": "d0e07ea6e095c1031202628ce88a752399e33d2be6af5e7bda9bd0601dc8d6cf",
+      "sha256": "fb45c0e9882fdfc13181365fa50efc8b41b8260d6526436824570cf425abf5bd",
       "bytes": 478
     },
     {
@@ -439,19 +439,19 @@
     {
       "path": "fhir/forms/hypertension-follow-up/questionnaire.json",
       "role": "form",
-      "sha256": "b2c9850404cca98f6850ce772c211115b882f1ff67449d8b3dec33c8f1a32da4",
+      "sha256": "eb5e2d04ae70b5bb9c9d64734e428ca8746db823bf350ab8b822a45894a747ce",
       "bytes": 8796
     },
     {
       "path": "fhir/forms/hypertension-follow-up/rules.json",
       "role": "form-rules",
-      "sha256": "6ed002697da439ff5550cf265d95abd05bc02d897bc19f3ea3a9469bd10034e8",
-      "bytes": 14685
+      "sha256": "a993a5bc23dd1cbed0bf640961a7770d2fe6019dcc3b47a92f6596da1d956933",
+      "bytes": 16041
     },
     {
       "path": "fhir/forms/hypertension-follow-up/manifest.json",
       "role": "form-package",
-      "sha256": "a759171659cfe7da092c2a33752b17de7c72f1f5e676e02c3f7c12b039eceeb3",
+      "sha256": "558d08b854a70e7ffcc9c2afa28ed39a20fcbb1e7b1b0a71f8ba4ad2703a8238",
       "bytes": 480
     },
     {

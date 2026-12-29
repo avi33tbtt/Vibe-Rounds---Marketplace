@@ -33,7 +33,68 @@
      "kind": "applicability",
      "expression": {
       "language": "text/fhirpath",
-      "expression": "%resource.value.ofType(Quantity).value >= 140"
+      "expression": "%resource.value.ofType(Quantity).value >= 140 and (%patientAge.empty() or %patientAge <= 79)"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sbp-target-80",
+   "title": "Systolic above the target at age 80 or over",
+   "description": "Systolic above the target at age 80 or over: >= 150 mm[Hg]. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value >= 150 and %patientAge >= 80"
      }
     }
    ],

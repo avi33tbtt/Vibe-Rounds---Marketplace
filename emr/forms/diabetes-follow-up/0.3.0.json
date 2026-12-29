@@ -1,0 +1,277 @@
+{
+  "format": "vcei-form/1",
+  "id": "diabetes-follow-up",
+  "version": "0.3.0",
+  "status": "draft",
+  "title": "Diabetes: follow-up visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "glucose",
+      "title": "Sugar control",
+      "fields": [
+        {
+          "id": "hba1c",
+          "label": "HbA1c",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "4548-4"
+          },
+          "unit": "%",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 7,
+              "level": "info",
+              "message": "HbA1c at or above the usual adult goal. HbA1c at or above the usual adult goal: >= 7 %. Draft, not reviewed.",
+              "source": "ADA Standards of Care in Diabetes 2027, section 6",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "fpg",
+          "label": "Fasting glucose",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "1558-6"
+          },
+          "unit": "mg/dL",
+          "rules": [
+            {
+              "op": "<",
+              "value": 70,
+              "level": "warning",
+              "message": "Low glucose (level 1). Low glucose (level 1): < 70 mg/dL. Draft, not reviewed.",
+              "source": "ADA Standards of Care in Diabetes 2027, section 6",
+              "reviewedBy": null
+            },
+            {
+              "op": "<",
+              "value": 54,
+              "level": "critical",
+              "message": "Very low glucose (level 2). Very low glucose (level 2): < 54 mg/dL. Draft, not reviewed.",
+              "source": "ADA Standards of Care in Diabetes 2027, section 6",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "low-sugar",
+          "label": "Low-sugar episodes since the last visit",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "302866003"
+          }
+        }
+      ]
+    },
+    {
+      "id": "treatment",
+      "title": "Taking the treatment",
+      "fields": [
+        {
+          "id": "adherence",
+          "label": "Medicine doses taken in the last 7 days",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418633004"
+          },
+          "options": [
+            {
+              "value": "All",
+              "label": "All"
+            },
+            {
+              "value": "Most",
+              "label": "Most"
+            },
+            {
+              "value": "Half or fewer",
+              "label": "Half or fewer"
+            },
+            {
+              "value": "No medicine prescribed",
+              "label": "No medicine prescribed"
+            }
+          ]
+        },
+        {
+          "id": "side-effects",
+          "label": "Side effects from diabetes medicines",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "401207004"
+          }
+        }
+      ]
+    },
+    {
+      "id": "feet",
+      "title": "Foot symptoms",
+      "fields": [
+        {
+          "id": "foot-numb",
+          "label": "Numbness in the feet",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "309537005"
+          }
+        },
+        {
+          "id": "foot-tingling",
+          "label": "Tingling or pins and needles in the feet",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "62507009"
+          }
+        },
+        {
+          "id": "foot-burning",
+          "label": "Burning feeling in the feet",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "90673000"
+          }
+        },
+        {
+          "id": "foot-ulcer",
+          "label": "Foot ulcer",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "95345008"
+          }
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Weight and blood pressure",
+      "fields": [
+        {
+          "id": "weight",
+          "label": "Weight",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          },
+          "unit": "kg"
+        },
+        {
+          "id": "sbp",
+          "label": "Systolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 130,
+              "level": "warning",
+              "message": "Systolic above the diabetes target. Systolic above the diabetes target: >= 130 mm[Hg]. Draft, not reviewed.",
+              "source": "ADA Standards of Care in Diabetes 2027, sections 10 and 11",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 180,
+              "level": "critical",
+              "message": "Severe systolic pressure. Severe systolic pressure: >= 180 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dbp",
+          "label": "Diastolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 80,
+              "level": "warning",
+              "message": "Diastolic above the diabetes target. Diastolic above the diabetes target: >= 80 mm[Hg]. Draft, not reviewed.",
+              "source": "ADA Standards of Care in Diabetes 2027, sections 10 and 11",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 110,
+              "level": "critical",
+              "message": "Severe diastolic pressure. Severe diastolic pressure: >= 110 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

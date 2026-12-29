@@ -1,0 +1,194 @@
+{
+  "format": "vcei-form/1",
+  "id": "yearly-review",
+  "version": "0.2.0",
+  "status": "draft",
+  "title": "Diabetes and hypertension: yearly review (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "labs",
+      "title": "Yearly tests",
+      "fields": [
+        {
+          "id": "egfr",
+          "label": "eGFR",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          },
+          "unit": "mL/min/{1.73_m2}",
+          "rules": [
+            {
+              "op": "<",
+              "value": 60,
+              "level": "info",
+              "message": "eGFR below 60. eGFR below 60: < 60 mL/min/{1.73_m2}. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            },
+            {
+              "op": "<",
+              "value": 30,
+              "level": "warning",
+              "message": "eGFR below 30. eGFR below 30: < 30 mL/min/{1.73_m2}. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "uacr",
+          "label": "Urine albumin/creatinine ratio",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          },
+          "unit": "mg/g",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 30,
+              "level": "warning",
+              "message": "Raised urine albumin. Raised urine albumin: >= 30 mg/g. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "ldl",
+          "label": "LDL cholesterol",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "18262-6"
+          },
+          "unit": "mg/dL"
+        }
+      ]
+    },
+    {
+      "id": "exams",
+      "title": "Examinations and risk",
+      "fields": [
+        {
+          "id": "eye-exam",
+          "label": "Eye examination done this year",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "36228007"
+          }
+        },
+        {
+          "id": "foot-exam",
+          "label": "Foot examination done this year",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "401191002"
+          }
+        },
+        {
+          "id": "heart-risk",
+          "label": "Heart disease risk from assessment",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "441829007"
+          },
+          "options": [
+            {
+              "value": "Low",
+              "label": "Low"
+            },
+            {
+              "value": "Moderate",
+              "label": "Moderate"
+            },
+            {
+              "value": "High",
+              "label": "High"
+            },
+            {
+              "value": "Not assessed",
+              "label": "Not assessed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "Vaccines and self-care",
+      "fields": [
+        {
+          "id": "flu",
+          "label": "Influenza vaccine in the last 12 months",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "86198006"
+          }
+        },
+        {
+          "id": "pneumococcal",
+          "label": "Pneumococcal vaccine ever given",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "12866006"
+          }
+        },
+        {
+          "id": "education",
+          "label": "Diabetes self-care education given this year",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "385805005"
+          }
+        }
+      ]
+    }
+  ]
+}

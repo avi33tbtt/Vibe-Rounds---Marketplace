@@ -2,7 +2,7 @@
  "resourceType": "Questionnaire",
  "id": "hypertension-follow-up",
  "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/hypertension-follow-up",
- "version": "0.3.0",
+ "version": "0.4.0",
  "name": "HypertensionFollowUp",
  "title": "Hypertension: follow-up visit (demo draft)",
  "status": "draft",

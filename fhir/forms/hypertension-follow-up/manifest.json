@@ -1,20 +1,20 @@
 {
   "format": "vcei-package/1",
   "id": "hypertension-follow-up",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "draft",
   "files": [
     {
       "path": "questionnaire.json",
       "role": "questionnaire",
-      "sha256": "b2c9850404cca98f6850ce772c211115b882f1ff67449d8b3dec33c8f1a32da4",
+      "sha256": "eb5e2d04ae70b5bb9c9d64734e428ca8746db823bf350ab8b822a45894a747ce",
       "bytes": 8796
     },
     {
       "path": "rules.json",
       "role": "rules",
-      "sha256": "6ed002697da439ff5550cf265d95abd05bc02d897bc19f3ea3a9469bd10034e8",
-      "bytes": 14685
+      "sha256": "a993a5bc23dd1cbed0bf640961a7770d2fe6019dcc3b47a92f6596da1d956933",
+      "bytes": 16041
     }
   ]
 }

@@ -3050,7 +3050,7 @@
  "forms": [
   {
    "id": "chronic-first-visit",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "status": "draft",
    "title": "Diabetes and hypertension: first visit (demo draft)",
    "links": null
@@ -3078,7 +3078,7 @@
   },
   {
    "id": "hypertension-follow-up",
-   "version": "0.3.0",
+   "version": "0.4.0",
    "status": "draft",
    "title": "Hypertension: follow-up visit (demo draft)",
    "links": null
