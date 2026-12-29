@@ -1,0 +1,499 @@
+{
+  "format": "vcei-form/1",
+  "id": "chronic-first-visit",
+  "version": "0.2.0",
+  "status": "draft",
+  "title": "Diabetes and hypertension: first visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "history",
+      "title": "Diagnosis and history",
+      "fields": [
+        {
+          "id": "dm-years",
+          "label": "Years since diabetes was diagnosed",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "htn-years",
+          "label": "Years since hypertension was diagnosed",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "heart",
+          "label": "Past heart disease",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "stroke",
+          "label": "Past stroke",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "kidney",
+          "label": "Past kidney disease",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "fh-dm",
+          "label": "Family history of diabetes",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "160303001"
+          }
+        },
+        {
+          "id": "fh-htn",
+          "label": "Family history of hypertension",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "160357008"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "title": "Lifestyle",
+      "fields": [
+        {
+          "id": "tobacco",
+          "label": "Tobacco smoking",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "72166-2"
+          },
+          "options": [
+            {
+              "value": "Never",
+              "label": "Never"
+            },
+            {
+              "value": "Former",
+              "label": "Former"
+            },
+            {
+              "value": "Current",
+              "label": "Current"
+            }
+          ]
+        },
+        {
+          "id": "alcohol",
+          "label": "Alcohol use",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "11331-6"
+          },
+          "options": [
+            {
+              "value": "None",
+              "label": "None"
+            },
+            {
+              "value": "Past",
+              "label": "Past"
+            },
+            {
+              "value": "Current",
+              "label": "Current"
+            }
+          ]
+        },
+        {
+          "id": "activity",
+          "label": "Days a week with moderate or hard activity",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "89555-7"
+          },
+          "unit": "d/wk"
+        },
+        {
+          "id": "salt",
+          "label": "Salt intake",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Low",
+              "label": "Low"
+            },
+            {
+              "value": "Usual",
+              "label": "Usual"
+            },
+            {
+              "value": "High",
+              "label": "High"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body",
+      "title": "Body measures and blood pressure",
+      "fields": [
+        {
+          "id": "height",
+          "label": "Height",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8302-2"
+          },
+          "unit": "cm"
+        },
+        {
+          "id": "weight",
+          "label": "Weight",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          },
+          "unit": "kg"
+        },
+        {
+          "id": "bmi",
+          "label": "Body mass index",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "39156-5"
+          },
+          "unit": "kg/m2",
+          "calculate": {
+            "fn": "bmi",
+            "inputs": {
+              "weight": "weight",
+              "height": "height"
+            }
+          }
+        },
+        {
+          "id": "waist",
+          "label": "Waist circumference",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8280-0"
+          },
+          "unit": "cm"
+        },
+        {
+          "id": "sbp",
+          "label": "Systolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 140,
+              "level": "warning",
+              "message": "Systolic above the general target. Systolic above the general target: >= 140 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 180,
+              "level": "critical",
+              "message": "Severe systolic pressure. Severe systolic pressure: >= 180 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "dbp",
+          "label": "Diastolic",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          },
+          "unit": "mm[Hg]",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 90,
+              "level": "warning",
+              "message": "Diastolic above the general target. Diastolic above the general target: >= 90 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 110,
+              "level": "critical",
+              "message": "Severe diastolic pressure. Severe diastolic pressure: >= 110 mm[Hg]. Draft, not reviewed.",
+              "source": "ICMR Standard Treatment Workflow, Hypertension in Adults, May 2026",
+              "reviewedBy": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "labs",
+      "title": "Baseline tests",
+      "fields": [
+        {
+          "id": "hba1c",
+          "label": "HbA1c",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "4548-4"
+          },
+          "unit": "%"
+        },
+        {
+          "id": "fpg",
+          "label": "Fasting glucose",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "1558-6"
+          },
+          "unit": "mg/dL"
+        },
+        {
+          "id": "creatinine",
+          "label": "Creatinine",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          },
+          "unit": "mg/dL"
+        },
+        {
+          "id": "egfr",
+          "label": "eGFR",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          },
+          "unit": "mL/min/{1.73_m2}",
+          "rules": [
+            {
+              "op": "<",
+              "value": 60,
+              "level": "info",
+              "message": "eGFR below 60. eGFR below 60: < 60 mL/min/{1.73_m2}. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            },
+            {
+              "op": "<",
+              "value": 30,
+              "level": "warning",
+              "message": "eGFR below 30. eGFR below 30: < 30 mL/min/{1.73_m2}. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "potassium",
+          "label": "Potassium",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          },
+          "unit": "mmol/L",
+          "rules": [
+            {
+              "op": "<",
+              "value": 3.5,
+              "level": "warning",
+              "message": "Low potassium. Low potassium: < 3.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 5.5,
+              "level": "warning",
+              "message": "High potassium. High potassium: >= 5.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            },
+            {
+              "op": ">=",
+              "value": 6.5,
+              "level": "critical",
+              "message": "Severe high potassium. Severe high potassium: >= 6.5 mmol/L. Draft, not reviewed.",
+              "source": "Common potassium severity bands (hyperkalaemia from 5.5, severe from 6.5; low below 3.5 mmol/L)",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "uacr",
+          "label": "Urine albumin/creatinine ratio",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          },
+          "unit": "mg/g",
+          "rules": [
+            {
+              "op": ">=",
+              "value": 30,
+              "level": "warning",
+              "message": "Raised urine albumin. Raised urine albumin: >= 30 mg/g. Draft, not reviewed.",
+              "source": "KDIGO 2024 CKD guideline, GFR and albuminuria categories",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "ldl",
+          "label": "LDL cholesterol",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "18262-6"
+          },
+          "unit": "mg/dL"
+        }
+      ]
+    }
+  ]
+}
