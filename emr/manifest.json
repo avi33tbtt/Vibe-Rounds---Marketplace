@@ -28,6 +28,27 @@
       "version": "0.1.0",
       "sha256": "3379e03e30cc6c899b827a5b9ab965d6d0fc7d301cb9f944cdce1fdcec87d284",
       "bytes": 1037
+    },
+    {
+      "path": "emr/forms/chronic-first-visit/0.2.0.json",
+      "id": "chronic-first-visit",
+      "version": "0.2.0",
+      "sha256": "42aa677630f1838932d6d6652be314a69b9abca89a7f680637eb6ea39e359704",
+      "bytes": 13272
+    },
+    {
+      "path": "emr/forms/diabetes-follow-up/0.3.0.json",
+      "id": "diabetes-follow-up",
+      "version": "0.3.0",
+      "sha256": "6bd7777cfdccb24950a7dbfbe502789bd20f3102ebe0f86059320f643e0d695f",
+      "bytes": 7632
+    },
+    {
+      "path": "emr/forms/yearly-review/0.2.0.json",
+      "id": "yearly-review",
+      "version": "0.2.0",
+      "sha256": "f8a386065a610161849b6ab1fe915529e859713b32511bfc49108e49af10c4c2",
+      "bytes": 5020
     }
   ]
 }
