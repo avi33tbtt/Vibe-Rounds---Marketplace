@@ -1,0 +1,74 @@
+{
+ "format": "vibe-reference-pack/1",
+ "set": "vibe-rounds",
+ "version": "0.1.0",
+ "kind": "units",
+ "rows": [
+  {
+   "code": "2339-0",
+   "name": "Glucose",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "factor": 0.0555,
+   "offset": 0,
+   "population": "any",
+   "source": "Standard conversion factor (Cohort app lab-ranges.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "code": "2093-3",
+   "name": "Total cholesterol",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "factor": 0.02586,
+   "offset": 0,
+   "population": "any",
+   "source": "Standard conversion factor (Cohort app lab-ranges.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "code": "18262-6",
+   "name": "LDL cholesterol",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "factor": 0.02586,
+   "offset": 0,
+   "population": "any",
+   "source": "Standard conversion factor (Cohort app lab-ranges.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "code": "2085-9",
+   "name": "HDL cholesterol",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "factor": 0.02586,
+   "offset": 0,
+   "population": "any",
+   "source": "Standard conversion factor (Cohort app lab-ranges.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "code": "2571-8",
+   "name": "Triglycerides",
+   "from": "mg/dL",
+   "to": "mmol/L",
+   "factor": 0.01129,
+   "offset": 0,
+   "population": "any",
+   "source": "Standard conversion factor (Cohort app lab-ranges.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "code": "38483-4",
+   "name": "Creatinine",
+   "from": "mg/dL",
+   "to": "umol/L",
+   "factor": 88.4,
+   "offset": 0,
+   "population": "any",
+   "source": "Standard conversion factor (Cohort app lab-ranges.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  }
+ ]
+}

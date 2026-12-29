@@ -1,0 +1,26 @@
+{
+ "format": "vibe-reference-set/1",
+ "id": "vibe-rounds",
+ "version": "0.1.0",
+ "owner": "avi33tbtt",
+ "title": "Vibe Rounds reference (demo, unreviewed)",
+ "status": "unreviewed",
+ "basedOn": null,
+ "packs": {
+  "units": {
+   "file": "units.json",
+   "sha256": "aa9bfe06438e6adaa5d52fe5d50f01976905f85359c7b92debed0154a09672c9",
+   "bytes": 1864
+  },
+  "ranges": {
+   "file": "ranges.json",
+   "sha256": "1d484326763e9ab2942ce599aec65568f45af153400a6b3e3e2882fd93de5598",
+   "bytes": 13097
+  },
+  "targets": {
+   "file": "targets.json",
+   "sha256": "f6c90f026dd7b6d2229bb1e25f8ab45bcce72df0a1f5db1892ecdbf51da4a67a",
+   "bytes": 976
+  }
+ }
+}

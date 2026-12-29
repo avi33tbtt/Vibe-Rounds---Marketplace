@@ -471,6 +471,30 @@
       "role": "form-package",
       "sha256": "69ed7b06db5b1f0b73ae08fc688a45d5fb29f81c2be12d4023534d7aafac6262",
       "bytes": 471
+    },
+    {
+      "path": "fhir/reference/vibe-rounds/set.json",
+      "role": "reference-set",
+      "sha256": "dbc9f0b18c9bc908cc50bb254d3e201bd17119274af0df8c24751e508e82b5bd",
+      "bytes": 645
+    },
+    {
+      "path": "fhir/reference/vibe-rounds/units.json",
+      "role": "reference-units",
+      "sha256": "aa9bfe06438e6adaa5d52fe5d50f01976905f85359c7b92debed0154a09672c9",
+      "bytes": 1864
+    },
+    {
+      "path": "fhir/reference/vibe-rounds/ranges.json",
+      "role": "reference-ranges",
+      "sha256": "1d484326763e9ab2942ce599aec65568f45af153400a6b3e3e2882fd93de5598",
+      "bytes": 13097
+    },
+    {
+      "path": "fhir/reference/vibe-rounds/targets.json",
+      "role": "reference-targets",
+      "sha256": "f6c90f026dd7b6d2229bb1e25f8ab45bcce72df0a1f5db1892ecdbf51da4a67a",
+      "bytes": 976
     }
   ],
   "case": {

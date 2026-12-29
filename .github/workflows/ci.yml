@@ -24,3 +24,5 @@ jobs:
       - run: node --test scripts/update-checksums.test.js
       - run: node scripts/check-content.js
       - run: node --test scripts/check-content.test.js
+      - run: node scripts/check-reference.js
+      - run: node --test scripts/check-reference.test.js

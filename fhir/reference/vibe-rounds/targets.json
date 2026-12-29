@@ -1,0 +1,38 @@
+{
+ "format": "vibe-reference-pack/1",
+ "set": "vibe-rounds",
+ "version": "0.1.0",
+ "kind": "targets",
+ "rows": [
+  {
+   "id": "diabetes_hba1c",
+   "name": "Diabetes: HbA1c < 7%",
+   "code": "4548-4",
+   "unit": "%",
+   "below": 7,
+   "population": "adult with diabetes",
+   "source": "Demo goal (Cohort app knowledge.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "id": "htn_bp",
+   "name": "Hypertension: systolic < 140",
+   "code": "8480-6",
+   "unit": "mm[Hg]",
+   "below": 140,
+   "population": "adult with hypertension",
+   "source": "Demo goal (Cohort app knowledge.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  },
+  {
+   "id": "lipids_ldl",
+   "name": "Hyperlipidemia: LDL < 100",
+   "code": "18262-6",
+   "unit": "mg/dL",
+   "below": 100,
+   "population": "adult with hyperlipidemia",
+   "source": "Demo goal (Cohort app knowledge.js at 7043e40); no guideline source recorded",
+   "reviewedBy": null
+  }
+ ]
+}

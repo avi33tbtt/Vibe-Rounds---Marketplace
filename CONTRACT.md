@@ -20,6 +20,7 @@ Fetch each file you use and compare its length and SHA-256 with the manifest. On
 | `form-package`, `form`, `form-rules` | `fhir/forms/<id>/` | Form, its alert rules and links (way B) |
 | `care-pathway` | `fhir/pathways/<id>.json` | Care pathway (`vie-pathway/1`) for V-VIE: care elements, evidence, needs. Not the same as a Case `template`. The Case and Cohort apps ignore it |
 | `capability` | `fhir/capabilities/<id>.json` | Manifest of a research-engine capability. The Case and Cohort apps ignore it. Listing it grants nothing |
+| `reference-set`, `reference-units`, `reference-ranges`, `reference-targets` | `fhir/reference/<set>/` | Reference set (`vibe-reference-set/1`) and its three packs (`vibe-reference-pack/1`). No app reads them yet |
 
 ## 4. Run
 Nothing installs or runs by itself: a user chooses. Show drafts as drafts.
@@ -43,3 +44,10 @@ Forms under `emr/` have their own list, `emr/manifest.json`. Their analytics lin
 `forms: [{ id, version, analytics: [path] }]`. A link holds for that form version only. Take each analytic from the verified files in `fhir/manifest.json` and run it as in way A. `links.json` itself is not checksummed. A link does not move data: results need records with the LOINC codes and units the analytic expects.
 
 Reviews of these forms are in `emr/reviews.json` (`vcei-emr-reviews/1`, present only once something is reviewed): `reviews: [{ id, version, by, date }]`. A review holds for that form version only, and the form file itself does not change. The same claim warning applies. `reviews.json` is not checksummed.
+
+## Reference sets
+`set.json`: `{ format, id, version, owner, title, status, basedOn, packs: { units, ranges, targets: { file, sha256, bytes } } }`. Each pack: `{ format, set, version, kind, rows }`. `scripts/check-reference.js` is the schema.
+- units: a value in `to` = value in `from` x `factor` + `offset`.
+- ranges: `ageMin` is included, `ageMax` is excluded; `low` or `high` may be null. The most specific row wins (sex and age, then sex, then age, then general).
+- targets: the goal is met when the value is below `below`.
+- A set with `status: unreviewed` must be shown as unreviewed. The `vibe-rounds` rows are demo values with no guideline source.
