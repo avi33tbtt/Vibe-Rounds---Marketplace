@@ -30,7 +30,7 @@ Optional: to show a pathway or analytic in the browsable `sections` of `catalog.
 ```
 for f in scripts/check*.js scripts/check*.mjs; do case $f in *.test.*) node --test $f;; *) node $f;; esac || echo FAIL $f; done
 ```
-These check checksums and listings, not whether an app accepts your files. So also point a test copy of each app at your branch, install the disease and open it with synthetic patients.
+`check-content.js` checks required fields. It cannot tell whether a code or number is right, or whether an app accepts your files. So also point a test copy of each app at your branch, install the disease and open it with synthetic patients.
 
 ## 4. Send it
 Commit on a branch and open a pull request.
