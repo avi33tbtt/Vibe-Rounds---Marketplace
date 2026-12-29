@@ -3081,7 +3081,15 @@
    "version": "0.3.0",
    "status": "draft",
    "title": "Hypertension: follow-up visit (demo draft)",
-   "links": null
+   "links": {
+    "case": {
+     "pathway": "htn-comprehensive",
+     "profile": "htn"
+    },
+    "cohort": {
+     "module": "htn"
+    }
+   }
   },
   {
    "id": "yearly-review",
