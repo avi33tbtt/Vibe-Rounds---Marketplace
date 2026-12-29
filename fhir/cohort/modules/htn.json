@@ -2,9 +2,9 @@
   "schema": "vibe-rounds-disease-module/2",
   "key": "htn",
   "title": "Hypertension",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "demo",
-  "rules": { "id": "htn.rules", "version": "0.1.0", "checksum": "sha256:efb4acb4965908b1004d6b923d96123fe8d47c3fb0796cbb8590b804dc0c7539" },
+  "rules": { "id": "htn.rules", "version": "0.2.0", "checksum": "sha256:ce4aa3a5e18bc2ffea9d1f2edef99cf3dc6601fa8e47e4926a2867951948ca7b" },
   "_comment": "Codes copied from the case app (case-dm-htn.js, terminology.js). ICD10 codes are prefixes (case app uses I10 to I16). All numbers are DEMO values, clinician review needed. At goal = systolic AND diastolic below goal. Bands use sbpElevated, sbpStage1, sbpStage2 and dbpStage1, dbpStage2 in order.",
   "condition": {
     "codes": [
@@ -31,6 +31,7 @@
     { "name": "mra", "rxnorm": ["313096", "9997", "298869"], "terms": ["spironolactone", "aldactone", "eplerenone"] }
   ],
   "control": {
+    "patientGoal": {"lowerCodes": [{"system": "SNOMED", "code": "44054006"}, {"system": "ICD10", "code": "E11"}, {"system": "SNOMED", "code": "709044004"}, {"system": "ICD10", "code": "N18"}, {"system": "SNOMED", "code": "53741008"}, {"system": "SNOMED", "code": "230690007"}, {"system": "SNOMED", "code": "84114007"}, {"system": "ICD10", "code": "I20"}, {"system": "ICD10", "code": "I21"}, {"system": "ICD10", "code": "I22"}, {"system": "ICD10", "code": "I23"}, {"system": "ICD10", "code": "I24"}, {"system": "ICD10", "code": "I25"}, {"system": "ICD10", "code": "I50"}, {"system": "ICD10", "code": "I63"}], "generalThreshold": "sbpGoalRelaxed", "generalThreshold2": "dbpGoalRelaxed", "olderThreshold": "sbpGoalOlder", "olderThreshold2": "dbpGoalOlder", "ageThreshold": "olderAge"},
     "lab": "sbp",
     "goal": "below",
     "goalThreshold": "sbpGoal",
@@ -54,5 +55,5 @@
     { "drugClass": "acei", "withDrugClass": "arb", "message": "Dual RAAS blockade: ACE inhibitor and ARB together (review)" }
   ],
   "generator": {"drug": {"thiazide": 0.25, "betablocker": 0.15, "mra": 0.06}, "attend": {"Potassium": 0.7, "Creatinine": 0.65, "eGFR": 0.65}},
-  "analytics": ["overview", "control", "treatment", "monitoring", "safety", "followup", "care_gaps"]
+  "analytics": ["overview", "control", "treatment", "monitoring", "safety", "followup", "bp_after_start", "care_gaps"]
 }

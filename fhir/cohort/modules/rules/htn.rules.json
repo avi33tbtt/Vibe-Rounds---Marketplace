@@ -1,7 +1,7 @@
 {
   "schema": "vibe-cohort-rules/1",
   "id": "htn.rules",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "demo",
   "_comment": "Rule pack of the htn profile: every number is a DEMO value, no clinician has reviewed it.",
   "publisher": "vibe-rounds",
@@ -14,6 +14,9 @@
     "dbpGoal": { "value": 80, "unit": "mmHg", "loinc": "8462-4", "demo": true },
     "sbpGoalRelaxed": { "value": 140, "unit": "mmHg", "loinc": "8480-6", "demo": true },
     "dbpGoalRelaxed": { "value": 90, "unit": "mmHg", "loinc": "8462-4", "demo": true },
+    "sbpGoalOlder": { "value": 150, "unit": "mmHg", "loinc": "8480-6", "demo": true },
+    "dbpGoalOlder": { "value": 90, "unit": "mmHg", "loinc": "8462-4", "demo": true },
+    "olderAge": { "value": 80, "unit": "years", "demo": true },
     "sbpElevated": { "value": 120, "unit": "mmHg", "loinc": "8480-6", "demo": true },
     "sbpStage1": { "value": 130, "unit": "mmHg", "loinc": "8480-6", "demo": true },
     "sbpStage2": { "value": 140, "unit": "mmHg", "loinc": "8480-6", "demo": true },
