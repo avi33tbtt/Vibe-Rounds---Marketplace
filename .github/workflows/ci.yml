@@ -23,6 +23,8 @@ jobs:
       - run: node --test scripts/check-pathways.test.mjs
       - run: node --test scripts/check-pathways-combined.test.mjs
       - run: node --test scripts/update-checksums.test.js
+      - run: node scripts/check-designs.mjs
+      - run: node --test scripts/check-designs.test.mjs
       - run: node scripts/check-content.js
       - run: node --test scripts/check-content.test.js
       - run: node scripts/check-reference.js

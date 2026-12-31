@@ -7,7 +7,8 @@ const ROLES = [
   [/^fhir\/case\/pathways\/[a-z0-9][a-z0-9-]*\.json$/, 'template'],
   [/^fhir\/case\/profiles\/[a-z0-9][a-z0-9-]*\.json$/, 'profile'],
   [/^fhir\/cohort\/modules\/[a-z0-9][a-z0-9-]*\.json$/, 'disease-module'],
-  [/^fhir\/cohort\/modules\/rules\/[a-z0-9][a-z0-9-]*\.rules\.json$/, 'disease-rules']
+  [/^fhir\/cohort\/modules\/rules\/[a-z0-9][a-z0-9-]*\.rules\.json$/, 'disease-rules'],
+  [/^fhir\/designs\/[a-z0-9][a-z0-9.-]*\.json$/, 'reference-design']
 ];
 
 function update(root) {
