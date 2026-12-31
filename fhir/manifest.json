@@ -501,6 +501,18 @@
       "role": "disease-module",
       "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
       "bytes": 3336
+    },
+    {
+      "path": "fhir/case/pathways/asthma.json",
+      "role": "template",
+      "sha256": "b68acb651dcb6d65fe1d98ed95909446c7ef1ddeee2a5fe93ac651476ae4049b",
+      "bytes": 2445
+    },
+    {
+      "path": "fhir/case/profiles/asthma.json",
+      "role": "profile",
+      "sha256": "530b0d111916e5dfdcfc45e054710a57af8fdd909ff59486028cd220429b3732",
+      "bytes": 3078
     }
   ],
   "case": {
