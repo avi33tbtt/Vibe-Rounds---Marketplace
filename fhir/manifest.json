@@ -495,6 +495,12 @@
       "role": "reference-targets",
       "sha256": "f6c90f026dd7b6d2229bb1e25f8ab45bcce72df0a1f5db1892ecdbf51da4a67a",
       "bytes": 976
+    },
+    {
+      "path": "fhir/cohort/modules/asthma.json",
+      "role": "disease-module",
+      "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+      "bytes": 3336
     }
   ],
   "case": {

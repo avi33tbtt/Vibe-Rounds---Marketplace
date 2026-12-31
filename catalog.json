@@ -2713,6 +2713,237 @@
           "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
           "path": "disease-module.js"
          }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_care_gaps",
+         "id": "asthma_care_gaps",
+         "title": "asthma: care gaps",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "Patients with a care gap in asthma, with their patient ids in the drill-down. A patient is above goal when the latest fev1pct result misses the profile goal (same rule as the control analytic). V2 (no dates) shows above goal and patients with no fev1pct result. V4 cuts at the as-of date and adds no result in the last 12 months, above goal and not tested in that window, and therapy inertia: above goal on 2 or more dates, the latest still above goal, the second above-goal result at least the profile's inertiaMinDays before the as-of date, and no drug class of the profile first recorded on or after that second result. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_complications",
+         "id": "asthma_complications",
+         "title": "asthma: complications",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "How common each complication listed in the asthma profile is among the cohort, overall and by age band (under 40, 40-59, 60-74, 75+, age at the as-of date). A complication counts when a coded diagnosis record exists. V2 counts any coded record. V4 counts only dated records up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_control",
+         "id": "asthma_control",
+         "title": "asthma: control",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "How well asthma is controlled, from the latest fev1pct result of each patient: bands (by fev1pct), the share at goal, and patients with no result. V2 uses the latest dated result with no date cut. V4 cuts at the as-of date and adds results in the last 12 months, control rate by year and days between tests. Goals and band edges come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed. Asthma: this is a demo FEV1 stand-in, not symptom control.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_monitoring",
+         "id": "asthma_monitoring",
+         "title": "asthma: monitoring",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "Share of asthma patients with each monitoring item of the profile (labs and procedures) recorded. V2 counts an item if it was ever recorded. V4 counts it only within the item's window (in days, from the profile) before the as-of date, and also shows how many had it recorded at any time up to the as-of date. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_overview",
+         "id": "asthma_overview",
+         "title": "asthma: overview",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "Patients with asthma (coded diagnosis): how many, by age band and sex, and how many of the profile's listed complications each has. V2 counts any coded record. V4 counts only dated records up to the as-of date and adds new cases per year and years since diagnosis. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_safety",
+         "id": "asthma_safety",
+         "title": "asthma: safety",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "Patients in the asthma cohort flagged by each safety rule of the profile: a drug class record together with a latest lab result that passes the rule's comparator (some rules apply only to an age or eGFR risk group), or two drug classes recorded together. A patient with no result for the lab is never flagged. V2 uses the latest dated result with no date cut. V4 cuts drugs and labs at the as-of date. Rules and thresholds come from the profile (demo, clinician review needed). Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/cohort/asthma_treatment",
+         "id": "asthma_treatment",
+         "title": "asthma: treatment",
+         "kind": "analytic",
+         "delivery": "definition-file",
+         "topics": [
+          "asthma"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "module": "asthma",
+         "modes": [
+          "V2",
+          "V3",
+          "V4",
+          "V5"
+         ],
+         "description": "Drug treatment in asthma by the profile's drug classes: patients per class, number of classes per patient, and no drug / monotherapy / combination. A class counts when a coded prescription record exists (not that the patient is on it today), so combination means 2 or more classes ever recorded. V2 uses any record. V4 cuts at the as-of date and adds the first class started and days from diagnosis to the first drug. Modes: V2 uses coded records and no dates (V3 runs the same query); V4 uses coded records with dates, cut at the as-of date (V5 runs the same query); text mode (V1) is not offered. Demo thresholds, clinician review needed.",
+         "files": [
+          {
+           "path": "fhir/cohort/modules/asthma.json",
+           "role": "disease-module",
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
+          }
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Clinical-Analytics-App",
+          "commit": "1a1a35b92415b110d19193d8c340c6de59870a65",
+          "path": "disease-module.js"
+         }
         }
        ]
       }
@@ -2850,6 +3081,26 @@
   ]
  },
  "diseases": [
+  {
+   "id": "asthma",
+   "title": "Asthma",
+   "case": null,
+   "cohort": {
+    "module": "asthma",
+    "files": [
+     "fhir/cohort/modules/asthma.json"
+    ],
+    "entries": [
+     "fhir/analytics/cohort/asthma_care_gaps",
+     "fhir/analytics/cohort/asthma_complications",
+     "fhir/analytics/cohort/asthma_control",
+     "fhir/analytics/cohort/asthma_monitoring",
+     "fhir/analytics/cohort/asthma_overview",
+     "fhir/analytics/cohort/asthma_safety",
+     "fhir/analytics/cohort/asthma_treatment"
+    ]
+   }
+  },
   {
    "id": "ckd",
    "title": "Chronic kidney disease",

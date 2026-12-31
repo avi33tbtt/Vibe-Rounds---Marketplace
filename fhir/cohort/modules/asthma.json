@@ -1,0 +1,182 @@
+{
+  "schema": "vibe-rounds-disease-module/1",
+  "key": "asthma",
+  "title": "Asthma",
+  "version": "0.1.0",
+  "status": "demo",
+  "_comment": "vcei-W2c2. Draft, synthetic data only, not clinically reviewed. Codes are those found in the 2027-01-01 server lookup; that is not clinical review. Control here is a demo stand-in (latest FEV1 percent of predicted), NOT asthma symptom control, which needs an app change. All numbers are DEMO values.",
+  "condition": {
+    "codes": [
+      {
+        "system": "SNOMED",
+        "code": "195967001"
+      },
+      {
+        "system": "ICD10",
+        "code": "J45"
+      }
+    ],
+    "terms": [
+      "asthma",
+      "bronchial asthma"
+    ],
+    "icd10Pattern": "J45%"
+  },
+  "labs": [
+    {
+      "name": "fev1pct",
+      "loinc": "20152-5",
+      "unit": "%",
+      "terms": [
+        "fev1",
+        "forced expiratory volume"
+      ]
+    }
+  ],
+  "drugClasses": [
+    {
+      "name": "saba",
+      "rxnorm": [
+        "435",
+        "745752"
+      ],
+      "terms": [
+        "albuterol",
+        "salbutamol",
+        "ventolin"
+      ]
+    },
+    {
+      "name": "laba",
+      "rxnorm": [
+        "36117",
+        "68180"
+      ],
+      "terms": [
+        "salmeterol",
+        "formoterol",
+        "laba"
+      ]
+    },
+    {
+      "name": "ics",
+      "rxnorm": [
+        "19831",
+        "41126"
+      ],
+      "terms": [
+        "budesonide",
+        "fluticasone",
+        "inhaled steroid"
+      ]
+    },
+    {
+      "name": "ocs",
+      "rxnorm": [
+        "8640",
+        "8638"
+      ],
+      "terms": [
+        "prednisone",
+        "prednisolone",
+        "oral steroid"
+      ]
+    }
+  ],
+  "control": {
+    "lab": "fev1pct",
+    "goal": "above",
+    "goalThreshold": "fev1Goal",
+    "bandThresholds": [
+      "fev1Low",
+      "fev1Goal"
+    ],
+    "bands": [
+      "under 60",
+      "60 to under 80",
+      "80 or more"
+    ]
+  },
+  "monitoring": [
+    {
+      "item": "FEV1 (percent of predicted)",
+      "kind": "lab",
+      "code": "20152-5",
+      "windowDays": 365
+    }
+  ],
+  "safety": [
+    {
+      "drugClass": "saba",
+      "withDrugClass": "ocs",
+      "message": "Reliever and oral steroid both recorded (review asthma control)"
+    }
+  ],
+  "complications": [
+    {
+      "name": "Pneumonia",
+      "codes": [
+        {
+          "system": "SNOMED",
+          "code": "233604007"
+        },
+        {
+          "system": "ICD10",
+          "code": "J18"
+        }
+      ]
+    }
+  ],
+  "thresholds": {
+    "fev1Goal": {
+      "value": 80,
+      "unit": "%",
+      "loinc": "20152-5",
+      "demo": true
+    },
+    "fev1Low": {
+      "value": 60,
+      "unit": "%",
+      "loinc": "20152-5",
+      "demo": true
+    },
+    "inertiaMinDays": {
+      "value": 90,
+      "unit": "days",
+      "demo": true
+    },
+    "inertiaMaxDays": {
+      "value": 180,
+      "unit": "days",
+      "demo": true
+    }
+  },
+  "generator": {
+    "cohortShare": 0.25,
+    "minAge": 18,
+    "drug": {
+      "saba": 0.7,
+      "laba": 0.4,
+      "ics": 0.6,
+      "ocs": 0.1
+    },
+    "attend": {
+      "FEV1 (percent of predicted)": 0.6
+    },
+    "typical": {
+      "fev1pct": {
+        "median": 80,
+        "spread": 0.2
+      }
+    }
+  },
+  "analytics": [
+    "overview",
+    "control",
+    "treatment",
+    "monitoring",
+    "safety",
+    "complications",
+    "care_gaps"
+  ]
+}
