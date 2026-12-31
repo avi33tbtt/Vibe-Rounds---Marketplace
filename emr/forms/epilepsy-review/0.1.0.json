@@ -1,0 +1,198 @@
+{
+  "format": "vcei-form/1",
+  "id": "epilepsy-review",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Epilepsy: review visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "seizures",
+      "title": "Seizures",
+      "fields": [
+        {
+          "id": "type",
+          "label": "Seizure type",
+          "record": "Observation",
+          "type": "string",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "count",
+          "label": "Number of seizures since the last visit",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "last-date",
+          "label": "Date of the last seizure",
+          "record": "Observation",
+          "type": "date",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "triggers",
+          "label": "Triggers noticed",
+          "record": "Observation",
+          "type": "string",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "injury",
+          "label": "Any injury from a seizure since the last visit",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "treatment",
+      "title": "Treatment",
+      "fields": [
+        {
+          "id": "adherence",
+          "label": "Any missed doses of seizure medicine since the last visit",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "side-effects",
+          "label": "Side effects noticed",
+          "record": "Observation",
+          "type": "string",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "mood",
+          "label": "Low mood or anxiety that bothers the patient",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety and planning",
+      "fields": [
+        {
+          "id": "driving",
+          "label": "Driving advice given",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "water-heights",
+          "label": "Water and heights safety advice given",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "sudep",
+          "label": "Risk of sudden unexpected death in epilepsy discussed",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "pregnancy",
+          "label": "Pregnancy planning and contraception discussed",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Discussed",
+              "label": "Discussed"
+            },
+            {
+              "value": "Not discussed",
+              "label": "Not discussed"
+            },
+            {
+              "value": "Does not apply",
+              "label": "Does not apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

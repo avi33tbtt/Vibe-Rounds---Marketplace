@@ -1,0 +1,252 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "epilepsy-review",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/epilepsy-review",
+ "version": "0.1.0",
+ "name": "EpilepsyReview",
+ "title": "Epilepsy: review visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed. Adults only. Code 000000 means no checked code yet.",
+ "item": [
+  {
+   "linkId": "seizures",
+   "text": "Seizures",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "type",
+     "text": "Seizure type",
+     "type": "string",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "count",
+     "text": "Number of seizures since the last visit",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "last-date",
+     "text": "Date of the last seizure",
+     "type": "date",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "triggers",
+     "text": "Triggers noticed",
+     "type": "string",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "injury",
+     "text": "Any injury from a seizure since the last visit",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "treatment",
+   "text": "Treatment",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "adherence",
+     "text": "Any missed doses of seizure medicine since the last visit",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "side-effects",
+     "text": "Side effects noticed",
+     "type": "string",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "mood",
+     "text": "Low mood or anxiety that bothers the patient",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "safety",
+   "text": "Safety and planning",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "driving",
+     "text": "Driving advice given",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "water-heights",
+     "text": "Water and heights safety advice given",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "sudep",
+     "text": "Risk of sudden unexpected death in epilepsy discussed",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "pregnancy",
+     "text": "Pregnancy planning and contraception discussed",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Discussed"
+      },
+      {
+       "valueString": "Not discussed"
+      },
+      {
+       "valueString": "Does not apply"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
