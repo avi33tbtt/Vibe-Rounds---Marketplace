@@ -753,7 +753,7 @@
           {
            "path": "fhir/case/profiles/asthma.json",
            "role": "profile",
-           "sha256": "1c0fe590f630751b55e2e27ee3d49e4eb3046c70c4644935e06f4467b8508912",
+           "sha256": "530b0d111916e5dfdcfc45e054710a57af8fdd909ff59486028cd220429b3732",
            "bytes": 3078
           }
          ],
@@ -2843,8 +2843,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {
@@ -2876,8 +2876,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {
@@ -2909,8 +2909,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {
@@ -2942,8 +2942,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {
@@ -2975,8 +2975,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {
@@ -3008,8 +3008,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {
@@ -3041,8 +3041,8 @@
           {
            "path": "fhir/cohort/modules/asthma.json",
            "role": "disease-module",
-           "sha256": "bad11677dbdb9fe1ef7f3293cdc2c19492c7bee913de9ecad279e7c62c440e3d",
-           "bytes": 3206
+           "sha256": "62d57041c973aa3550be8bf094bca3744fb0b6cc3c4bd149836ba10a2bba2088",
+           "bytes": 3336
           }
          ],
          "implementedIn": {

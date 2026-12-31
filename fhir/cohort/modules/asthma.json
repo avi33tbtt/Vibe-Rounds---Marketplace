@@ -25,7 +25,7 @@
   "labs": [
     {
       "name": "fev1pct",
-      "loinc": "20150-9",
+      "loinc": "20152-5",
       "unit": "%",
       "terms": [
         "fev1",
@@ -97,7 +97,14 @@
       "80 or more"
     ]
   },
-  "monitoring": [],
+  "monitoring": [
+    {
+      "item": "FEV1 (percent of predicted)",
+      "kind": "lab",
+      "code": "20152-5",
+      "windowDays": 365
+    }
+  ],
   "safety": [
     {
       "drugClass": "saba",
