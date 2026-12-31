@@ -26,3 +26,10 @@ test('deliberately broken files fail', () => {
   assert.match(broken(module, (c) => { c.title = 'Renamed'; }), /diseases is out of date/);
   assert.match(broken('fhir/cohort/modules/rules/dm2.rules.json', (c) => { delete c.thresholds; }), /thresholds is required/);
 });
+
+test('a module may have no labs only when it has no control target', () => {
+  const file = 'fhir/cohort/modules/copd.json';
+  assert.match(broken(file, (c) => { c.labs = []; }), /labs is required/);
+  assert.match(broken(file, (c) => { delete c.labs; }), /labs is required/);
+  assert.doesNotMatch(broken(file, (c) => { c.labs = []; delete c.control; delete c.bpControl; }), /labs is required/);
+});

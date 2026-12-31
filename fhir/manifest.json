@@ -567,6 +567,12 @@
       "role": "disease-module",
       "sha256": "afbaad0794aa9e71c39e15a64726d3925ffcdb7003213eaceb9fe04abc5c18ab",
       "bytes": 1362
+    },
+    {
+      "path": "fhir/case/pathways/epilepsy.json",
+      "role": "template",
+      "sha256": "4fed32231cf90e5a3d5f0f805af57b622579c5d8496a997129a36c8fe684dfa7",
+      "bytes": 2198
     }
   ],
   "case": {

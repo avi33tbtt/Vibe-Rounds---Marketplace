@@ -45,7 +45,7 @@ const KINDS = {
     need(list(c.analytics), 'analytics is required');
     if (c.includes !== undefined) return need(list(c.includes) && c.includes.every((d) => has(`fhir/cohort/modules/${d}.json`)), 'includes must name modules');
     need(list(c.condition?.codes) && c.condition.codes.every((x) => text(x.system) && text(x.code)) && list(c.condition.terms), 'condition needs codes and terms');
-    need(list(c.labs), 'labs is required');
+    need(Array.isArray(c.labs) && (c.labs.length > 0 || (!c.control && !c.bpControl)), 'labs is required (it may be empty only without a control target)');
     need(Array.isArray(c.drugClasses), 'drugClasses must be a list');
     labsAndDrugs(c, 'module', need);
     if (obj(c.generator)) ages(c.generator, need);
