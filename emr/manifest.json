@@ -49,6 +49,20 @@
       "version": "0.2.0",
       "sha256": "f8a386065a610161849b6ab1fe915529e859713b32511bfc49108e49af10c4c2",
       "bytes": 5020
+    },
+    {
+      "path": "emr/forms/asthma-review/0.1.0.json",
+      "id": "asthma-review",
+      "version": "0.1.0",
+      "sha256": "74fd0cf1bde2482139167ae07063a773bc758894f5c9c248253431a5b81c5fda",
+      "bytes": 6463
+    },
+    {
+      "path": "emr/forms/copd-review/0.1.0.json",
+      "id": "copd-review",
+      "version": "0.1.0",
+      "sha256": "e434dc73dd119d9c651098f1ca848cd035b49a072508be9d4346cc4758f8ce9f",
+      "bytes": 7654
     }
   ]
 }

@@ -1,0 +1,323 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "asthma-review",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/asthma-review",
+ "version": "0.1.0",
+ "name": "AsthmaReview",
+ "title": "Asthma: review visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed. Adults only. Code 000000 means no checked code yet.",
+ "item": [
+  {
+   "linkId": "control",
+   "text": "Symptoms in the past 4 weeks",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "day",
+     "text": "Daytime symptoms more than twice a week",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "night",
+     "text": "Any night waking due to asthma",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "reliever",
+     "text": "Short-acting reliever needed more than twice a week (not before exercise; leave empty if the reliever is inhaled steroid with formoterol)",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "activity",
+     "text": "Any activity limitation due to asthma",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "attacks",
+   "text": "Attacks since the last visit",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "attack-count",
+     "text": "Number of asthma attacks",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "attack-date",
+     "text": "Date of the last attack",
+     "type": "date",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "steroid-courses",
+     "text": "Courses of oral steroids in the past 12 months",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "treatment",
+   "text": "Treatment",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "adherence",
+     "text": "Days a week the preventer inhaler was taken, past 4 weeks",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "technique",
+     "text": "Inhaler technique watched",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Correct"
+      },
+      {
+       "valueString": "Errors corrected"
+      },
+      {
+       "valueString": "Not checked"
+      }
+     ]
+    },
+    {
+     "linkId": "action-plan",
+     "text": "Written asthma action plan given or reviewed",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "risk",
+   "text": "Triggers and checks",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "triggers",
+     "text": "Triggers noticed",
+     "type": "string",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "smoking",
+     "text": "Tobacco smoking",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Never"
+      },
+      {
+       "valueString": "Stopped"
+      },
+      {
+       "valueString": "Current"
+      },
+      {
+       "valueString": "Not asked"
+      }
+     ]
+    },
+    {
+     "linkId": "pef",
+     "text": "Peak expiratory flow",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "L/min",
+        "display": "L/min"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fev1pct",
+     "text": "FEV1 percent of predicted",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "20152-5"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "%",
+        "display": "%"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "resourceType": "PlanDefinition",
+ "id": "asthma-review-rules",
+ "status": "draft",
+ "experimental": true,
+ "title": "asthma-review alerts (demo draft)",
+ "description": "Prototype alert rules. Synthetic data only. Not for clinical use.",
+ "action": [
+  {
+   "id": "fev1-low",
+   "title": "FEV1 below 60% of predicted",
+   "description": "FEV1 below 60% of predicted: < 60 %. Draft, not reviewed.",
+   "textEquivalent": "LLM draft, not reviewed",
+   "priority": "urgent",
+   "documentation": [
+    {
+     "type": "citation",
+     "display": "GINA Summary Guide 2026, risk factors for exacerbations: FEV1 below 60% predicted"
+    }
+   ],
+   "code": [
+    {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "20152-5"
+      }
+     ]
+    }
+   ],
+   "condition": [
+    {
+     "kind": "applicability",
+     "expression": {
+      "language": "text/fhirpath",
+      "expression": "%resource.value.ofType(Quantity).value < 60"
+     }
+    }
+   ],
+   "input": [
+    {
+     "type": "Observation",
+     "codeFilter": [
+      {
+       "path": "code",
+       "code": [
+        {
+         "system": "http://loinc.org",
+         "code": "20152-5"
+        }
+       ]
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-allowedUnits",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

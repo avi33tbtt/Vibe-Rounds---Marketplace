@@ -3413,6 +3413,13 @@
  ],
  "forms": [
   {
+   "id": "asthma-review",
+   "version": "0.1.0",
+   "status": "draft",
+   "title": "Asthma: review visit (demo draft)",
+   "links": null
+  },
+  {
    "id": "chronic-first-visit",
    "version": "0.2.0",
    "status": "draft",
@@ -3424,6 +3431,13 @@
    "version": "0.3.0",
    "status": "draft",
    "title": "Chronic kidney disease: follow-up visit (demo draft)",
+   "links": null
+  },
+  {
+   "id": "copd-review",
+   "version": "0.1.0",
+   "status": "draft",
+   "title": "COPD: review visit (demo draft)",
    "links": null
   },
   {

@@ -1,0 +1,260 @@
+{
+  "format": "vcei-form/1",
+  "id": "asthma-review",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "Asthma: review visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "control",
+      "title": "Symptoms in the past 4 weeks",
+      "fields": [
+        {
+          "id": "day",
+          "label": "Daytime symptoms more than twice a week",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "night",
+          "label": "Any night waking due to asthma",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "reliever",
+          "label": "Short-acting reliever needed more than twice a week (not before exercise; leave empty if the reliever is inhaled steroid with formoterol)",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "activity",
+          "label": "Any activity limitation due to asthma",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "title": "Attacks since the last visit",
+      "fields": [
+        {
+          "id": "attack-count",
+          "label": "Number of asthma attacks",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "attack-date",
+          "label": "Date of the last attack",
+          "record": "Observation",
+          "type": "date",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "steroid-courses",
+          "label": "Courses of oral steroids in the past 12 months",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "treatment",
+      "title": "Treatment",
+      "fields": [
+        {
+          "id": "adherence",
+          "label": "Days a week the preventer inhaler was taken, past 4 weeks",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "technique",
+          "label": "Inhaler technique watched",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Correct",
+              "label": "Correct"
+            },
+            {
+              "value": "Errors corrected",
+              "label": "Errors corrected"
+            },
+            {
+              "value": "Not checked",
+              "label": "Not checked"
+            }
+          ]
+        },
+        {
+          "id": "action-plan",
+          "label": "Written asthma action plan given or reviewed",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "Triggers and checks",
+      "fields": [
+        {
+          "id": "triggers",
+          "label": "Triggers noticed",
+          "record": "Observation",
+          "type": "string",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "smoking",
+          "label": "Tobacco smoking",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Never",
+              "label": "Never"
+            },
+            {
+              "value": "Stopped",
+              "label": "Stopped"
+            },
+            {
+              "value": "Current",
+              "label": "Current"
+            },
+            {
+              "value": "Not asked",
+              "label": "Not asked"
+            }
+          ]
+        },
+        {
+          "id": "pef",
+          "label": "Peak expiratory flow",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "unit": "L/min"
+        },
+        {
+          "id": "fev1pct",
+          "label": "FEV1 percent of predicted",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "20152-5"
+          },
+          "unit": "%",
+          "rules": [
+            {
+              "op": "<",
+              "value": 60,
+              "level": "warning",
+              "message": "FEV1 below 60% of predicted. FEV1 below 60% of predicted: < 60 %. Draft, not reviewed.",
+              "source": "GINA Summary Guide 2026, risk factors for exacerbations: FEV1 below 60% predicted",
+              "reviewedBy": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

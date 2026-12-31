@@ -1,0 +1,363 @@
+{
+ "resourceType": "Questionnaire",
+ "id": "copd-review",
+ "url": "https://github.com/avi33tbtt/VibeRounds-Clinical-Extension-Infrastructure-VCEI/Questionnaire/copd-review",
+ "version": "0.1.0",
+ "name": "CopdReview",
+ "title": "COPD: review visit (demo draft)",
+ "status": "draft",
+ "experimental": true,
+ "subjectType": [
+  "Patient"
+ ],
+ "description": "Prototype. Synthetic data only. Not clinically reviewed. Adults only. Code 000000 means no checked code yet.",
+ "item": [
+  {
+   "linkId": "symptoms",
+   "text": "Symptoms",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "breathless",
+     "text": "Breathlessness",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Only on hard effort"
+      },
+      {
+       "valueString": "Walking uphill or fast"
+      },
+      {
+       "valueString": "Walking on the level"
+      },
+      {
+       "valueString": "At rest or dressing"
+      }
+     ]
+    },
+    {
+     "linkId": "cough",
+     "text": "Cough with sputum most days",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "attacks",
+   "text": "Attacks since the last visit",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "attack-count",
+     "text": "Number of COPD attacks",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "attack-date",
+     "text": "Date of the last attack",
+     "type": "date",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "admissions",
+     "text": "Hospital admissions for COPD in the past 12 months",
+     "type": "integer",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "tests",
+   "text": "Tests",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "spo2",
+     "text": "Oxygen saturation by pulse oximeter",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "%",
+        "display": "%"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fev1pct",
+     "text": "FEV1 percent of predicted",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "20152-5"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "%",
+        "display": "%"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "fev1fvc",
+     "text": "FEV1/FVC after bronchodilator",
+     "type": "decimal",
+     "code": [
+      {
+       "system": "http://loinc.org",
+       "code": "19926-5"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+       "valueCoding": {
+        "system": "http://unitsofmeasure.org",
+        "code": "%",
+        "display": "%"
+       }
+      },
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "smoking",
+   "text": "Smoking",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "smoking",
+     "text": "Tobacco smoking",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Never"
+      },
+      {
+       "valueString": "Stopped"
+      },
+      {
+       "valueString": "Current"
+      },
+      {
+       "valueString": "Not asked"
+      }
+     ]
+    },
+    {
+     "linkId": "stop-help",
+     "text": "Help to stop smoking offered",
+     "type": "boolean",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "linkId": "care",
+   "text": "Care",
+   "type": "group",
+   "item": [
+    {
+     "linkId": "technique",
+     "text": "Inhaler technique watched",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Correct"
+      },
+      {
+       "valueString": "Errors corrected"
+      },
+      {
+       "valueString": "Not checked"
+      }
+     ]
+    },
+    {
+     "linkId": "influenza",
+     "text": "Date of last influenza vaccine",
+     "type": "date",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "pneumococcal",
+     "text": "Date of last pneumococcal vaccine",
+     "type": "date",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ]
+    },
+    {
+     "linkId": "rehab",
+     "text": "Pulmonary rehabilitation",
+     "type": "choice",
+     "code": [
+      {
+       "system": "urn:vcei:uncoded",
+       "code": "000000"
+      }
+     ],
+     "extension": [
+      {
+       "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+       "valueBoolean": true
+      }
+     ],
+     "answerOption": [
+      {
+       "valueString": "Done"
+      },
+      {
+       "valueString": "Referred"
+      },
+      {
+       "valueString": "Not offered"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
