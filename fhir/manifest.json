@@ -591,6 +591,12 @@
       "role": "care-pathway",
       "sha256": "5a23a81cb470362998877cdb32a70373948c108eceff285393ff676e7bf6774d",
       "bytes": 30056
+    },
+    {
+      "path": "fhir/designs/dm2-htn-20270101000000.json",
+      "role": "reference-design",
+      "sha256": "7e55fcd60642dc4f3fc359b1af0de39890ebc2f72b47e6f0503a062dcd06ac0d",
+      "bytes": 5519
     }
   ],
   "case": {
