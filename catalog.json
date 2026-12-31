@@ -141,8 +141,8 @@
           {
            "path": "fhir/case/profiles/copd.json",
            "role": "profile",
-           "sha256": "519ce56433f8c699735da50c501d819652cbbae62c4ddd13663ccd2a649f5e95",
-           "bytes": 5958
+           "sha256": "ec3affde8757919a6abf900c02c8e289127a4da20dbf18cb4b9ce8a5a5e0f6b5",
+           "bytes": 5900
           }
          ],
          "steps": [
@@ -1700,8 +1700,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {
@@ -1733,8 +1733,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {
@@ -1766,8 +1766,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {
@@ -1799,8 +1799,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {
@@ -1832,8 +1832,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {
@@ -1865,8 +1865,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {
@@ -1898,8 +1898,8 @@
           {
            "path": "fhir/cohort/modules/copd.json",
            "role": "disease-module",
-           "sha256": "c5268ccb933182f5fa0480afa07968a77cba2c356acba23e99c00c4e829ee403",
-           "bytes": 6333
+           "sha256": "e9b4cc5a1e221b6e435901f44cc1327b95f113870fe3195c304896d6dd6b4a2d",
+           "bytes": 6281
           }
          ],
          "implementedIn": {

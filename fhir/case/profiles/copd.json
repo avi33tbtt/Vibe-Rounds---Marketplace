@@ -19,7 +19,7 @@
       },
       {
         "name": "FEV1 percent of predicted",
-        "loinc": "20150-9",
+        "loinc": "20152-5",
         "unit": "%",
         "typical": 55,
         "spread": 15
@@ -89,7 +89,7 @@
       },
       {
         "name": "FEV1 percent of predicted",
-        "loinc": "20150-9",
+        "loinc": "20152-5",
         "unit": "%"
       },
       {
@@ -114,15 +114,13 @@
       {
         "name": "LAMA",
         "rxnorm": [
-          "69120",
-          "1157255"
+          "69120"
         ]
       },
       {
         "name": "LABA",
         "rxnorm": [
-          "36117",
-          "68180"
+          "36117"
         ]
       },
       {
@@ -142,8 +140,7 @@
       {
         "name": "Non-selective beta blocker",
         "rxnorm": [
-          "8787",
-          "7512"
+          "8787"
         ]
       }
     ]
@@ -237,7 +234,7 @@
       "analytic": "copd-review",
       "resource": "Observation",
       "system": "LOINC",
-      "code": "20150-9",
+      "code": "20152-5",
       "source": "sql:labseries"
     },
     {

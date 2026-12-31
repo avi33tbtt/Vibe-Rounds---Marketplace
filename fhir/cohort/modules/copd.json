@@ -2,7 +2,7 @@
   "schema": "vibe-rounds-disease-module/1",
   "key": "copd",
   "title": "COPD",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "demo",
   "_comment": "S13.09b. Written in the Marketplace (no app carries it): the Cohort app has no COPD until a user installs this. Codes are demo codes written from memory, not verified against SNOMED CT, LOINC or RxNorm releases (the two FEV1 LOINC codes least of all). All numbers are DEMO values, clinician review needed. Control is the latest FEV1 (percent of predicted) at or above the demo goal.",
   "condition": {
@@ -37,7 +37,7 @@
     },
     {
       "name": "fev1pct",
-      "loinc": "20150-9",
+      "loinc": "20152-5",
       "unit": "%",
       "terms": [
         "fev1",
@@ -79,8 +79,7 @@
     {
       "name": "lama",
       "rxnorm": [
-        "69120",
-        "1157255"
+        "69120"
       ],
       "terms": [
         "tiotropium",
@@ -90,8 +89,7 @@
     {
       "name": "laba",
       "rxnorm": [
-        "36117",
-        "68180"
+        "36117"
       ],
       "terms": [
         "salmeterol",
@@ -126,8 +124,7 @@
     {
       "name": "nsbb",
       "rxnorm": [
-        "8787",
-        "7512"
+        "8787"
       ],
       "terms": [
         "propranolol",
@@ -154,7 +151,7 @@
     {
       "item": "FEV1 (percent of predicted)",
       "kind": "lab",
-      "code": "20150-9",
+      "code": "20152-5",
       "windowDays": 365
     },
     {
@@ -249,13 +246,13 @@
     "fev1Goal": {
       "value": 50,
       "unit": "%",
-      "loinc": "20150-9",
+      "loinc": "20152-5",
       "demo": true
     },
     "fev1Severe": {
       "value": 30,
       "unit": "%",
-      "loinc": "20150-9",
+      "loinc": "20152-5",
       "demo": true
     },
     "lowSpo2": {
