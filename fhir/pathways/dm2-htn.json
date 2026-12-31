@@ -1,0 +1,913 @@
+{
+  "format": "vie-pathway/1",
+  "id": "dm2-htn",
+  "version": "0.1.0",
+  "title": "Type 2 diabetes with hypertension (draft)",
+  "kind": "combined",
+  "conditions": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "44054006",
+      "display": "Type 2 diabetes mellitus"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "code": "38341003",
+      "display": "Hypertensive disorder"
+    }
+  ],
+  "publication": "draft",
+  "origin": "ai-draft",
+  "elements": [
+    {
+      "id": "dm2-diagnosis",
+      "title": "Diagnose diabetes with a laboratory glucose test or HbA1c",
+      "stage": "diagnose",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Fasting glucose 7.0 mmol/L or more, 2-hour 11.1 or more, random 11.1 or more with symptoms (fasting 126 mg/dL, 2-hour and random 200 mg/dL), or HbA1c 6.5% or more; repeat on another day if no symptoms"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "tests": [
+          "plasma glucose"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Refer the person or the sample for a laboratory glucose test",
+        "risk": "Diabetes is missed or wrongly diagnosed",
+        "escalateTo": "A facility with a laboratory"
+      },
+      "capture": [
+        {
+          "label": "Fasting glucose",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "1558-6"
+          }
+        },
+        {
+          "label": "HbA1c",
+          "type": "decimal",
+          "unit": "%",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "4548-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glucose-treatment",
+      "title": "Glucose-lowering medicines in steps: metformin, then a sulfonylurea, then insulin",
+      "stage": "treat",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Adults with type 2 diabetes; not pregnancy. Gliclazide is preferred; glibenclamide is not for people aged 60 or more. No metformin with eGFR below 30, severe liver disease, acute heart or breathing failure, alcohol abuse or past lactic acidosis"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "prescriber"
+        ],
+        "tests": [
+          "serum creatinine"
+        ],
+        "medicines": [
+          "metformin",
+          "sulfonylurea",
+          "insulin"
+        ],
+        "careLevel": "primary"
+      },
+      "complexity": {
+        "comorbidities": [
+          "chronic kidney disease",
+          "older age"
+        ],
+        "competingRisks": [
+          "Low blood sugar with sulfonylurea or insulin"
+        ],
+        "uncertainty": "HEARTS-D is from 2020 and does not reflect later WHO medicine decisions. Pregnancy is not covered"
+      },
+      "fallback": {
+        "alternative": "Continue the available steps and refer for insulin",
+        "risk": "High glucose persists and complications develop",
+        "escalateTo": "A doctor at a higher care level"
+      },
+      "measures": [
+        {
+          "id": "dm2-on-treatment",
+          "title": "People with diabetes by medicine class",
+          "analytic": "dm2_treatment"
+        }
+      ]
+    },
+    {
+      "id": "glycaemic-monitoring",
+      "title": "Monitor glucose control with HbA1c, or fasting glucose if HbA1c is not available",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Usual HbA1c target 7.0%, relaxed for frequent severe low sugar, advanced complications or short life expectancy (for example below 8%); review every 1 to 3 months while adjusting"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "tests": [
+          "HbA1c"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Fasting plasma glucose",
+        "risk": "Fasting glucose reflects only one day, so control is judged less reliably",
+        "escalateTo": "A facility that can do HbA1c"
+      },
+      "capture": [
+        {
+          "label": "HbA1c",
+          "type": "decimal",
+          "unit": "%",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "4548-4"
+          }
+        },
+        {
+          "label": "Fasting glucose",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "1558-6"
+          }
+        },
+        {
+          "label": "Low-sugar episodes since the last visit",
+          "type": "integer",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "302866003"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "id": "dm2-hba1c-at-goal",
+          "title": "Latest HbA1c at goal, and people with no result",
+          "analytic": "dm2_control"
+        }
+      ]
+    },
+    {
+      "id": "bp-measurement",
+      "title": "Measure blood pressure",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Blood pressure at every visit in diabetes"
+        },
+        {
+          "title": "Effective diagnosis, treatment and monitoring of hypertension in primary care: participant guide, session 2 (CDC)",
+          "url": "https://www.cdc.gov/globalhealth/healthprotection/ncd/training/files/Session2_ParticipantGuide.pdf",
+          "certainty": "not-assessed",
+          "appliesTo": "Seated, rested, correct cuff size, at least two readings"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "Follow-up monthly until at target, then every 3 to 6 months"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "equipment": [
+          "blood pressure monitor"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Manual sphygmomanometer and stethoscope used by a trained person",
+        "risk": "Readings missed or inaccurate, so treatment is started late or wrongly",
+        "escalateTo": "A facility with a working blood pressure monitor"
+      },
+      "capture": [
+        {
+          "label": "Systolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }
+        },
+        {
+          "label": "Diastolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "id": "htn-bp-recorded",
+          "title": "People with hypertension with monitoring items recorded",
+          "analytic": "htn_monitoring"
+        }
+      ]
+    },
+    {
+      "id": "bp-treatment",
+      "title": "Treat raised blood pressure (diabetes and hypertension)",
+      "stage": "treat",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Diabetes: treat at 130/80 mmHg or more, target below 130/80, usually with a thiazide and an ACE inhibitor"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "moderate",
+          "appliesTo": "Start at 140/90 mmHg or more (strong); at systolic 130 to 139 with cardiovascular disease (strong), or high risk, diabetes or kidney disease (conditional). The diastolic threshold stays 90"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "high",
+          "appliesTo": "First line: thiazide or thiazide-like diuretic, ACE inhibitor or ARB, or long-acting dihydropyridine calcium channel blocker"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "moderate",
+          "appliesTo": "Target below 140/90 without other conditions (strong); systolic below 130 with cardiovascular disease (strong) and for high risk, which includes diabetes and kidney disease (conditional)"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "prescriber"
+        ],
+        "medicines": [
+          "ACE inhibitor or ARB",
+          "thiazide or thiazide-like diuretic",
+          "calcium channel blocker"
+        ],
+        "careLevel": "primary"
+      },
+      "complexity": {
+        "comorbidities": [
+          "cardiovascular disease",
+          "diabetes",
+          "chronic kidney disease"
+        ],
+        "uncertainty": "The guideline covers non-pregnant adults only"
+      },
+      "fallback": {
+        "alternative": "Another available first-line class",
+        "risk": "Higher risk of stroke, heart and kidney disease",
+        "escalateTo": "A doctor, if still above target on two medicines (HEARTS-D refers above 130/80)"
+      },
+      "measures": [
+        {
+          "id": "htn-bp-at-goal",
+          "title": "Latest blood pressure at goal, and people with no reading",
+          "analytic": "htn_control"
+        },
+        {
+          "id": "htn-on-treatment",
+          "title": "People with hypertension by medicine class",
+          "analytic": "htn_treatment"
+        }
+      ]
+    },
+    {
+      "id": "statin",
+      "title": "Statin for people with diabetes aged 40 or more",
+      "stage": "treat",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Age 40 or more, if it does not reduce access to glucose or blood pressure medicines"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "prescriber"
+        ],
+        "medicines": [
+          "statin"
+        ],
+        "careLevel": "primary"
+      },
+      "complexity": {
+        "uncertainty": "Pregnancy is not addressed here; a clinician must decide before a statin is used"
+      },
+      "fallback": {
+        "alternative": "Give priority to glucose and blood pressure medicines and lifestyle advice",
+        "risk": "Higher cardiovascular risk remains",
+        "escalateTo": "A facility that stocks statins"
+      }
+    },
+    {
+      "id": "kidney-check",
+      "title": "Kidney check: eGFR and urine albumin, at least yearly in diabetes",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Diabetes: yearly urine albumin-to-creatinine ratio and/or eGFR. Refer eGFR 30 to 59 or raised albuminuria (not urgent) and eGFR below 30 the same day"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "tests": [
+          "serum creatinine",
+          "urine albumin-to-creatinine ratio"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Urine dipstick for protein and send blood to another laboratory",
+        "risk": "Kidney disease is found late and medicine doses are not adjusted",
+        "escalateTo": "A facility with a laboratory"
+      },
+      "capture": [
+        {
+          "label": "eGFR",
+          "type": "decimal",
+          "unit": "mL/min/{1.73_m2}",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          }
+        },
+        {
+          "label": "Urine albumin/creatinine ratio",
+          "type": "decimal",
+          "unit": "mg/g",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          }
+        },
+        {
+          "label": "Creatinine",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "id": "dm2-checks-recorded",
+          "title": "Urine albumin, eGFR, LDL, eye and foot checks recorded in the last year",
+          "analytic": "dm2_monitoring"
+        }
+      ]
+    },
+    {
+      "id": "eye-check",
+      "title": "Dilated retinal examination at diagnosis, then every two years",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Or as advised by the eye specialist"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "eye examiner"
+        ],
+        "equipment": [
+          "ophthalmoscope or retinal camera"
+        ],
+        "careLevel": "secondary"
+      },
+      "patient": {
+        "travel": "May need travel to an eye service"
+      },
+      "complexity": {
+        "uncertainty": "Gap: the captured code 36228007 differs from 274795007, which the dm2_monitoring analytic counts, so captured eye checks are not counted yet"
+      },
+      "fallback": {
+        "alternative": "Refer to an outreach eye screening or eye hospital",
+        "risk": "Sight loss that could have been prevented",
+        "escalateTo": "An eye specialist, urgently if vision has recently worsened"
+      },
+      "capture": [
+        {
+          "label": "Eye examination done this year",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "36228007"
+          }
+        }
+      ]
+    },
+    {
+      "id": "foot-check",
+      "title": "Look at the feet at every visit and assess amputation risk yearly",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Pulses, monofilament sensation, ulcers and calluses"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "equipment": [
+          "10 g monofilament"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Inspect the feet and ask about numbness",
+        "risk": "Ulcers and loss of sensation are missed",
+        "escalateTo": "A doctor, urgently for an infected ulcer or gangrene"
+      },
+      "capture": [
+        {
+          "label": "Foot examination done this year",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "401191002"
+          }
+        },
+        {
+          "label": "Foot ulcer",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "95345008"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adherence",
+      "title": "Check that medicines are being taken and ask about side effects",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Check adherence before adding or changing medicines"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Pill count or refill dates",
+        "risk": "Treatment is escalated although the medicine is not being taken",
+        "escalateTo": "The prescriber"
+      },
+      "capture": [
+        {
+          "label": "Medicine doses taken in the last 7 days",
+          "type": "choice",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418633004"
+          }
+        },
+        {
+          "label": "Side effects",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "401207004"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "title": "Lifestyle advice: diet, physical activity, no tobacco or harmful alcohol",
+      "stage": "self-care",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "At least 150 minutes of activity a week over at least 3 days; healthy diet; no tobacco or harmful alcohol"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "not-assessed",
+          "appliesTo": "The medicine recommendations assume lifestyle counselling has been given"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "patient": {
+        "preferenceQuestion": "Which change do you think you can make first?"
+      },
+      "fallback": {
+        "alternative": "Short written or picture advice in the local language",
+        "risk": "Modifiable risk factors are not addressed",
+        "escalateTo": "A trained counsellor or community health worker"
+      },
+      "capture": [
+        {
+          "label": "Tobacco smoking",
+          "type": "choice",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "72166-2"
+          }
+        },
+        {
+          "label": "Days a week with moderate or hard activity",
+          "type": "integer",
+          "unit": "d/wk",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "89555-7"
+          }
+        },
+        {
+          "label": "Weight",
+          "type": "decimal",
+          "unit": "kg",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dm2-referral",
+      "title": "Refer for emergencies and complications",
+      "stage": "refer",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Includes suspected ketoacidosis, unresolved low sugar, signs of heart disease or stroke, recent vision loss, very high blood pressure, infected foot ulcer, eGFR below 30"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Phone advice and the nearest emergency service",
+        "risk": "Delay causes death or disability",
+        "escalateTo": "The nearest hospital"
+      }
+    },
+    {
+      "id": "htn-diagnosis",
+      "title": "Confirm hypertension on two occasions",
+      "stage": "diagnose",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "Effective diagnosis, treatment and monitoring of hypertension in primary care: participant guide, session 2 (CDC)",
+          "url": "https://www.cdc.gov/globalhealth/healthprotection/ncd/training/files/Session2_ParticipantGuide.pdf",
+          "certainty": "not-assessed",
+          "appliesTo": "Systolic 140 mmHg or more and/or diastolic 90 or more at two visits at least one week apart"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "equipment": [
+          "blood pressure monitor"
+        ],
+        "careLevel": "primary"
+      },
+      "complexity": {
+        "uncertainty": "Very high readings or warning symptoms must be referred at once, without waiting for a second visit (see referral)"
+      },
+      "fallback": {
+        "alternative": "Repeat readings by a community health worker with a validated monitor",
+        "risk": "People are treated without hypertension, or missed",
+        "escalateTo": "A doctor"
+      },
+      "capture": [
+        {
+          "label": "Systolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }
+        },
+        {
+          "label": "Diastolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "htn-baseline-tests",
+      "title": "Tests for other conditions when starting treatment",
+      "stage": "diagnose",
+      "essential": false,
+      "evidence": [
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "Only when testing does not delay starting treatment"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "tests": [
+          "serum creatinine",
+          "serum potassium"
+        ],
+        "careLevel": "primary"
+      },
+      "capture": [
+        {
+          "label": "Potassium",
+          "type": "decimal",
+          "unit": "mmol/L",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          }
+        },
+        {
+          "label": "Creatinine",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cvd-risk",
+      "title": "Assess cardiovascular risk",
+      "stage": "diagnose",
+      "essential": false,
+      "evidence": [
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "At or after starting treatment, where it does not delay care"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "capture": [
+        {
+          "label": "Heart disease risk from assessment",
+          "type": "choice",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "441829007"
+          }
+        }
+      ]
+    },
+    {
+      "id": "htn-referral",
+      "title": "Refer very high blood pressure and warning symptoms",
+      "stage": "refer",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Stated for people with diabetes: above 200/110, or above 180/110 with symptoms, or signs of heart disease or stroke"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Phone advice and the nearest emergency service",
+        "risk": "Delay causes death or disability",
+        "escalateTo": "The nearest hospital"
+      },
+      "capture": [
+        {
+          "label": "Chest pain",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "29857009"
+          }
+        },
+        {
+          "label": "New weakness of the face, arm or leg",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "26544005"
+          }
+        }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "dm2",
+      "version": "0.1.0"
+    },
+    {
+      "id": "htn",
+      "version": "0.1.0"
+    }
+  ],
+  "shared": [
+    {
+      "element": "bp-measurement",
+      "from": [
+        "dm2",
+        "htn"
+      ]
+    },
+    {
+      "element": "bp-treatment",
+      "from": [
+        "dm2",
+        "htn"
+      ]
+    },
+    {
+      "element": "adherence",
+      "from": [
+        "dm2",
+        "htn"
+      ]
+    },
+    {
+      "element": "lifestyle",
+      "from": [
+        "dm2",
+        "htn"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "about": "Blood pressure at which to start treatment in diabetes",
+      "between": [
+        "dm2:bp-treatment",
+        "htn:bp-treatment"
+      ],
+      "note": "HEARTS-D 2020 says 130/80 mmHg or more. WHO 2021 suggests it (conditional) for systolic 130 to 139 and gives no diastolic 80 threshold. Needs a clinician decision."
+    },
+    {
+      "about": "Blood pressure target in diabetes",
+      "between": [
+        "dm2:bp-treatment",
+        "htn:bp-treatment"
+      ],
+      "note": "Both give systolic below 130 in diabetes (WHO 2021: conditional, as a high-risk group). HEARTS-D also sets diastolic below 80; WHO 2021 sets no lower diastolic target for this group. Needs a clinician decision."
+    },
+    {
+      "about": "Diagnosis of hypertension against treatment threshold in diabetes",
+      "between": [
+        "dm2:bp-treatment",
+        "htn:htn-diagnosis"
+      ],
+      "note": "Hypertension is confirmed at 140/90, but HEARTS-D treats people with diabetes from 130/80. Confirmation at 140/90 must not block that treatment if a clinician adopts it."
+    },
+    {
+      "about": "Thresholds used by the hypertension control measure",
+      "between": [
+        "dm2:bp-treatment",
+        "htn:bp-treatment"
+      ],
+      "note": "The Cohort htn_control analytic uses demo goals of 130/80 with diabetes and other conditions, 140/90 otherwise, and 150/90 from age 80. The age 80 goal is in neither source."
+    },
+    {
+      "about": "First-line blood pressure medicines in diabetes",
+      "between": [
+        "dm2:bp-treatment",
+        "htn:bp-treatment"
+      ],
+      "note": "HEARTS-D names a thiazide with an ACE inhibitor. WHO 2021 allows any of three classes."
+    },
+    {
+      "about": "How often to review",
+      "between": [
+        "dm2:glycaemic-monitoring",
+        "htn:bp-measurement"
+      ],
+      "note": "Glucose review every 1 to 3 months while adjusting; blood pressure monthly until at target, then every 3 to 6 months. A joint visit schedule is not defined by either source."
+    }
+  ]
+}

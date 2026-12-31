@@ -1,0 +1,408 @@
+{
+  "format": "vie-pathway/1",
+  "id": "htn",
+  "version": "0.1.0",
+  "title": "Hypertension care (draft)",
+  "kind": "single",
+  "conditions": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "38341003",
+      "display": "Hypertensive disorder"
+    }
+  ],
+  "publication": "draft",
+  "origin": "ai-draft",
+  "elements": [
+    {
+      "id": "htn-diagnosis",
+      "title": "Confirm hypertension on two occasions",
+      "stage": "diagnose",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "Effective diagnosis, treatment and monitoring of hypertension in primary care: participant guide, session 2 (CDC)",
+          "url": "https://www.cdc.gov/globalhealth/healthprotection/ncd/training/files/Session2_ParticipantGuide.pdf",
+          "certainty": "not-assessed",
+          "appliesTo": "Systolic 140 mmHg or more and/or diastolic 90 or more at two visits at least one week apart"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "equipment": [
+          "blood pressure monitor"
+        ],
+        "careLevel": "primary"
+      },
+      "complexity": {
+        "uncertainty": "Very high readings or warning symptoms must be referred at once, without waiting for a second visit (see referral)"
+      },
+      "fallback": {
+        "alternative": "Repeat readings by a community health worker with a validated monitor",
+        "risk": "People are treated without hypertension, or missed",
+        "escalateTo": "A doctor"
+      },
+      "capture": [
+        {
+          "label": "Systolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }
+        },
+        {
+          "label": "Diastolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bp-measurement",
+      "title": "Measure blood pressure",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "Effective diagnosis, treatment and monitoring of hypertension in primary care: participant guide, session 2 (CDC)",
+          "url": "https://www.cdc.gov/globalhealth/healthprotection/ncd/training/files/Session2_ParticipantGuide.pdf",
+          "certainty": "not-assessed",
+          "appliesTo": "Seated, rested, correct cuff size, at least two readings"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "Follow-up monthly until at target, then every 3 to 6 months"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "equipment": [
+          "blood pressure monitor"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Manual sphygmomanometer and stethoscope used by a trained person",
+        "risk": "Readings missed or inaccurate, so treatment is started late or wrongly",
+        "escalateTo": "A facility with a working blood pressure monitor"
+      },
+      "capture": [
+        {
+          "label": "Systolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }
+        },
+        {
+          "label": "Diastolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "id": "htn-bp-recorded",
+          "title": "People with hypertension with monitoring items recorded",
+          "analytic": "htn_monitoring"
+        }
+      ]
+    },
+    {
+      "id": "bp-treatment",
+      "title": "Treat raised blood pressure with first-line medicines",
+      "stage": "treat",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "moderate",
+          "appliesTo": "Start at 140/90 mmHg or more (strong); at systolic 130 to 139 with cardiovascular disease (strong), or high risk, diabetes or kidney disease (conditional). The diastolic threshold stays 90"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "high",
+          "appliesTo": "First line: thiazide or thiazide-like diuretic, ACE inhibitor or ARB, or long-acting dihydropyridine calcium channel blocker"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "moderate",
+          "appliesTo": "Target below 140/90 without other conditions (strong); systolic below 130 with cardiovascular disease (strong) and for high risk, which includes diabetes and kidney disease (conditional)"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "prescriber"
+        ],
+        "medicines": [
+          "ACE inhibitor or ARB",
+          "calcium channel blocker",
+          "thiazide or thiazide-like diuretic"
+        ],
+        "careLevel": "primary"
+      },
+      "complexity": {
+        "comorbidities": [
+          "cardiovascular disease",
+          "diabetes",
+          "chronic kidney disease"
+        ],
+        "uncertainty": "The guideline covers non-pregnant adults only"
+      },
+      "fallback": {
+        "alternative": "Start whichever first-line class is available",
+        "risk": "Higher risk of stroke, heart and kidney disease",
+        "escalateTo": "A doctor"
+      },
+      "measures": [
+        {
+          "id": "htn-bp-at-goal",
+          "title": "Latest blood pressure at goal, and people with no reading",
+          "analytic": "htn_control"
+        },
+        {
+          "id": "htn-on-treatment",
+          "title": "People with hypertension by medicine class",
+          "analytic": "htn_treatment"
+        }
+      ]
+    },
+    {
+      "id": "htn-baseline-tests",
+      "title": "Tests for other conditions when starting treatment",
+      "stage": "diagnose",
+      "essential": false,
+      "evidence": [
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "Only when testing does not delay starting treatment"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "tests": [
+          "serum creatinine",
+          "serum potassium"
+        ],
+        "careLevel": "primary"
+      },
+      "capture": [
+        {
+          "label": "Potassium",
+          "type": "decimal",
+          "unit": "mmol/L",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          }
+        },
+        {
+          "label": "Creatinine",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cvd-risk",
+      "title": "Assess cardiovascular risk",
+      "stage": "diagnose",
+      "essential": false,
+      "evidence": [
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "At or after starting treatment, where it does not delay care"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "capture": [
+        {
+          "label": "Heart disease risk from assessment",
+          "type": "choice",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "441829007"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adherence",
+      "title": "Check that medicines are being taken and ask about side effects",
+      "stage": "monitor",
+      "essential": true,
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Pill count or refill dates",
+        "risk": "Treatment is escalated although the medicine is not being taken",
+        "escalateTo": "The prescriber"
+      },
+      "capture": [
+        {
+          "label": "Medicine doses taken in the last 7 days",
+          "type": "choice",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418633004"
+          }
+        },
+        {
+          "label": "Side effects",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "401207004"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "title": "Lifestyle advice: diet, physical activity, no tobacco or harmful alcohol",
+      "stage": "self-care",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "not-assessed",
+          "appliesTo": "The medicine recommendations assume lifestyle counselling has been given"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "patient": {
+        "preferenceQuestion": "Which change do you think you can make first?"
+      },
+      "fallback": {
+        "alternative": "Short written or picture advice in the local language",
+        "risk": "Modifiable risk factors are not addressed",
+        "escalateTo": "A trained counsellor or community health worker"
+      },
+      "capture": [
+        {
+          "label": "Tobacco smoking",
+          "type": "choice",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "72166-2"
+          }
+        },
+        {
+          "label": "Days a week with moderate or hard activity",
+          "type": "integer",
+          "unit": "d/wk",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "89555-7"
+          }
+        },
+        {
+          "label": "Weight",
+          "type": "decimal",
+          "unit": "kg",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "29463-7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "htn-referral",
+      "title": "Refer very high blood pressure and warning symptoms",
+      "stage": "refer",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Stated for people with diabetes: above 200/110, or above 180/110 with symptoms, or signs of heart disease or stroke"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "careLevel": "primary"
+      },
+      "fallback": {
+        "alternative": "Phone advice and the nearest emergency service",
+        "risk": "Delay causes death or disability",
+        "escalateTo": "The nearest hospital"
+      },
+      "capture": [
+        {
+          "label": "Chest pain",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "29857009"
+          }
+        },
+        {
+          "label": "New weakness of the face, arm or leg",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "26544005"
+          }
+        }
+      ]
+    }
+  ]
+}
