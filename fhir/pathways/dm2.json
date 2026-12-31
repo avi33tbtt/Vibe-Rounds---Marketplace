@@ -35,7 +35,9 @@
         "tests": [
           "plasma glucose"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "equipment": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Refer the person or the sample for a laboratory glucose test",
@@ -89,7 +91,8 @@
           "sulfonylurea",
           "insulin"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "equipment": []
       },
       "complexity": {
         "comorbidities": [
@@ -135,7 +138,9 @@
         "tests": [
           "HbA1c"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "equipment": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Fasting plasma glucose",
@@ -199,7 +204,9 @@
         "equipment": [
           "blood pressure monitor"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Manual sphygmomanometer and stethoscope used by a trained person",
@@ -249,7 +256,9 @@
           "ACE inhibitor or ARB",
           "thiazide or thiazide-like diuretic"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "equipment": []
       },
       "complexity": {
         "uncertainty": "Pregnancy: ACE inhibitor and ARB safety is not addressed here; a clinician must decide"
@@ -281,7 +290,9 @@
         "medicines": [
           "statin"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "equipment": []
       },
       "complexity": {
         "uncertainty": "Pregnancy is not addressed here; a clinician must decide before a statin is used"
@@ -314,7 +325,9 @@
           "serum creatinine",
           "urine albumin-to-creatinine ratio"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "equipment": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Urine dipstick for protein and send blood to another laboratory",
@@ -379,7 +392,8 @@
         "equipment": [
           "ophthalmoscope or retinal camera"
         ],
-        "careLevel": "secondary"
+        "careLevel": "secondary",
+        "tests": []
       },
       "patient": {
         "travel": "May need travel to an eye service"
@@ -424,7 +438,9 @@
         "equipment": [
           "10 g monofilament"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Inspect the feet and ask about numbness",
@@ -468,7 +484,10 @@
         "roles": [
           "health worker"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "equipment": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Pill count or refill dates",
@@ -512,7 +531,10 @@
         "roles": [
           "health worker"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "equipment": [],
+        "medicines": []
       },
       "patient": {
         "preferenceQuestion": "Which change do you think you can make first?"
@@ -569,7 +591,10 @@
         "roles": [
           "health worker"
         ],
-        "careLevel": "primary"
+        "careLevel": "primary",
+        "tests": [],
+        "equipment": [],
+        "medicines": []
       },
       "fallback": {
         "alternative": "Phone advice and the nearest emergency service",
