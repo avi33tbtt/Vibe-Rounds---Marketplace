@@ -1,0 +1,20 @@
+{
+  "format": "vcei-package/1",
+  "id": "copd-review",
+  "version": "0.1.0",
+  "status": "draft",
+  "files": [
+    {
+      "path": "questionnaire.json",
+      "role": "questionnaire",
+      "sha256": "3fa162fd9fc747b2d418b3acd82d228c9ff427b858161c26a87356df6fc704a0",
+      "bytes": 7797
+    },
+    {
+      "path": "rules.json",
+      "role": "rules",
+      "sha256": "4a4429110a05b944ffaa64b0b816b2989d9ad3c45d49f94d0be63a15c9bb63e3",
+      "bytes": 2804
+    }
+  ]
+}

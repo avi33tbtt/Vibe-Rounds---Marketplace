@@ -1,0 +1,309 @@
+{
+  "format": "vcei-form/1",
+  "id": "copd-review",
+  "version": "0.1.0",
+  "status": "draft",
+  "title": "COPD: review visit (demo draft)",
+  "contexts": [],
+  "sections": [
+    {
+      "id": "symptoms",
+      "title": "Symptoms",
+      "fields": [
+        {
+          "id": "breathless",
+          "label": "Breathlessness",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Only on hard effort",
+              "label": "Only on hard effort"
+            },
+            {
+              "value": "Walking uphill or fast",
+              "label": "Walking uphill or fast"
+            },
+            {
+              "value": "Walking on the level",
+              "label": "Walking on the level"
+            },
+            {
+              "value": "At rest or dressing",
+              "label": "At rest or dressing"
+            }
+          ]
+        },
+        {
+          "id": "cough",
+          "label": "Cough with sputum most days",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attacks",
+      "title": "Attacks since the last visit",
+      "fields": [
+        {
+          "id": "attack-count",
+          "label": "Number of COPD attacks",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "attack-date",
+          "label": "Date of the last attack",
+          "record": "Observation",
+          "type": "date",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "admissions",
+          "label": "Hospital admissions for COPD in the past 12 months",
+          "record": "Observation",
+          "type": "integer",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "Tests",
+      "fields": [
+        {
+          "id": "spo2",
+          "label": "Oxygen saturation by pulse oximeter",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "59408-5"
+          },
+          "unit": "%",
+          "rules": [
+            {
+              "op": "<=",
+              "value": 92,
+              "level": "warning",
+              "message": "Oxygen saturation 92% or lower. Oxygen saturation 92% or lower: <= 92 %. Draft, not reviewed.",
+              "source": "GOLD 2027 Report, oximetry: SpO2 92% or lower, measure arterial blood gases",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "fev1pct",
+          "label": "FEV1 percent of predicted",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "20152-5"
+          },
+          "unit": "%",
+          "rules": [
+            {
+              "op": "<",
+              "value": 30,
+              "level": "warning",
+              "message": "FEV1 below 30% of predicted. FEV1 below 30% of predicted: < 30 %. Draft, not reviewed.",
+              "source": "GOLD 4 airflow grade, FEV1 below 30% predicted (band read from a secondary summary of GOLD; check against the report)",
+              "reviewedBy": null
+            }
+          ]
+        },
+        {
+          "id": "fev1fvc",
+          "label": "FEV1/FVC after bronchodilator",
+          "record": "Observation",
+          "type": "decimal",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "http://loinc.org",
+            "code": "19926-5"
+          },
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "smoking",
+      "title": "Smoking",
+      "fields": [
+        {
+          "id": "smoking",
+          "label": "Tobacco smoking",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Never",
+              "label": "Never"
+            },
+            {
+              "value": "Stopped",
+              "label": "Stopped"
+            },
+            {
+              "value": "Current",
+              "label": "Current"
+            },
+            {
+              "value": "Not asked",
+              "label": "Not asked"
+            }
+          ]
+        },
+        {
+          "id": "stop-help",
+          "label": "Help to stop smoking offered",
+          "record": "Observation",
+          "type": "boolean",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "Care",
+      "fields": [
+        {
+          "id": "technique",
+          "label": "Inhaler technique watched",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Correct",
+              "label": "Correct"
+            },
+            {
+              "value": "Errors corrected",
+              "label": "Errors corrected"
+            },
+            {
+              "value": "Not checked",
+              "label": "Not checked"
+            }
+          ]
+        },
+        {
+          "id": "influenza",
+          "label": "Date of last influenza vaccine",
+          "record": "Observation",
+          "type": "date",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "pneumococcal",
+          "label": "Date of last pneumococcal vaccine",
+          "record": "Observation",
+          "type": "date",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          }
+        },
+        {
+          "id": "rehab",
+          "label": "Pulmonary rehabilitation",
+          "record": "Observation",
+          "type": "choice",
+          "audience": [
+            "emr"
+          ],
+          "code": {
+            "system": "urn:vcei:uncoded",
+            "code": "000000"
+          },
+          "options": [
+            {
+              "value": "Done",
+              "label": "Done"
+            },
+            {
+              "value": "Referred",
+              "label": "Referred"
+            },
+            {
+              "value": "Not offered",
+              "label": "Not offered"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

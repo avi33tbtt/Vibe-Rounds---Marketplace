@@ -513,6 +513,42 @@
       "role": "profile",
       "sha256": "530b0d111916e5dfdcfc45e054710a57af8fdd909ff59486028cd220429b3732",
       "bytes": 3078
+    },
+    {
+      "path": "fhir/forms/asthma-review/questionnaire.json",
+      "role": "form",
+      "sha256": "286465be37c6053b1b6096b78607ef290af701c98b57ea3c2e703476c8f184af",
+      "bytes": 7251
+    },
+    {
+      "path": "fhir/forms/asthma-review/rules.json",
+      "role": "form-rules",
+      "sha256": "1f2854e2466b1eb441a5b1ed264be829d355388645a468b9d82c0d36bc39d2a2",
+      "bytes": 1512
+    },
+    {
+      "path": "fhir/forms/asthma-review/manifest.json",
+      "role": "form-package",
+      "sha256": "146b4f873c3ca793b85a9cf5e5281c4d3bbb83337433d1950f19e03ca39df96c",
+      "bytes": 470
+    },
+    {
+      "path": "fhir/forms/copd-review/questionnaire.json",
+      "role": "form",
+      "sha256": "3fa162fd9fc747b2d418b3acd82d228c9ff427b858161c26a87356df6fc704a0",
+      "bytes": 7797
+    },
+    {
+      "path": "fhir/forms/copd-review/rules.json",
+      "role": "form-rules",
+      "sha256": "4a4429110a05b944ffaa64b0b816b2989d9ad3c45d49f94d0be63a15c9bb63e3",
+      "bytes": 2804
+    },
+    {
+      "path": "fhir/forms/copd-review/manifest.json",
+      "role": "form-package",
+      "sha256": "3f0c02e63671e7bf4faadca4736c09466f5192c35e0939568ea8c7cbcec52899",
+      "bytes": 468
     }
   ],
   "case": {

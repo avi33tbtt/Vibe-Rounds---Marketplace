@@ -1,0 +1,20 @@
+{
+  "format": "vcei-package/1",
+  "id": "asthma-review",
+  "version": "0.1.0",
+  "status": "draft",
+  "files": [
+    {
+      "path": "questionnaire.json",
+      "role": "questionnaire",
+      "sha256": "286465be37c6053b1b6096b78607ef290af701c98b57ea3c2e703476c8f184af",
+      "bytes": 7251
+    },
+    {
+      "path": "rules.json",
+      "role": "rules",
+      "sha256": "1f2854e2466b1eb441a5b1ed264be829d355388645a468b9d82c0d36bc39d2a2",
+      "bytes": 1512
+    }
+  ]
+}
