@@ -3328,6 +3328,18 @@
    }
   },
   {
+   "id": "epilepsy",
+   "title": "Epilepsy",
+   "case": null,
+   "cohort": {
+    "module": "epilepsy",
+    "files": [
+     "fhir/cohort/modules/epilepsy.json"
+    ],
+    "entries": []
+   }
+  },
+  {
    "id": "fever",
    "title": "Fever",
    "case": {

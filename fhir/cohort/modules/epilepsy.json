@@ -1,0 +1,79 @@
+{
+  "schema": "vibe-rounds-disease-module/1",
+  "key": "epilepsy",
+  "title": "Epilepsy",
+  "version": "0.1.0",
+  "status": "demo",
+  "_comment": "vcei-W3d1. Draft, synthetic data only, not clinically reviewed. No control or seizure measures: no checked observation codes. Drug list is not complete.",
+  "condition": {
+    "codes": [
+      {
+        "system": "SNOMED",
+        "code": "84757009"
+      },
+      {
+        "system": "ICD10",
+        "code": "G40"
+      }
+    ],
+    "terms": [
+      "epilepsy"
+    ],
+    "icd10Pattern": "G40%"
+  },
+  "labs": [],
+  "drugClasses": [
+    {
+      "name": "valproate",
+      "rxnorm": [
+        "40254",
+        "11118"
+      ],
+      "terms": [
+        "valproate",
+        "valproic acid"
+      ]
+    },
+    {
+      "name": "lamotrigine",
+      "rxnorm": [
+        "28439"
+      ],
+      "terms": [
+        "lamotrigine"
+      ]
+    },
+    {
+      "name": "levetiracetam",
+      "rxnorm": [
+        "114477"
+      ],
+      "terms": [
+        "levetiracetam"
+      ]
+    },
+    {
+      "name": "carbamazepine",
+      "rxnorm": [
+        "2002"
+      ],
+      "terms": [
+        "carbamazepine"
+      ]
+    },
+    {
+      "name": "phenytoin",
+      "rxnorm": [
+        "8183"
+      ],
+      "terms": [
+        "phenytoin"
+      ]
+    }
+  ],
+  "thresholds": {},
+  "analytics": [
+    "overview",
+    "treatment"
+  ]
+}
