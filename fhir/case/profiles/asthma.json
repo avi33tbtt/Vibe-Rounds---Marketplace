@@ -1,0 +1,162 @@
+{
+  "key": "asthma",
+  "title": "Asthma",
+  "template": "asthma",
+  "generator": {
+    "condition": {
+      "snomed": "195967001",
+      "name": "Asthma"
+    },
+    "minAge": 18,
+    "maxAge": 80,
+    "labs": [
+      {
+        "name": "FEV1 percent of predicted",
+        "loinc": "20150-9",
+        "unit": "%",
+        "typical": 80,
+        "spread": 15
+      }
+    ],
+    "drugs": [
+      {
+        "name": "SABA",
+        "rxnorm": "435",
+        "share": 0.7
+      },
+      {
+        "name": "LABA",
+        "rxnorm": "36117",
+        "share": 0.4
+      },
+      {
+        "name": "ICS",
+        "rxnorm": "19831",
+        "share": 0.35
+      },
+      {
+        "name": "OCS",
+        "rxnorm": "8640",
+        "share": 0.12
+      }
+    ],
+    "comorbidities": {
+      "hypertension": 0.2
+    }
+  },
+  "analytic": {
+    "condition": {
+      "snomed": "195967001",
+      "icd10": "J45"
+    },
+    "labs": [
+      {
+        "name": "FEV1 percent of predicted",
+        "loinc": "20150-9",
+        "unit": "%"
+      }
+    ],
+    "drugClasses": [
+      {
+        "name": "SABA",
+        "rxnorm": [
+          "435",
+          "745752"
+        ]
+      },
+      {
+        "name": "LABA",
+        "rxnorm": [
+          "36117",
+          "68180"
+        ]
+      },
+      {
+        "name": "ICS",
+        "rxnorm": [
+          "19831",
+          "41126"
+        ]
+      },
+      {
+        "name": "OCS",
+        "rxnorm": [
+          "8640",
+          "8638"
+        ]
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "FEV1 percent of predicted (%)",
+      "when": [
+        "asthma-review"
+      ],
+      "from": [
+        {
+          "analytic": "asthma-review",
+          "values": [
+            "Latest FEV1 percent of predicted (%)"
+          ],
+          "day": "FEV1 percent of predicted date"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "detail-chart-2",
+      "analytic": "asthma-review",
+      "mode": "V4",
+      "chart": "line",
+      "value": "FEV1 percent of predicted",
+      "unit": "%",
+      "pairedWith": "detail"
+    }
+  ],
+  "drillCodes": [
+    {
+      "analytic": "asthma-review",
+      "resource": "Condition",
+      "system": "SNOMED CT",
+      "code": "195967001",
+      "source": "terminology:CONDITIONS.asthma"
+    },
+    {
+      "analytic": "asthma-review",
+      "resource": "Observation",
+      "system": "LOINC",
+      "code": "20152-5",
+      "source": "sql:labseries"
+    },
+    {
+      "analytic": "asthma-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "435",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "asthma-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "36117",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "asthma-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "19831",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "asthma-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "8640",
+      "source": "sql:rx4"
+    }
+  ]
+}

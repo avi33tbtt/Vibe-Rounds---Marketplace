@@ -727,6 +727,87 @@
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
           "commit": "9c10db1792d5f52d7d98136a4c3ad8bb2b2a98ba"
          }
+        },
+        {
+         "key": "fhir/pathways/case/asthma",
+         "id": "asthma",
+         "title": "asthma review",
+         "kind": "pathway",
+         "delivery": "definition-file",
+         "topics": [
+          "general"
+         ],
+         "status": "demo",
+         "sourceStatus": "starter",
+         "appliesWhen": [
+          "asthma",
+          "bronchial asthma"
+         ],
+         "files": [
+          {
+           "path": "fhir/case/pathways/asthma.json",
+           "role": "template",
+           "sha256": "b68acb651dcb6d65fe1d98ed95909446c7ef1ddeee2a5fe93ac651476ae4049b",
+           "bytes": 2445
+          },
+          {
+           "path": "fhir/case/profiles/asthma.json",
+           "role": "profile",
+           "sha256": "1c0fe590f630751b55e2e27ee3d49e4eb3046c70c4644935e06f4467b8508912",
+           "bytes": 3078
+          }
+         ],
+         "steps": [
+          {
+           "analytic": "case-snapshot",
+           "key": "fhir/analytics/case/case-snapshot",
+           "optional": false
+          },
+          {
+           "analytic": "problem-list",
+           "key": "fhir/analytics/case/problem-list",
+           "optional": false
+          },
+          {
+           "analytic": "lab-trends",
+           "key": "fhir/analytics/case/lab-trends",
+           "optional": false
+          },
+          {
+           "analytic": "medication-history",
+           "key": "fhir/analytics/case/medication-history",
+           "optional": false
+          },
+          {
+           "analytic": "medication-safety",
+           "key": "fhir/analytics/case/medication-safety",
+           "optional": false
+          },
+          {
+           "analytic": "comorbidity-burden",
+           "key": "fhir/analytics/case/comorbidity-burden",
+           "optional": true
+          },
+          {
+           "analytic": "encounter-history",
+           "key": "fhir/analytics/case/encounter-history",
+           "optional": true
+          },
+          {
+           "analytic": "what-changed",
+           "key": "fhir/analytics/case/what-changed",
+           "optional": true
+          },
+          {
+           "analytic": "asthma-review",
+           "key": "fhir/analytics/case/asthma-review",
+           "optional": false
+          }
+         ],
+         "source": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "9c10db1792d5f52d7d98136a4c3ad8bb2b2a98ba"
+         }
         }
        ]
       },
@@ -1396,6 +1477,31 @@
           "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
           "commit": "9c10db1792d5f52d7d98136a4c3ad8bb2b2a98ba",
           "path": "case-catalog.js"
+         }
+        },
+        {
+         "key": "fhir/analytics/case/asthma-review",
+         "id": "asthma-review",
+         "title": "asthma: review",
+         "kind": "analytic",
+         "delivery": "listing",
+         "topics": [
+          "general"
+         ],
+         "status": "demo",
+         "version": "0.1.0",
+         "modes": [
+          "V1",
+          "V3",
+          "V4"
+         ],
+         "usedBy": [
+          "fhir/pathways/case/asthma"
+         ],
+         "implementedIn": {
+          "repo": "avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App",
+          "commit": "9c10db1792d5f52d7d98136a4c3ad8bb2b2a98ba",
+          "path": "case-profile-analytic.js"
          }
         }
        ]
@@ -3084,7 +3190,14 @@
   {
    "id": "asthma",
    "title": "Asthma",
-   "case": null,
+   "case": {
+    "pathway": "asthma",
+    "profile": "asthma",
+    "entries": [
+     "fhir/pathways/case/asthma",
+     "fhir/analytics/case/asthma-review"
+    ]
+   },
    "cohort": {
     "module": "asthma",
     "files": [
