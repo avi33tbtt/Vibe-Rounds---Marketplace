@@ -1,0 +1,277 @@
+{
+  "format": "vie-design/1",
+  "id": "dm2-htn-20270101000000",
+  "title": "Type 2 diabetes with hypertension (draft): local design",
+  "pathway": {
+    "id": "dm2-htn",
+    "version": "0.1.0",
+    "sha256": "5a23a81cb470362998877cdb32a70373948c108eceff285393ff676e7bf6774d"
+  },
+  "setup": {
+    "format": "vie-setup/1",
+    "name": "",
+    "careLevel": "unknown",
+    "roles": {},
+    "tests": {},
+    "equipment": {},
+    "medicines": {},
+    "population": "",
+    "prices": []
+  },
+  "mode": "reference",
+  "publication": "draft",
+  "reviews": {
+    "clinical": [],
+    "evidence": [],
+    "local": []
+  },
+  "decisions": [
+    {
+      "element": "dm2-diagnosis",
+      "action": "adopt"
+    },
+    {
+      "element": "glucose-treatment",
+      "action": "adopt"
+    },
+    {
+      "element": "glycaemic-monitoring",
+      "action": "adopt"
+    },
+    {
+      "element": "bp-measurement",
+      "action": "adopt"
+    },
+    {
+      "element": "bp-treatment",
+      "action": "adopt"
+    },
+    {
+      "element": "statin",
+      "action": "adopt"
+    },
+    {
+      "element": "kidney-check",
+      "action": "adopt"
+    },
+    {
+      "element": "eye-check",
+      "action": "adopt"
+    },
+    {
+      "element": "foot-check",
+      "action": "adopt"
+    },
+    {
+      "element": "adherence",
+      "action": "adopt"
+    },
+    {
+      "element": "lifestyle",
+      "action": "adopt"
+    },
+    {
+      "element": "dm2-referral",
+      "action": "adopt"
+    },
+    {
+      "element": "htn-diagnosis",
+      "action": "adopt"
+    },
+    {
+      "element": "htn-baseline-tests",
+      "action": "adopt"
+    },
+    {
+      "element": "cvd-risk",
+      "action": "adopt"
+    },
+    {
+      "element": "htn-referral",
+      "action": "adopt"
+    }
+  ],
+  "measures": [
+    {
+      "id": "dm2-on-treatment",
+      "element": "glucose-treatment",
+      "target": "synthetic target",
+      "role": "synthetic role"
+    },
+    {
+      "id": "dm2-hba1c-at-goal",
+      "element": "glycaemic-monitoring",
+      "target": "synthetic target",
+      "role": "synthetic role"
+    },
+    {
+      "id": "htn-bp-recorded",
+      "element": "bp-measurement",
+      "target": "synthetic target",
+      "role": "synthetic role"
+    },
+    {
+      "id": "htn-bp-at-goal",
+      "element": "bp-treatment",
+      "target": "synthetic target",
+      "role": "synthetic role"
+    },
+    {
+      "id": "htn-on-treatment",
+      "element": "bp-treatment",
+      "target": "synthetic target",
+      "role": "synthetic role"
+    },
+    {
+      "id": "dm2-checks-recorded",
+      "element": "kidney-check",
+      "target": "synthetic target",
+      "role": "synthetic role"
+    }
+  ],
+  "channels": [
+    "emr"
+  ],
+  "escalations": [
+    {
+      "element": "dm2-diagnosis",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "glucose-treatment",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "glycaemic-monitoring",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "bp-measurement",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "bp-treatment",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "statin",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "kidney-check",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "eye-check",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "foot-check",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "adherence",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "lifestyle",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "dm2-referral",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "htn-diagnosis",
+      "when": "synthetic",
+      "to": "synthetic"
+    },
+    {
+      "element": "htn-referral",
+      "when": "synthetic",
+      "to": "synthetic"
+    }
+  ],
+  "history": [
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "Design created."
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt dm2-diagnosis"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt glucose-treatment"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt glycaemic-monitoring"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt bp-measurement"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt bp-treatment"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt statin"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt kidney-check"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt eye-check"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt foot-check"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt adherence"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt lifestyle"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt dm2-referral"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt htn-diagnosis"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt htn-baseline-tests"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt cvd-risk"
+    },
+    {
+      "at": "2027-01-01T00:00:00Z",
+      "what": "adopt htn-referral"
+    }
+  ]
+}
