@@ -573,6 +573,24 @@
       "role": "template",
       "sha256": "4fed32231cf90e5a3d5f0f805af57b622579c5d8496a997129a36c8fe684dfa7",
       "bytes": 2198
+    },
+    {
+      "path": "fhir/pathways/dm2.json",
+      "role": "care-pathway",
+      "sha256": "1c4026440995f7ad57a7406fecc9f029fbc93936ae7ede9949a822ee2b62f5af",
+      "bytes": 18373
+    },
+    {
+      "path": "fhir/pathways/htn.json",
+      "role": "care-pathway",
+      "sha256": "808fd9cff07881b7905cf774ba5bde1cfc97fd569dd0260c59e5578b55f0df17",
+      "bytes": 12569
+    },
+    {
+      "path": "fhir/pathways/dm2-htn.json",
+      "role": "care-pathway",
+      "sha256": "2dae6e7bf907b8960575ae03cd555a8f1c8208ff7ee9ef5756ee8fd9dbcc8de9",
+      "bytes": 29225
     }
   ],
   "case": {
