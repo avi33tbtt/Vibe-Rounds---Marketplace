@@ -1,0 +1,222 @@
+{
+  "format": "vie-pathway/1",
+  "id": "ckd",
+  "version": "0.1.0",
+  "title": "Chronic kidney disease follow-up (draft)",
+  "kind": "single",
+  "conditions": [
+    {
+      "system": "http://snomed.info/sct",
+      "code": "709044004",
+      "display": "Chronic kidney disease"
+    }
+  ],
+  "publication": "draft",
+  "origin": "ai-draft",
+  "elements": [
+    {
+      "id": "bp-measurement",
+      "title": "Measure blood pressure",
+      "stage": "monitor",
+      "essential": true,
+      "evidence": [
+        {
+          "title": "WHO HEARTS-D: Diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1), copy on MedBox",
+          "url": "https://medbox.org/index.php/dl/5eb020dac6594510972d8e12",
+          "year": 2020,
+          "certainty": "not-assessed",
+          "appliesTo": "Blood pressure at every visit in diabetes"
+        },
+        {
+          "title": "Effective diagnosis, treatment and monitoring of hypertension in primary care: participant guide, session 2 (CDC)",
+          "url": "https://www.cdc.gov/globalhealth/healthprotection/ncd/training/files/Session2_ParticipantGuide.pdf",
+          "certainty": "not-assessed",
+          "appliesTo": "Seated, rested, correct cuff size, at least two readings"
+        },
+        {
+          "title": "WHO Guideline for the pharmacological treatment of hypertension in adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK573629/",
+          "year": 2021,
+          "certainty": "low",
+          "appliesTo": "Follow-up monthly until at target, then every 3 to 6 months"
+        }
+      ],
+      "needs": {
+        "roles": [
+          "health worker"
+        ],
+        "equipment": [
+          "blood pressure monitor"
+        ],
+        "careLevel": "primary",
+        "tests": [],
+        "medicines": []
+      },
+      "fallback": {
+        "alternative": "Manual sphygmomanometer and stethoscope used by a trained person",
+        "risk": "Readings missed or inaccurate, so treatment is started late or wrongly",
+        "escalateTo": "A facility with a working blood pressure monitor"
+      },
+      "capture": [
+        {
+          "label": "Systolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }
+        },
+        {
+          "label": "Diastolic blood pressure",
+          "type": "decimal",
+          "unit": "mm[Hg]",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "8462-4"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "id": "htn-bp-recorded",
+          "title": "People with hypertension with monitoring items recorded",
+          "analytic": "htn_monitoring"
+        }
+      ]
+    },
+    {
+      "id": "ckd-labs",
+      "title": "Kidney disease follow-up tests",
+      "stage": "monitor",
+      "essential": false,
+      "capture": [
+        {
+          "label": "eGFR",
+          "type": "decimal",
+          "unit": "mL/min/{1.73_m2}",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          }
+        },
+        {
+          "label": "Urine albumin/creatinine ratio",
+          "type": "decimal",
+          "unit": "mg/g",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          }
+        },
+        {
+          "label": "Creatinine",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          }
+        },
+        {
+          "label": "Potassium",
+          "type": "decimal",
+          "unit": "mmol/L",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          }
+        },
+        {
+          "label": "Haemoglobin",
+          "type": "decimal",
+          "unit": "g/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "718-7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ckd-symptoms",
+      "title": "Kidney disease symptoms at follow-up",
+      "stage": "monitor",
+      "essential": false,
+      "capture": [
+        {
+          "label": "Swelling",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267038008"
+          }
+        },
+        {
+          "label": "Tiredness",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "84229001"
+          }
+        },
+        {
+          "label": "Loss of appetite",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "79890006"
+          }
+        },
+        {
+          "label": "Nausea",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "422587007"
+          }
+        },
+        {
+          "label": "Itching",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418363000"
+          }
+        },
+        {
+          "label": "Breathlessness",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267036007"
+          }
+        },
+        {
+          "label": "Passing much less urine",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "83128009"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ckd-nsaid",
+      "title": "Ask about anti-inflammatory painkillers",
+      "stage": "monitor",
+      "essential": false,
+      "capture": [
+        {
+          "label": "Anti-inflammatory painkillers taken since the last visit",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "16403005"
+          }
+        }
+      ]
+    }
+  ]
+}

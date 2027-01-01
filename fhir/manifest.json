@@ -589,8 +589,14 @@
     {
       "path": "fhir/pathways/dm2-htn.json",
       "role": "care-pathway",
-      "sha256": "5a23a81cb470362998877cdb32a70373948c108eceff285393ff676e7bf6774d",
-      "bytes": 30056
+      "sha256": "6de2e21e10ef14cef1d0ede2325ff41e505fc108c303db1722b0d94285de5ae1",
+      "bytes": 33496
+    },
+    {
+      "path": "fhir/pathways/ckd.json",
+      "role": "care-pathway",
+      "sha256": "a46bd23fec650c123016337f7b1a5657cadd17ac8c6f44a1f774ab1baca10b13",
+      "bytes": 5995
     }
   ],
   "case": {

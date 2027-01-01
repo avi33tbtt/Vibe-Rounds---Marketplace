@@ -1,8 +1,8 @@
 {
   "format": "vie-pathway/1",
   "id": "dm2-htn",
-  "version": "0.1.0",
-  "title": "Type 2 diabetes with hypertension (draft)",
+  "version": "0.2.0",
+  "title": "Type 2 diabetes with hypertension and chronic kidney disease (draft)",
   "kind": "combined",
   "conditions": [
     {
@@ -14,6 +14,11 @@
       "system": "http://snomed.info/sct",
       "code": "38341003",
       "display": "Hypertensive disorder"
+    },
+    {
+      "system": "http://snomed.info/sct",
+      "code": "709044004",
+      "display": "Chronic kidney disease"
     }
   ],
   "publication": "draft",
@@ -853,6 +858,139 @@
           }
         }
       ]
+    },
+    {
+      "id": "ckd-labs",
+      "title": "Kidney disease follow-up tests",
+      "stage": "monitor",
+      "essential": false,
+      "capture": [
+        {
+          "label": "eGFR",
+          "type": "decimal",
+          "unit": "mL/min/{1.73_m2}",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "33914-3"
+          }
+        },
+        {
+          "label": "Urine albumin/creatinine ratio",
+          "type": "decimal",
+          "unit": "mg/g",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "9318-7"
+          }
+        },
+        {
+          "label": "Creatinine",
+          "type": "decimal",
+          "unit": "mg/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "38483-4"
+          }
+        },
+        {
+          "label": "Potassium",
+          "type": "decimal",
+          "unit": "mmol/L",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "2823-3"
+          }
+        },
+        {
+          "label": "Haemoglobin",
+          "type": "decimal",
+          "unit": "g/dL",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "718-7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ckd-symptoms",
+      "title": "Kidney disease symptoms at follow-up",
+      "stage": "monitor",
+      "essential": false,
+      "capture": [
+        {
+          "label": "Swelling",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267038008"
+          }
+        },
+        {
+          "label": "Tiredness",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "84229001"
+          }
+        },
+        {
+          "label": "Loss of appetite",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "79890006"
+          }
+        },
+        {
+          "label": "Nausea",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "422587007"
+          }
+        },
+        {
+          "label": "Itching",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "418363000"
+          }
+        },
+        {
+          "label": "Breathlessness",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "267036007"
+          }
+        },
+        {
+          "label": "Passing much less urine",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "83128009"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ckd-nsaid",
+      "title": "Ask about anti-inflammatory painkillers",
+      "stage": "monitor",
+      "essential": false,
+      "capture": [
+        {
+          "label": "Anti-inflammatory painkillers taken since the last visit",
+          "type": "boolean",
+          "code": {
+            "system": "http://snomed.info/sct",
+            "code": "16403005"
+          }
+        }
+      ]
     }
   ],
   "members": [
@@ -863,6 +1001,10 @@
     {
       "id": "htn",
       "version": "0.1.0"
+    },
+    {
+      "id": "ckd",
+      "version": "0.1.0"
     }
   ],
   "shared": [
@@ -870,7 +1012,8 @@
       "element": "bp-measurement",
       "from": [
         "dm2",
-        "htn"
+        "htn",
+        "ckd"
       ]
     },
     {
