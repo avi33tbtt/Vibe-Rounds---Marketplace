@@ -603,6 +603,12 @@
       "role": "profile",
       "sha256": "099d3f9c442c0f7598bd82f8f898e54f58f0644db1f200733c1ecfa4edbe19bf",
       "bytes": 2331
+    },
+    {
+      "path": "fhir/navigation.json",
+      "role": "navigation",
+      "sha256": "46a83f528b49ab8ec341310279f1562076a70afa2602666d0c3cda4a5335fb12",
+      "bytes": 19089
     }
   ],
   "case": {

@@ -21,8 +21,12 @@ A version 2 Cohort module (`vibe-rounds-disease-module/2`) also needs `fhir/coho
 ```
 node scripts/update-checksums.js
 node scripts/catalog-diseases.js
+node scripts/navigation.js
+node scripts/update-checksums.js
 ```
 The first lists the new files in `fhir/manifest.json` and refreshes every checksum. The second adds the disease to `catalog.json`'s `diseases`. Never edit a checksum by hand.
+
+`navigation.js` rebuilds `fhir/navigation.json`, the order the apps show. A new form also needs its disease and journey stage in `navigation-forms.json` (`first-visit`, `follow-up`, `monitoring`, `yearly-review`, `other`). CI fails if the file is out of date.
 
 Optional: to show a pathway or analytic in the browsable `sections` of `catalog.json`, copy a COPD entry there by hand, raise `counts.entries` and `counts.fhir`, and run both commands again.
 

@@ -27,5 +27,7 @@ jobs:
       - run: node --test scripts/check-designs.test.mjs
       - run: node scripts/check-content.js
       - run: node --test scripts/check-content.test.js
+      - run: node scripts/navigation.js --check
+      - run: node --test scripts/navigation.test.js
       - run: node scripts/check-reference.js
       - run: node --test scripts/check-reference.test.js

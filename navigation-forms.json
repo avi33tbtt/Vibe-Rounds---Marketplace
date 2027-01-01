@@ -1,0 +1,12 @@
+{
+  "asthma-review": { "disease": "asthma", "stage": "follow-up" },
+  "chronic-first-visit": { "disease": "dm2-htn", "stage": "first-visit" },
+  "ckd-follow-up": { "disease": "ckd", "stage": "follow-up" },
+  "copd-review": { "disease": "copd", "stage": "follow-up" },
+  "diabetes-follow-up": { "disease": "dm2", "stage": "follow-up" },
+  "dm2-monitoring": { "disease": "dm2", "stage": "monitoring" },
+  "epilepsy-review": { "disease": "epilepsy", "stage": "follow-up" },
+  "hypertension-follow-up": { "disease": "htn", "stage": "follow-up" },
+  "vcei-hypertension-bp": { "disease": "htn", "stage": "other" },
+  "yearly-review": { "disease": "dm2-htn", "stage": "yearly-review" }
+}

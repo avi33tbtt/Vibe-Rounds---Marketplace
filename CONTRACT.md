@@ -20,8 +20,19 @@ Fetch each file you use and compare its length and SHA-256 with the manifest. On
 | `form-package`, `form`, `form-rules` | `fhir/forms/<id>/` | Form, its alert rules and links (way B) |
 | `care-pathway` | `fhir/pathways/<id>.json` | Care pathway (`vie-pathway/1`) for V-VIE: care elements, evidence, needs. Not the same as a Case `template`. The Case and Cohort apps ignore it |
 | `reference-design` | `fhir/designs/<id>.json` | A local design of a care pathway (`vie-design/1`) shared through V-VIE. Unreviewed unless it says otherwise. The Case and Cohort apps ignore it |
+| `navigation` | `fhir/navigation.json` | The order to show content in (`vibe-market-navigation/1`), see below |
 | `capability` | `fhir/capabilities/<id>.json` | Manifest of a research-engine capability. The Case and Cohort apps ignore it. Listing it grants nothing |
 | `reference-set`, `reference-units`, `reference-ranges`, `reference-targets` | `fhir/reference/<set>/` | Reference set (`vibe-reference-set/1`) and its three packs (`vibe-reference-pack/1`). No app reads them yet |
+
+### Navigation
+`fhir/navigation.json` lets every app show the same tree. Show it in the order given; do not sort or regroup it, and do not guess placement from titles.
+- `diseases[]` (A to Z): `{ id, title, install: { case, cohort }, carePathway, stages, independent: { case, cohort } }`.
+- `stages[]` (journey order, empty ones left out): `{ id, title, forms }`. A form is `{ id, title, package, emr: [{ path, version }], connected: { case, cohort } }`.
+- An analytic is `{ id, scope, title, path? }`. With `path` it is a published file (way A); without, it is built into the app and comes with the disease's `install` files.
+- `connected` follows the form's `links`, `emr/links.json` and an analytic's `form`. `independent` is the rest of the disease's analytics.
+- `general` holds what belongs to no disease.
+
+Each app shows only what it can use. The file only arranges content: still verify each file before use. Paths under `emr/` are verified with `emr/manifest.json`.
 
 ## 4. Run
 Nothing installs or runs by itself: a user chooses. Show drafts as drafts.
