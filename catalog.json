@@ -3330,7 +3330,11 @@
   {
    "id": "epilepsy",
    "title": "Epilepsy",
-   "case": null,
+   "case": {
+    "pathway": "epilepsy",
+    "profile": "epilepsy",
+    "entries": []
+   },
    "cohort": {
     "module": "epilepsy",
     "files": [

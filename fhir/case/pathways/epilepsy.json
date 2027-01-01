@@ -90,6 +90,16 @@
         "v4"
       ],
       "optional": true
+    },
+    {
+      "analytic": "epilepsy-review",
+      "params": {},
+      "modes": [
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "optional": false
     }
   ],
   "layout": [
@@ -124,6 +134,10 @@
     {
       "step": 7,
       "title": "What changed"
+    },
+    {
+      "step": 8,
+      "title": "Epilepsy drugs"
     }
   ],
   "narrative": [

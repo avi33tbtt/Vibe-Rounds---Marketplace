@@ -1,0 +1,122 @@
+{
+  "key": "epilepsy",
+  "title": "Epilepsy",
+  "template": "epilepsy",
+  "analytic": {
+    "condition": {
+      "snomed": "84757009",
+      "icd10": "G40"
+    },
+    "labs": [],
+    "drugClasses": [
+      {
+        "name": "valproate",
+        "rxnorm": [
+          "40254",
+          "11118"
+        ]
+      },
+      {
+        "name": "lamotrigine",
+        "rxnorm": [
+          "28439"
+        ]
+      },
+      {
+        "name": "levetiracetam",
+        "rxnorm": [
+          "114477"
+        ]
+      },
+      {
+        "name": "carbamazepine",
+        "rxnorm": [
+          "2002"
+        ]
+      },
+      {
+        "name": "phenytoin",
+        "rxnorm": [
+          "8183"
+        ]
+      }
+    ]
+  },
+  "summary": [
+    {
+      "name": "Epilepsy coded",
+      "when": [
+        "epilepsy-review"
+      ],
+      "from": [
+        {
+          "analytic": "epilepsy-review",
+          "values": [
+            "Epilepsy coded"
+          ],
+          "day": null
+        }
+      ]
+    },
+    {
+      "name": "Antiseizure drug classes recorded (last 365 days)",
+      "when": [
+        "epilepsy-review"
+      ],
+      "from": [
+        {
+          "analytic": "epilepsy-review",
+          "values": [
+            "Drug classes (last 365 days)"
+          ],
+          "day": null
+        }
+      ]
+    }
+  ],
+  "charts": [],
+  "drillCodes": [
+    {
+      "analytic": "epilepsy-review",
+      "resource": "Condition",
+      "system": "SNOMED CT",
+      "code": "84757009",
+      "source": "sql:dxd4"
+    },
+    {
+      "analytic": "epilepsy-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "40254",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "epilepsy-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "28439",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "epilepsy-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "114477",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "epilepsy-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "2002",
+      "source": "sql:rx4"
+    },
+    {
+      "analytic": "epilepsy-review",
+      "resource": "MedicationRequest",
+      "system": "RxNorm",
+      "code": "8183",
+      "source": "sql:rx4"
+    }
+  ]
+}
