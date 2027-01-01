@@ -571,8 +571,8 @@
     {
       "path": "fhir/case/pathways/epilepsy.json",
       "role": "template",
-      "sha256": "4fed32231cf90e5a3d5f0f805af57b622579c5d8496a997129a36c8fe684dfa7",
-      "bytes": 2198
+      "sha256": "c82b3a64b9c6e9211db67e2aa263178cea734026d0e8bd640b527d6b31bce67a",
+      "bytes": 2421
     },
     {
       "path": "fhir/pathways/dm2.json",
@@ -597,6 +597,12 @@
       "role": "care-pathway",
       "sha256": "a46bd23fec650c123016337f7b1a5657cadd17ac8c6f44a1f774ab1baca10b13",
       "bytes": 5995
+    },
+    {
+      "path": "fhir/case/profiles/epilepsy.json",
+      "role": "profile",
+      "sha256": "099d3f9c442c0f7598bd82f8f898e54f58f0644db1f200733c1ecfa4edbe19bf",
+      "bytes": 2331
     }
   ],
   "case": {
